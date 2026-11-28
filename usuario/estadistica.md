@@ -168,8 +168,31 @@ Lo que se guarda queda visible para todo el personal.
 La pregunta guarda la consulta tal como se hizo y la forma en que se muestra.
 Cada pregunta de la lista muestra su autor y la fecha de su último cambio.
 Quien creó una pregunta, y quien administra Estadística, ven además su menú de acciones, con **Editar** y **Eliminar**.
-**Editar** cambia el **Título** y **Mostrar como**; para cambiar lo que la pregunta consulta, se guarda una pregunta nueva desde **Consultar**.
+**Editar** cambia el **Título** y **Mostrar como**; lo que la pregunta consulta se cambia al reabrirla con **Editar consulta**.
 **Eliminar** pide confirmación en un diálogo que avisa que los tableros que muestran la pregunta dirán que fue eliminada.
+
+### Reabrir una pregunta en Consultar
+
+Cualquier cuenta reabre una pregunta en los cuatro pasos de **Consultar**, para partir de lo que pregunta:
+
+1. Abrir **Preguntas** en la navegación.
+2. Presionar **Editar consulta** en la pregunta. Se abre **Consultar** con la consulta de la pregunta en los cuatro pasos, su forma en **Mostrar como** y su título en **Título de la pregunta**, y la consulta se hace al momento.
+3. Cambiar lo que haga falta en los pasos y presionar **Consultar**.
+4. Presionar **Guardar como nueva** o **Reemplazar**.
+
+Se guarda la consulta del resultado a la vista, con el título escrito y la forma elegida en **Mostrar como**, y un aviso dice «quedó guardada en Preguntas».
+
+- **Guardar como nueva** guarda otra pregunta y deja la original como estaba.
+- **Reemplazar** cambia la pregunta misma: su consulta, su título y su forma. Cada tablero que la muestra pregunta lo nuevo. Antes pide confirmación en el diálogo «Reemplazar la pregunta», que nombra esos tableros, como «¿Reemplazar la pregunta «Controles 2026»? Los tableros que la muestran preguntarán lo nuevo: «Sala de reuniones».», o dice «Ningún tablero la muestra.».
+- Solo quien creó la pregunta, y quien administra Estadística, ven **Reemplazar**; el resto del personal ve solo **Guardar como nueva**.
+- Si alguien elimina la pregunta mientras está reabierta, **Reemplazar** dice «La pregunta ya no existe.», y los pasos y el resultado quedan como estaban, así que **Guardar como nueva** todavía la guarda.
+
+Una pregunta que los cuatro pasos no pueden mostrar no se reabre, y dice «Esta pregunta pide algo que Consultar no puede mostrar.»:
+
+- En **Preguntas**, bajo su título y con **Editar consulta** inactivo, cuando su consulta tiene una parte que ningún control de los pasos muestra, como una pregunta creada por la API, o cuando compara con pares por **Igual que su establecimiento** en una instalación sin su establecimiento configurado, o por una **Comuna** elegida por su nombre.
+- En **Consultar**, al reabrirla, cuando nombra un mes, un valor de un rasgo, una hoja, una sección, una prestación o una columna que **Consultar** no ofrece con las cifras cargadas.
+
+Una pregunta que no se reabre se sigue viendo con **Ver**.
 
 ### Reunir preguntas en un tablero
 
@@ -242,12 +265,14 @@ Cada vista tiene su dirección, que se agrega a la de Estadística, como `…/ap
 | `#/preguntas` | **Preguntas** |
 | `#/tableros` | **Tableros**, sin un tablero abierto |
 | `#/tableros/<número>` | Ese tablero, como `#/tableros/12` |
+| `#/preguntas/<número>/editar` | **Consultar** con esa pregunta reabierta, como `#/preguntas/7/editar` |
 
 - Elegir una vista en la navegación, o un tablero en **Tablero**, cambia la dirección. Recargar la página mantiene la vista abierta, el botón Atrás del navegador vuelve a la vista o al tablero anterior, y Adelante rehace ese paso.
 - Cambiar el **Año** en **Metas Sanitarias** cambia la dirección sin agregar un paso: Atrás sale de **Metas Sanitarias** en vez de recorrer los años.
 - El botón **Ver las Metas Sanitarias 2026** del Resumen abre `#/metas/2026`.
 - Una dirección a un año sin Metas Sanitarias abre el año más reciente que las tiene, con el aviso «No hay Metas Sanitarias de <año>.», con el año pedido.
 - Una dirección a un tablero eliminado, o a un número que no existe, muestra «Este tablero ya no existe» y «Elija otro tablero de la lista.» sobre la lista de tableros, y la dirección pasa a `#/tableros`.
+- Recargar una pregunta reabierta vuelve a abrir la consulta que tiene guardada: los cambios sin guardar no quedan en la dirección.
 - Una dirección que la aplicación no conoce abre el **Resumen**, y la dirección pasa a `#/resumen`.
 
 Para enviar un tablero a otra persona del personal:
@@ -375,6 +400,8 @@ Cada octubre, cuando el Ministerio publica las Orientaciones Técnicas del año 
 | «Sin meta mínima 2027: no hay cierre comparable de 2025» | Ese año no tiene cifra de diciembre del establecimiento, o no es comparable | Abrir la pestaña **Evolución** desde el título de la tarjeta y revisar qué le falta a ese año |
 | «Todavía no hay Metas Sanitarias cargadas» | No hay metas cargadas hasta el año en curso | Avisar a quien administra Estadística, que las carga como un archivo en «Cargar un archivo a mano» |
 | «Este tablero ya no existe» | La dirección lleva a un tablero eliminado o a un número que no existe | Elegir otro tablero de la lista, o pedir el enlace de nuevo a quien lo envió |
+| «Esta pregunta pide algo que Consultar no puede mostrar.» | Su consulta tiene una parte que los cuatro pasos no muestran, o algo que **Consultar** no ofrece con las cifras cargadas | Verla con **Ver**, o armar la consulta en **Consultar** y guardarla como pregunta nueva |
+| «La pregunta ya no existe.» | Alguien eliminó la pregunta reabierta antes de **Reemplazar** | Guardarla con **Guardar como nueva** |
 | «No hay Metas Sanitarias de <año>.» | La dirección pide un año sin metas cargadas | Nada: la vista muestra el año más reciente que las tiene |
 | «La consulta se canceló antes de terminar» | La consulta superó el límite de 10 s | Acotar el periodo, las prestaciones o la comparación |
 | «No se encuentra la carpeta de planillas elegida» | La carpeta se borró, o quien la eligió ya no tiene acceso a ella | Elegir otra carpeta en «Planillas del establecimiento» |
