@@ -12,17 +12,18 @@ Ver de un vistazo, en el **Resumen**, dónde está el establecimiento en cada un
 Consultar en **Estadística** las cifras REM del establecimiento al lado del promedio nacional y del de establecimientos parecidos, los pares.
 Guardar esas consultas como preguntas y reunirlas en tableros para el resto del personal.
 Seguir mes a mes el avance de las Metas Sanitarias de Atención Primaria.
+Consultar también las tablas que las unidades del establecimiento llevan en **Archivos**, los Archivos de la unidad.
 
 Las cifras son las que el DEIS publica para todos los establecimientos del país, etiquetadas con el diccionario oficial de cada año.
-Estadística guarda solo conteos agregados que publican el DEIS y FONASA, o que el establecimiento escribe en su propia planilla REM: no contiene información de pacientes.
-Un archivo de FONASA que trae una columna de más, como un RUT o un nombre, se rechaza entero y no se guarda nada de él.
+Estadística guarda solo conteos agregados que publican el DEIS y FONASA, o que el establecimiento escribe en su propia planilla REM o en un Archivo de la unidad: no contiene información de pacientes.
+Un archivo de FONASA que trae una columna de más, como un RUT o un nombre, se rechaza entero y no se guarda nada de él; lo mismo ocurre con un Archivo de la unidad que lleva datos de una persona.
 La aplicación no llena ni valida la planilla REM, y no lee las series BS, BM ni D.
-Quien administra Estadística además carga y mantiene las cifras, la carpeta de planillas del establecimiento, la población de FONASA y los compromisos de las Metas Sanitarias desde **Administración → Estadística**.
+Quien administra Estadística además carga y mantiene las cifras, la carpeta de planillas del establecimiento, los Archivos de la unidad, la población de FONASA y los compromisos de las Metas Sanitarias desde **Administración → Estadística**.
 
 ## Requisitos
 
 - Una cuenta en APS Conecta Gestión. Estadística es consultable por todo el personal: cualquier cuenta consulta, guarda preguntas y crea tableros.
-- Cifras REM cargadas. La aplicación las descarga sola del DEIS en segundo plano, y quien administra Estadística también las carga desde un archivo; mientras no haya ninguna, **Consultar** muestra «Todavía no hay cifras REM».
+- Cifras REM cargadas. La aplicación las descarga sola del DEIS en segundo plano, y quien administra Estadística también las carga desde un archivo; mientras no haya ninguna, ni un Archivo de la unidad con cifras, **Consultar** muestra «Todavía no hay cifras REM».
 - Para ver las cifras propias, el establecimiento configurado en la instalación. Lo define el instalador de la suite: ninguna pantalla permite elegir otro centro como «el propio».
 - Para elegir pares por sus rasgos, la Base de Establecimientos del DEIS cargada.
 
@@ -101,7 +102,7 @@ Al abrirse, **Consultar** propone el año cargado más reciente, de enero al úl
 Los pasos quedan a la izquierda y el resultado a su derecha, a la vista mientras se recorren los pasos; en una pantalla angosta, el resultado queda debajo de ellos.
 
 1. Abrir **Consultar** en la navegación.
-2. En **1. Datos**, elegir la fuente: **REM Serie A** o **REM Serie P**.
+2. En **1. Datos**, elegir la fuente: **REM Serie A** o **REM Serie P**. Un Archivo de la unidad se consulta como dice «Cifras de un Archivo de la unidad».
 3. En **2. Filtrar**, elegir el primer mes en **Desde**.
 4. Elegir el último mes en **Hasta**.
 5. Elegir la **Hoja del REM**, por ejemplo la hoja A03.
@@ -156,6 +157,86 @@ Para leer el resultado:
 - Si algún año de la fuente está incompleto, un aviso dice que el DEIS lo publicó cortado y que sus cifras pueden quedar bajo lo real.
 
 Una pregunta abierta y cada tarjeta de un tablero muestran su resultado de la misma forma.
+
+### Cifras de un Archivo de la unidad
+
+Un Archivo de la unidad es una tabla que una unidad del establecimiento lleva en **Archivos**, mes a mes, como los controles de un programa o las actividades de un sector.
+Quien administra Estadística lo registra con un nombre, y desde entonces es una fuente más de **Consultar**: cualquier cuenta lo consulta, lo guarda como pregunta y lo pone en un tablero, igual que el REM.
+
+1. Abrir **Consultar** en la navegación.
+2. En **1. Datos**, elegir el Archivo de la unidad por su nombre, debajo de **REM Serie A** y **REM Serie P**.
+3. En **2. Filtrar**, elegir el primer mes en **Desde** y el último en **Hasta**.
+4. Elegir al menos una columna en **Columnas que se suman**.
+5. Si hace falta, elegir los valores de una columna de texto del archivo en el campo «<columna> (vacío: todos)», o dejarlo vacío para sumar todos.
+6. En **3. Resumir**, elegir hasta dos dimensiones en **Agrupar por (hasta 2)**: **Año**, **Mes** o una columna de texto del archivo.
+7. En **4. Visualizar**, elegir la forma en **Mostrar como** y presionar **Consultar**.
+
+Para leer sus cifras:
+
+- Bajo su nombre, en **1. Datos**, se lee su origen y hasta qué mes llegan sus cifras: «archivo de la unidad, guardado el <fecha>, con cifras hasta <mes>.», con el día en que se guardó la versión leída del archivo. Su fecha de corte es el último mes con una cifra.
+- Un Archivo de la unidad que todavía no tiene ninguna cifra queda inactivo en **1. Datos**, y dice «todavía no tiene cifras.».
+- Sus columnas de números siempre se suman: en **3. Resumir** no aparecen **Promedio por establecimiento** ni **Comparar con**, y una nota dice «Las cifras de un Archivo de la unidad se suman, y no se comparan con el país ni con pares.». Sus cifras son solo de la unidad, así que no se ponen al lado de **Todo el país** ni de los pares.
+- Las filas diarias se suman en su mes. Una celda en blanco del archivo queda sin informar, nunca 0.
+- Las Metas Sanitarias nunca se cuentan con un Archivo de la unidad: sus cifras son siempre las oficiales.
+- Cuando la versión nueva del archivo se rechaza, la fuente sigue respondiendo con su lectura anterior, y en **1. Datos** dice por qué y cuándo: «Lectura del <fecha> rechazada: <motivo> Se consultan las cifras de la lectura anterior.». Un archivo que se borró, o que ya no se puede abrir, dice como motivo «El archivo ya no está.».
+- Si quien administra Estadística quita la fuente, cada pregunta que la consulta, y su tarjeta en un tablero, dice «La fuente ya no existe.».
+
+#### La forma del archivo
+
+Un Archivo de la unidad es un CSV, o una hoja de un XLSX, con una sola tabla:
+
+- La primera fila es el encabezado, con el nombre de cada columna.
+- Una columna, y solo una, se llama «mes», «periodo» o «fecha», sin importar tildes ni mayúsculas. Cada celda suya es un mes como `2026-03`, una fecha como `15-03-2026` o `15/03/2026`, o una fecha de Excel. Una fecha cuenta en su mes.
+- Cada otra columna toma su tipo de sus celdas. Una columna con solo números y celdas en blanco es una columna de números, y se suma. Cualquier otra es una columna de texto, que filtra y agrupa, como un sector o un programa.
+- Un número se lee primero con los separadores de Chile, como `1.234,5`, `1.234` o `12,5`, y si no, con punto decimal, como `1234.5`.
+- Una celda en blanco queda sin informar, y una fila entera en blanco no cuenta.
+- Un CSV separa sus columnas con punto y coma o con coma, y se lee con sus tildes aunque Excel no lo haya guardado en UTF-8.
+- De un XLSX se lee lo que Excel guardó en cada celda: un número, con su valor, como sea que la planilla lo muestre; una fórmula, el último resultado que Excel guardó; un texto, como en un CSV. Ninguna macro ni fórmula se ejecuta.
+- Una columna de códigos escritos como números, como el sector `1`, es una columna de números y se suma. Para filtrar o agrupar por ella, escribirla como texto, como `Sector 1`.
+- Las cifras pequeñas se guardan como están.
+
+Quien administra Estadística descarga en **Descargar un archivo de ejemplo** el archivo `ejemplo-archivo-de-la-unidad.csv`, con esta forma:
+
+```text
+mes;sector;controles;inasistencias
+2026-01;Norte;120;8
+2026-01;Sur;95;
+2026-02;Norte;131;5
+2026-02;Sur;102;4
+```
+
+En él, `mes` es la columna de mes, `sector` una columna de texto, y `controles` e `inasistencias` columnas de números. La celda en blanco del sector Sur en enero queda sin informar.
+
+#### Por qué se rechaza un archivo
+
+Un archivo que no tiene esta forma, o que lleva datos de una persona, se rechaza entero: no se guarda nada de él.
+El motivo dice qué falla y, cuando corresponde, la columna y la fila, y termina en «Nada se guardó.».
+
+| El motivo dice | Qué corregir en el archivo |
+|---|---|
+| «El archivo no tiene una columna «mes», «periodo» ni «fecha» en su primera fila.» | Agregar la columna de mes, con su nombre en la primera fila |
+| «El archivo tiene más de una columna de mes: «<columnas>». Deje una sola.» | Dejar una sola columna llamada «mes», «periodo» o «fecha» |
+| «Fila <número>, columna «<columna>»: «<celda>» no es un mes como 2096-03, una fecha como 15-03-2096 ni una fecha de Excel.» | Escribir un mes o una fecha en esa celda. Los años van de 1900 a 2099 |
+| «Fila <número>, columna «<columna>»: «<celda>» es texto en una columna de números, que lleva solo números o celdas en blanco.» | En una columna con números en más de la mitad de sus celdas escritas, cambiar ese texto por un número o dejar la celda en blanco. Una columna con tantas celdas de texto como de números, o más, es una columna de texto |
+| «Fila <número>, columna «<columna>»: «<celda>» tiene más de 14 dígitos enteros: el máximo es 14.» | Revisar la cifra: una columna de números lleva hasta 14 dígitos enteros |
+| «Fila <número>: trae <número> columnas, y la primera fila <número>.» | Dejar todas las filas con tantas columnas como el encabezado |
+| «La columna <número> de la primera fila no tiene nombre.» | Escribir el nombre de esa columna en el encabezado |
+| «Dos columnas se llaman «<columna>».» | Darle un nombre distinto a cada columna |
+| «El nombre de la columna «<columna>» tiene más de 255 caracteres: el máximo es 255.» | Acortar el nombre de esa columna de números |
+| «El archivo pesa más de 50 MB: el máximo es 50 MB. Nada se guardó.» | Achicar el archivo, por ejemplo dejando fuera los años que ya no se consultan |
+| «El archivo tiene más de 1.000.000 filas: el máximo es 1.000.000.» | Achicar el archivo, por ejemplo sumando sus filas diarias por mes |
+| «El archivo tiene <número> columnas: el máximo es 50.» | Dejar hasta 50 columnas |
+| «El archivo no tiene una hoja «<hoja>».» | Devolverle a la hoja el nombre que tenía al registrarse el archivo, o quitar la fuente y registrar la hoja nueva |
+
+Antes de guardar nada, Estadística revisa el archivo entero y lo rechaza, con la columna en el motivo, cuando:
+
+- un encabezado es un dato de una persona: RUT, nombre, apellido, ficha, fecha de nacimiento, dirección, teléfono o correo. Se compara sin importar tildes ni mayúsculas, y el motivo dice «La columna «<columna>» es un dato de una persona.»;
+- una celda es un RUT válido, de 7 u 8 dígitos y con su dígito verificador correcto, con o sin puntos y guion. El motivo dice «Fila <número>, columna «<columna>»: lleva un RUT.»;
+- una columna de texto tiene un valor distinto en cada fila, en un archivo de 10 filas o más, como una lista de personas bajo un encabezado cualquiera. El motivo dice «La columna «<columna>» tiene un valor distinto en cada fila, como quien identifica a una persona.».
+
+Estos tres motivos siguen con «Estadística no guarda datos de personas. Nada se guardó.» y nunca citan la celda.
+Un archivo con datos de personas se rechaza siempre: no se guarda en parte ni con esos datos ocultos.
+Una cifra de 8 o 9 dígitos cuyo último dígito resulta ser el verificador de los anteriores se lee como un RUT, y también rechaza el archivo.
 
 ### Guardar una consulta como pregunta
 
@@ -334,6 +415,51 @@ Por cada serie y mes, la planilla más reciente reemplaza las cifras del DEIS en
 Una celda en blanco de la planilla queda sin informar, aunque el DEIS tenga un número.
 Los meses sin planilla, las cifras nacionales y las de pares siguen siendo las del DEIS.
 
+#### Archivos de la unidad
+
+Una unidad guarda su tabla en **Archivos**, con la forma que dice «Cifras de un Archivo de la unidad», y quien administra Estadística la registra como fuente:
+
+1. Escribir en **Nombre de la fuente** el nombre con que el personal la verá en **Consultar**, de hasta 100 caracteres.
+2. Presionar **Elegir el CSV o XLSX en Archivos…** y elegir el archivo. Un CSV se registra al elegirlo.
+3. En un XLSX, elegir la hoja en **Hoja**, que parte en la primera, y presionar **Registrar la hoja**.
+
+El archivo se lee al momento, en los archivos de quien lo registra.
+Uno que se rechaza no se guarda, y el motivo aparece en un aviso de error al comienzo de la sección, como dice «Por qué se rechaza un archivo».
+Un archivo ya registrado no se registra otra vez: dice «Ese archivo ya es la fuente «<nombre>».».
+**Descargar un archivo de ejemplo** baja `ejemplo-archivo-de-la-unidad.csv`, para que la unidad copie su forma.
+
+Cada Archivo de la unidad registrado aparece en una fila:
+
+| Columna | Contenido |
+|---|---|
+| **Fuente** | Su nombre |
+| **Archivo** | Dónde está el archivo, en los archivos de quien lo registró, o «El archivo ya no está.» |
+| **Guardado** | Cuándo se guardó la versión leída |
+| **Cifras hasta** | Su último mes con una cifra, o «Sin cifras» |
+| **Columnas** | Las columnas de números que se suman, tras «suma», y las de texto, tras «por»; o, si su última lectura se rechazó, «Lectura del <fecha> rechazada: <motivo>» |
+
+La aplicación lo vuelve a leer sola:
+
+- Cada vez que el archivo se guarda en **Archivos**, se lee de nuevo en segundo plano. Varios guardados seguidos dan una sola lectura, la de la última versión.
+- Además, una vez por hora vuelve a leer cada archivo que cambió desde su última lectura, por si un cambio llegó sin pasar por **Archivos**.
+- **Leer ahora**, en su fila, lo lee al momento, para ver de inmediato el efecto de una corrección.
+
+Una lectura buena reemplaza todas las cifras de la fuente.
+Una versión que se rechaza no borra nada: la fuente sigue respondiendo con la lectura anterior, y su fila y **Consultar** dicen el motivo y cuándo.
+Un archivo que se mueve o se renombra en **Archivos** sigue siendo la misma fuente.
+Un archivo que se borra, o que quien lo registró ya no puede abrir, conserva su última lectura, con el motivo «El archivo ya no está.».
+
+Para quitar una fuente:
+
+1. Presionar **Quitar** en su fila.
+2. Leer el diálogo **Quitar la fuente**: nombra las preguntas que la consultan, que dirán «La fuente ya no existe.», o dice «Ninguna pregunta la consulta.».
+3. Presionar **Quitar la fuente**.
+
+Se borran sus cifras, y el archivo queda en **Archivos**.
+Las preguntas que la consultaban se mantienen, y cada una dice «La fuente ya no existe.».
+
+Un Archivo de la unidad nunca alimenta las Metas Sanitarias: un archivo de metas cuya ruta lo nombra se rechaza en «Cargar un archivo a mano».
+
 #### Población inscrita validada (FONASA)
 
 FONASA no publica su población inscrita en un archivo que se pueda descargar solo, así que se carga a mano.
@@ -385,6 +511,7 @@ Cada octubre, cuando el Ministerio publica las Orientaciones Técnicas del año 
 - Estadística se abre en **Resumen**, marcada en la navegación, con una tarjeta por meta.
 - La dirección del navegador nombra la vista abierta, y recargar la página la mantiene.
 - La vista **Metas Sanitarias** muestra una fila por meta, con su última cifra y su estado, y cada fila se abre en su tabla mes a mes.
+- Tras registrar un Archivo de la unidad, su fila en **Archivos de la unidad** muestra hasta qué mes tiene cifras y sus columnas, y **Consultar** lo ofrece por su nombre en **1. Datos**.
 - Tras cargar un archivo a mano, la tabla **Cifras REM cargadas** o la sección correspondiente de **Administración → Estadística** muestra lo cargado, o dice por qué se rechazó.
 
 ## Problemas frecuentes
@@ -404,6 +531,9 @@ Cada octubre, cuando el Ministerio publica las Orientaciones Técnicas del año 
 | «La pregunta ya no existe.» | Alguien eliminó la pregunta reabierta antes de **Reemplazar** | Guardarla con **Guardar como nueva** |
 | «No hay Metas Sanitarias de <año>.» | La dirección pide un año sin metas cargadas | Nada: la vista muestra el año más reciente que las tiene |
 | «La consulta se canceló antes de terminar» | La consulta superó el límite de 10 s | Acotar el periodo, las prestaciones o la comparación |
+| «Lectura del <fecha> rechazada: <motivo>» | La versión nueva de un Archivo de la unidad no tiene la forma que se lee, o lleva datos de una persona; la fuente sigue con su lectura anterior | Corregir el archivo como dice el motivo y guardarlo; quien administra Estadística puede presionar **Leer ahora** |
+| «El archivo ya no está.» | El Archivo de la unidad se borró, o quien lo registró ya no lo puede abrir; la fuente sigue con su última lectura | Avisar a quien administra Estadística |
+| «La fuente ya no existe.» | Quien administra Estadística quitó el Archivo de la unidad que la pregunta consulta | Quitar la tarjeta del tablero, o armar la consulta sobre otra fuente y guardarla como pregunta nueva |
 | «No se encuentra la carpeta de planillas elegida» | La carpeta se borró, o quien la eligió ya no tiene acceso a ella | Elegir otra carpeta en «Planillas del establecimiento» |
 | Un mensaje de error rojo | Dice qué falló | Si pide recargar la página y el problema sigue, avisar a quien administra Estadística |
 | «Si este mensaje no desaparece, la aplicación no pudo cargar: avise al administrador» | La aplicación no llegó a abrirse en el navegador | Avisar a quien administra la instalación |
