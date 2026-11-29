@@ -210,7 +210,7 @@ En él, `mes` es la columna de mes, `sector` una columna de texto, y `controles`
 #### Por qué se rechaza un archivo
 
 Un archivo que no tiene esta forma, o que lleva datos de una persona, se rechaza entero: no se guarda nada de él.
-El motivo nombra la columna y la fila, y termina en «Nada se guardó.».
+El motivo dice qué falla y, cuando corresponde, la columna y la fila, y termina en «Nada se guardó.».
 
 | El motivo dice | Qué corregir en el archivo |
 |---|---|
