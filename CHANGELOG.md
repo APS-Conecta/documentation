@@ -67,6 +67,11 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
   «Guardar como nueva», «Reemplazar» with its dialog naming the tableros that show the pregunta,
   who sees it, the «La pregunta ya no existe.» race, why a pregunta does not reopen, and the
   `#/preguntas/<número>/editar` address (estadistica#133, estadistica#134).
+- `usuario/estadistica` (#317): «Cifras de un Archivo de la unidad» describes asking a unit's own
+  CSV or XLSX table in Consultar and what it can't compare, the file's shape and sample file, and
+  each shape and identifier-guard refusal; «Administrar Estadística» gains «Archivos de la unidad»:
+  registering a file and its sheet, the re-read on save and every hour, «Leer ahora», the last good
+  read, «El archivo ya no está.» and removal (estadistica#135).
 - OSM-only basemap pages: `administracion/mapas-base` and its dependents describe the
   OpenStreetMap tile service directly and the retired PMTiles file (redo of the closed #190).
 - gestion's `LICENSING.md` §3.2/§3.4 (OFL fonts, Geoportal coordinates), `WELCOME-SCREEN.md`
