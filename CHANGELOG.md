@@ -33,6 +33,10 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- «Recursos Humanos» events and audit log (#321): `administracion/recursos-humanos.md` lists the
+  eleven event classes the webhooks app forwards, what a Request's and a Movement's payload carry,
+  how an admin registers a webhook, and each audit-log line; `desarrollo/recursos-humanos.md`
+  points to it from API v1.
 - The «Recursos Humanos» pages (#291): `usuario/recursos-humanos.md` for staff (asking for days,
   «Mis días», «Mis solicitudes»), Jefaturas and Stand-ins («Por decidir», «Mi equipo») and HR
   officers («Por registrar», «Personal», «Ajustes», the Initial load and the Record sheet);
