@@ -33,6 +33,14 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- The «Recursos Humanos» pages (#291): `usuario/recursos-humanos.md` for staff (asking for days,
+  «Mis días», «Mis solicitudes»), Jefaturas and Stand-ins («Por decidir», «Mi equipo») and HR
+  officers («Por registrar», «Personal», «Ajustes», the Initial load and the Record sheet);
+  `administracion/recursos-humanos.md` for admins (requirements, Overview groups, background jobs,
+  `occ` commands, Year close); and `desarrollo/recursos-humanos.md` with API v1 (app-password
+  authentication, resources, refusals, the v1/v2 promise). Screenshots come from
+  `APS-Conecta/recursos-humanos`'s `main` on its throwaway instance; the catalogue lists
+  `recursos-humanos` as an unreleased app.
 - The «IA» pages (#289): `usuario/ia.md` for staff and Editors («Para ti», Reviews from «IA» and
   from Files, Bulletins and their Editions, Automatic actions, «Documentos») and
   `administracion/ia/ia.md` for admins (what «IA» needs from the server and the Model, Editor

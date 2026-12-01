@@ -58,6 +58,15 @@ repos:
       - desarrollo/ia.md
     depends_on: [gestion-aio]
     status: "En construcción — fuera de la suite"
+  - repo: recursos-humanos
+    kind: app-in-design
+    role: "«Recursos Humanos»: el registro oficial del feriado legal, los días administrativos y los demás permisos del personal, según la Ley 19.378."
+    manuals:
+      - usuario/recursos-humanos.md
+      - administracion/recursos-humanos.md
+      - desarrollo/recursos-humanos.md
+    depends_on: [gestion-aio]
+    status: "En construcción — fuera de la suite"
   - repo: totem
     kind: nextcloud-app
     role: "Turnos de atención para CESFAM, CECOSF y SAPU: la persona retira su número en el tótem, la pantalla de sala lo anuncia con voz en español y la ventanilla avanza la fila."
