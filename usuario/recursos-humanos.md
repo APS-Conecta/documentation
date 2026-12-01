@@ -23,6 +23,7 @@ Las notificaciones de Nextcloud avisan a quien decide cuando alguien pide días,
 - Cada persona ve su propia ficha y sus solicitudes. La jefatura directa, y quien la subroga mientras corre su rango, ve las de su equipo.
 - Recursos Humanos y los integrantes de los grupos con vista general ven a todas las personas; solo Recursos Humanos cambia el registro.
 - Una licencia médica se registra solo con sus fechas, sin diagnóstico ni documento. Fuera de la persona y de Recursos Humanos, todos la ven como «Ausente».
+- El calendario «Ausencias del personal» muestra cada ausencia registrada como «Nombre – Ausente», sin el tipo de permiso, y solo lo ven las jefaturas, el Director/a y el Subdirector/a ({ref}`recursos-humanos-ausencias`).
 - «IA» nunca lee los datos de «Recursos Humanos» ni la carpeta Unidades/Recursos Humanos.
 
 ## Requisitos
@@ -128,6 +129,19 @@ Quien no tiene jefatura directa recibe la decisión del Director/a. Si la jefatu
 **Mi equipo** de una jefatura.
 :::
 
+(recursos-humanos-ausencias)=
+### Ver «Ausencias del personal» en Calendario (jefaturas y Dirección)
+
+«Recursos Humanos» agrega a **Calendario** el calendario «Ausencias del personal», solo para leer, para quienes ocupan un cargo de jefatura, el Director/a y el Subdirector/a. El resto del personal no lo ve; Recursos Humanos tampoco, salvo que ocupe uno de esos cargos.
+
+1. Abrir **Calendario** ({doc}`/usuario/calendario`). «Ausencias del personal» aparece en la lista de calendarios, junto a los propios.
+2. Leer cada ausencia: un evento de día completo, del primer al último día, titulado «Nombre – Ausente», con el nombre de la cuenta de la persona.
+
+- **Lo que dice:** solo el nombre y «Ausente». El evento no dice el tipo de permiso, el motivo ni el comentario, y una licencia médica se ve como cualquier otra ausencia.
+- **Cuándo aparece:** cuando Recursos Humanos registra la solicitud, de cualquier tipo de permiso; la licencia médica, desde que se registra. Una solicitud pendiente o aprobada sin registrar todavía no aparece, y una solicitud sale del calendario cuando Recursos Humanos registra su anulación. Los avisos de ausencia y la acumulación del feriado legal no aparecen.
+- **Solo lectura:** los eventos no se crean, cambian ni borran en Calendario; las ausencias cambian solo en «Recursos Humanos».
+- **Tiempo ocupado:** los eventos no cuentan como tiempo ocupado de quien lee el calendario, y la aplicación no activa la respuesta de ausencia de la persona ausente ({doc}`/usuario/groupware/absence`).
+
 ### Ingresar una solicitud en nombre de otra persona
 
 Recursos Humanos ingresa solicitudes por cualquier persona con ficha, y cada jefatura por las personas a su cargo.
@@ -215,6 +229,7 @@ La planilla es una copia: los cambios se hacen en la aplicación. Para corregir 
 - Tras enviar una solicitud, **Mis solicitudes** la muestra «Pendiente» y lo disponible de **Mis días** baja; el saldo no cambia.
 - Tras aprobarla, sale de **Por decidir** y aparece en **Por registrar**.
 - Tras registrarla, la persona recibe un aviso, la solicitud muestra su folio y **Mis días** suma un movimiento «Uso» con el saldo nuevo.
+- Tras registrarla, «Ausencias del personal» muestra en Calendario un evento «Nombre – Ausente» en esas fechas a las jefaturas, al Director/a y al Subdirector/a.
 - Tras guardar la carga inicial, cada ficha guardada deja de mostrar «Falta completar» en **Personal**.
 
 ## Problemas frecuentes

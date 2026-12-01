@@ -26,6 +26,8 @@ Un administrador de Nextcloud no ve ni cambia el registro por serlo: lee las fic
   | `role-subdirector-jefe-tecnico` | Subdirector/a: decide como Director/a (S) cuando el Director/a está ausente |
 
   Las jefaturas directas no son un grupo: Recursos Humanos las asigna en cada ficha.
+
+  Los integrantes del grupo de categoría `cat-jefaturas`, que también crea el Provisionador, el Director/a y el Subdirector/a ven en Calendario el calendario «Ausencias del personal» ({ref}`recursos-humanos-ausencias`).
 - La aplicación Carpetas de equipo y una carpeta de equipo montada en `Unidades/Recursos Humanos`, donde va la planilla de respaldo. La aplicación no crea esa carpeta; sin ella, o sin una persona en el grupo `role-recursos-humanos`, la planilla de respaldo no se escribe. La aplicación fija los grupos de la carpeta cada vez que reescribe la planilla y cada vez que cambian los grupos con vista general: `role-recursos-humanos` con todos los permisos, los grupos con vista general solo para leer y ningún otro grupo.
 - Los trabajos en segundo plano de la plataforma en marcha (cron), y un trabajador que corra, al menos una vez por minuto, la reescritura de la planilla de respaldo, para que la planilla muestre cada cambio dentro del minuto:
 

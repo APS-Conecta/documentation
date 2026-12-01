@@ -33,6 +33,10 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- The Absences calendar «Ausencias del personal» (#320): `usuario/recursos-humanos.md` says who
+  sees it in Calendar (the Jefaturas, the Director and the Subdirector), what each event shows
+  («Nombre – Ausente», a Sick leave like any absence) and when a Request appears in it;
+  `administracion/recursos-humanos.md` names the `cat-jefaturas` group that opens it.
 - «Recursos Humanos» events and audit log (#321): `administracion/recursos-humanos.md` lists the
   eleven event classes the webhooks app forwards, what a Request's and a Movement's payload carry,
   how an admin registers a webhook, and each audit-log line; `desarrollo/recursos-humanos.md`
