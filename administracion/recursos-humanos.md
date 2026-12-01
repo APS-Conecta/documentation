@@ -10,7 +10,7 @@ resumen: "Lo que «Recursos Humanos» necesita del servidor; vista general, órd
 
 «Recursos Humanos» es la aplicación propia de APS Conecta para el registro oficial del feriado legal, los días administrativos y los demás permisos del personal, según la Ley 19.378. Lo que ven el personal, las jefaturas y Recursos Humanos está en {doc}`/usuario/recursos-humanos`.
 
-Esta guía es para quien administra el servidor: qué necesita la aplicación, cómo elegir los grupos con vista general, qué hacen sus trabajos en segundo plano y sus órdenes `occ`, cómo funciona el cierre de año, cómo enviar sus eventos a otros sistemas y qué deja en el registro de auditoría.
+Esta guía es para quien administra el servidor: qué necesita la aplicación, cómo elegir los grupos con vista general y el nombre del establecimiento del comprobante, qué hacen sus trabajos en segundo plano y sus órdenes `occ`, cómo funciona el cierre de año, cómo enviar sus eventos a otros sistemas y qué deja en el registro de auditoría.
 
 Un administrador de Nextcloud no ve ni cambia el registro por serlo: lee las fichas solo si pertenece al grupo de cargo Recursos Humanos o a un grupo con vista general, y solo Recursos Humanos escribe.
 
@@ -28,7 +28,7 @@ Un administrador de Nextcloud no ve ni cambia el registro por serlo: lee las fic
   Las jefaturas directas no son un grupo: Recursos Humanos las asigna en cada ficha.
 
   Ven en Calendario el calendario «Ausencias del personal» ({ref}`recursos-humanos-ausencias`) los integrantes del grupo de categoría `cat-jefaturas` (también lo crea el Provisionador) y los de `role-director-cesfam` y `role-subdirector-jefe-tecnico`.
-- La aplicación Carpetas de equipo y una carpeta de equipo montada en `Unidades/Recursos Humanos`, donde va la planilla de respaldo. La aplicación no crea esa carpeta; sin ella, o sin una persona en el grupo `role-recursos-humanos`, la planilla de respaldo no se escribe. La aplicación fija los grupos de la carpeta cada vez que reescribe la planilla y cada vez que cambian los grupos con vista general: `role-recursos-humanos` con todos los permisos, los grupos con vista general solo para leer y ningún otro grupo.
+- La aplicación Carpetas de equipo y una carpeta de equipo montada en `Unidades/Recursos Humanos`, donde van la planilla de respaldo y la copia de cada comprobante ({ref}`recursos-humanos-comprobante`). La aplicación no crea esa carpeta; sin ella, o sin una persona en el grupo `role-recursos-humanos`, la planilla de respaldo no se escribe. Sin ella, el comprobante queda solo en la aplicación, desde donde se descarga. La aplicación fija los grupos de la carpeta cada vez que reescribe la planilla y cada vez que cambian los grupos con vista general: `role-recursos-humanos` con todos los permisos, los grupos con vista general solo para leer y ningún otro grupo.
 - Los trabajos en segundo plano de la plataforma en marcha (cron), y un trabajador que corra, al menos una vez por minuto, la reescritura de la planilla de respaldo, para que la planilla muestre cada cambio dentro del minuto:
 
   ```
@@ -54,6 +54,17 @@ Los integrantes de un grupo con vista general ven **Personal** completo, con los
 
 **Grupos con vista general** en **Ajustes**.
 :::
+
+(recursos-humanos-establecimiento)=
+### Fijar el nombre del establecimiento del comprobante
+
+Al registrar una solicitud, la aplicación genera su comprobante en PDF ({ref}`recursos-humanos-comprobante`). Su primera línea es el nombre del establecimiento, que la aplicación lee de la clave `establishment` de su configuración. Sin esa clave, el comprobante empieza en su título, «Comprobante de permiso».
+
+```
+sudo -E -u www-data php occ config:app:set recursos_humanos establishment --value="<nombre del establecimiento>"
+```
+
+El nombre aparece en los comprobantes que se generan después; los ya generados no cambian.
 
 ### Conocer los trabajos en segundo plano
 
@@ -191,6 +202,7 @@ Cada línea empieza con `Recursos Humanos: `:
 
 - Tras guardar los grupos con vista general, **Ajustes** dice «Guardado.» y un integrante de esos grupos ve **Personal**.
 - Tras un cambio en el registro, `Unidades/Recursos Humanos/Planilla de respaldo.xlsx` lo muestra dentro del minuto.
+- Tras registrar una solicitud, `Unidades/Recursos Humanos` guarda «Comprobante folio N.pdf», que empieza con el nombre del establecimiento.
 - `occ recursos_humanos:year-close` sobre un año ya cerrado responde que no escribe nada.
 - **Ajustes › Días feriados** dice «revisada en línea el» con la fecha de la última revisión.
 - `occ webhook_listeners:list` muestra un webhook por cada evento registrado, y tras registrar una solicitud el otro sistema recibe su `RequestRegistered`.
@@ -201,6 +213,7 @@ Cada línea empieza con `Recursos Humanos: `:
 | Lo que se ve | Qué significa | Qué hacer |
 |---|---|---|
 | La planilla de respaldo no aparece | Falta la carpeta de equipo `Unidades/Recursos Humanos`, la aplicación Carpetas de equipo o una persona en `role-recursos-humanos` | Crear la carpeta de equipo con ese punto de montaje y revisar el grupo |
+| El comprobante no empieza con el nombre del establecimiento | La clave `establishment` no está fijada | Fijarla como en {ref}`recursos-humanos-establecimiento`; vale para los comprobantes que se generan después |
 | La planilla de respaldo tarda en cambiar | No corre el trabajador de la reescritura | Poner en marcha el trabajador de los requisitos |
 | «La revisión en línea del … falló» en **Días feriados** | El servidor no llegó a `api.boostr.cl` | Revisar la salida a internet y correr `occ recursos_humanos:holidays` |
 | «Solo un administrador de Nextcloud elige los grupos con vista general.» | Quien guarda no es administrador de Nextcloud | Pedir el cambio a un administrador |
