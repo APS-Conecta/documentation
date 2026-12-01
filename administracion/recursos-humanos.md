@@ -171,7 +171,7 @@ Cada línea empieza con `Recursos Humanos: `:
 |---|---|
 | **Aprobar** o **Rechazar** | `Request <id> approved`, `Request <id> rejected` |
 | **Confirmar anulación** o **No confirmar** | `Request <id> cancellation confirmed`, `Request <id> cancellation not confirmed` |
-| **Registrar** una solicitud o una licencia médica | `Request <id> registered` |
+| **Registrar** una solicitud o **Registrar licencia médica** | `Request <id> registered` |
 | **Ajustar días** | `Request <id> days adjusted` |
 | **Registrar anulación** | `Request <id> cancellation registered` |
 | Un día feriado nuevo o quitado vuelve a contar una solicitud | `Request <id> recounted` |
