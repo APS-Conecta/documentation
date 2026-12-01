@@ -10,7 +10,7 @@ resumen: "Pedir días y leer «Mis días»; decidir como jefatura o subrogante; 
 
 «Recursos Humanos» es el registro oficial del establecimiento para el feriado legal, los días administrativos y los demás permisos del personal, según la Ley 19.378.
 
-- **Personal:** pedir días en **Nueva solicitud**, ver el saldo y lo disponible en **Mis días** y seguir cada solicitud en **Mis solicitudes**.
+- **Personal:** pedir días en **Nueva solicitud**, ver el saldo y lo disponible en **Mis días** y seguir cada solicitud, y descargar su comprobante, en **Mis solicitudes**.
 - **Jefaturas y subrogantes:** decidir las solicitudes del equipo en **Por decidir** y ver al equipo en **Mi equipo**.
 - **Recursos Humanos:** registrar lo aprobado en **Por registrar**, completar y corregir las fichas en **Personal** y mantener en **Ajustes** la delegación, los días feriados, los permisos locales, la carga inicial y la planilla de respaldo.
 
@@ -99,6 +99,28 @@ El detalle de una solicitud en **Mis solicitudes**.
 
 - **Desistir:** mientras nadie ha decidido la solicitud, la cierra sin tocar el saldo, y quien decide recibe un aviso.
 - **Pedir anulación:** antes del primer día de una solicitud aprobada o registrada. Quien decide confirma la anulación y Recursos Humanos la registra; recién ahí vuelven los días. Si no la confirma, deja un motivo y la solicitud sigue como estaba.
+
+(recursos-humanos-comprobante)=
+### Descargar el comprobante
+
+Al registrar una solicitud, la aplicación genera su comprobante en PDF, para firmarlo y guardarlo en la carpeta de personal.
+
+1. En **Mis solicitudes**, presionar una solicitud registrada: su detalle muestra el folio.
+2. Presionar **Comprobante**. Se descarga «Comprobante folio N.pdf», con el folio de la solicitud.
+
+El comprobante lleva, bajo el nombre del establecimiento que fija la administración ({ref}`recursos-humanos-establecimiento`), el título «Comprobante de permiso» y el folio:
+
+- **Nombre**, **RUT** y **Cargo:** los nombres y apellidos de la ficha, el RUT y el cargo de la persona.
+- **Tipo de permiso:** el de la solicitud, o «Acumulación del feriado legal» con su año.
+- **Fechas:** el rango, con la mañana o la tarde de un medio día, o «Al cierre de» ese año en una acumulación.
+- **Días contados:** los días u horas de la solicitud; si Recursos Humanos ajustó los días, también lo que contó la aplicación.
+- **No se cuentan:** los fines de semana y los días feriados del rango, cuando los hay.
+- **Saldo después del registro:** el saldo de cada año que toca la solicitud, en los tipos de permiso con saldo.
+- **Documento externo:** el número y la fecha, en una solicitud del Director/a.
+- **Recorrido:** cada paso, quién lo dio y en qué calidad, con su fecha y hora, la resolución de la delegación en una aprobación por delegación del Director/a y el comentario o el motivo del paso. En el primer paso, «Ingresada por … en nombre de …» e «Ingresada después», cuando corresponden.
+- Las líneas para las firmas del **Funcionario/a**, la **Jefatura directa** y el **Director/a**.
+
+El comprobante muestra la solicitud tal como quedó al registrarla. Recursos Humanos encuentra una copia de cada comprobante, «Comprobante folio N.pdf», en la carpeta Unidades/Recursos Humanos, junto a la planilla de respaldo; los grupos con vista general la abren solo para leer.
 
 ### Decidir en «Por decidir» (jefaturas y subrogantes)
 
@@ -195,7 +217,7 @@ Bajo la lista, **Totales** suma los días de cada tipo de permiso del mes o del 
 - **Normativa:** las versiones de la norma con que la aplicación cuenta los días, con su base legal y desde cuándo rigen, solo para leer. Las de la ley llegan con las actualizaciones de la aplicación. «Regla del establecimiento» marca las que se apartan de la letra de la Ley 19.378: el rechazo del feriado legal con motivo, los días administrativos de quien ingresa a mitad de año, el conteo del personal de turno de lunes a viernes, la licencia médica que no suspende el feriado legal y la subrogancia.
 - **Permisos locales:** los permisos propios del establecimiento, como un día de cumpleaños. Para agregar uno, escribir el nombre; elegir si se cuenta en días o en horas, en días hábiles o corridos, y cuántos por año; indicar si se toma por medios días, si lo no usado caduca al cierre del año y si requiere aprobación de la jefatura; y presionar **Agregar permiso local**. El personal del Estatuto APS recibe de inmediato sus días u horas del año. **Cambiar días por año** crea una versión con su fecha de vigencia, hoy o después: lo ya concedido y contado no cambia.
 - **Días feriados:** la lista nacional que trae la aplicación, revisada en línea, y los días feriados regionales y locales. Para agregar uno, elegir el día, escribir el nombre, elegir el alcance y presionar **Agregar día feriado**; **Quitar** borra uno agregado por Recursos Humanos. La aplicación recalcula de inmediato las solicitudes que cubren el día: si ya estaban registradas, el día vuelve al saldo con un movimiento «Devolución por nuevo día feriado», o se descuenta de nuevo al quitarlo, y la persona recibe un aviso.
-- **Delegación:** el número y la fecha de la resolución del Director/a que permite a las jefaturas decidir en su nombre. Se registra con **Guardar delegación** y aparece en cada aprobación.
+- **Delegación:** el número y la fecha de la resolución del Director/a que permite a las jefaturas decidir en su nombre. Se registra con **Guardar delegación** y aparece en cada aprobación y en el comprobante.
 
 :::{figure} ../capturas/recursos-humanos-ajustes.png
 :alt: «Ajustes» con las últimas versiones de la norma, marcadas como regla del establecimiento, y la sección «Permisos locales» con un día de cumpleaños y el formulario para agregar otro.
@@ -229,6 +251,7 @@ La planilla es una copia: los cambios se hacen en la aplicación. Para corregir 
 - Tras enviar una solicitud, **Mis solicitudes** la muestra «Pendiente» y lo disponible de **Mis días** baja; el saldo no cambia.
 - Tras aprobarla, sale de **Por decidir** y aparece en **Por registrar**.
 - Tras registrarla, la persona recibe un aviso, la solicitud muestra su folio y **Mis días** suma un movimiento «Uso» con el saldo nuevo.
+- Tras registrarla, el detalle de la solicitud en **Mis solicitudes** ofrece **Comprobante**, y la carpeta Unidades/Recursos Humanos guarda «Comprobante folio N.pdf».
 - Tras registrarla, «Ausencias del personal» muestra en Calendario un evento «Nombre – Ausente» en esas fechas a las jefaturas, al Director/a y al Subdirector/a.
 - Tras guardar la carga inicial, cada ficha guardada deja de mostrar «Falta completar» en **Personal**.
 
@@ -245,4 +268,5 @@ La planilla es una copia: los cambios se hacen en la aplicación. Para corregir 
 | «Pide más de lo disponible en …» | Una corrección o un registro dejó menos disponible que lo pedido | Rechazar la solicitud con su motivo para que la persona pida de nuevo |
 | «Esta solicitud ya empezó: desde su primer día, solo Recursos Humanos la corrige.» | Se pidió la anulación desde el primer día de la solicitud | Pedir a Recursos Humanos la corrección |
 | «Los datos de la ficha se corrigen en «Personal»: en la planilla de respaldo corrige solo los saldos.» | La copia subida cambia el nombre, el RUT u otro dato de una ficha | Corregir ese dato en **Personal** y subir la copia con los datos de la ficha |
+| «No se pudo descargar el comprobante.» | La descarga del comprobante falló | Presionar **Comprobante** de nuevo, o pedir a Recursos Humanos la copia de la carpeta Unidades/Recursos Humanos |
 | «La planilla pesa más de 5 MB.» | El archivo supera el límite de la carga | Quitar de la planilla las imágenes y el contenido agregado, y subirla de nuevo |

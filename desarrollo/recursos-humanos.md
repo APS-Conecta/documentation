@@ -40,7 +40,7 @@ Las personas se nombran por su RUT (`{rut}`); las solicitudes, por su `id`. La d
 |---|---|
 | Quien llama | `GET me`: la cuenta, sus roles y su ficha con saldos, disponible, años de servicio, movimientos y quién decide |
 | Personas | `GET people`, `POST people`, `GET people/{rut}`, `GET team`; `POST people/{rut}/regimes` y `GET people/{rut}/regimes/recount`; `POST people/{rut}/start-date` y `GET people/{rut}/start-date/recount`; `POST people/{rut}/corrections`, `POST people/{rut}/administrative-days`, `POST people/{rut}/jefatura` y `POST people/{rut}/stand-ins` |
-| Solicitudes | `GET requests`, `POST requests`, `GET requests/{id}`, `GET requests/preview`, `GET requests/on-behalf`; `GET requests/accumulation/preview` y `POST requests/accumulation`; `POST requests/{id}/withdrawal` y `POST requests/{id}/cancellation` |
+| Solicitudes | `GET requests`, `POST requests`, `GET requests/{id}`, `GET requests/{id}/receipt`, `GET requests/preview`, `GET requests/on-behalf`; `GET requests/accumulation/preview` y `POST requests/accumulation`; `POST requests/{id}/withdrawal` y `POST requests/{id}/cancellation` |
 | Decisiones | `GET decisions`; `POST requests/{id}/approval`, `POST requests/{id}/rejection`, `POST requests/{id}/acknowledgement`, `POST requests/{id}/cancellation/confirmation` y `POST requests/{id}/cancellation/non-confirmation` |
 | Registros | `GET registrations`; `POST requests/{id}/registration`, `POST requests/{id}/outside-registration`, `POST requests/{id}/adjustment`, `POST requests/{id}/cancellation/registration` y `POST sick-leaves` |
 | Tipos de permiso | `GET leave-types`; `GET local-leave-types`, `POST local-leave-types` y `POST local-leave-types/{id}/versions` |
@@ -50,6 +50,8 @@ Las personas se nombran por su RUT (`{rut}`); las solicitudes, por su `id`. La d
 | Carga inicial | `GET initial-load/template`, `POST initial-load/preview` y `POST initial-load` |
 | Planilla de respaldo | `POST record-sheet/preview` y `POST record-sheet` |
 | Ajustes | `GET` y `POST settings/delegation`; `GET` y `POST settings/overview-groups` |
+
+`GET requests/{id}/receipt` responde el comprobante en PDF de una solicitud registrada, como `application/pdf` con el nombre «Comprobante folio N.pdf», a quien lee la solicitud: la persona, su jefatura directa, quien la decide, quien dio un paso de su recorrido, Recursos Humanos y los grupos con vista general. Una solicitud sin registrar responde 404 con «Esta solicitud no tiene comprobante.». El comprobante se genera al registrar la solicitud y lo encabeza el nombre del establecimiento de la clave `establishment` de la configuración de la aplicación ({ref}`recursos-humanos-establecimiento`).
 
 Las subidas de la carga inicial y de la planilla de respaldo van en el campo multipart `file`: un `.xlsx` de a lo más 5 MB y 2000 filas completadas. Cada `preview` revisa sin escribir nada; la operación sin `preview` revisa de nuevo y escribe.
 
@@ -75,5 +77,5 @@ La API v1 solo crece: un recurso, una operación o un campo nuevo no rompe a qui
 ## Deuda técnica y límites
 
 - **En construcción y fuera de la suite.** No tiene versión publicada y el manifiesto de la suite no la incluye.
-- **Una sola carpeta de respaldo.** La planilla de respaldo se escribe solo si existe la carpeta de equipo `Unidades/Recursos Humanos`; la aplicación no la crea.
+- **Una sola carpeta de respaldo.** La planilla de respaldo y la copia de cada comprobante se escriben solo si existe la carpeta de equipo `Unidades/Recursos Humanos`; la aplicación no la crea.
 - **Una prueba, una costura.** Su batería de integración llega a la aplicación solo por su API OCS y `occ`, contra una instancia desechable de Nextcloud 34.
