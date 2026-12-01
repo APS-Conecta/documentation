@@ -64,6 +64,10 @@ Las subidas de la carga inicial y de la planilla de respaldo van en el campo mul
 | 422 | Un rechazo: `message` lleva el mismo motivo que muestran las pantallas |
 | 429 | Se superó el tope de llamadas por minuto |
 
+### Eventos
+
+Cada cambio de estado de una solicitud y cada movimiento escrito es un evento de Nextcloud, de una clase bajo `OCA\RecursosHumanos\Events\`, que la app de webhooks reenvía a otros sistemas. Las clases, lo que lleva cada una y cómo se registra un webhook están en {ref}`recursos-humanos-eventos`.
+
 ### Versiones
 
 La API v1 solo crece: un recurso, una operación o un campo nuevo no rompe a quien ya la usa, y ninguna ruta, operación o campo publicado cambia de nombre. Un cambio que rompe se publica como v2 junto a v1, y v1 sigue funcionando al menos 12 meses.
