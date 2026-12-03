@@ -11,12 +11,12 @@ resumen: "Pedir a «IA» la revisión de un documento, leer «Para ti» y los bo
 «IA» revisa documentos y escribe boletines con el modelo de lenguaje que funciona en el servidor del establecimiento.
 
 - **Revisiones:** antes de compartir un protocolo o una circular, pedir a «IA» que lo revise. El informe lista los errores, las faltas y las partes poco claras, cada una con una sugerencia. El documento no se modifica.
-- **«Para ti» y boletines:** leer lo que cambió en los documentos que elige un grupo editor, los protocolos por vencer y lo que concierne al cargo propio.
+- **«Para ti» y boletines:** leer lo que cambió en los documentos que elige un grupo editor y los protocolos por vencer.
 - **Grupos editores:** quien pertenece a uno además prepara boletines, pone acciones automáticas en carpetas y revisa los documentos vigilados en «Documentos».
 
 «IA» no es un chat: no conversa ni responde preguntas. Conversar con un modelo es tarea del {doc}`asistente-ia` de la plataforma base, que APS Conecta Gestión no instala.
 
-Todo texto que escribe el modelo lleva la marca «Escrito por IA»: el informe de una revisión, el resumen de una edición y la lectura de cada documento. Conviene revisar ese texto antes de actuar sobre él. Las reuniones y los documentos para el cargo de cada persona salen de su calendario y de su cargo, no del modelo.
+Todo texto que escribe el modelo lleva la marca «Escrito por IA»: el informe de una revisión, el resumen de una edición y la lectura de cada documento. Conviene revisar ese texto antes de actuar sobre él. Las reuniones de cada persona salen de su calendario, no del modelo.
 
 ### Privacidad
 
@@ -46,10 +46,11 @@ Arriba de la navegación está el botón **Revisar un documento**. Quien adminis
 
 ### «Para ti»
 
-«Para ti» reúne lo que concierne a cada persona en la última edición de cada boletín que lee: sus próximas reuniones, los documentos nuevos o cambiados para su cargo, los protocolos por vencer y las últimas ediciones.
+«Para ti» reúne lo que concierne a cada persona en la última edición de cada boletín que lee: sus próximas reuniones, los protocolos por vencer y las últimas ediciones.
+Esta versión de «IA» no muestra los cargos que nombra la lectura de un documento, porque el modelo actual de la suite no los nombra con la confiabilidad necesaria.
 
 :::{figure} ../capturas/ia-para-ti.png
-:alt: «Para ti» con el aviso «Estas listas vienen de tu calendario y de tu cargo, no del modelo», una reunión próxima, tres documentos para el cargo, un protocolo por vencer y la última edición de un boletín.
+:alt: «Para ti» con el aviso «Estas listas vienen de tu calendario, no del modelo.», una reunión próxima, un protocolo por vencer y la última edición de un boletín.
 
 «Para ti» de una persona que lee un boletín.
 :::
@@ -57,12 +58,11 @@ Arriba de la navegación está el botón **Revisar un documento**. Quien adminis
 | Sección | Contenido |
 |---|---|
 | «Tus próximas reuniones» | Las reuniones con hora de los calendarios propios que todavía no terminan |
-| «Documentos nuevos o cambiados para tu cargo» | Los documentos nuevos o cambiados en la última edición cuya lectura nombra el cargo propio |
 | «Protocolos por vencer» | Los documentos de esas ediciones que vencen en los próximos 30 días |
 | «Últimas ediciones» | La última edición de cada boletín; cada una se abre en su boletín |
 
-Las reuniones y los documentos para el cargo vienen de los datos, no del modelo, como dice el aviso «Estas listas vienen de tu calendario y de tu cargo, no del modelo.».
-Presionar un documento abre su lectura: el resumen, marcado «Escrito por IA», la fecha de vencimiento, los cargos a los que se dirige y el botón **Abrir el documento**.
+Las reuniones vienen de los datos, no del modelo, como dice el aviso «Estas listas vienen de tu calendario, no del modelo.».
+Presionar un documento abre su lectura: el resumen, marcado «Escrito por IA», la fecha de vencimiento y el botón **Abrir el documento**.
 
 Quien no lee ningún boletín ve «Todavía no recibes ningún boletín».
 
@@ -138,7 +138,7 @@ Una edición del boletín semanal.
 | Sección | Contenido |
 |---|---|
 | Resumen | El texto que escribe el modelo, el mismo para cada lector, con la marca «Escrito por IA»; si un editor lo corrigió, dice «Corregida por», seguido de su nombre |
-| «Para ti en esta edición» | Las reuniones del periodo en los calendarios propios y los documentos de la edición cuya lectura nombra el cargo propio |
+| «Para ti en esta edición» | Solo las reuniones del periodo en los calendarios propios |
 | «Documentos nuevos y cambiados» | Los documentos nuevos o cambiados desde la edición anterior |
 | «Protocolos por vencer» | Los documentos que vencen en los próximos 30 días |
 | Sin fecha de vencimiento | Los documentos en que «IA» no encontró fecha de vencimiento, bajo el aviso «En estos documentos no encontramos una fecha de vencimiento: revisa si la tienen.» |
@@ -202,7 +202,7 @@ Eliminar una acción automática deja de revisar los archivos nuevos de la carpe
 **Documentos** muestra los documentos que vigilan los grupos editores propios, en las fuentes de sus boletines y en las carpetas de sus acciones automáticas, solo los que la persona puede abrir.
 
 :::{figure} ../capturas/ia-documentos.png
-:alt: La tabla «Documentos» con sus filtros y las columnas Nombre, Lectura, Vigencia, Le concierne a y Revisión, y el panel lateral de un documento en la pestaña «Lectura».
+:alt: La tabla «Documentos» con sus filtros y las columnas Nombre, Lectura, Vigencia y Revisión, y el panel lateral de un documento en la pestaña «Lectura».
 
 «Documentos» con el panel lateral de un documento.
 :::
@@ -213,10 +213,9 @@ Eliminar una acción automática deja de revisar los archivos nuevos de la carpe
 | **Nuevos y cambiados** | Los que cambiaron en los últimos 7 días |
 | **Por vencer** | Los que vencen en los próximos 30 días o no tienen fecha de vencimiento |
 | **Con hallazgos** | Aquellos cuya última revisión encontró algo |
-| **Para mi cargo** | Aquellos cuya lectura nombra el cargo propio |
 
 La columna **Lectura** dice «Leído», «Sin leer», «Escaneado, sin texto» o «No se pudo leer»; **Vigencia**, la fecha de vencimiento o «Sin fecha»; y **Revisión**, cuántos hallazgos tiene la última revisión.
-«IA» hace la lectura de cada documento (resumen, vencimiento y cargos) una vez por versión, fuera de horario, y la usan todos los boletines.
+«IA» hace la lectura de cada documento (resumen y vencimiento) una vez por versión, fuera de horario, y la usan todos los boletines.
 
 Presionar una fila abre su panel lateral, con **Abrir en Archivos** y tres pestañas: **Lectura**, **Revisión**, con los hallazgos de la última revisión y **Ver la revisión completa** (o **Revisar ahora** si no la tiene), y **Aparece en**, con las ediciones en que aparece.
 
