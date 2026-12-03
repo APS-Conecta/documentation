@@ -96,6 +96,10 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- «IA» (#330): `usuario/ia.md` describes «Para ti», an Edition's «Para ti en esta edición»,
+  «Documentos» and a document's Reading without the Cargos a Reading names, as APS-Conecta/ia#89
+  ships them hidden, and says why in one sentence; the «Para ti», Edition and «Documentos»
+  screenshots are retaken from ia's `main` at that merge.
 - `recursos-humanos` is an optional app of the suite, as gestion-aio's Suite manifest lists it
   (#332): its catalogue row is a `nextcloud-app` row with its news page
   `proyecto/novedades/recursos-humanos.md`, `componentes.yml` gains its `own-app` row, its
