@@ -96,6 +96,11 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- `recursos-humanos` is an optional app of the suite, as gestion-aio's Suite manifest lists it
+  (#332): its catalogue row is a `nextcloud-app` row with its news page
+  `proyecto/novedades/recursos-humanos.md`, `componentes.yml` gains its `own-app` row, its
+  development page includes its generated reference and module map, and its three pages say it
+  is offered off by default.
 - «Tema» (#288) describes gestion-aio's theme as it is built: the brand token file, the variable
   map (linked), the theme step, the legacy screens, the guards, how to change a colour and the
   measured rules. `tools/tests/test_tema.py`, which the unit-test step runs with `APS_ORG_ROOT`,

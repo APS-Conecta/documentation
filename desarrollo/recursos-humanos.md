@@ -3,7 +3,7 @@ tipo: referencia
 esqueleto: contratos
 audiencia: desarrollo
 apps: [recursos-humanos]
-resumen: "Contratos de recursos-humanos: el registro oficial de permisos del personal y su API v1 para otras aplicaciones; en construcción, fuera de la suite."
+resumen: "Contratos de recursos-humanos: el registro oficial de permisos del personal y su API v1 para otras aplicaciones; aplicación opcional de la suite."
 ---
 # recursos-humanos
 
@@ -17,6 +17,17 @@ resumen: "Contratos de recursos-humanos: el registro oficial de permisos del per
 - **«IA» no lee sus datos** (ADR 0004), y el RUT con el nombre y los apellidos es la llave de la persona (ADR 0006).
 
 El vocabulario está en el `CONTEXT.md` del repositorio y la API OCS, en su `openapi.json`, generado desde el controlador.
+
+Sus comandos `occ`, ajustes y rutas:
+
+```{include} ../_generated/attach/recursos-humanos.md
+```
+
+```{toctree}
+:maxdepth: 1
+
+Mapa de módulos <../_generated/mapa/recursos-humanos>
+```
 
 ## Contratos de componentes y API
 
@@ -76,6 +87,6 @@ La API v1 solo crece: un recurso, una operación o un campo nuevo no rompe a qui
 
 ## Deuda técnica y límites
 
-- **En construcción y fuera de la suite.** No tiene versión publicada y el manifiesto de la suite no la incluye.
+- **Opcional y reciente.** El asistente de instalación la ofrece desactivada por omisión y su primera versión publicada es la v0.1.0: sus contratos internos pueden cambiar antes de que un centro la use. Los cambios visibles de cada versión se registran en {doc}`/proyecto/novedades/recursos-humanos`.
 - **Una sola carpeta de respaldo.** La planilla de respaldo y la copia de cada comprobante se escriben solo si existe la carpeta de equipo `Unidades/Recursos Humanos`; la aplicación no la crea.
 - **Una prueba, una costura.** Su batería de integración llega a la aplicación solo por su API OCS y `occ`, contra una instancia desechable de Nextcloud 34.

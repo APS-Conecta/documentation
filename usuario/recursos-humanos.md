@@ -31,7 +31,7 @@ Las notificaciones de Nextcloud avisan a quien decide cuando alguien pide días,
 - Una cuenta de la plataforma con su ficha completa. Mientras Recursos Humanos no complete la ficha, **Mis días** muestra «Tus días aparecerán aquí» y no se pueden pedir días.
 - Para decidir: ser la jefatura directa que Recursos Humanos asigna a la persona, su subrogante en el rango de fechas, o el Director/a. Las jefaturas deciden por la delegación del Director/a que Recursos Humanos registra en **Ajustes**.
 - Para registrar: pertenecer al grupo de cargo Recursos Humanos.
-- «Recursos Humanos» está en construcción y la suite todavía no la instala; la administración la habilita en el servidor ({doc}`/administracion/recursos-humanos`).
+- «Recursos Humanos» es una aplicación opcional de la suite, desactivada por omisión; la administración del establecimiento decide instalarla ({doc}`/administracion/recursos-humanos`).
 
 ## Pasos
 
