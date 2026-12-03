@@ -28,7 +28,7 @@ Un administrador de Nextcloud no ve ni cambia el registro por serlo: lee las fic
   Las jefaturas directas no son un grupo: Recursos Humanos las asigna en cada ficha.
 
   Ven en Calendario el calendario «Ausencias del personal» ({ref}`recursos-humanos-ausencias`) los integrantes del grupo de categoría `cat-jefaturas` (también lo crea el Provisionador) y los de `role-director-cesfam` y `role-subdirector-jefe-tecnico`.
-- La aplicación Carpetas de equipo y una carpeta de equipo montada en `Unidades/Recursos Humanos`, donde van la planilla de respaldo y la copia de cada comprobante ({ref}`recursos-humanos-comprobante`). La aplicación no crea esa carpeta; sin ella, o sin una persona en el grupo `role-recursos-humanos`, la planilla de respaldo no se escribe. Sin ella, el comprobante queda solo en la aplicación, desde donde se descarga. La aplicación fija los grupos de la carpeta cada vez que reescribe la planilla y cada vez que cambian los grupos con vista general: `role-recursos-humanos` con todos los permisos, los grupos con vista general solo para leer y ningún otro grupo.
+- La aplicación Carpetas de equipo y una carpeta de equipo montada en `Unidades/Recursos Humanos`, donde van la planilla de respaldo y la copia de cada comprobante ({ref}`recursos-humanos-comprobante`). La instalación de la suite crea esa carpeta cuando el establecimiento elige «Recursos Humanos» en «Revisar»; la aplicación no la crea. Sin ella, o sin una persona en el grupo `role-recursos-humanos`, la planilla de respaldo no se escribe. Sin ella, el comprobante queda solo en la aplicación, desde donde se descarga. La aplicación fija los grupos de la carpeta cada vez que reescribe la planilla y cada vez que cambian los grupos con vista general: `role-recursos-humanos` con todos los permisos, los grupos con vista general solo para leer y ningún otro grupo.
 - Los trabajos en segundo plano de la plataforma en marcha (cron), y un trabajador que corra, al menos una vez por minuto, la reescritura de la planilla de respaldo, para que la planilla muestre cada cambio dentro del minuto:
 
   ```
@@ -212,7 +212,7 @@ Cada línea empieza con `Recursos Humanos: `:
 
 | Lo que se ve | Qué significa | Qué hacer |
 |---|---|---|
-| La planilla de respaldo no aparece | Falta la carpeta de equipo `Unidades/Recursos Humanos`, la aplicación Carpetas de equipo o una persona en `role-recursos-humanos` | Crear la carpeta de equipo con ese punto de montaje y revisar el grupo |
+| La planilla de respaldo no aparece | Falta la carpeta de equipo `Unidades/Recursos Humanos`, la aplicación Carpetas de equipo o una persona en `role-recursos-humanos` | Si la suite se instaló con «Recursos Humanos», su próxima actualización ({doc}`/administracion/instalar-gestion-aio`) vuelve a crear la carpeta; en una suite instalada sin la aplicación, crear la carpeta de equipo con ese punto de montaje. Revisar el grupo |
 | El comprobante no empieza con el nombre del establecimiento | La clave `establishment` no está fijada | Fijarla como en {ref}`recursos-humanos-establecimiento`; vale para los comprobantes que se generan después |
 | La planilla de respaldo tarda en cambiar | No corre el trabajador de la reescritura | Poner en marcha el trabajador de los requisitos |
 | «La revisión en línea del … falló» en **Días feriados** | El servidor no llegó a `api.boostr.cl` | Revisar la salida a internet y correr `occ recursos_humanos:holidays` |
