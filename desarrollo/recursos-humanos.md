@@ -88,5 +88,5 @@ La API v1 solo crece: un recurso, una operación o un campo nuevo no rompe a qui
 ## Deuda técnica y límites
 
 - **Opcional.** El asistente de instalación la ofrece desactivada por omisión; su primera versión publicada es la v0.1.0 y los cambios visibles de cada versión se registran en {doc}`/proyecto/novedades/recursos-humanos`.
-- **Una sola carpeta de respaldo.** La planilla de respaldo y la copia de cada comprobante se escriben solo si existe la carpeta de equipo `Unidades/Recursos Humanos`; la aplicación no la crea.
+- **Una sola carpeta de respaldo.** La planilla de respaldo y la copia de cada comprobante se escriben solo si existe la carpeta de equipo `Unidades/Recursos Humanos`; la aplicación no la crea. El Provisionador de la suite la crea en las instalaciones que eligen la aplicación.
 - **Una prueba, una costura.** Su batería de integración llega a la aplicación solo por su API OCS y `occ`, contra una instancia desechable de Nextcloud 34.

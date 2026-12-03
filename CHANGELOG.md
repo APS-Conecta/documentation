@@ -96,6 +96,12 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- «Recursos Humanos» as an optional app (#329): every list of the optional apps names it, and the
+  install, «Recursos Humanos» and developer pages say that the install creates
+  `Unidades/Recursos Humanos` when the establishment chooses the app (APS-Conecta/gestion-aio#185),
+  that the app sets that folder's groups from then on, that an upgrade of a suite installed with
+  the app creates the folder again when it is missing, and that a suite installed without the app
+  needs it created by hand.
 - «IA» (#330): `usuario/ia.md` describes «Para ti», an Edition's «Para ti en esta edición»,
   «Documentos» and a document's Reading without the Cargos a Reading names, as APS-Conecta/ia#89
   ships them hidden, and says why in one sentence; the «Para ti», Edition and «Documentos»

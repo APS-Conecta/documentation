@@ -193,6 +193,8 @@ Todo lo compartido es de todo el personal. Cada persona lee, escribe, elimina y 
 
 Las carpetas `Unidades/Dirección` y `Unidades/Subdirección` son solo del equipo directivo. Las ven y las usan las personas con cargo Director/a, Subdirector/a Médico o Jefe Técnico o Secretario/a de Dirección, y las cuentas de cargo `director` y `subdirector`. El resto del personal no las ve.
 
+Si el establecimiento elige «Recursos Humanos» en «Revisar», la instalación crea además la carpeta `Unidades/Recursos Humanos` y se la da solo a las personas con cargo Recursos Humanos, Director/a, Subdirector/a Médico o Jefe Técnico o Secretario/a de Dirección, y a las cuentas de cargo `director` y `subdirector`. Desde entonces, la aplicación fija los grupos de esa carpeta: el grupo de cargo Recursos Humanos y los grupos con vista general, y ningún otro grupo ({doc}`/administracion/recursos-humanos`).
+
 #### Retirar a una persona
 
 1. Marcar en la lista a las personas que dejaron el establecimiento.
@@ -218,7 +220,7 @@ Una planilla corregida actualiza el nombre, el correo y el cargo de cada persona
 :::
 
 1. Revisar el resumen.
-2. En «Aplicaciones opcionales», marcar las que usará el establecimiento: Farmacia, Estadística o Tótem. La elección del primer «Instalar» queda fija.
+2. En «Aplicaciones opcionales», marcar las que usará el establecimiento: Farmacia, Estadística, Tótem o Recursos Humanos. La elección del primer «Instalar» queda fija.
 3. En «IA local», marcarla si el establecimiento la usará. Sin marcar, queda desactivada.
 4. Presionar «Instalar».
 

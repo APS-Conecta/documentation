@@ -14,6 +14,7 @@ Esta página registra los cambios de instalador que ve una persona usuaria o adm
 
 | Versión | Fecha | Cambio |
 |---|---|---|
+| Próxima versión |  | «Revisar» ofrece «Recursos Humanos» entre las aplicaciones opcionales, desmarcada. Al elegirla, la instalación crea la carpeta `Unidades/Recursos Humanos` para los cargos Recursos Humanos, Director/a, Subdirector/a Médico o Jefe Técnico y Secretario/a de Dirección. |
 | Próxima versión |  | Las carpetas de sector y unidad reciben archivos desde el primer acceso. La protección de cargas conserva los permisos y los archivos existentes. |
 | Próxima versión |  | Los scripts de APS Conecta entregan las credenciales por el entorno o por la entrada estándar. Las carpetas personales nuevas comienzan sin documentos de ejemplo y el aprovisionamiento conserva los documentos existentes. |
 | Próxima versión |  | La aceptación por IP incorpora un flujo manual que instala desde la publicación pública y conserva sus veredictos y evidencias. |
@@ -40,7 +41,7 @@ Esta página registra los cambios de instalador que ve una persona usuaria o adm
 | Próxima versión |  | La revisión previa informa dos niveles de recursos —mínimo y recomendado— para memoria y disco. |
 | Próxima versión |  | La revisión previa instala lo que falte —Docker, signify, gdal—, verifica el paquete guardado sin red y nombra lo que corrigió. |
 | Próxima versión |  | La suite usa Euro-Office como único editor y mantiene sus aplicaciones habilitadas durante una demora del servicio. La configuración se completa en el siguiente inicio. |
-| Próxima versión |  | El conjunto fijo incluye Talk, búsqueda, vistas previas, antivirus y AppAPI mediante HaRP. Farmacia, Estadística y Tótem conservan su selección. |
+| Próxima versión |  | El conjunto fijo incluye Talk, búsqueda, vistas previas, antivirus y AppAPI mediante HaRP. Las aplicaciones opcionales conservan su selección. |
 | Próxima versión |  | La instalación configura la búsqueda dentro de documentos, incorpora sus tres aplicaciones y prepara los ajustes de memoria del servidor. La aceptación busca el contenido de un archivo cargado por una cuenta sin privilegios. |
 | Próxima versión |  | Cada construcción produce el conjunto completo de imágenes desde un commit y verifica su procedencia y resúmenes. |
 | Próxima versión |  | La publicación ejecuta las compuertas completas, verifica el contenido firmado y protege las credenciales en el entorno `Release`. |
