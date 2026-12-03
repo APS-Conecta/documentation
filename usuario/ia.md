@@ -130,7 +130,7 @@ Un boletín resume, para sus lectores, lo que cambió en las fuentes que elige s
 3. Para ver una edición anterior, elegirla en **Edición**. Una edición publicada después de su fecha dice «(atrasada)», y una retirada, «(retirada)».
 
 :::{figure} ../capturas/ia-edicion.png
-:alt: La edición de un boletín: el resumen con la marca «Escrito por IA» y las secciones «Para ti en esta edición», «Documentos nuevos y cambiados» y «Protocolos por vencer».
+:alt: La edición de un boletín: el resumen con la marca «Escrito por IA», la sección «Para ti en esta edición» con el aviso «Estas listas vienen de tu calendario, no del modelo.» y una reunión, y la sección «Documentos nuevos y cambiados».
 
 Una edición del boletín semanal.
 :::

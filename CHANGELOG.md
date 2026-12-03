@@ -98,8 +98,8 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 - «IA» (#330): `usuario/ia.md` describes «Para ti», an Edition's «Para ti en esta edición»,
   «Documentos» and a document's Reading without the Cargos a Reading names, as APS-Conecta/ia#89
-  ships them hidden, says why in one sentence, and its «IA» screenshots are retaken from ia's
-  `main` at that merge.
+  ships them hidden, and says why in one sentence; the «Para ti», Edition and «Documentos»
+  screenshots are retaken from ia's `main` at that merge.
 - «Tema» (#288) describes gestion-aio's theme as it is built: the brand token file, the variable
   map (linked), the theme step, the legacy screens, the guards, how to change a colour and the
   measured rules. `tools/tests/test_tema.py`, which the unit-test step runs with `APS_ORG_ROOT`,
