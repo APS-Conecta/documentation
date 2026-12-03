@@ -16,7 +16,7 @@ Un administrador de Nextcloud no ve ni cambia el registro por serlo: lee las fic
 
 ## Requisitos
 
-- Nextcloud 34 con PHP 8.2 a 8.5, como pide la aplicación en su `appinfo/info.xml`. «Recursos Humanos» está en construcción, sin versión publicada, y la suite todavía no la instala: no está en el manifiesto de aplicaciones de APS Conecta Gestión.
+- Nextcloud 34 con PHP 8.2 a 8.5, como pide la aplicación en su `appinfo/info.xml`. «Recursos Humanos» es una aplicación opcional de la suite: el asistente de instalación de APS Conecta Gestión la ofrece desactivada por omisión.
 - Los grupos de cargo que crea el Provisionador de la suite. La aplicación lee los roles de tres de ellos:
 
   | Grupo | Rol |
