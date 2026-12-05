@@ -13,6 +13,7 @@ resumen: "Pedir a «IA» la revisión de un documento, leer «Para ti» y los bo
 - **Revisiones:** antes de compartir un protocolo o una circular, pedir a «IA» que lo revise. El informe lista los errores, las faltas y las partes poco claras, cada una con una sugerencia. El documento no se modifica.
 - **«Para ti» y boletines:** leer lo que cambió en los documentos que elige un grupo editor y los protocolos por vencer.
 - **Grupos editores:** quien pertenece a uno además prepara boletines, pone acciones automáticas en carpetas y revisa los documentos vigilados en «Documentos».
+- **«Escriba Virtual»:** grabar una reunión en la sala y recibir su acta, corregida en el archivo con Euro-Office (vea {doc}`escriba-virtual`).
 
 «IA» no es un chat: no conversa ni responde preguntas. Conversar con un modelo es tarea del {doc}`asistente-ia` de la plataforma base, que APS Conecta Gestión no instala.
 
@@ -40,7 +41,7 @@ Todo texto que escribe el modelo lleva la marca «Escrito por IA»: el informe d
 ### Abrir «IA»
 
 1. Abrir **IA** en la barra superior. Se abre en «Para ti».
-2. Elegir otra vista en la navegación de la izquierda: **Boletines**, con cada boletín debajo, o **Revisiones**. Quien pertenece a un grupo editor ve además, bajo «Para editores», **Documentos** y **Acciones automáticas**.
+2. Elegir otra vista en la navegación de la izquierda: **Boletines**, con cada boletín debajo, o **Revisiones**. Quien pertenece a un grupo editor ve además, bajo «Para editores», **Documentos** y **Acciones automáticas**. Quien ve «Escriba Virtual» la encuentra después de **Revisiones**, con **Destinos** debajo (vea {doc}`escriba-virtual`).
 
 Arriba de la navegación está el botón **Revisar un documento**. Quien administra «IA» ve además **Estado** al pie de la navegación.
 

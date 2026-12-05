@@ -9,6 +9,7 @@ resumen: "Lo que «IA» necesita del servidor y del modelo; grupos editores, fue
 ## Objetivo
 
 «IA» es la aplicación propia de APS Conecta que revisa documentos y escribe boletines con el modelo local. Lo que ve el personal está en {doc}`/usuario/ia`.
+Su sección «Escriba Virtual» graba reuniones y escribe sus actas, con su propia guía: {doc}`escriba-virtual`.
 «IA» no es un chat: conversar con un modelo es tarea del Asistente de la plataforma base ({doc}`app-assistant`), que APS Conecta Gestión no instala.
 
 Esta guía es para quien administra el servidor: qué necesita «IA» del servidor y del modelo, cómo elegir los grupos editores, cambiar el fuera de horario y delegar la página de «IA», cómo leer «Estado» y reintentar un trabajo fallado, y cómo crear una regla de Flujo «Revisar con IA».
@@ -86,20 +87,24 @@ sudo -E -u www-data php occ admin-delegation:add 'OCA\Ia\Settings\Admin' <grupo>
 
 ### Leer «Estado» y reintentar un trabajo
 
-«Estado» va al comienzo de la página de «IA» y tiene tres partes:
+«Estado» va al comienzo de la página de «IA» y tiene cinco partes:
 
 | Parte | Contenido |
 |---|---|
-| **Modelo** | «Responde», «No responde» o «Sin comprobar todavía», con la hora de la última respuesta o desde cuándo no responde |
-| **Trabajo pendiente** | Lo que espera al modelo o está en curso: revisiones pedidas a mano, de acciones automáticas y de reglas de Flujo, ediciones de boletines y lecturas de documentos de acciones automáticas; y el último trabajo terminado |
+| **Modelo** | Dos líneas, **Modelo** y **Modelo de voz**: «Responde», «No responde» o «Sin comprobar todavía», con la hora de la última respuesta o desde cuándo no responde |
+| **Trabajo pendiente** | Lo que espera al modelo o al modelo de voz, o está en curso: revisiones pedidas a mano, de acciones automáticas y de reglas de Flujo, ediciones de boletines, lecturas de documentos de acciones automáticas, actas de reuniones y piezas de grabación por transcribir; y el último trabajo terminado |
+| **Grabaciones** | «Usado por las grabaciones» y «Libre» del disco donde «Escriba Virtual» guarda las grabaciones, con la nota «Las grabaciones no entran en las copias de seguridad.» |
+| **Reuniones interrumpidas** | Cada reunión de «Escriba Virtual» cuya grabación se cortó y que nadie ha continuado ni terminado, sin nada de lo grabado |
 | **Fallas** | Cada trabajo que no se pudo terminar, con su último error y el botón **Reintentar** |
+
+Las partes de «Estado» que añade «Escriba Virtual» — el modelo de voz, el disco de las grabaciones y las reuniones interrumpidas, con sus avisos — se detallan en {doc}`escriba-virtual`.
 
 **Reintentar** pone el trabajo de nuevo en la fila, desde su último paso terminado, con el aviso «De nuevo en la fila». Un trabajo de fuera de horario espera a ese horario.
 Antes de reintentar, corregir la causa que dice el error. Por ejemplo, «Nadie del grupo editor puede abrir todas las fuentes del boletín.» se corrige compartiendo las fuentes con el grupo editor.
 
 Un trabajo que no tiene a nadie por quien trabajar falla en «Estado» sin avisar a nadie: el boletín cuyo grupo editor ya no puede abrir todas sus fuentes, o la revisión de una regla de Flujo que se disparó sin una sesión de persona.
 
-«IA» comprueba el modelo en cada vuelta y le pregunta de nuevo cada 30 minutos mientras responde. Si el modelo no responde durante 30 minutos seguidos, cada administrador recibe la notificación «El modelo de «IA» no responde desde hace 30 minutos», y la comprobación «Modelo de «IA»» de **Vista general** muestra una advertencia hasta que vuelva. El tiempo en que el servidor estuvo detenido, como durante el respaldo nocturno, no cuenta. Cuando el modelo vuelve, «IA» retoma su trabajo.
+«IA» comprueba el modelo en cada vuelta y le pregunta de nuevo cada 30 minutos mientras responde. Si el modelo no responde durante 30 minutos seguidos, cada administrador recibe la notificación «El modelo de «IA» no responde desde hace 30 minutos», y la comprobación «Modelo de «IA»» de **Vista general** muestra una advertencia hasta que vuelva; el modelo de voz avisa igual, con «El modelo de voz de «IA» no responde desde hace 30 minutos». El tiempo en que el servidor estuvo detenido, como durante el respaldo nocturno, no cuenta. Cuando el modelo vuelve, «IA» retoma su trabajo.
 
 ### Crear una regla de Flujo «Revisar con IA»
 
