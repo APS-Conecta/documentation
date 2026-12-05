@@ -33,6 +33,13 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- The «Escriba Virtual» pages (#319): `usuario/escriba-virtual.md` for the Secretario de actas
+  (recording a Meeting, pausing, Interrumpida Meetings, Destinos, the Acta anterior, listening,
+  «Rehacer acta», «Finalizar» and the one-day rule) and `administracion/ia/escriba-virtual.md`
+  for admins (the switch and groups, the fixed privacy facts, «Estado»'s parts, the Recordings'
+  disk, the 14 GiB rule, NVIDIA credited for the Speech model); `administracion/ia/ia.md`'s
+  «Estado» gains the parts «Escriba Virtual» adds, and the catalogue lists both manuals under
+  `ia`.
 - The Absences calendar «Ausencias del personal» (#320): `usuario/recursos-humanos.md` says who
   sees it in Calendar (the Jefaturas, the Director and the Subdirector), what each event shows
   («Nombre – Ausente», a Sick leave like any absence) and when a Request appears in it;
