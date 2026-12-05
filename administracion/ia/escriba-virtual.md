@@ -31,6 +31,12 @@ La sección se administra en la página de «IA», que se puede delegar a un gru
 
 Cada cambio se guarda solo, con el aviso «Guardado». Encendida y sin grupos, la sección la ve todo el personal, mientras el servidor tenga un proveedor de voz que responda; apagada, no la ve nadie.
 
+:::{figure} ../../capturas/ia-escriba-ajustes.png
+:alt: La sección «Escriba Virtual» de la configuración: el interruptor ««Escriba Virtual» encendido», «Grupos que lo usan» vacío con «Lo usa todo el personal.», el membrete con el nombre del establecimiento, el botón «Cambiar en Diseño» y las reglas fijas.
+
+La sección «Escriba Virtual» de las configuraciones de administración.
+:::
+
 ### Cambiar el membrete
 
 Las actas llevan arriba el membrete: el nombre y el logo del establecimiento, tomados del diseño de la plataforma.
@@ -56,6 +62,12 @@ La página de administración muestra tres hechos que nadie puede cambiar desde 
 | **Piezas de grabación por transcribir** | En **Trabajo pendiente**: las piezas que esperan al modelo de voz, junto a las actas de reuniones que esperan al modelo |
 | **Grabaciones** | «Usado por las grabaciones» y «Libre» en el disco que las guarda, con la nota «Las grabaciones no entran en las copias de seguridad.» |
 | **Reuniones interrumpidas** | Cada reunión cuya grabación se cortó y que nadie ha continuado ni terminado, con su Secretario, el tiempo grabado, cuándo se cortó y cuándo se terminará sola; nada de lo grabado |
+
+:::{figure} ../../capturas/ia-escriba-estado.png
+:alt: «Estado»: el «Modelo de voz» con «Responde», las «Piezas de grabación por transcribir» y las «Actas de reuniones» en «Trabajo pendiente», «Grabaciones» con «Usado por las grabaciones», «Libre» y la nota de las copias de seguridad, y una «Reunión interrumpida» con quién la grabó y cuándo se termina sola.
+
+«Estado» con las partes de «Escriba Virtual».
+:::
 
 - Si ningún proveedor responde `core:audio2text`, «Estado» lo dice en un aviso: «Escriba Virtual» no puede transcribir reuniones hasta que se revise el conector y su dirección de voz, y la sección no aparece en «IA».
 - Si el modelo de voz no responde 30 minutos seguidos, cada administrador recibe la notificación «El modelo de voz de «IA» no responde desde hace 30 minutos», y «Estado» muestra desde cuándo no responde. Las piezas que lleguen mientras tanto fallan. El tiempo en que el servidor estuvo detenido no cuenta.

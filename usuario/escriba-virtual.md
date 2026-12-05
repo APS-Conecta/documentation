@@ -40,6 +40,12 @@ resumen: "Grabar una reunión con «Escriba Virtual», seguir su transcripción 
 
 La página reúne el botón **Nueva acta** y las reuniones propias por estado: «Ahora», «En curso», «Listas para revisar» y «Finalizadas». Solo cada persona ve su lista.
 
+:::{figure} ../capturas/ia-escriba-inicio.png
+:alt: La página de «Escriba Virtual» con el botón «Nueva acta», «Reunión de sector» bajo «Ahora» con «Grabando», y «Consejo técnico» bajo «Listas para revisar» con «Acta lista».
+
+Las reuniones propias por estado, con una grabándose.
+:::
+
 ### Preparar una acta nueva
 
 1. Presionar **Nueva acta** y completar el encabezado:
@@ -52,6 +58,12 @@ La página reúne el botón **Nueva acta** y las reuniones propias por estado: �
 5. Presionar **Comenzar grabación**.
 
 La fecha y la hora de inicio y de término las toma «Escriba Virtual» solo: nadie las escribe, y el horario del acta es exacto.
+
+:::{figure} ../capturas/ia-escriba-nueva.png
+:alt: «Nueva acta» con el encabezado completo: el título «Consejo técnico», el Lugar, quien Preside, los Asistentes, quienes Se excusan, la Tabla, el Destino «Actas del equipo (predeterminado)», el aviso marcado y «Listo para grabar.».
+
+«Nueva acta» completa, lista para grabar.
+:::
 
 ### Arrastrar el acta anterior
 
@@ -66,6 +78,12 @@ Así ningún tema que quedó pendiente se olvida, y las correcciones hechas al a
 ### Grabar la reunión
 
 Mientras corre la reunión, la página muestra el tiempo grabado y el nivel de sonido que oye el micrófono, y la transcripción en vivo: cada parte aparece con su hora, unos segundos después de cada pausa, y la última se ve como «procesando…» hasta que llega su texto.
+
+:::{figure} ../capturas/ia-escriba-grabando.png
+:alt: Una grabación en curso: el tiempo grabado, el nivel de sonido, «Pausar» y «Terminar reunión», y la «Transcripción en vivo» con sus partes y su hora.
+
+La grabación de una reunión con su transcripción en vivo.
+:::
 
 - **Pausar** corta la grabación; **Reanudar** la sigue. «Lo que se diga mientras está en pausa no se graba ni queda en el acta», y el tiempo en pausa no cuenta para el horario.
 - Si el texto se atrasa, el aviso «El texto va atrasado» dice cuántas partes faltan: la grabación está completa y el texto se pone al día solo.
@@ -108,12 +126,24 @@ Mientras el acta está lista, su panel muestra cuándo se borra la grabación (�
 - **Rehacer acta**: la IA escribe otra vez el acta desde la transcripción, en un archivo nuevo junto al actual. El archivo actual y sus correcciones no se tocan.
 - **Finalizar**: borra la grabación y la transcripción, con confirmación. El archivo del acta queda y se puede seguir corrigiendo; no se puede deshacer.
 
+:::{figure} ../capturas/ia-escriba-acta.png
+:alt: El panel de un acta lista con la pestaña «Transcripción»: cada parte con su hora y su botón para escucharla, y el aviso «Toca una parte para escucharla. La transcripción no dice quién habló.».
+
+El panel de un acta lista, en su pestaña «Transcripción».
+:::
+
 Un día después de escrita, si nadie finaliza, la grabación y la transcripción se borran solas y la reunión pasa a «Finalizadas»: del acta queda solo el archivo.
 
 (elegir-los-destinos)=
 ### Elegir los destinos
 
 **Destinos** guarda las carpetas donde cada persona guarda sus actas; la predeterminada aparece elegida en cada acta nueva, y se puede cambiar al comenzar.
+
+:::{figure} ../capturas/ia-escriba-destinos.png
+:alt: «Destinos» con dos destinos: «Actas del equipo», marcado «Predeterminado», y «Programa cardiovascular», cada uno con su menú ⋯.
+
+«Destinos», con el destino predeterminado marcado.
+:::
 
 1. Presionar **Agregar destino** y elegir una carpeta donde se puedan crear archivos, con el selector de carpetas.
 2. En el menú ⋯ de un destino, **Usar como predeterminado** o **Quitar de mis destinos**.
