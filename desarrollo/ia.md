@@ -22,4 +22,4 @@ El vocabulario está en el `CONTEXT.md` del repositorio y la API OCS, en su `ope
 
 - **En construcción y fuera de la suite.** No tiene versión publicada y el manifiesto de la suite no la incluye; sus contratos pueden cambiar antes de que un centro la use.
 - **Sin escaneos.** Lee PDF con texto, DOCX, ODT, TXT y MD; un PDF escaneado no se lee y «Documentos» lo muestra «Escaneado, sin texto».
-- **Una prueba, una costura.** Su batería de integración llega a la aplicación solo por su API OCS y `occ`, contra una instancia desechable con el modelo real, y comprueba lo que no depende de la redacción del modelo.
+- **Dos costuras de prueba.** Su batería de integración llega a la aplicación solo por su API OCS y `occ`; la de navegador maneja la página de «IA» en un Chromium sin interfaz (Playwright), con una reunión sintética como micrófono. Ambas corren contra una instancia desechable con el modelo y el modelo de voz reales, y comprueban lo que no depende de la redacción de ninguno de los dos modelos.

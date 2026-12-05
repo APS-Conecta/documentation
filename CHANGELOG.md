@@ -96,6 +96,10 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- «IA» (#328): `desarrollo/ia.md` says its tests live at two seams, the integration suite
+  through its OCS API and `occ` and the browser suite, headless Chromium on «IA»'s page with
+  a synthetic meeting as the microphone, both against the throwaway instance with the real
+  Model and Speech model, as APS-Conecta/ia#77 ships them.
 - «Recursos Humanos» as an optional app (#329): every list of the optional apps names it, and the
   install, «Recursos Humanos» and developer pages say that the install creates
   `Unidades/Recursos Humanos` when the establishment chooses the app (APS-Conecta/gestion-aio#185),
