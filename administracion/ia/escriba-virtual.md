@@ -16,7 +16,7 @@ La sección se administra en la página de «IA», que se puede delegar a un gru
 
 ## Requisitos
 
-- Nextcloud 34 con PHP 8.2 a 8.5, como pide «IA» en su `appinfo/info.xml`. «IA» está en construcción, sin versión publicada, y la suite todavía no la instala: no está en el manifiesto de aplicaciones de APS Conecta Gestión.
+- Nextcloud 34 con PHP 8.2 a 8.5, como pide «IA» en su `appinfo/info.xml`. «IA» es una aplicación opcional de la suite: el asistente de instalación de APS Conecta Gestión la ofrece desactivada por omisión.
 - El modelo de voz: la transcripción la hace el Parakeet TDT 0.6B v3 (int8) de NVIDIA, cuya licencia CC-BY 4.0 pide acreditarlo. La suite lo sirve en un contenedor propio y lo instala con el paso «IA local», solo en servidores con 14 GiB de memoria o más; en los más chicos lo salta, con la razón en el resumen de la instalación o de la actualización, y «IA» sigue funcionando sin él. Cada pieza de grabación se le pide como tarea `core:audio2text` a través del conector estándar y su dirección de voz; «IA» nunca llama al contenedor directamente.
 - El modelo de texto: el acta la redacta el modelo con que «IA» revisa documentos (`core:text2text`), como dice {doc}`ia`.
 - Un disco con espacio para las grabaciones: no se puede comenzar una reunión con menos de 1 GB libres, y los administradores reciben un aviso cuando quedan menos de 5 GB.

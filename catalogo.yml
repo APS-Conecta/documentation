@@ -50,7 +50,7 @@ repos:
     depends_on: [gestion-aio]
     status: "Construida — fuera de la suite"
   - repo: ia
-    kind: app-in-design
+    kind: nextcloud-app
     role: "«IA»: revisa documentos y escribe boletines con el modelo local de la suite, junto al Asistente de Nextcloud."
     manuals:
       - usuario/ia.md
@@ -58,8 +58,9 @@ repos:
       - administracion/ia/ia.md
       - administracion/ia/escriba-virtual.md
       - desarrollo/ia.md
+      - proyecto/novedades/ia.md
     depends_on: [gestion-aio]
-    status: "En construcción — fuera de la suite"
+    status: "Opcional del asistente desde v0.1.0 — desactivada por omisión"
   - repo: recursos-humanos
     kind: nextcloud-app
     role: "«Recursos Humanos»: el registro oficial del feriado legal, los días administrativos y los demás permisos del personal, según la Ley 19.378."

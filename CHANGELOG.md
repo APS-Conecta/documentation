@@ -103,6 +103,11 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- `ia` is an optional app of the suite, as gestion-aio's Suite manifest lists it (APS-Conecta/gestion-aio#189,
+  #337): its catalogue row is a `nextcloud-app` row with its news page `proyecto/novedades/ia.md`,
+  `componentes.yml` gains its `own-app` row, its development page includes its generated reference and
+  module map, its pages say it is offered off by default, the «IA local» step's values, Cargo list and
+  minimum server are what gestion-aio#189 sets, and every list of the optional apps names it.
 - «IA» (#328): `desarrollo/ia.md` says its tests live at two seams, the integration suite
   through its OCS API and `occ` and the browser suite, headless Chromium on «IA»'s page with
   a synthetic meeting as the microphone, both against the throwaway instance with the real

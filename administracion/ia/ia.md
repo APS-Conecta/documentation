@@ -18,9 +18,9 @@ Todo texto que escribe el modelo se muestra con la marca «Escrito por IA»: los
 
 ## Requisitos
 
-- Nextcloud 34 con PHP 8.2 a 8.5, como pide «IA» en su `appinfo/info.xml`. «IA» está en construcción, sin versión publicada, y la suite todavía no la instala: no está en el manifiesto de aplicaciones de APS Conecta Gestión.
+- Nextcloud 34 con PHP 8.2 a 8.5, como pide «IA» en su `appinfo/info.xml`. «IA» es una aplicación opcional de la suite: el asistente de instalación de APS Conecta Gestión la ofrece desactivada por omisión.
 - Un proveedor de generación de texto (`core:text2text`) en la inteligencia artificial de la plataforma: el conector estándar `integration_openai` apuntando al modelo. En la suite, ese proveedor lo da la [IA local](#instalar-gestion-aio-ia-local), con el modelo `gemma4:e2b` en el contenedor de Ollama. «IA» pide todo a través de ese conector y nunca llama al modelo directamente.
-- Un servidor mínimo para el modelo: 12 GiB de memoria y un procesador x86_64 con AVX2; más núcleos responden más rápido. Una GPU NVIDIA es opcional, con al menos 8 GiB de memoria de video y CUDA 12.4 o posterior. El paso «IA local» de la suite comprueba solo que quede memoria por sobre los 6 GiB de la suite, no este mínimo.
+- Un servidor mínimo para el modelo: 12 GiB de memoria y un procesador x86_64 con AVX2; más núcleos responden más rápido. Una GPU NVIDIA es opcional, con al menos 8 GiB de memoria de video y CUDA 12.4 o posterior. El paso «IA local» de la suite rechaza un servidor bajo este mínimo, con un mensaje que lo nombra, antes de activar nada; el resto de la suite se conforma con los 6 GiB.
 - Los valores con que «IA» divide los documentos y espera al modelo:
 
   | Valor | Dónde | Cifra |
@@ -29,8 +29,8 @@ Todo texto que escribe el modelo se muestra con la marca «Escrito por IA»: los
   | Tiempo de espera de una solicitud | Conector, `request_timeout` | 900 s |
   | Largo máximo de una respuesta | Conector, `max_tokens` | 1000 |
 
-  El paso «IA local» de la suite todavía no fija estos valores. Una tarea que corre más que el tiempo de espera más 5 minutos se cancela y se vuelve a pedir.
-- La lista de cargos del establecimiento: los identificadores de los grupos de cargo, en la clave `cargos` de la configuración de «IA». La lectura de un documento solo nombra cargos de esa lista. El paso «IA local» todavía no la escribe; se fija con `occ`:
+  El paso «IA local» de la suite fija estos valores cuando se activa. Una tarea que corre más que el tiempo de espera más 5 minutos se cancela y se vuelve a pedir.
+- La lista de cargos del establecimiento: los identificadores de los grupos de cargo, en la clave `cargos` de la configuración de «IA». La lectura de un documento solo nombra cargos de esa lista. El paso «IA local» de la suite la escribe con los grupos de cargo del establecimiento al instalar y la revisa al final de la instalación y en cada actualización; «Reintentar» la vuelve a escribir. A mano, se fija con `occ`:
 
   ```
   sudo -E -u www-data php occ config:app:set ia cargos --type=array \

@@ -30,7 +30,7 @@ Todo texto que escribe el modelo lleva la marca «Escrito por IA»: el informe d
 
 ## Requisitos
 
-- Una cuenta en la plataforma, con «IA» instalada. «IA» está en construcción y la suite todavía no la instala (vea {doc}`/administracion/ia/ia`).
+- Una cuenta en la plataforma, con «IA» instalada. «IA» es una aplicación opcional de la suite, desactivada por omisión; la administración del establecimiento decide instalarla (vea {doc}`/administracion/ia/ia`).
 - Para revisar un documento y abrir «Para ti», ningún grupo ni rol.
 - Para leer un boletín, pertenecer a uno de sus grupos lectores.
 - Para preparar boletines y acciones automáticas y abrir «Documentos», pertenecer a un grupo editor. La administración elige los grupos editores.
