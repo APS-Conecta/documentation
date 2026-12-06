@@ -220,7 +220,7 @@ Una planilla corregida actualiza el nombre, el correo y el cargo de cada persona
 :::
 
 1. Revisar el resumen.
-2. En «Aplicaciones opcionales», marcar las que usará el establecimiento: Farmacia, Estadística, Tótem o Recursos Humanos. La elección del primer «Instalar» queda fija.
+2. En «Aplicaciones opcionales», marcar las que usará el establecimiento: Farmacia, Estadística, Tótem, Recursos Humanos o «IA». La elección del primer «Instalar» queda fija.
 3. En «IA local», marcarla si el establecimiento la usará. Sin marcar, queda desactivada.
 4. Presionar «Instalar».
 

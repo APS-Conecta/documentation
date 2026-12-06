@@ -25,7 +25,7 @@ resumen: "Grabar una reunión con «Escriba Virtual», seguir su transcripción 
 
 ## Requisitos
 
-- Una cuenta en la plataforma, con «IA» instalada. «IA» está en construcción y la suite todavía no la instala (vea {doc}`/administracion/ia/escriba-virtual`).
+- Una cuenta en la plataforma, con «IA» instalada. «IA» es una aplicación opcional de la suite, desactivada por omisión; la administración del establecimiento decide instalarla (vea {doc}`/administracion/ia/escriba-virtual`).
 - Que «Escriba Virtual» esté encendido para quien administra «IA» y, si se limitó a grupos, pertenecer a uno de ellos. Si no aparece en la navegación de «IA», pedírselo.
 - Un micrófono. En un teléfono, la pantalla debe quedar desbloqueada mientras graba: «Escriba Virtual» la mantiene encendida.
 - Una carpeta donde se puedan crear archivos, como destino de las actas (vea [Elegir los destinos](#elegir-los-destinos)). La carpeta Recursos Humanos (Unidades/Recursos Humanos) no se puede elegir.
