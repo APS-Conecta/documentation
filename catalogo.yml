@@ -54,7 +54,9 @@ repos:
     role: "«IA»: revisa documentos y escribe boletines con el modelo local de la suite, junto al Asistente de Nextcloud."
     manuals:
       - usuario/ia.md
+      - usuario/escriba-virtual.md
       - administracion/ia/ia.md
+      - administracion/ia/escriba-virtual.md
       - desarrollo/ia.md
     depends_on: [gestion-aio]
     status: "En construcción — fuera de la suite"
