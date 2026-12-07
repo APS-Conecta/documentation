@@ -2,21 +2,21 @@
 tipo: explicacion
 audiencia: desarrollo
 apps: [aps-common]
-resumen: "Las reglas de texto que comparten las aplicaciones propias (CSV, plegado, slugs, rechazo y error de cliente), cómo llegan a cada una y su cerco."
+resumen: "Las reglas que comparten las aplicaciones propias (CSV, plegado, slugs, rechazo, error de cliente y regla de tema), cómo llegan a cada una y su cerco."
 ---
 # aps-common
 
 ## Contexto
 
-aps-common enuncia una sola vez las reglas de texto compartidas por las aplicaciones propias de APS Conecta: el dialecto CSV (`Csv`), la familia de plegado y slugs (`Text` y su mitad JS en `js/`), la postura de rechazo (`Refusal` y `Refuses`) y la única forma del error en el cliente (`js/api.js`).
+aps-common enuncia una sola vez las reglas de texto compartidas por las aplicaciones propias de APS Conecta: el dialecto CSV (`Csv`), la familia de plegado y slugs (`Text` y su mitad JS en `js/`), la postura de rechazo (`Refusal` y `Refuses`) y la única forma del error en el cliente (`js/api.js`). Guarda además la regla de tema (`eslint/theme.mjs`): una regla de ESLint que el lint de una aplicación lee desde la copia hermana del paquete y que `aps-sync` no copia.
 
-El paquete existe porque, sin él, dos aplicaciones copiarían y adaptarían el mismo código hasta que las copias divergieran. Su doctrina es «idéntico byte a byte»: lo que trae se extrajo literal de las aplicaciones, los mismos bytes que ya corrían, no una reescritura inspirada en ellos, porque las copias que reemplaza ya habían empezado a divergir.
+El paquete existe porque, sin él, dos aplicaciones copiarían y adaptarían el mismo código hasta que las copias divergieran. Su doctrina es «idéntico byte a byte»: lo que las aplicaciones copian se extrajo literal de ellas, los mismos bytes que ya corrían, no una reescritura inspirada en ellos, porque las copias que reemplaza ya habían empezado a divergir.
 
-Es una biblioteca de Composer, no una aplicación: no tiene `appinfo`, rutas ni base de datos, y no depende de ninguna clase OCP salvo un trait deliberadamente ligado a OCP, que la batería de pruebas del propio paquete nunca carga. Su estado es estable, `composer.json` declara la versión 1.0.0 y la consumen las cuatro aplicaciones propias.
+Es una biblioteca de Composer, no una aplicación: no tiene `appinfo`, rutas ni base de datos, y no depende de ninguna clase OCP salvo un trait deliberadamente ligado a OCP, que la batería de pruebas del propio paquete nunca carga. Su estado es estable, `composer.json` declara la versión 1.0.0 y la copian seis aplicaciones propias con su objetivo `aps-sync`.
 
-La licencia es AGPL-3.0-or-later (ADR-0006): la obligación viene de lo que enlazan las aplicaciones, no de una elección del paquete. El paquete no tiene dependencias de ejecución más allá de PHP `^8.1`, así que no hay terceros que atribuir.
+La licencia es AGPL-3.0-or-later ({doc}`/desarrollo/licencias`): la obligación viene de lo que enlazan las aplicaciones, no de una elección del paquete. El paquete no tiene dependencias de ejecución más allá de PHP `^8.1`, así que no hay terceros que atribuir. Sus dependencias de desarrollo (`package.json`: ESLint y vue-eslint-parser, ambas MIT) solo corren las autopruebas de la regla de tema, y ninguna aplicación las recibe.
 
-Una regla pertenece aquí cuando dos o más aplicaciones deben coincidir en su comportamiento y una divergencia rompe en silencio búsquedas o viajes de ida y vuelta: el dialecto CSV de es-CL, el plegado de acentos, los slugs, la neutralización de fórmulas y la forma del mensaje de error. Las formas propias de cada aplicación no se mueven: la exportación con pérdida de territorio y la planilla de ida y vuelta de farmacia son distintas a propósito.
+Una regla de texto pertenece aquí cuando dos o más aplicaciones deben coincidir en su comportamiento y una divergencia rompe en silencio búsquedas o viajes de ida y vuelta: el dialecto CSV de es-CL, el plegado de acentos, los slugs, la neutralización de fórmulas y la forma del mensaje de error. Las formas propias de cada aplicación no se mueven: la exportación con pérdida de territorio y la planilla de ida y vuelta de farmacia son distintas a propósito.
 
 ## Diseño
 
@@ -69,18 +69,68 @@ No hay publicación en Packagist (ADR-0001 del paquete). Cada aplicación declar
 
 La razón es la forma de instalar: una aplicación se instala desde un tarball de versión construido con `git archive` del árbol versionado, así que todo lo que el tarball debe llevar tiene que estar versionado en el repositorio de la aplicación. Una publicación en Packagist haría depender cada instalación de un servicio y de una resolución de versiones que la organización no opera. El piso es PHP `^8.1`, porque territorio fija `config.platform.php` en 8.1 y un piso mayor haría el paquete imposible de instalar ahí.
 
-Cada aplicación consumidora tiene dos objetivos de `make`: `aps-sync` copia el paquete (`src/` a `vendor/aps/common/src/`, el stub a `tests/stubs/` y `js/` a `src/aps/`) y `aps-drift` prueba que la copia versionada es igual al paquete. Son objetivos de los consumidores; el paquete no tiene ninguno de los dos. Tras cada fusión en aps-common, la rutina 🔗 Integrator abre una pull request `🔗 Adopt:` por aplicación que hace la resincronización.
+Cada aplicación consumidora tiene dos objetivos de `make`: `aps-sync` copia el paquete (`src/` a `vendor/aps/common/src/`, el stub a `tests/stubs/` y `js/` a `src/aps/`) y `aps-drift` prueba que la copia versionada es igual al paquete. Son objetivos de los consumidores; el paquete no tiene ninguno de los dos. Tras editar el paquete, cada aplicación ejecuta su `aps-sync` y luego su `aps-drift`, y versiona la copia. `aps-sync` no copia `eslint/`.
+
+### La regla de tema (`eslint/theme.mjs`)
+
+La regla de ESLint `aps-common/theme-only` se extrajo del lint de estadistica (estadistica #83). El tema es la única fuente de color y de tipografía: el código de una aplicación lee las variables CSS de Nextcloud, y el tema de la suite pone la marca, clara u oscura. El módulo `eslint/theme.mjs` exporta por defecto una configuración plana de ESLint que activa la regla, como error, en `src/**/*.{js,vue}`.
+
+#### Qué marca y qué deja pasar
+
+Las autopruebas del módulo, `eslint/theme.test.mjs`, fijan lo que marca y lo que deja pasar. Cada hallazgo lleva este mensaje, con lo encontrado en lugar de `<hallazgo>`:
+
+```text
+«<hallazgo>» writes a colour or a font: read a Nextcloud CSS variable, the suite's theme gives the brand
+```
+
+Un atributo cuenta con o sin enlace (`:style`, `v-bind:style`, `:fill`) y entre comillas dobles o simples.
+
+| La regla marca | Dónde |
+| --- | --- |
+| Un color hexadecimal de 3 a 8 dígitos y una llamada `rgb()`, `rgba()`, `hsl()` o `hsla()` | En las secciones `<template>` y `<style>` de un archivo `.vue`; nunca en un archivo `.js` ni en el `<script>` de un `.vue` |
+| Uno de los 148 colores con nombre de CSS, con cualquier combinación de mayúsculas y minúsculas | En un bloque `<style>`, en un atributo `style` y en un atributo de pintura SVG (`fill`, `stroke`, `stop-color`, `flood-color`, `lighting-color` o `color`) |
+| La propiedad abreviada `font`, que nombra una familia, salvo una palabra clave global (`inherit`, `initial`, `unset`, `revert` o `revert-layer`) | En un bloque `<style>` y en un atributo `style` |
+| Una familia tipográfica (`font-family`, `fontFamily`) | En todo el archivo, scripts incluidos |
+
+La regla deja pasar:
+
+- Un comentario, en un script, en una plantilla o en un bloque de estilo: no se lee.
+- El respaldo de una llamada `var()`, como `#222` en `var(--color-main-text, #222)`, también anidado en otro respaldo: pinta solo donde el tema no trae la variable, así que el color sigue viniendo del tema. Un color escrito junto a la llamada sí se marca, y también el respaldo de una llamada que no se cierra dentro de su declaración o de su atributo.
+- Un color guardado como dato en un script (un hexadecimal, una llamada `rgb()` o `hsl()`, un nombre de color), en un archivo `.js` y en el `<script>` de un `.vue`, como el valor de un `<input type="color">` o la entrada de un cálculo de contraste. El mismo color escrito en el bloque de estilo de ese archivo sí se marca.
+- La geometría SVG (`d`, `viewBox`, `stroke-dasharray`), `currentColor`, `none`, `transparent` y las variables del tema.
+- Un selector o una palabra del texto que coincide con un nombre de color (`.red:hover`, «La red de salud»), y una propiedad como `white-space`.
+- Un hexadecimal de menos de 3 o de más de 8 dígitos.
+
+#### Cómo la lee una aplicación
+
+El `eslint.config.mjs` de la aplicación importa la configuración desde la copia hermana de aps-common y la pone en el arreglo que exporta:
+
+```js
+import theme from '../aps-common/eslint/theme.mjs'
+```
+
+El módulo no importa nada de npm, porque la copia hermana no tiene `node_modules`: ESLint y el parser de Vue son los de la aplicación. Una de las autopruebas arma una aplicación con esa línea, tomada del README del paquete, y comprueba que su ESLint marca una familia tipográfica en un archivo bajo `src/` sin ningún paquete junto a la copia del módulo. El trabajo de CI que corre el lint de la aplicación debe clonar aps-common en `../aps-common` antes de ESLint.
+
+Cada aplicación adopta el módulo en su propia pull request de estilo, bajo la [spec ia#110](https://github.com/APS-Conecta/ia/issues/110); hasta entonces rige su propia copia de la regla, si la tiene.
+
+#### Por qué no se sincroniza
+
+La regla es una herramienta de desarrollo: ESLint la corre en el paso de lint de la aplicación y ningún código que se entrega la importa. Bajo las rutas que copia `aps-sync` (`src/`, `js/` y `stub/`), dejaría en rojo la compuerta `aps-drift` de cada consumidor hasta que cada uno volviera a sincronizar, y cada aplicación versionaría una regla de lint que nada de lo que entrega ejecuta.
+
+Por eso el [ADR-0002 del paquete](https://github.com/APS-Conecta/aps-common/blob/main/docs/adr/0002-dev-tooling-is-read-from-the-clone.md) decide que la herramienta de desarrollo vive en su propia carpeta de primer nivel, fuera de esas rutas, y que la aplicación la lee desde la copia hermana con una importación relativa: nunca se sincroniza. El código de ejecución sigue siendo el subárbol versionado del ADR-0001.
 
 ### Consumidores y cerco
 
-| Aplicación | Superficies que consume | Compuerta `aps-drift` en CI |
+| Aplicación | Superficies que copia | Compuerta `aps-drift` en CI |
 | --- | --- | --- |
+| recursos-humanos | Las cuatro | Sí |
+| estadistica | Las cuatro | Sí |
+| totem | Las cuatro | Sí |
 | territorio | Las cuatro | Sí |
 | farmacia | Las cuatro | Sí |
-| estadistica | Las cuatro | Sí |
 | epidemiologia | Solo la mitad JS (`src/aps/`) | No |
 
-Ese es el radio de impacto de un cambio incompatible. El cerco es la compuerta roja misma: el paquete no puede moverse sin que cada consumidor se mueva con él, porque las compuertas `aps-drift` de territorio, farmacia y estadistica quedan en rojo hasta que cada una resincroniza y versiona la copia.
+Ese es el radio de impacto de un cambio incompatible. El cerco es la compuerta roja misma: el paquete no puede moverse sin que cada consumidor se mueva con él, porque las compuertas `aps-drift` de recursos-humanos, estadistica, totem, territorio y farmacia quedan en rojo hasta que cada una resincroniza y versiona la copia.
 
 ### Pruebas
 
@@ -90,15 +140,18 @@ La CI del paquete corre dos trabajos en cada pull request y en cada push a `main
 make test
 ```
 
-El segundo ejecuta el corpus de conformidad del plegado, que también leen las baterías vitest de las aplicaciones:
+El segundo ejecuta el corpus de conformidad del plegado, que también leen las baterías vitest de las aplicaciones; luego instala las dependencias de desarrollo que fija `package-lock.json` y corre las autopruebas de la regla de tema, que pasan por ESLint textos sembrados:
 
 ```console
 node --test js/*.test.js
+npm ci
+node --test eslint/*.test.mjs
 ```
 
 ## Compromisos y límites
 
 - **Un hueco declarado en el cerco.** epidemiologia consume solo la mitad JS y no tiene compuerta de deriva; ADR-0001 lo registra como conocido y aceptado.
+- **La regla de tema queda fuera del cerco.** Ninguna compuerta `aps-drift` la vigila: el lint de una aplicación lee lo que la copia hermana tiene cuando corre (un trabajo de CI clona `main`), así que un cambio en la regla llega a la vez a cada aplicación que la lee y puede poner en rojo el lint de todas. El CHANGELOG del paquete marca ese cambio como incompatible.
 - **Sin versión en los consumidores.** Nada fija una versión en las copias de las aplicaciones: el cerco, no un número de versión, las mantiene alineadas.
 - **Copia editable en una emergencia.** Una copia dentro de una aplicación se puede editar localmente; el siguiente `aps-sync` la sobrescribe y la compuerta de deriva lo informa. El subárbol es una proyección, no un fork.
 - **Trait sin prueba en el paquete.** La batería del paquete fija solo la interfaz `Refusal`; el trait `Refuses` queda cubierto por las pruebas de controladores de las aplicaciones que verifican el cuerpo de un 422.

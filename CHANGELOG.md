@@ -103,6 +103,12 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- «aps-common» (#341): the page describes the theme rule `aps-common/theme-only` (`eslint/theme.mjs`) as
+  aps-common 57e86f4 ships it — what it flags and passes, the import line an app adds and why it is read from
+  the clone (aps-common ADR-0002) — as spec APS-Conecta/ia#110 sets. It counts six apps that copy the package
+  and five `aps-drift` gates, its tests section names the theme rule's self-tests, the licence points to
+  «Licencias» instead of an ADR number the package does not cite, and the `🔗 Integrator` sentence leaves:
+  no `Adopt` pull request exists in APS-Conecta.
 - «Estándares de código» (#339): rules 2 (KISS), 4 (DRY), 5 (SOLID) and 9 (logs) say what reviewers
   enforce, and rule 13 (one code style per language, each language's standard tool) and rule 14
   (dependencies) join the table, as spec APS-Conecta/ia#110 sets.
