@@ -103,6 +103,9 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- «Estándares de código» (#339): rules 2 (KISS), 4 (DRY), 5 (SOLID) and 9 (logs) say what reviewers
+  enforce, and rule 13 (one code style per language, each language's standard tool) and rule 14
+  (dependencies) join the table, as spec APS-Conecta/ia#110 sets.
 - `ia` is an optional app of the suite, as gestion-aio's Suite manifest lists it (APS-Conecta/gestion-aio#189,
   #337): its catalogue row is a `nextcloud-app` row with its news page `proyecto/novedades/ia.md`,
   `componentes.yml` gains its `own-app` row, its development page includes its generated reference and
