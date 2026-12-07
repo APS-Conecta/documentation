@@ -102,11 +102,11 @@ def warn(msg: str) -> None:
 # ---------------------------------------------------------------- schema/nómina
 
 
-def load_rows() -> list[dict]:
+def load_rows(path: Path = CATALOGO) -> list[dict]:
     try:
-        doc = yaml.safe_load(CATALOGO.read_text(encoding="utf-8"))
+        doc = yaml.safe_load(path.read_text(encoding="utf-8"))
     except FileNotFoundError:
-        fail(f"no existe {CATALOGO}")
+        fail(f"no existe {path}")
     except yaml.YAMLError as exc:
         fail(f"catalogo.yml no parsea: {exc}")
     rows = doc.get("repos") or []
