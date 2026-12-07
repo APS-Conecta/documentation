@@ -85,7 +85,7 @@ Ambos piden confirmación. El Secretario de actas recibe la notificación «Tu r
 
 ### Vigilar el espacio de las grabaciones
 
-Las grabaciones y sus transcripciones se guardan como archivos en la carpeta personal de la cuenta de grabaciones que «IA» crea, sin inicio de sesión, y el respaldo nocturno de la suite salta esa carpeta. Partes de la transcripción pasan, en cambio, por la base de datos, que el respaldo nocturno sí copia: el texto de cada pieza, mientras espera en su tarea a que se guarde, y las partes que se le piden al modelo y las notas que saca de ellas, mientras se escribe el acta. Si el trabajo de un acta falla tras su último intento, queda en «Fallas» y conserva esas notas en la base de datos hasta que, con **Reintentar**, el acta se escribe.
+Las grabaciones y sus transcripciones se guardan como archivos en la carpeta personal de la cuenta de grabaciones que «IA» crea, sin inicio de sesión, y el respaldo nocturno de la suite salta esa carpeta. Partes de la transcripción pasan, en cambio, por la base de datos, que el respaldo nocturno sí copia: el texto de cada pieza, mientras espera en su tarea a que se guarde, y las partes de la transcripción que se le envían al modelo y las notas que este saca de ellas, mientras se escribe el acta. Si el trabajo de un acta falla tras su último intento, queda en «Fallas» y conserva esas notas en la base de datos hasta que, con **Reintentar**, el acta se escribe.
 
 - «Grabaciones» de «Estado» muestra «Usado por las grabaciones» y «Libre» de ese disco.
 - Con menos de 1 GB libres, comenzar una reunión se rechaza con «No hay espacio para grabar: quedan menos de 1 GB libres en el disco de las grabaciones. Pide a quien administra «IA» que libere espacio.»
