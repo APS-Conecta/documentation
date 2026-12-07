@@ -10,7 +10,7 @@ resumen: "Encender «Escriba Virtual» y elegir sus grupos, leer su parte de «E
 
 «Escriba Virtual» es la sección de «IA» con la que una persona actúa como Secretario de actas: graba una reunión y recibe su acta. Lo que ve el personal está en {doc}`/usuario/escriba-virtual`.
 
-Esta guía es para quien administra el servidor: encender la sección o apagarla, elegir los grupos que la usan, leer su parte de «Estado» y vigilar el disco de las grabaciones, atender las reuniones interrumpidas sin escuchar ni leer nada de lo grabado, y conocer las reglas de privacidad fijas: la grabación y la transcripción se borran un día después de escrita el acta, solo se transcribe español y las grabaciones quedan fuera de las copias de seguridad.
+Esta guía es para quien administra el servidor: encender la sección o apagarla, elegir los grupos que la usan, leer su parte de «Estado» y vigilar el disco de las grabaciones, atender las reuniones interrumpidas sin escuchar ni leer nada de lo grabado, y conocer las reglas de privacidad fijas: la grabación y la transcripción se borran al finalizar el acta o un día después de escrita, solo se transcribe español y las grabaciones quedan fuera de las copias de seguridad.
 
 La sección se administra en la página de «IA», que se puede delegar a un grupo que no sea de administración, como dice {doc}`ia`.
 
@@ -85,7 +85,7 @@ Ambos piden confirmación. El Secretario de actas recibe la notificación «Tu r
 
 ### Vigilar el espacio de las grabaciones
 
-Las grabaciones y sus transcripciones son archivos en la carpeta personal de la cuenta de grabaciones que «IA» crea, sin inicio de sesión: el respaldo nocturno de la suite salta esa carpeta, y nada de una grabación o transcripción queda en la base de datos.
+Las grabaciones y sus transcripciones se guardan como archivos en la carpeta personal de la cuenta de grabaciones que «IA» crea, sin inicio de sesión, y el respaldo nocturno de la suite salta esa carpeta. Partes de la transcripción pasan, en cambio, por la base de datos, que el respaldo nocturno sí copia: el texto de cada pieza, mientras espera en su tarea a que se guarde, y las partes que se le piden al modelo y las notas que saca de ellas, mientras se escribe el acta. Si el trabajo de un acta falla tras su último intento, queda en «Fallas» y conserva esas notas en la base de datos hasta que, con **Reintentar**, el acta se escribe.
 
 - «Grabaciones» de «Estado» muestra «Usado por las grabaciones» y «Libre» de ese disco.
 - Con menos de 1 GB libres, comenzar una reunión se rechaza con «No hay espacio para grabar: quedan menos de 1 GB libres en el disco de las grabaciones. Pide a quien administra «IA» que libere espacio.»

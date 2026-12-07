@@ -103,6 +103,10 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- «IA» pages (#340): the developer page lists ia's decision records 0001–0006, each with its rule at
+  APS-Conecta/ia@5a04470, and the «Escriba Virtual» admin page says that the Recording and Transcript files stay
+  out of backups while parts of the Transcript pass through the database, which the nightly backup copies, until the
+  Acta is written; its fixed rules say the Recording and Transcript go when the Acta is finalized or a day after.
 - «aps-common» (#341): the page names the six apps whose `aps-sync` copies the package and the five whose CI
   runs `aps-drift`, each cited at a pinned sha, in place of four and three. It says the path repository and
   the autoloader belong to the apps that copy the PHP half, that epidemiologia's `aps-sync` copies `js/` only, and
