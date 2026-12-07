@@ -106,7 +106,7 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 - «Tema» (#348): the shared style check's paragraph names its colour-name and font-family checks, says
   that a template's `style` and SVG paint attributes are read as style, that `transparent`,
   `currentColor` and `none` pass and that a colour or font family in a script is not checked, as
-  `scripts/style-check.sh` reads at APS-Conecta/.github@56370c5; both links pin that commit.
+  `scripts/style-check.sh` reads at APS-Conecta/.github@56370c5.
 - «aps-common» (#341): the page names the six apps whose `aps-sync` copies the package and the five whose CI
   runs `aps-drift`, each cited at a pinned sha, in place of four and three. It says the path repository and
   the autoloader belong to the apps that copy the PHP half, that epidemiologia's `aps-sync` copies `js/` only, and
