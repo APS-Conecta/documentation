@@ -10,11 +10,11 @@ resumen: "Las reglas de texto que comparten las aplicaciones propias (CSV, plega
 
 aps-common enuncia una sola vez las reglas de texto compartidas por las aplicaciones propias de APS Conecta: el dialecto CSV (`Csv`), la familia de plegado y slugs (`Text` y su mitad JS en `js/`), la postura de rechazo (`Refusal` y `Refuses`) y la única forma del error en el cliente (`js/api.js`).
 
-El paquete existe porque, sin él, dos aplicaciones copiarían y adaptarían el mismo código hasta que las copias divergieran. Su doctrina es «idéntico byte a byte»: lo que trae se extrajo literal de las aplicaciones, los mismos bytes que ya corrían, no una reescritura inspirada en ellos, porque las copias que reemplaza ya habían empezado a divergir.
+El paquete existe porque, sin él, dos aplicaciones copiarían y adaptarían el mismo código hasta que las copias divergieran. Su doctrina es «idéntico byte a byte»: lo que las aplicaciones copian se extrajo literal de ellas, los mismos bytes que ya corrían, no una reescritura inspirada en ellos, porque las copias que reemplaza ya habían empezado a divergir.
 
-Es una biblioteca de Composer, no una aplicación: no tiene `appinfo`, rutas ni base de datos, y no depende de ninguna clase OCP salvo un trait deliberadamente ligado a OCP, que la batería de pruebas del propio paquete nunca carga. Su estado es estable, `composer.json` declara la versión 1.0.0 y la consumen las cuatro aplicaciones propias.
+Es una biblioteca de Composer, no una aplicación: no tiene `appinfo`, rutas ni base de datos, y no depende de ninguna clase OCP salvo un trait deliberadamente ligado a OCP, que la batería de pruebas del propio paquete nunca carga. Su estado es estable, `composer.json` declara la versión 1.0.0 y la copian seis aplicaciones propias.
 
-La licencia es AGPL-3.0-or-later (ADR-0006): la obligación viene de lo que enlazan las aplicaciones, no de una elección del paquete. El paquete no tiene dependencias de ejecución más allá de PHP `^8.1`, así que no hay terceros que atribuir.
+`composer.json` declara la licencia AGPL-3.0-or-later: la obligación viene de lo que enlazan las aplicaciones, no de una elección del paquete. El paquete no tiene dependencias de ejecución más allá de PHP `^8.1`, así que no hay terceros que atribuir.
 
 Una regla pertenece aquí cuando dos o más aplicaciones deben coincidir en su comportamiento y una divergencia rompe en silencio búsquedas o viajes de ida y vuelta: el dialecto CSV de es-CL, el plegado de acentos, los slugs, la neutralización de fórmulas y la forma del mensaje de error. Las formas propias de cada aplicación no se mueven: la exportación con pérdida de territorio y la planilla de ida y vuelta de farmacia son distintas a propósito.
 
@@ -65,22 +65,24 @@ Las respuestas JSON de un controlador están en {doc}`/desarrollo/plataforma/bas
 
 ### Distribución: el subárbol versionado
 
-No hay publicación en Packagist (ADR-0001 del paquete). Cada aplicación declara un repositorio de Composer de tipo `path` que apunta al clon hermano, exige `aps/common` y versiona el subárbol `vendor/aps/common/src`; la mitad JS viaja versionada en `src/aps/`. `vendor/autoload.php` no se versiona: el `Application.php` de cada aplicación registra un autocargador PSR-4 pequeño para `APS\Common\`.
+No hay publicación en Packagist (ADR-0001 del paquete). Cada aplicación que copia la mitad PHP declara un repositorio de Composer de tipo `path` que apunta al clon hermano, exige `aps/common` y versiona el subárbol `vendor/aps/common/src`; la mitad JS viaja versionada en `src/aps/`. `vendor/autoload.php` no se versiona: el `Application.php` de cada una registra un autocargador PSR-4 pequeño para `APS\Common\`.
 
 La razón es la forma de instalar: una aplicación se instala desde un tarball de versión construido con `git archive` del árbol versionado, así que todo lo que el tarball debe llevar tiene que estar versionado en el repositorio de la aplicación. Una publicación en Packagist haría depender cada instalación de un servicio y de una resolución de versiones que la organización no opera. El piso es PHP `^8.1`, porque territorio fija `config.platform.php` en 8.1 y un piso mayor haría el paquete imposible de instalar ahí.
 
-Cada aplicación consumidora tiene dos objetivos de `make`: `aps-sync` copia el paquete (`src/` a `vendor/aps/common/src/`, el stub a `tests/stubs/` y `js/` a `src/aps/`) y `aps-drift` prueba que la copia versionada es igual al paquete. Son objetivos de los consumidores; el paquete no tiene ninguno de los dos. Tras cada fusión en aps-common, la rutina 🔗 Integrator abre una pull request `🔗 Adopt:` por aplicación que hace la resincronización.
+Cada aplicación consumidora tiene dos objetivos de `make`: `aps-sync` copia el paquete (`src/` a `vendor/aps/common/src/`, el stub a `tests/stubs/` y `js/` a `src/aps/`; el de epidemiologia copia solo `js/`) y `aps-drift` prueba que la copia versionada es igual al paquete. Son objetivos de los consumidores; el paquete no tiene ninguno de los dos.
 
 ### Consumidores y cerco
 
-| Aplicación | Superficies que consume | Compuerta `aps-drift` en CI |
+| Aplicación | Superficies que copia `aps-sync` | Compuerta `aps-drift` en CI |
 | --- | --- | --- |
-| territorio | Las cuatro | Sí |
-| farmacia | Las cuatro | Sí |
-| estadistica | Las cuatro | Sí |
-| epidemiologia | Solo la mitad JS (`src/aps/`) | No |
+| recursos-humanos | Las cuatro ([`Makefile:107-109`](https://github.com/APS-Conecta/recursos-humanos/blob/8ea166ee6037a46aacc0a126597141773d4b8c4d/Makefile#L107-L109)) | Sí ([`ci.yml:27`](https://github.com/APS-Conecta/recursos-humanos/blob/8ea166ee6037a46aacc0a126597141773d4b8c4d/.github/workflows/ci.yml#L27)) |
+| estadistica | Las cuatro ([`Makefile:83-85`](https://github.com/APS-Conecta/estadistica/blob/86a45db9aec73acf5bd7ecccd5ea8c2f1af5cc60/Makefile#L83-L85)) | Sí ([`ci.yml:47`](https://github.com/APS-Conecta/estadistica/blob/86a45db9aec73acf5bd7ecccd5ea8c2f1af5cc60/.github/workflows/ci.yml#L47)) |
+| totem | Las cuatro ([`Makefile:92-94`](https://github.com/APS-Conecta/totem/blob/20d65466b0032723df3a1b3f903749747d5c80a6/Makefile#L92-L94)) | Sí ([`ci.yml:27`](https://github.com/APS-Conecta/totem/blob/20d65466b0032723df3a1b3f903749747d5c80a6/.github/workflows/ci.yml#L27)) |
+| territorio | Las cuatro ([`Makefile:103-105`](https://github.com/APS-Conecta/territorio/blob/28d8fdce28ef19054e09c027ef8f725e17451b66/Makefile#L103-L105)) | Sí ([`ci.yml:73`](https://github.com/APS-Conecta/territorio/blob/28d8fdce28ef19054e09c027ef8f725e17451b66/.github/workflows/ci.yml#L73)) |
+| farmacia | Las cuatro ([`Makefile:75-77`](https://github.com/APS-Conecta/farmacia/blob/cf63a02a030916f65c419b0cc50a3a1e41259a30/Makefile#L75-L77)) | Sí ([`ci.yml:48`](https://github.com/APS-Conecta/farmacia/blob/cf63a02a030916f65c419b0cc50a3a1e41259a30/.github/workflows/ci.yml#L48)) |
+| epidemiologia | Solo la mitad JS, en `src/aps/` ([`Makefile:16`](https://github.com/APS-Conecta/epidemiologia/blob/19c9a9212d55b1732a5339120a92e8dfb668ff12/Makefile#L16)) | No |
 
-Ese es el radio de impacto de un cambio incompatible. El cerco es la compuerta roja misma: el paquete no puede moverse sin que cada consumidor se mueva con él, porque las compuertas `aps-drift` de territorio, farmacia y estadistica quedan en rojo hasta que cada una resincroniza y versiona la copia.
+Ese es el radio de impacto de un cambio incompatible. El cerco es la compuerta roja misma: el paquete no puede moverse sin que cada consumidor se mueva con él, porque las compuertas `aps-drift` de recursos-humanos, estadistica, totem, territorio y farmacia quedan en rojo hasta que cada una resincroniza y versiona la copia.
 
 ### Pruebas
 
