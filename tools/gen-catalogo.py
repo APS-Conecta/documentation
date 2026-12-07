@@ -10,7 +10,9 @@ Valida: esquema de filas, paridad con la lista de aplicaciones de la suite (las
 filas `own` y `fork` de `aps/provisionador/apps.json`, el manifiesto único de la suite (gestion-aio), se pliegan
 sobre los nombres canónicos del catálogo y exigen su fila `nextcloud-app`) y que
 cada `manuals` resuelva a un .md comprometido del árbol y lleve su repositorio
-en `apps`. Versiona por cadena (`version:` explícita →
+en `apps`. Each row names its developer page (its first `desarrollo/` manual), is absent
+from `out_of_scope`, and carries `screen` (an app with a screen) only as `true`. Versiona por
+cadena (`version:` explícita →
 `appinfo/info.xml <version>` → `composer.json`/`package.json` `.version` →
 primera entrada versionada de `CHANGELOG.md` → vacío) leyendo los checkouts
 bajo `${APS_ORG_ROOT:-/opt/aps-conecta-org}`. La visibilidad se consulta viva
@@ -76,7 +78,9 @@ KIND_ES = {
     "docs-site": "Sitio de documentación",
 }
 REQUIRED = ("repo", "kind", "role", "manuals", "depends_on", "status")
-OPTIONAL = ("version", "soft_depends_on", "readme")
+OPTIONAL = ("version", "soft_depends_on", "readme", "screen")
+# The row's developer page is its first manual under this folder (about-sync's homepage).
+DEVELOPER_DIR = "desarrollo/"
 MANUAL_RE = re.compile(r"^(?:usuario|administracion|desarrollo|proyecto)/(?:[a-z0-9_-]+/)*[a-z0-9_-]+\.md$")
 # Las filas cuyo cambio ve una persona usuaria o administradora llevan su página de
 # novedades (scribe Q4): el catálogo garantiza que exista.
@@ -125,15 +129,27 @@ def load_rows(path: Path = CATALOGO) -> list[dict]:
             fail(f"fila {row['repo']}: kind {row['kind']!r} fuera del enum ({sorted(KINDS)})")
         if not isinstance(row["manuals"], list) or not row["manuals"]:
             fail(f"fila {row['repo']}: `manuals` debe ser una lista no vacía")
+        if developer_page(row) is None:
+            fail(f"row {row['repo']}: no developer page (a {DEVELOPER_DIR} entry in manuals)")
+        if row.get("screen", True) is not True:
+            fail(f"row {row['repo']}: `screen` must be true or absent, not {row['screen']!r}")
         for key in ("depends_on", "soft_depends_on"):
             for dep in row.get(key, []) or []:
                 if dep not in names:
                     fail(f"fila {row['repo']}: {key} apunta fuera de la nómina: {dep!r}")
     if len(set(names)) != len(names):
         fail("filas duplicadas en catalogo.yml")
+    overlap = sorted(set(names) & set(doc.get("out_of_scope") or []))
+    if overlap:
+        fail(f"rows also on out_of_scope: {overlap}")
     if doc.get("org") != ORG:
         fail(f"org: esperaba {ORG!r}, hay {doc.get('org')!r}")
     return rows
+
+
+def developer_page(row: dict) -> str | None:
+    """The row's site developer page: its first manual under desarrollo/."""
+    return next((page for page in row["manuals"] if page.startswith(DEVELOPER_DIR)), None)
 
 
 # -------------------------------------------------------------------- paridad

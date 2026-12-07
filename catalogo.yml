@@ -4,9 +4,11 @@
 # de mapas) y se traduce en la página generada — ver KIND_ES en
 # tools/gen-catalogo.py, que garantiza que ningún valor EN del enum llega a la
 # superficie renderizada.
-# `role`: tools/about-sync.py lo replica en la descripción del repositorio en GitHub.
+# tools/about-sync.py writes each row's About box on GitHub: description = `role`, website =
+# the developer page (the first `desarrollo/` entry of `manuals`), topics by `kind`.
+# `screen: true` marks an app with a screen; a row without one omits the key.
 org: APS-Conecta
-out_of_scope: [aps-conecta-web, calculadora-ecicep]
+out_of_scope: [aps-conecta-web, calculadora-ecicep, context_agent, nextcloud-mcp-connector, spreed]
 repos:
   - repo: gestion-aio
     kind: distribution-fork
@@ -30,6 +32,7 @@ repos:
       - proyecto/novedades/instalador.md
     depends_on: [IntraVox, farmacia, estadistica, epidemiologia, territorio]
     status: "Activa — el repositorio de la suite desde 2026-11-11, en reemplazo de gestion e instalador"
+    screen: true
   - repo: IntraVox
     kind: nextcloud-app
     role: "Intranet de la organización — fork propio de IntraVox (páginas colaborativas con editor visual de arrastre), aplicación Nextcloud 34 para el personal del CESFAM."
@@ -40,6 +43,7 @@ repos:
     depends_on: [aps-common]
     status: "En la suite desde v3.1.0-aps1 (2026-09-25)"
     readme: .github/README.md
+    screen: true
   - repo: buscador-documental
     kind: app-in-design
     role: "Buscador Documental: busca por palabras o por significado, incluidos escaneos y fotografías, respetando los permisos de Nextcloud."
@@ -49,6 +53,7 @@ repos:
       - desarrollo/buscador-documental.md
     depends_on: [gestion-aio]
     status: "Construida — fuera de la suite"
+    screen: true
   - repo: ia
     kind: nextcloud-app
     role: "«IA»: revisa documentos y escribe boletines con el modelo local de la suite, junto al Asistente de Nextcloud."
@@ -61,6 +66,7 @@ repos:
       - proyecto/novedades/ia.md
     depends_on: [gestion-aio]
     status: "Opcional del asistente desde v0.1.0 — desactivada por omisión"
+    screen: true
   - repo: recursos-humanos
     kind: nextcloud-app
     role: "«Recursos Humanos»: el registro oficial del feriado legal, los días administrativos y los demás permisos del personal, según la Ley 19.378."
@@ -71,6 +77,7 @@ repos:
       - proyecto/novedades/recursos-humanos.md
     depends_on: [aps-common]
     status: "Opcional del asistente desde v0.1.0 — desactivada por omisión"
+    screen: true
   - repo: totem
     kind: nextcloud-app
     role: "Turnos de atención para CESFAM, CECOSF y SAPU: la persona retira su número en el tótem, la pantalla de sala lo anuncia con voz en español y la ventanilla avanza la fila."
@@ -79,6 +86,7 @@ repos:
       - proyecto/novedades/totem.md
     depends_on: [aps-common]
     status: "Opcional del asistente desde v0.3.0 — desactivada por omisión"
+    screen: true
   - repo: farmacia
     kind: nextcloud-app
     role: "Vademécum y arsenal farmacológico del CESFAM con importación CSV por etapas — app Nextcloud 34."
@@ -88,6 +96,7 @@ repos:
       - proyecto/novedades/farmacia.md
     depends_on: [aps-common]
     status: "En la suite desde v0.11.1"
+    screen: true
   - repo: estadistica
     kind: nextcloud-app
     role: "Cifras REM del establecimiento junto al promedio nacional y de pares, y el avance de las Metas Sanitarias"
@@ -98,6 +107,7 @@ repos:
     depends_on: [aps-common]
     soft_depends_on: [Databases] # arista doctrinal (inventarios REM), no de construcción
     status: "En la suite desde v0.1.0 (2026-09-30)"
+    screen: true
   - repo: epidemiologia
     kind: nextcloud-app
     role: "Información epidemiológica del MINSAL (alertas, IRAG, dashboard) — app Nextcloud 34 para el personal del CESFAM."
@@ -107,6 +117,7 @@ repos:
       - proyecto/novedades/epidemiologia.md
     depends_on: [aps-common]
     status: "Activa"
+    screen: true
   - repo: territorio
     kind: nextcloud-app
     role: "Cartografía territorial y asignación de sectores (OpenStreetMap) — app Nextcloud 34 para el CESFAM."
@@ -116,6 +127,7 @@ repos:
       - proyecto/novedades/territorio.md
     depends_on: [aps-common]
     status: "En la suite desde v0.74.0 (2026-09)"
+    screen: true
   - repo: files-upload-guard
     kind: nextcloud-app
     role: "Protección de cargas para Nextcloud 34: conserva el archivo anterior cuando una carga es rechazada y verifica una ubicación temporal segura."
@@ -137,6 +149,35 @@ repos:
     depends_on: [gestion-aio]
     status: "Publicada en v34.0.3; integración en la próxima versión de la suite"
     readme: .github/README.md
+    screen: true
+  - repo: eurooffice
+    kind: nextcloud-app
+    role: "Fork propio del conector de Euro-Office para Nextcloud: edición en línea de documentos, planillas y presentaciones."
+    manuals:
+      - desarrollo/eurooffice.md
+      - proyecto/novedades/eurooffice.md
+    depends_on: []
+    status: "Publicado en v11.0.7; la suite instala el conector oficial desde la tienda de aplicaciones"
+    readme: .github/README.md
+    screen: true
+  - repo: side_menu
+    kind: nextcloud-app
+    role: "Custom Menu, el menú lateral de Nextcloud de Simon Vieille, continuado como repositorio propio desde su versión 6.0.1."
+    manuals:
+      - desarrollo/side_menu.md
+      - proyecto/novedades/side_menu.md
+    depends_on: []
+    status: "Publicado en v6.0.2; la suite instala Custom Menu desde la tienda de aplicaciones"
+    readme: .github/README.md
+    screen: true
+  - repo: auditoria
+    kind: nextcloud-app
+    role: "Registra en el registro de auditoría de Nextcloud cada escritura que el usuario confirma a la IA de la suite."
+    manuals:
+      - desarrollo/auditoria.md
+      - proyecto/novedades/auditoria.md
+    depends_on: []
+    status: "Sin versión publicada; fuera de la suite"
   - repo: aps-common
     kind: shared-library
     role: "Reglas de texto compartidas por las aplicaciones propias de APS Conecta: dialecto CSV, familia fold/slug, postura de rechazo y forma del error de cliente (PHP + JS)."

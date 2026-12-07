@@ -33,6 +33,13 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Catalogue rows for `auditoria`, `eurooffice` and `side_menu` (#352), with the `auditoria`
+  developer and news pages; `context_agent`, `nextcloud-mcp-connector` and `spreed` join
+  `out_of_scope`; each app with a screen carries `screen: true`. `gen-catalogo` requires every
+  row's developer page (its first `desarrollo/` manual), keeps rows off `out_of_scope` and takes
+  `screen` only as `true`. `about-sync` writes and reads back each row's About box: description
+  (`role`), website (the developer page) and topics; it skips archived repositories, and
+  `--dry-run` reports each drifting field.
 - The «Escriba Virtual» pages (#319): `usuario/escriba-virtual.md` for the Secretario de actas
   (recording a Meeting, pausing, Interrumpida Meetings, Destinos, the Acta anterior, listening,
   «Rehacer acta», «Finalizar» and the one-day rule) and `administracion/ia/escriba-virtual.md`

@@ -1,7 +1,7 @@
 ---
 tipo: referencia
 audiencia: proyecto
-apps: [gestion-aio]
+apps: [gestion-aio, eurooffice]
 resumen: "Cambios de eurooffice visibles para usuarios y administradores, agrupados por versión."
 ---
 # Novedades de eurooffice
