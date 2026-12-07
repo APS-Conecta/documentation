@@ -103,6 +103,11 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- «aps-common» (#341): the page names the six apps whose `aps-sync` copies the package and the five whose CI
+  runs `aps-drift`, each cited at a pinned sha, in place of four and three. It says the path repository and
+  the autoloader of the apps that copy the PHP half, that epidemiologia's `aps-sync` copies `js/` only, and
+  that the doctrine covers what the apps copy; the licence cites `composer.json`, and the sentence on a
+  🔗 Integrator routine leaves (aps-common#9 removed the routine).
 - «Estándares de código» (#339): rules 2 (KISS), 4 (DRY), 5 (SOLID) and 9 (logs) say what reviewers
   enforce, and rule 13 (one code style per language, each language's standard tool) and rule 14
   (dependencies) join the table, as spec APS-Conecta/ia#110 sets.
