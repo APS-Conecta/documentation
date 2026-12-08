@@ -169,9 +169,10 @@ def main():
             # captures: every file of capturas/ delivers under _images/.
             errs = []
             for capture in sorted(CAPTURES.iterdir()):
-                resp = context.request.get(urljoin(base_url, f"_images/{capture.name}"))
+                served = f"_images/{capture.name}"
+                resp = context.request.get(urljoin(base_url, served))
                 if not resp.ok:
-                    errs.append(f"_images/{capture.name} -> HTTP {resp.status}")
+                    errs.append(f"{served} -> HTTP {resp.status}")
             check_family("captures", errs)
 
             # fonts: the declared faces exist, loaded, and the check() calls hold
