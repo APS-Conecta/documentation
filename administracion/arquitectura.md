@@ -27,7 +27,7 @@ Todavía no existe una instancia de producción: ningún centro corre una versi�
 
 Un centro corre en un solo servidor Linux x86_64, con Docker de API 1.44 o superior.
 Si Docker falta, el comando de instalación lo instala, y solo en Ubuntu, Debian o un sistema basado en ellos; con Docker ya instalado, acepta cualquier sistema Linux x86_64.
-El contenedor maestro, `nextcloud-aio-mastercontainer`, sirve la página de AIO en el puerto 8080 y administra los demás contenedores con las imágenes que fija la versión de la suite: las oficiales, por su resumen en `php/containers.json`, y las propias de la suite, bajo `ghcr.io/aps-conecta/`, en el `images.lock` del paquete; solo una versión de la suite las mueve.
+El contenedor maestro, `nextcloud-aio-mastercontainer`, sirve la página de AIO en el puerto 8080 y administra los demás contenedores con las imágenes que fija la versión de la suite: las oficiales, por su resumen en `php/containers.json`; la de Ollama, del paso «IA local», por su resumen en `community-containers/ollama/ollama.json`, y las propias de la suite, bajo `ghcr.io/aps-conecta/`, en el `images.lock` del paquete; solo una versión de la suite las mueve.
 Los contenedores de la suite se llaman `nextcloud-aio-*`.
 
 | Contenedor | Función que la suite usa |
@@ -41,7 +41,7 @@ Los contenedores de la suite se llaman `nextcloud-aio-*`.
 | `nextcloud-aio-notify-push` | Servidor de push de la aplicación `notify_push`. |
 
 La copia de seguridad nocturna la hace el contenedor de Borg de AIO, `nextcloud-aio-borgbackup`, con la imagen propia de la suite.
-Las aplicaciones las instala el paso «Aplicaciones» del Provisionador, y el tema, el paso «Tema y marca», que lo copia en la carpeta de temas de Nextcloud.
+Las aplicaciones del manifiesto de la suite las instala el paso «Aplicaciones» del Provisionador; las de los componentes (Talk, Euro-Office, el antivirus y la búsqueda de texto completo), AIO con el interruptor de cada componente, salvo el proveedor de archivos de la búsqueda, que el fork del manifiesto reemplaza; y el tema, el paso «Tema y marca», que lo copia en la carpeta de temas de Nextcloud.
 
 ### Datos y su único dueño
 
@@ -80,7 +80,7 @@ El navegador recorre dos tramos propios: la URL pública del editor (`DocumentSe
 
 - El servidor de documentos ocupa unos 2,5 GB y recomienda cerca de 8 GB de RAM para uso multiusuario.
 - Antes de instalar, el comando de instalación exige al menos 6 GiB de memoria, 2 núcleos de CPU y 21 GB libres en `/var/lib/docker` (o en `/var/lib`, si esa carpeta no existe) para la suite.
-- Los pisos de memoria y de disco son el uso máximo de la suite, con todos los componentes encendidos, en la prueba de aceptación en una máquina limpia, más un 25 %: esa prueba midió 4,50 GiB de memoria y 16,5 GB en el disco del sistema.
+- Los pisos de memoria y de disco son el uso máximo de la suite, con todos los componentes encendidos, en la prueba de aceptación en una máquina limpia, más un 25 %, redondeado hacia arriba a un GiB o GB entero: la prueba midió 4,50 GiB de memoria y, en una ejecución con los archivos del personal en un segundo disco, 16,5 GB en el disco del sistema.
 - El mapa base no ocupa disco en el servidor.
 - Talk es uno de los componentes que la suite enciende, y también su grabación en un servidor que alcanza el umbral de grabación.
 
