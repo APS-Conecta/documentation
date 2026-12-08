@@ -13,7 +13,7 @@ Esta guía comprueba que un centro muestra el mapa base de Territorio y explica 
 El mapa base es el servicio estándar de teselas de OpenStreetMap, `https://tile.openstreetmap.org/{z}/{x}/{y}.png`, que el navegador de cada persona carga directamente, bajo la Política de uso de teselas de la Fundación OpenStreetMap (`https://operations.osmfoundation.org/policies/tiles/`).
 La dirección es una constante del código de Territorio (ADR-0021, `docs/adr/0021-the-basemap-is-openstreetmaps-tile-service-used-as-its-policy-asks.md` en el repositorio de Territorio): no hay un ajuste que la cambie, ni un servidor de mapas en la suite.
 
-La suite no aloja ningún mapa: no hay archivo de mapa en el servidor, ni temporizador que lo renueve, ni ajuste que lo configure. El instalador no tiene paso de mapa y el asistente tiene 8 pasos, en los que «Elegir el centro» es el paso 5.
+La suite no aloja ningún mapa: no hay archivo de mapa en el servidor, ni temporizador que lo renueve, ni ajuste que lo configure. El asistente web tiene seis pantallas, de las que «Centro» es la primera, y ninguna configura un mapa base: el mapa de «Centro», que ubica el establecimiento, carga en el navegador las teselas de OpenStreetMap.
 
 ### Por qué el mapa no está en la suite
 
@@ -26,7 +26,7 @@ Sin internet, Territorio sigue funcionando: los registros, el dibujo de sectores
 
 ### Dónde abre el mapa
 
-El mapa abre sobre la extensión de la comuna, que Territorio deriva del código CUT de la comuna que el instalador guarda: una tabla dentro de la aplicación da, para cada CUT, la parte de la comuna donde están sus establecimientos de salud. Si el CUT no está en la tabla, abre sobre las unidades vecinales; si no hay, sobre donde están los registros; y si tampoco hay registros, sobre el centro del país.
+El mapa abre sobre la extensión de la comuna, que Territorio deriva del código CUT de la comuna elegida en el apartado «Comuna» de la sección «Territorio» de «Configuraciones de administración»: una tabla dentro de la aplicación da, para cada CUT, la parte de la comuna donde están sus establecimientos de salud. Si el CUT no está en la tabla, abre sobre las unidades vecinales; si no hay, sobre donde están los registros; y si tampoco hay registros, sobre el centro del país.
 El mapa nunca limita el desplazamiento: la extensión solo decide dónde abre. Al cambiar la comuna en la administración, la vista inicial la sigue de inmediato.
 
 ### Privacidad
@@ -51,8 +51,6 @@ No hay ajuste que lo remedie: se corrige con una versión de Territorio que camb
 ## Verificación
 
 - El mapa de calles se dibuja en Territorio y la atribución de OpenStreetMap está visible.
-
-La prueba de humo (`scripts/smoke.sh`) no comprueba el mapa base: el mapa vive en el navegador de cada persona, no en el servidor.
 
 ## Problemas frecuentes
 
