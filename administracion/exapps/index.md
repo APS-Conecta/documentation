@@ -24,7 +24,7 @@ Esta página agrupa, para quienes administran el servidor, los temas de la gesti
 
 ## En APS Conecta Gestión
 
-APS Conecta Gestión no ejecuta aplicaciones externas (ExApps). AppAPI queda instalada sin cambios porque la hoja de ruta la usa, pero la provisión no registra ningún daemon de despliegue y el contenedor opcional HaRP del AIO viene desactivado. La postura de producción del daemon sigue abierta.
+APS Conecta Gestión no ejecuta aplicaciones externas (ExApps): ninguna aplicación que agrega la suite es una ExApp, el Provisionador de gestion-aio no registra ningún daemon de despliegue de AppAPI y su paso «Componentes» deja apagado el contenedor opcional HaRP de AIO.
 
 ```{toctree}
 :maxdepth: 1

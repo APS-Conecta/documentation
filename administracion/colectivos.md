@@ -87,4 +87,4 @@ php -d memory_limit=2G ./occ collectives:import:markdown -c 123 -u alice /path/t
 
 ## En APS Conecta Gestión
 
-APS Conecta Gestión no instala Cuadernos (Collectives). La provisión instala un conjunto fijo de aplicaciones desde paquetes fijados y deja la tienda de aplicaciones desactivada, de modo que Cuadernos no se agrega desde la interfaz de administración. Los documentos de cada equipo viven en las carpetas de grupo de su área ([Archivos](../usuario/archivos/index.md)), y la información institucional, en la intranet ([Inicio](../usuario/inicio.md)).
+APS Conecta Gestión no instala Cuadernos (Collectives): la app `collectives` no está en el manifiesto de la suite (`aps/provisionador/apps.json`, en gestion-aio). Los documentos de cada equipo viven en las carpetas de grupo de su área ([Archivos](../usuario/archivos/index.md)), y la información institucional, en la intranet ([Inicio](../usuario/inicio.md)).
