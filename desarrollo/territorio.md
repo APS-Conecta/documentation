@@ -44,12 +44,10 @@ El paso es idempotente, porque cada escritura tiene su propia guarda: el cursor 
 
 ### En APS Conecta Gestión
 
-APS Conecta Gestión instala Territorio desde un paquete construido con una etiqueta de versión del repositorio, como el resto de sus aplicaciones propias, sin red ni git en la instalación.
-La fase 16 del aprovisionamiento escribe `comuna_cut` y `comuna_name` desde el archivo del establecimiento, y se detiene si falta el código CUT: un `comuna_cut` vacío se lee como «sin elegir» y desarma el rechazo de archivos de otra comuna.
-El mapa base no se configura: Territorio carga las teselas de OpenStreetMap directamente y deriva la vista inicial del código CUT que esta fase escribe.
-Las unidades vecinales y los establecimientos DEIS de la comuna se importan desde un paquete que se recorta de los maestros nacionales fijados por suma de verificación en `provisioning/data/packages.json`.
-La próxima versión fija la captura DEIS a un commit y comprueba los registros importados mediante la API OCS.
-{doc}`/administracion/aprovisionamiento` describe las fases.
+APS Conecta Gestión instala Territorio entre sus aplicaciones propias, desde la publicación firmada más reciente compatible con la versión de Nextcloud en marcha.
+La instalación no elige la comuna: la administración la elige en los ajustes de Territorio, que guardan `comuna_cut` y `comuna_name`; un `comuna_cut` vacío se lee como «sin elegir» y desarma el rechazo de archivos de otra comuna.
+El mapa base no se configura: Territorio carga las teselas de OpenStreetMap directamente y deriva la vista inicial del código CUT de la comuna elegida.
+{doc}`/administracion/aprovisionamiento` describe los pasos de instalación del Provisionador.
 
 ```{toctree}
 :maxdepth: 1
