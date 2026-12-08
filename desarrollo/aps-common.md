@@ -86,9 +86,10 @@ Ese es el radio de impacto de un cambio incompatible. El cerco es la compuerta r
 
 ### Pruebas
 
-La CI del paquete corre dos trabajos en cada pull request y en cada push a `main`. El primero ejecuta la batería PHP en un contenedor PHP sin Nextcloud, la misma forma que usan las aplicaciones; la imagen trae `intl`, sin la cual las pruebas de acentos pasarían sin correr:
+La CI del paquete corre dos trabajos en cada pull request y en cada push a `main`. El primero revisa el estilo de código de cada lenguaje con el objetivo `style` ([`Makefile:26`](https://github.com/APS-Conecta/aps-common/blob/38c4b1a53c13d98fba1d815e397479bc3c3a7b20/Makefile#L26)) y luego ejecuta la batería PHP en un contenedor PHP sin Nextcloud, la misma forma que usan las aplicaciones; la imagen trae `intl`, sin la cual las pruebas de acentos pasarían sin correr:
 
 ```console
+npm ci
 make test
 ```
 

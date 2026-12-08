@@ -117,6 +117,10 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- «aps-common» and «Calidad» (#363): «aps-common» says that the package's first CI job checks each language's
+  code style with the `style` target before the PHP suite, and its command block runs `npm ci` before `make test`;
+  «Calidad» says that the `test` target first runs `style`, whose ESLint step runs on the host after `npm ci`, and
+  then the PHP suite inside `Dockerfile.test`. Both cite the `style` target at APS-Conecta/aps-common@38c4b1a.
 - «IA» pages (#340): the developer page lists ia's decision records 0001–0006, each with its rule at
   APS-Conecta/ia@5a04470, and the «Escriba Virtual» admin page says that the Recording and Transcript files stay
   out of backups while parts of the Transcript pass through the database, which the nightly backup copies, until the
