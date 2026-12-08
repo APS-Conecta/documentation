@@ -7,6 +7,14 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- The «Copias de seguridad y restauración» guide (gestion-aio#137): changing the nightly
+  backup's destination on AIO's page after «Listo», mounting a disk by hand under
+  `/mnt/aps-conecta/`, preparing the other computer for SSH backups and restoring a backup onto
+  a fresh server; the install guide's «Almacenamiento» names the disks it cannot read and the
+  mount point a pre-mounted disk keeps.
+
 ### Changed
 
 - The README is the site repository's landing (#354): the catalogue row's `role`, the CI and

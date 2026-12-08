@@ -46,7 +46,7 @@ La copia de la instancia es la de AIO, basada en BorgBackup; {doc}`backup` y {do
 - **Alcance.** El paso «Copias de seguridad» del Provisionador programa la copia diaria de AIO en el destino elegido en «Almacenamiento»: sin disco de copias ni otro computador, la carpeta `/var/backups/aps-conecta` del disco del sistema. El paso no suma carpetas del servidor a la copia, así que la carpeta de instalación, `/opt/aps-conecta/gestion`, y la del Provisionador, `/var/lib/aps-conecta/provisionador`, quedan fuera. La copia de borg es incremental, comprimida y cifrada.
 - **La clave.** La página de AIO muestra la clave de cifrado de las copias. Sin ella, ninguna copia se restaura: guardarla en un lugar seguro.
 - **El disco.** La carpeta de las copias está en el mismo disco que la instancia. Copiarla fuera del servidor, a un disco externo u otra máquina, es lo que protege ante la falla de ese disco.
-- **La restauración.** Borg restaura la instancia desde la página de AIO.
+- **La restauración.** Borg restaura la instancia desde la página de AIO; el paso a paso, incluida la restauración en un servidor nuevo, está en {doc}`/administracion/copias-de-seguridad`.
 - **El mapa base.** No hay nada que respaldar: el navegador carga las teselas de OpenStreetMap y la suite no guarda ninguna copia.
 
 ### Actualizaciones
@@ -61,7 +61,7 @@ Cada versión pasa a «Latest» solo después de que la corrida de aceptación e
 
 ### Migración
 
-{doc}`migrating` describe el traslado de una instancia a otro servidor. En la suite, el traslado restaura en el otro servidor una copia de AIO, con la contraseña de cifrado de la copia que guarda el archivo de contraseñas.
+{doc}`migrating` describe el traslado de una instancia a otro servidor. En la suite, el traslado restaura en el otro servidor una copia de AIO, con la contraseña de cifrado de la copia que guarda el archivo de contraseñas; el paso a paso está en {doc}`/administracion/copias-de-seguridad`.
 
 ### Compromisos y límites
 

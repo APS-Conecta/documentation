@@ -23,6 +23,7 @@ repos:
       - administracion/aprovisionamiento.md
       - administracion/mapas-base.md
       - administracion/operaciones/index.md
+      - administracion/copias-de-seguridad.md
       - desarrollo/gestion-aio.md
       - desarrollo/aio.md
       - proyecto/novedades/gestion-aio.md
