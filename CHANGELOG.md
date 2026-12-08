@@ -145,6 +145,11 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
   pantalla de sala announces the llamado with a Spanish voice; its Ventanilla row names the main button that follows
   the turno's estado and, with a turno llamado, «Llamar de nuevo» and «No se presentó» (totem@0f675f2
   `README.md:15`).
+- totem's «Novedades» page (#387): outside the Ventanilla's button labels, copied from totem@fb74812 (v0.3.0)
+  `src/box/BoxView.vue`, and the clause on the statistics board, which the owner's exception at
+  APS-Conecta/totem@0f675f2 `CONTEXT.md:9` keeps, its v0.3.0 row holds no word of the _Avoid_ lists of that
+  `CONTEXT.md`: the paciente saca su turno en el tótem, preferente o general, and the ventanilla shows the main
+  button that follows the turno's estado and, with a turno llamado, «Llamar de nuevo» and «No se presentó».
 - «aps-common» and «Calidad» (#363): «aps-common» says that the package's first CI job checks each language's
   code style with the `style` target before the PHP suite, and its command block runs `npm ci` before `make test`;
   «Calidad» says that the `test` target first runs `style`, whose ESLint step runs on the host after `npm ci`, and
