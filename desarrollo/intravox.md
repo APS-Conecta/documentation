@@ -3,7 +3,7 @@ tipo: referencia
 esqueleto: contratos
 audiencia: desarrollo
 apps: [IntraVox, gestion-aio]
-resumen: "Contratos del fork APS de IntraVox: páginas en una carpeta de grupo, publicación, bloqueos, muros, errores y la siembra que gestion converge por sección."
+resumen: "Contratos del fork APS de IntraVox: páginas en una carpeta de grupo, publicación, bloqueos, muros y errores."
 ---
 # IntraVox
 
@@ -22,7 +22,7 @@ El repositorio se mantiene como fork con funciones locales ([ADR-0001](https://g
 
 | Diferencia del fork | Qué hace | Registro |
 |---|---|---|
-| Idiomas | El valor por defecto de idiomas habilitados es `['es', 'en']` con `es` como principal (`lib/Service/LanguageService.php`); gestion ya no escribe la clave. | ADR-0014 |
+| Idiomas | El valor por defecto de idiomas habilitados es `['es', 'en']` con `es` como principal (`lib/Service/LanguageService.php`). | ADR-0014 |
 | Raíz de almacenamiento | El nombre de la carpeta de grupo es un valor de la app, `groupfolder_name` (por defecto `IntraVox`), leído por una sola clase, `MountName`, que usan todas las resoluciones de rutas, el único recortador de rutas y los enlaces a Archivos. | ADR-0016 |
 | Siembra gestionada | `occ intravox:import --skip-existing` (`ManagedTreeImporter`) nunca sobrescribe una página, un archivo ni una imagen existente. | ADR-0015 |
 | Muros | Una página con `"protected": true` rechaza eliminarse y moverse en el servidor; se edita, título incluido. | `CHANGELOG.md`, `[Unreleased]` |
@@ -58,7 +58,7 @@ Contrato de la página:
 | `uniqueId` | El cliente al crear (`page-<uuid>`); el importador gestionado acuña uno si falta | Identidad estable; el servidor lo conserva en cada guardado. |
 | `title` | El editor | Al crear, el nombre de la carpeta se deriva de él. |
 | `status` | El editor | `draft` o `published`; una página nueva nace en `draft`. |
-| `protected` | Solo el renderizador de gestion y `occ intravox:protect` | Un guardado conserva el valor almacenado, nunca el del cliente. |
+| `protected` | `occ intravox:protect`, y la creación o la importación de una página que lo trae | Un guardado conserva el valor almacenado, nunca el del cliente. |
 | `layout` | El editor | Filas, columnas y widgets del conjunto permitido; el saneador vuelve a aplicarse en cada lectura. |
 | `baseVersion` | El cliente, solo en el transporte | El mtime del archivo que el cliente cargó; nunca se persiste. |
 | `filesFolderUrl` | El servidor, en la respuesta | El enlace a la carpeta de la página en Archivos; lo usan «Abrir en Archivos» y el enlace de ubicación de la barra lateral. |
@@ -85,7 +85,7 @@ Mapa de módulos <../_generated/mapa/intravox>
 | `scheduled` | Fecha de publicación futura | Quienes pueden escribir en la página |
 | `expired` | Fecha de vencimiento pasada | Quienes pueden escribir en la página |
 
-Sin MetaVox, o sin campos de fecha configurados, solo existen `draft` y `published`. gestion no instala MetaVox (ADR-0013): en la suite, un aviso vence cuando un editor lo devuelve a borrador.
+Sin MetaVox, o sin campos de fecha configurados, solo existen `draft` y `published`. La suite no instala MetaVox: un aviso vence cuando un editor lo devuelve a borrador.
 
 **Bloqueo de edición.** `PageLockService` es un bloqueo pesimista por página en la tabla `intravox_page_locks`:
 
@@ -98,7 +98,7 @@ Sin MetaVox, o sin campos de fecha configurados, solo existen `draft` y `publish
 | Tomado | `forceReleaseLock()` de la administración | Libre |
 | Tomado | 15 minutos sin latido | Vencido; se borra en la siguiente consulta del bloqueo o el siguiente intento de tomarlo |
 
-**Muro.** Una página pasa de normal a muro solo por el renderizador de gestion, al declarar una sección `wall`, o por el comando `intravox:protect` de la administración; retirarlo es el paso deliberado antes de eliminar o mover un muro. El cambio es idempotente: una página que ya está en el estado pedido no se reescribe; si cambia, primero se guarda una versión, de modo que el historial de la página lo revierte.
+**Muro.** Una página pasa de normal a muro por el comando `intravox:protect` de la administración, o al crearse o importarse con `"protected": true`; retirarlo es el paso deliberado antes de eliminar o mover un muro. El cambio es idempotente: una página que ya está en el estado pedido no se reescribe; si cambia, primero se guarda una versión, de modo que el historial de la página lo revierte.
 
 ### Muro
 
@@ -148,10 +148,10 @@ Un `PageNotFoundException` o un `ForbiddenException` nunca se convierte en 400: 
 
 - **Guardado entero, dos guardas.** El JSON de una página se escribe completo, así que un guardado obsoleto no se mezcla: borra todo lo escrito después. El bloqueo pesimista cubre el caso común; el `baseVersion` cubre la pestaña que vuelve tras un bloqueo vencido. El token es el mtime del archivo, que el sistema de archivos fija en cada escritura, y no el campo `modified` del JSON, que es lo que el cliente envió. Un cliente que no envía `baseVersion` no se bloquea.
 - **La carrera por el bloqueo la resuelve la base de datos.** Un índice UNIQUE sobre `page_unique_id` impide dos bloqueos; quien pierde la inserción recibe el bloqueo existente.
-- **Los muros viven en el servidor.** Ningún cliente puede activar la marca y ninguna refactorización retira la guarda del servidor.
+- **Los muros viven en el servidor.** Un guardado conserva la marca almacenada, nunca la del cliente, y ninguna refactorización retira la guarda del servidor.
 - **Una sola raíz configurada.** Ningún código nombra la carpeta de almacenamiento con un literal; todo pasa por `MountName`.
 - **La siembra nunca sobrescribe.** `--skip-existing` es obligatorio en la fase 41, y una sección existente no se vuelve a importar.
-- **La asignación de grupos solo agrega.** `intravox_group_map` (gestion, `provisioning/lib.sh`) suma `all-staff` a `IntraVox Users` y `cat-jefaturas` y `role-oirs` a `IntraVox Editors`; nunca quita a nadie.
+- **Los grupos propios de IntraVox no tienen permisos en la suite.** El paso «Página de bienvenida» de gestion-aio concede la carpeta Intranet a todo el personal y a los administradores de Nextcloud, y retira en ella los permisos de `IntraVox Admins`, `IntraVox Editors` e `IntraVox Users`, quienquiera que los haya dado.
 
 ## Dominios de fallo
 
@@ -176,11 +176,10 @@ Una instalación nueva recibe el nombre de la carpeta de `IV_MOUNT` (`scripts/en
 La reversión es los mismos tres comandos con `IntraVox`, más `IV_MOUNT=IntraVox` en `.env` para que la siembra coincida. El personal ve el nombre nuevo en Archivos de inmediato; los enlaces de las páginas siguen el nombre configurado sin vaciar cachés. (Ensayado en el laboratorio Compose el 2026-09-29, IntraVox 3.1.7: 30 páginas, el árbol y los 97 archivos idénticos antes y después.)
 ## Deuda técnica y límites
 
-- **Presupuesto de páginas.** gestion presupuesta 50 páginas como máximo; los borradores cuentan y la papelera no. El motor declara un límite gratuito de 50 páginas por idioma (`LicenseService.php`), que en el código actual solo se informa en las Configuraciones de administración: `checkPageLimit()` tiene un único llamador, `getStats()`.
+- **Presupuesto de páginas.** El motor declara un límite gratuito de 50 páginas por idioma (`LicenseService.php`), que en el código actual solo se informa en las Configuraciones de administración: `checkPageLimit()` tiene un único llamador, `getStats()`.
 - **Vencimiento editorial.** Sin MetaVox, ningún aviso se despublica solo. El disparador de adopción es que el piloto informe despublicaciones olvidadas o que el volumen de avisos supere lo que se cambia a mano.
 - **Idioma de fuentes y pie.** Las fuentes y el pie de página consultan el idioma propio del lector; las cuentas de la planilla sin `core/lang` reciben `en` en esas dos superficies hasta que el motor consolide su fuente de idioma.
-- **Evolución de plantillas.** Una sección existente nunca se vuelve a importar: un cambio en la biblioteca de gestion llega solo a las instalaciones que aún no tienen esa sección.
-- **Equipos.** El informe de divergencia de gestion (`scripts/divergence.sh`) cubre secciones, no páginas de equipo; un equipo retirado de `SITE_TEAMS` conserva su página hasta que una persona la elimina. Quien deja un grupo conserva la lectura, porque la asignación solo agrega.
+- **Evolución de la portada.** Una página que ya existe queda como la dejó el personal: un cambio en la portada que escribe gestion-aio llega solo a las instalaciones que aún no la tienen.
 - **Tamaño.** El tarball pesa 46 MB y trae 1546 archivos: la forma de envío del upstream, con traducciones automáticas, datos de demostración y vitrinas.
 - **Traducción y nombre.** Las pestañas del panel «Estructura de páginas» (`Pages`, `On this page`) no tienen traducción en `l10n/es.json` y se muestran en inglés. La entrada de la barra de aplicaciones dice «IntraVox», mientras que el instalador y la portada la llaman «Inicio».
 - **Registro de cambios.** Todo lo posterior a 3.1.0 está bajo `[Unreleased]` en `CHANGELOG.md`, aunque `appinfo/info.xml` declara 3.1.7 y existen las etiquetas `v3.1.1-aps1` a `v3.1.7-aps1`.

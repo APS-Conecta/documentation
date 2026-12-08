@@ -28,16 +28,15 @@ Las personas sin tramo de edad se cuentan y se informan al importar, pero no se 
 
 **Invariante: el establecimiento es configuración de la instancia** (ADR-0009).
 La aplicación lee tres claves de configuración y no tiene un método que las escriba.
-En una instalación con el {doc}`asistente </administracion/instalar-gestion-aio>`, las escribe su paso «Establecimiento en Estadística» desde el centro elegido, aunque no se haya marcado Estadística, para que la encuentre quien la active después; si Nextcloud ya no las tiene, la comparación del final de la instalación vuelve a poner el paso en rojo y «Reintentar» las escribe de nuevo.
-En una instalación de gestion, las escribe la fase 16 de la provisión, y `scripts/divergence.sh` de gestion las compara con el archivo del sitio.
-Un `deis_code` que no tenga seis dígitos se lee como ausencia de establecimiento, y tanto el paso como la fase 16 se detienen antes de escribir un valor así.
+En una instalación con el {doc}`asistente </administracion/instalar-gestion-aio>`, las escribe su paso «Establecimiento en las aplicaciones» desde el centro elegido, aunque no se haya marcado Estadística, para que la encuentre quien la active después; si Nextcloud ya no las tiene, la comparación del final de la instalación vuelve a poner el paso en rojo y «Reintentar» las escribe de nuevo.
+Un `deis_code` que no tenga seis dígitos se lee como ausencia de establecimiento, y el paso se detiene antes de escribir un valor así.
 Ninguna pantalla de la aplicación elige otro establecimiento como propio.
 
 | Clave | Quién la escribe | Efecto |
 |---|---|---|
-| `deis_code` | El asistente, desde el código DEIS del centro; en gestion, la fase 16, desde `SITE_DEIS` | El establecimiento de la serie local. Sin ella, la aplicación muestra el país y los pares, sin serie local |
-| `establishment_type` | El asistente, desde el tipo del centro en el registro DEIS; en gestion, la fase 16, desde `SITE_TIPO` | Su tipo, que muestra la sección de administración |
-| `comuna_cut` | El asistente, desde la comuna del centro; en gestion, la fase 16, desde `SITE_COMUNA_CUT` | El CUT de cinco dígitos de su comuna |
+| `deis_code` | El asistente, desde el código DEIS del centro | El establecimiento de la serie local. Sin ella, la aplicación muestra el país y los pares, sin serie local |
+| `establishment_type` | El asistente, desde el tipo del centro en el registro DEIS | Su tipo, que muestra la sección de administración |
+| `comuna_cut` | El asistente, desde la comuna del centro | El CUT de cinco dígitos de su comuna |
 | `first_year` | La sección de administración, «Años de historia nacional» | El primer año de historia nacional que se guarda; por defecto, el año en curso menos 3. Subirlo estrecha la ventana y borra los años que quedan fuera |
 | `planilla_owner`, `planilla_folder` | La sección de administración, «Planillas del establecimiento» | Quién eligió la carpeta de planillas, y el id de esa carpeta. El trabajo la lee como esa persona |
 
@@ -49,7 +48,7 @@ La aplicación lee solo las variables CSS de Nextcloud y el tema de la suite, el
 `make test-browser` abre cada vista con el tema claro y con el oscuro, que fija como ajuste de usuario de Theming del administrador.
 
 La sección **Estadística** de las configuraciones de administración implementa `IDelegatedSettings`: un administrador la delega a cualquier grupo ({doc}`/administracion/servidor/admin-delegation-configuration`).
-El aprovisionamiento de gestion crea el grupo «Encargado/a de Estadística (REM)»; la delegación de la sección la otorga un administrador.
+El paso «Grupos y equipos» del Provisionador de gestion-aio crea el grupo «Encargado/a de Estadística (REM)»; la delegación de la sección la otorga un administrador.
 
 Las decisiones están en los ADR del repositorio, en `docs/adr/`:
 
@@ -316,7 +315,7 @@ Las cifras, el estado de carga, las etiquetas, el registro de establecimientos, 
 - **Pruebas fuera de CI.** Ningún trabajo de CI corre la suite de integración contra PostgreSQL.
 - **Interfaz (B-012).** En un teléfono, la grilla de población escrita a mano es más ancha que su sección.
 - **Techo de carga.** La carga corre a unos 32.000 filas por segundo dentro de OCP; `COPY` por una segunda conexión lo subiría, y fue rechazado.
-- **Tamaño.** La ventana por defecto de cuatro años ocupa unos 4,9 GB de base de datos, y lo mismo en cada respaldo. Un respaldo de gestion que omita las filas REM, que la aplicación puede volver a descargar, queda pendiente de medir el tiempo del volcado.
+- **Tamaño.** La ventana por defecto de cuatro años ocupa unos 4,9 GB de base de datos, y lo mismo en cada respaldo.
 - **Filtro por hoja.** Un filtro por hoja es la unión de sus códigos en los diccionarios del periodo, no año por año.
 - **Costo por solicitud.** A lo más tres sentencias de 10 s cada una, y a lo más 5.000 grupos por serie.
 - **Relectura diaria.** Un miembro que falla por su contenido se vuelve a descargar cada día hasta que el DEIS lo corrija.
