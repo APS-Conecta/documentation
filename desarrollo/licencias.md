@@ -8,7 +8,7 @@ resumen: "La licencia del código de la organización, cómo se declara en cada 
 
 ## Objetivo
 
-Contribuir bajo la licencia de la organización y mantener coherente su declaración en cada repositorio. Todo lo que produce APS-Conecta es AGPL-3.0-or-later, y quien contribuye licencia su trabajo en los mismos términos.
+Contribuir bajo la licencia de la organización y mantener coherente su declaración en cada repositorio. Todo lo que produce APS-Conecta es AGPL-3.0-or-later, salvo el fork de IntraVox, que mantiene la AGPL-3.0 de su upstream; quien contribuye licencia su trabajo en los términos de cada repositorio.
 
 La obligación se hereda, no se elige: las aplicaciones compilan `@nextcloud/vue` (AGPL-3.0-or-later) en los paquetes que sirven al personal, junto a otras bibliotecas de Nextcloud bajo GPL-3.0-or-later, como `@nextcloud/initial-state`. La cláusula de red de la AGPL, la sección 13, hace la obligación real aunque nada se publique: quien usa la intranet tiene derecho a pedir el código fuente.
 
@@ -20,7 +20,8 @@ La tabla de componentes de terceros que distribuye la suite, con su origen, vers
 
 | Repositorio | Archivo | Licencia |
 |---|---|---|
-| IntraVox, farmacia, estadistica, epidemiologia, territorio, aps-common, Databases, `.github` | `LICENSE` | El mismo texto de la GNU AGPL v3 en todos; la organización la declara AGPL-3.0-or-later |
+| farmacia, estadistica, epidemiologia, territorio, aps-common, Databases, `.github` | `LICENSE` | El mismo texto de la GNU AGPL v3 en todos; la organización la declara AGPL-3.0-or-later |
+| IntraVox | `LICENSE`, `composer.json` y `package.json` | El mismo texto de la GNU AGPL v3; `composer.json` y `package.json` declaran AGPL-3.0, como los de upstream |
 | documentation | `LICENSE` y `COPYING` | AGPL-3.0-or-later para las herramientas de compilación; CC BY 3.0 para el texto y las capturas del sitio |
 | AIO | `LICENSE` de upstream | AGPL v3 sin la cláusula «o posterior», es decir, AGPL-3.0-only |
 
@@ -46,7 +47,7 @@ Lo que hoy comprueba el sitio: `make structure` sobre las páginas, `make linkch
 
 ## Problemas frecuentes
 
-- **Un `info.xml` declara `agpl`.** No es un error: el esquema de aplicaciones acepta desde siempre esa cadena como AGPL v3 o posterior.
+- **Un `info.xml` declara `agpl`.** No es un error: el esquema de aplicaciones todavía acepta ese alias, marcado como obsoleto. La {doc}`referencia de info.xml </desarrollo/plataforma/app-development/info>` lo lee como AGPL-3.0; la tienda de aplicaciones lo nombra «AGPLv3+».
 - **Un componente es AGPL-3.0-only.** El conector `eurooffice`, el servidor de documentos Euro-Office y el instalador AIO de upstream no tienen la cláusula «o posterior».
 - **Redis 8 ofrece tres licencias.** APS Conecta elige la AGPL v3, la única de las tres aprobada por la OSI.
 - **Las tipografías de la marca se distribuyen bajo la OFL-1.1.** Se sirven como `.woff2`, una conversión de formato del `.ttf` original.

@@ -125,6 +125,12 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
   deleted repository's smoke test and divergence gate. Its posture table names the Provisionador's steps at
   APS-Conecta/gestion-aio@0e5b448 and Nextcloud's open app store, and drops the development stack, `lookup_server`,
   the leaked-password check, `weather_status` and IntraVox telemetry, which gestion-aio does not set.
+- «Epidemiología» (#373): `js/` and `css/` are build output that a clone builds with `npm ci && npm run build` and
+  the signed release carries built, a real installation installs the signed release with no build step, the update
+  steps apply to a clone that `EPI_CONTAINER` serves, build the frontend and run `occ upgrade` there, «Añadir una
+  fuente» requires `npm run build` to produce `js/epidemiologia-main.mjs` and `css/epidemiologia-style.css`, and
+  `EPI_CONTAINER`'s default is `aps-conecta-nextcloud`, as APS-Conecta/epidemiologia@41ce445's `.gitignore`,
+  `.nextcloudignore`, `README.md` and `scripts/*.sh` set.
 - «aps-common» (#380): the «Slug» row says that a slug keeps the letters `a` to `z` and the digits `0` to `9` of the
   fold, with one `_` per run of other characters between them and none at the ends, as `Text::slugFor()` builds it
   at APS-Conecta/aps-common@2e9c4f5; the «Plegado» row says that the PHP half removes combining marks (`\p{Mn}`) and
@@ -144,16 +150,32 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
   pantalla de sala announces the llamado with a Spanish voice; its Ventanilla row names the main button that follows
   the turno's estado and, with a turno llamado, «Llamar de nuevo» and «No se presentó» (totem@0f675f2
   `README.md:15`).
+- totem's «Novedades» page (#387): outside the Ventanilla's button labels, copied from totem@fb74812 (v0.3.0)
+  `src/box/BoxView.vue`, and the clause on the statistics board, which the owner's exception at
+  APS-Conecta/totem@0f675f2 `CONTEXT.md:9` keeps, its v0.3.0 row holds no word of the _Avoid_ lists of that
+  `CONTEXT.md`: the paciente saca su turno en el tótem, preferente o general, and the ventanilla shows the main
+  button that follows the turno's estado and, with a turno llamado, «Llamar de nuevo» and «No se presentó».
 - «aps-common» and «Calidad» (#363): «aps-common» says that the package's first CI job checks each language's
   code style with the `style` target before the PHP suite, and its command block runs `npm ci` before `make test`;
   «Calidad» says that the `test` target first runs `style`, whose ESLint step runs on the host after `npm ci`, and
   then the PHP suite inside `Dockerfile.test`. Both cite the `style` target at APS-Conecta/aps-common@38c4b1a.
+- «AIO» (administración) (#389) states the install flow of APS-Conecta/gestion-aio@0e5b448: the one command checks the
+  server, verifies the bundle's sha256, installs Docker Engine when missing, starts the mastercontainer and the
+  Provisionador and prints the one-time link; store apps come from Nextcloud's open app store; the lock file lives in
+  the Provisionador's folder; an upgrade reruns the one command; the containers are `nextcloud-aio-*`. The bundle
+  signature, the `aps-conecta` command and its subcommands, the proxy profile, the provisioning phases, the silent
+  install, the commune data import and the AppAPI section leave the page.
 - Pages that named the deleted `gestion` and `instalador` repositories (#364) state what gestion-aio does at
   APS-Conecta/gestion-aio@02cde2f, or drop the line where gestion-aio has no counterpart: the install folder
   `/opt/aps-conecta/gestion`, the suite manifest `aps/provisionador/apps.json`, the Provisionador's steps, the static
   gates and CI of gestion-aio on «AIO» and «Calidad», and the adaptations table of the legal notice. The «Entorno»
   page, the development stack of «Arquitectura» and the organization drift gate leave the site. «Documentación»,
   «Estadística», «IntraVox» and «files-fulltextsearch» drop the ADR numbers of the deleted `gestion` repository.
+- files-upload-guard pages (#378) say that gestion-aio installs the app among the suite's default apps from its
+  newest signed release the running Nextcloud admits (APS-Conecta/gestion-aio@02cde2f `aps/provisionador/apps.json:5`),
+  and the developer page cites gestion-aio's `aps/keep-list.txt:57` for why the suite keeps the app and when it
+  goes; its tests row names the 13 checks of `tests/staging.php` (APS-Conecta/files-upload-guard@b971b84), and
+  the deleted installer's phase, ADR and acceptance test leave the pages.
 - «IA» pages (#340): the developer page lists ia's decision records 0001–0006, each with its rule at
   APS-Conecta/ia@5a04470, and the «Escriba Virtual» admin page says that the Recording and Transcript files stay
   out of backups while parts of the Transcript pass through the database, which the nightly backup copies, until the
