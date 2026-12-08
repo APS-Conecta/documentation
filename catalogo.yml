@@ -77,7 +77,7 @@ repos:
     screen: true
   - repo: totem
     kind: nextcloud-app
-    role: "Turnos de atención para CESFAM, CECOSF y SAPU: la persona retira su número en el tótem, la pantalla de sala lo anuncia con voz en español y la ventanilla avanza la fila."
+    role: "Turnos para CESFAM, CECOSF y SAPU: el paciente saca su turno en el tótem, la ventanilla lo llama y la pantalla de sala lo anuncia con voz en español."
     manuals:
       - desarrollo/totem.md
       - proyecto/novedades/totem.md
