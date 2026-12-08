@@ -125,6 +125,12 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- «Epidemiología» (#373): `js/` and `css/` are build output that a clone builds with `npm ci && npm run build` and
+  the signed release carries built, a real installation installs the signed release with no build step, the update
+  steps apply to a clone that `EPI_CONTAINER` serves, build the frontend and run `occ upgrade` there, «Añadir una
+  fuente» requires `npm run build` to produce `js/epidemiologia-main.mjs` and `css/epidemiologia-style.css`, and
+  `EPI_CONTAINER`'s default is `aps-conecta-nextcloud`, as APS-Conecta/epidemiologia@41ce445's `.gitignore`,
+  `.nextcloudignore`, `README.md` and `scripts/*.sh` set.
 - «aps-common» (#380): the «Slug» row says that a slug keeps the letters `a` to `z` and the digits `0` to `9` of the
   fold, with one `_` per run of other characters between them and none at the ends, as `Text::slugFor()` builds it
   at APS-Conecta/aps-common@2e9c4f5; the «Plegado» row says that the PHP half removes combining marks (`\p{Mn}`) and
