@@ -2,7 +2,7 @@
 tipo: guia
 audiencia: usuario
 apps: [epidemiologia]
-resumen: "Consultar en Epidemiología las alertas del MINSAL, del ISP y de la OPS/OMS, el informe semanal de virus respiratorios, el tablero ETI e IRAG y EPIVIGILA."
+resumen: "Consultar las alertas del MINSAL, del ISP y de la OPS/OMS, el informe semanal de Circulación de Virus Respiratorios, el Tablero ETI e IRAG y EPIVIGILA."
 ---
 # Epidemiología
 
@@ -67,8 +67,8 @@ La aplicación guarda una copia de cada informe y abre esa copia. Cuando el ISP 
 ### Consultar el Tablero ETI e IRAG
 
 1. Hacer clic en **Tablero ETI e IRAG**, bajo **MINSAL**.
-2. Esperar a que el tablero termine de cargar: la primera vez tarda entre 15 y 20 segundos. Después queda cargado al cambiar de sección.
-3. Elegir la región dentro del tablero.
+2. Esperar a que el Tablero ETI e IRAG termine de cargar: la primera vez tarda entre 15 y 20 segundos. Después queda cargado al cambiar de sección.
+3. Elegir la región dentro del Tablero ETI e IRAG.
 
 ### Entrar a EPIVIGILA
 
