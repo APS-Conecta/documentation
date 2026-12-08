@@ -131,6 +131,9 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- files-fulltextsearch's catalogue `status` (#427), which the catalogue page shows, names the latest release, v34.0.3,
+  and says that the suite installs the app among its default apps (APS-Conecta/gestion-aio@0e5b448
+  `aps/provisionador/apps.json:6`, `aps/provisionador/steps/apps.py:72-78`), in place of a pending integration.
 - «AIO» (administración, #407) states what APS-Conecta/gestion-aio@0e5b448 does on the lines left from the deleted
   installer: the «Inicio de la suite» step's waits, the release's own images and digest pins, the first password on
   stdin, the data folder on the server, AIO's upload limit, ClamAV's scan size and its 90-second start wait, Talk's
