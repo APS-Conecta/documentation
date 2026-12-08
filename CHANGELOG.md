@@ -160,6 +160,11 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
   gates and CI of gestion-aio on «AIO» and «Calidad», and the adaptations table of the legal notice. The «Entorno»
   page, the development stack of «Arquitectura» and the organization drift gate leave the site. «Documentación»,
   «Estadística», «IntraVox» and «files-fulltextsearch» drop the ADR numbers of the deleted `gestion` repository.
+- files-upload-guard pages (#378) say that gestion-aio installs the app among the suite's default apps from its
+  newest signed release the running Nextcloud admits (APS-Conecta/gestion-aio@02cde2f `aps/provisionador/apps.json:5`),
+  and the developer page cites gestion-aio's `aps/keep-list.txt:57` for why the suite keeps the app and when it
+  goes; its tests row names the 13 checks of `tests/staging.php` (APS-Conecta/files-upload-guard@b971b84), and
+  the deleted installer's phase, ADR and acceptance test leave the pages.
 - «IA» pages (#340): the developer page lists ia's decision records 0001–0006, each with its rule at
   APS-Conecta/ia@5a04470, and the «Escriba Virtual» admin page says that the Recording and Transcript files stay
   out of backups while parts of the Transcript pass through the database, which the nightly backup copies, until the
