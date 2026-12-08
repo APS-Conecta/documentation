@@ -35,6 +35,12 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- «Territorio» pages (#376), checked against APS-Conecta/territorio@7699b22: the developer page states how the
+  Boundary features are loaded with `tools/boundary-features.php` and `occ territorio:import … --boundary`, which keeps
+  their Dataset off the ordinary reads of `FeatureMapper`, and refreshed by re-running both, and what the
+  `EnsureSeedData` repair step writes on install and after every migration; the user manual adds «Planilla ODS de
+  activos», the template, review, update and undo flow of «Importar y deshacer». The developer page drops the
+  `AnalisisView.vue` and `IndiceView.vue` aliases, which territorio removed (`CHANGELOG.md:510`).
 - Per-app captures (#356): `make captures` (`tools/fetch-captures.py`) writes each
   `screen: true` row's capture to `capturas/<slug>.png` from the newest release of gestion-aio or
   buscador-documental that carries `<repo>.png`, test pre-releases included, and reports a row no
@@ -125,6 +131,11 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- «Seguridad» (#393) checks the posture of a gestion-aio install with `occ config:list` in the
+  `nextcloud-aio-nextcloud` container, the read that the Provisionador's end-of-install check makes, in place of the
+  deleted repository's smoke test and divergence gate. Its posture table names the Provisionador's steps at
+  APS-Conecta/gestion-aio@0e5b448 and Nextcloud's open app store, and drops the development stack, `lookup_server`,
+  the leaked-password check, `weather_status` and IntraVox telemetry, which gestion-aio does not set.
 - «Territorio» user manual (#375): the export table lists ODS, the format APS-Conecta/territorio@78575bf offers
   (`lib/Service/ExportService.php:39`, `src/components/ExportDialog.vue:44,83`): an editable spreadsheet of Places,
   those with no location included, that keeps the IDs to update them on import; the export refuses a selection
@@ -146,6 +157,9 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 - epidemiologia's catalogue `role` (#372), which the catalogue page and epidemiologia's About description show,
   names the three publishers whose information the app shows, MINSAL, the ISP and the OPS/OMS (APS-Conecta/epidemiologia@aaa923c
   `appinfo/info.xml:8-9`, `src/pure.js:35-51`), and holds no word of the _Avoid_ lists of epidemiologia's `CONTEXT.md`.
+- «Epidemiología» (usuario) (#396): the `resumen` names the informe semanal de Circulación de Virus Respiratorios
+  and the Tablero ETI e IRAG, and the steps of «Consultar el Tablero ETI e IRAG» name the pane by that name, as
+  APS-Conecta/epidemiologia@aaa923c `CONTEXT.md:59-60` and `:71` and `src/panes.js:60` and `:65` set.
 - «Auditoría» (#370): the «Quién registra» row says that a call without a user receives HTTP 401, and that a call
   from another ExApp or with the user's own password receives HTTP 403, as APS-Conecta/auditoria@d470b1a's
   `tests/integration/AuditLogTest.php` expects.
