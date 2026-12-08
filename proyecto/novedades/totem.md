@@ -14,4 +14,4 @@ Esta página registra los cambios de totem que ve una persona usuaria o administ
 
 | Versión | Fecha | Cambios visibles |
 | --- | --- | --- |
-| v0.3.0 | 2026-10-25 | Primera versión firmada. El tótem entrega el número con preferencia cuando corresponde, la pantalla de sala anuncia el llamado con las voces en español incluidas en el paquete —sin red— y la ventanilla avanza la fila con un botón por estado; las estadísticas cuentan los tickets por día, semana o mes. Entra a la suite como aplicación opcional del asistente, desactivada por omisión. |
+| v0.3.0 | 2026-10-25 | Primera versión firmada. El paciente saca su turno en el tótem, preferente o general; la pantalla de sala anuncia el llamado con las voces en español incluidas en el paquete —sin red—; la ventanilla muestra un botón principal que sigue el estado del turno («Llamar siguiente», «Iniciar atención» y «Finalizar atención») y, con un turno llamado, «Llamar de nuevo» y «No se presentó»; las estadísticas cuentan los tickets por día, semana o mes. Entra a la suite como aplicación opcional del asistente, desactivada por omisión. |
