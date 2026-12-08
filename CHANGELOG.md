@@ -123,6 +123,9 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 - epidemiologia's catalogue `role` (#372), which the catalogue page and epidemiologia's About description show,
   names the three publishers whose information the app shows, MINSAL, the ISP and the OPS/OMS (APS-Conecta/epidemiologia@aaa923c
   `appinfo/info.xml:8-9`, `src/pure.js:35-51`), and holds no word of the _Avoid_ lists of epidemiologia's `CONTEXT.md`.
+- «Auditoría» (#370): the «Quién registra» row says that a call without a user receives HTTP 401, and that a call
+  from another ExApp or with the user's own password receives HTTP 403, as APS-Conecta/auditoria@d470b1a's
+  `tests/integration/AuditLogTest.php` expects.
 - totem's catalogue `role` (#367), which the catalogue page and totem's About description show, says what totem
   does in the terms of totem's glossary (APS-Conecta/totem@0f675f2 `CONTEXT.md`) and holds no word of its _Avoid_
   lists: the paciente saca su turno en el tótem, the ventanilla calls it and the pantalla de sala announces it.
