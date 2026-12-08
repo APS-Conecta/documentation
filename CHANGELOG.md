@@ -120,8 +120,8 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
-- «Buscador Documental» (#381): the `make -C app test-e2e-ui` line counts the 14 Playwright tests that
-  `app/tests/ui/ui.spec.mjs` runs at APS-Conecta/buscador-documental@9c71397, names each of them, and names the
+- «Buscador Documental» (#381): the `make -C app test-e2e-ui` line counts the 15 Playwright tests that
+  `app/tests/ui/ui.spec.mjs` runs at APS-Conecta/buscador-documental@6547bc2, names each of them, and names the
   release screenshot that `app/tests/e2e/ui.sh` keeps in `app/dist/buscador-documental.png` and that the `shot` job
   of `.github/workflows/release.yml` attaches to the release a `v*` tag publishes.
 - «Epidemiología» (#373): `js/` and `css/` are build output that a clone builds with `npm ci && npm run build` and
