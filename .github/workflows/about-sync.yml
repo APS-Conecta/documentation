@@ -1,8 +1,9 @@
 ---
-# about-sync — replica los `role` de catalogo.yml en las descripciones (About)
-# de los repos de la org: una sola fuente de verdad, dirección SSOT → GitHub.
+# about-sync — writes each catalogo.yml row into its repository's About box (description,
+# website, topics; tools/about-sync.py): one source of truth, SSOT → GitHub.
 #
-# Token: la App del bot con administration: write sobre la nómina del catálogo.
+# Token: the bot App with administration: write on the catalogue's roster, the permission
+# GitHub asks for the repository PATCH (description, homepage) and the topics PUT alike.
 # La org almacena los nombres APS_BOT_APP_ID / APS_BOT_APP_KEY (verificado en
 # vivo, riesgo r13 — la alternativa APS_PI_* no existe); el valor del variable
 # es el App ID numérico, por lo que se usa la entrada `app-id` (presente pero
@@ -13,7 +14,7 @@ name: about-sync
 on:
   push:
     branches: [main]
-    paths: [catalogo.yml]
+    paths: [catalogo.yml, tools/about-sync.py, tools/gen-catalogo.py]
   workflow_dispatch: {}
 
 permissions: {}
@@ -59,7 +60,7 @@ jobs:
           permission-administration: write
           repositories: ${{ needs.roster.outputs.repos }}
       - run: pip install pyyaml
-      - name: Sincronizar descripciones (PATCH repos/…/description por fila)
+      - name: Sync About boxes (description, homepage, topics per row)
         run: python3 tools/about-sync.py
         env:
           GH_TOKEN: ${{ steps.mint.outputs.token }}

@@ -1,7 +1,7 @@
 ---
 tipo: referencia
 audiencia: desarrollo
-apps: [gestion-aio]
+apps: [gestion-aio, side_menu]
 resumen: "Menú lateral oficial con los colores de APS Conecta."
 ---
 # side_menu
@@ -9,6 +9,8 @@ resumen: "Menú lateral oficial con los colores de APS Conecta."
 ## Resumen
 
 La suite instala [Custom Menu](https://gitnet.fr/deblan/side_menu) desde la tienda de aplicaciones de Nextcloud. La fase de marca configura el color del menú mediante las opciones oficiales de la aplicación.
+
+El repositorio [side_menu](https://github.com/APS-Conecta/side_menu) continúa Custom Menu como repositorio propio desde su versión 6.0.1 y está publicado en v6.0.2; la suite no lo instala.
 
 ## Tabla
 
@@ -23,3 +25,10 @@ La suite instala [Custom Menu](https://gitnet.fr/deblan/side_menu) desde la tien
 ## Notas
 
 La provisión conserva la versión instalada y aplica la configuración de marca.
+
+```{toctree}
+:maxdepth: 1
+
+Referencia de rutas y comandos del repositorio propio <../_generated/referencia/side_menu>
+Mapa de módulos del repositorio propio <../_generated/mapa/side_menu>
+```
