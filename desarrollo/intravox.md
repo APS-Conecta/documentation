@@ -130,7 +130,7 @@ Un `PageNotFoundException` o un `ForbiddenException` nunca se convierte en 400: 
 ## Dominios de fallo
 
 - **La carpeta de grupo.** Todo el contenido vive en una carpeta de grupo, y la app exige Team folders. Si `groupfolder_name` no coincide con la carpeta montada, cada página responde *IntraVox folder not found*.
-- **La app desactivada.** `defaultapp` cae al valor fijo `dashboard,files` y, con el Dashboard desactivado, el inicio de sesión aterriza en Archivos. No se pierde contenido: las páginas son archivos.
+- **La app desactivada.** `defaultapp` deja de nombrar una app activa: una persona que fijó su propio orden de apps en la barra de navegación aterriza en la primera app activa de ese orden; sin ese orden, la lista cae al valor fijo `dashboard,files` y, con el Dashboard desactivado, el inicio de sesión aterriza en Archivos. No se pierde contenido: las páginas son archivos.
 - **Herramientas bajo la API de páginas.** La app Archivos (un administrador de la carpeta de grupo puede eliminar la carpeta), una importación ZIP con sobrescritura y el reinicio limpio de la administración ignoran la marca de muro.
 - **MetaVox ausente.** Las funciones que lo usan, como la importación y el filtrado de historias fotográficas, se degradan sin fallar.
 
