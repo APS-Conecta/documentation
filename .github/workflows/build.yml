@@ -82,6 +82,10 @@ jobs:
         env:
           APS_ORG_ROOT: ${{ runner.temp }}/org
         run: make term-check
+      - name: README checks (every catalogue README; report mode until upstreamlib.README_ENFORCED)
+        env:
+          APS_ORG_ROOT: ${{ runner.temp }}/org
+        run: make readme-check
       - name: Rebrand check (the built site names the product APS Conecta Gestión)
         run: make rebrand-check
       - name: Linkcheck (ignore seed = _generated/linkcheck-private.txt via conf.py)

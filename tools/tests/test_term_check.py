@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from test_upstream import load  # noqa: E402
+from test_upstream import load, readme_checks_enforced, readme_report  # noqa: E402
 
 tc = load("term-check")
 
@@ -71,6 +71,35 @@ class TermCheckTest(unittest.TestCase):
         self.assertEqual(len(tc.check_english("Run the tests before you open a pull request.\n")), 1)
         self.assertEqual(tc.check_english("Ejecutar las pruebas antes de abrir una pull request.\n"), [])
         self.assertEqual(tc.check_english("El comando `run the tests` y «close the door» quedan fuera.\n"), [])
+
+
+class ReadmeTest(unittest.TestCase):
+    """term-check --readmes over one fixture catalogue row and its README (APS-Conecta/.github#22)."""
+
+    ROW = {"repo": "totem"}
+
+    def test_tuteo_vosotros_evitar_and_english_are_reported(self):
+        for bad, finding in (
+            ("Haz clic en Guardar.", "«Haz»: register is «usted» or impersonal (weave-contract §3)"),
+            ("Vosotros lo veréis.", "«Vosotros»: register is «usted» or impersonal (weave-contract §3)"),
+            ("Abrir los ajustes de administración.",
+             "«ajustes de administración» → «Configuraciones de administración» (glosario.yml)"),
+            ("Run the tests before you open a pull request.",
+             "párrafo en inglés: «Run the tests before you open a pull request.»"),
+        ):
+            code, found, _ = readme_report(tc.main, self.ROW, f"# Totem\n\n{bad}\n")
+            self.assertEqual((code, found), (0, [finding]), bad)
+
+    def test_code_is_excluded(self):
+        text = ("# Totem\n\nEjecutar las pruebas con `run the tests for you`.\n\n"
+                "```bash\n# Run the tests before you open a pull request\nmake test\n```\n")
+        self.assertEqual(readme_report(tc.main, self.ROW, text)[:2], (0, []))
+
+    def test_the_switch_turns_findings_into_failures(self):
+        with readme_checks_enforced():
+            code, _, out = readme_report(tc.main, self.ROW, "# Totem\n\nHaz clic en Guardar.\n")
+        self.assertEqual(code, 1)
+        self.assertIn("ERROR totem/README.md: «Haz»: register is «usted» or impersonal", out)
 
 
 if __name__ == "__main__":

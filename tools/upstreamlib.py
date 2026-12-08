@@ -27,6 +27,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = ROOT / "upstream.yml"
+CATALOGUE = ROOT / "catalogo.yml"  # the site's roster of repositories
 
 
 # ------------------------------------------------------------------- configuration
@@ -53,6 +54,60 @@ def woven_urls(pages) -> set[str]:
 
 def org_root() -> Path:
     return Path(os.environ.get("APS_ORG_ROOT", "/opt/aps-conecta-org"))
+
+
+# ------------------------------------------------------------------- catalogue READMEs
+
+SITE_REPO = "documentation"  # this site's own catalogo.yml row
+README_DEFAULT = "README.md"
+# the label the README checks print for a row whose README is absent
+README_ABSENT = "el README no existe"
+# The README checks' one switch (APS-Conecta/.github#22): off, each README finding prints as
+# AVISO and the check that found it stays green; on, it prints as ERROR and fails that check.
+README_ENFORCED = False
+
+
+def catalogue_rows() -> list[dict]:
+    """The rows of catalogo.yml, the site's roster."""
+    return yaml.safe_load(CATALOGUE.read_text(encoding="utf-8"))["repos"]
+
+
+def clone_dir(row: dict) -> Path:
+    """A catalogue row's checkout: this one for the site's own row, its clone under org_root()
+    for every other row."""
+    return ROOT if row["repo"] == SITE_REPO else org_root() / row["repo"]
+
+
+def readme_name(row: dict) -> str:
+    """The README a catalogue row registers: its `readme` key, README.md by default."""
+    return row.get("readme", README_DEFAULT)
+
+
+def readme_path(row: dict) -> Path:
+    return clone_dir(row) / readme_name(row)
+
+
+def report_readme(row: dict, findings: list[str]) -> int:
+    """Print one row's README findings, AVISO in report mode and ERROR once README_ENFORCED is
+    on; return how many fail the check."""
+    level = "ERROR" if README_ENFORCED else "AVISO"
+    for finding in findings:
+        print(f"{level} {row['repo']}/{readme_name(row)}: {finding}")
+    return len(findings) if README_ENFORCED else 0
+
+
+def readme_pass(tool: str, check) -> int:
+    """check(row, text) → findings over every catalogue row's README, reported per repo (an
+    absent README is a finding too); returns how many fail the check."""
+    rows = catalogue_rows()
+    found = failing = 0
+    for row in rows:
+        path = readme_path(row)
+        findings = check(row, path.read_text(encoding="utf-8")) if path.is_file() else [README_ABSENT]
+        found += len(findings)
+        failing += report_readme(row, findings)
+    print(f"[{tool}] {len(rows)} README(s); {found} hallazgo(s), {failing} con error")
+    return failing
 
 
 def upstream_dir() -> Path:
@@ -739,6 +794,8 @@ MYST_HEADING = re.compile(r"^(#{1,6})\s+(.+?)\s*#*\s*$")
 MYST_SPAN = re.compile(r"(\{[\w-]+\})?(?<!`)(``?)(?!`)((?:[^\n]|\n(?!\s*\n))+?)(?<!`)\2(?!`)")
 MYST_ROLE = re.compile(r"\{nc-(doc|ref)\}`(?:[^`<]*<([^>]+)>|([^`]+))`")
 MYST_LABEL = re.compile(r"^\(nc-([^)]+)\)=\s*$")
+# a link reference definition, `[name]: url "title"`, its whole line: group 1 the name, group 2 the url
+LINK_DEFINITION = re.compile(r"^[ \t]*\[([^\]\n]+)\]:\s*<?([^\s>]+)>?.*$", re.M)
 
 
 def blocks(markdown: str) -> list[dict]:
@@ -863,7 +920,7 @@ def ui_strings() -> dict[str, set[str]]:
         # Suite apps publish from their own repositories: their Spanish comes from each
         # repository's checkout (the catalogue's nextcloud-app rows); app-store apps come
         # from each upstream's checkout (apps_dir). No vendored tarball is ever read.
-        catalog = yaml.safe_load((ROOT / "catalogo.yml").read_text(encoding="utf-8"))["repos"]
+        catalog = catalogue_rows()
         l10n_roots = [org_root() / row["repo"] for row in catalog if row["kind"] == "nextcloud-app"]
         l10n_roots += [apps_dir() / app for app, _ in store_apps()]
         for repo in l10n_roots:
@@ -892,7 +949,7 @@ def bare_urls(content: str) -> list[str]:
     text = re.sub(r"`[^`\n]*`", " ", text)  # code spans
     text = re.sub(r"<https?://[^>\s]+>", " ", text)  # autolinks
     text = re.sub(r"\]\(https?://[^)\s]*\)", "]", text)  # [text](url)
-    text = re.sub(r"(?m)^\[[^\]\n]+\]:\s*\S+", " ", text)  # [Name]: url
+    text = LINK_DEFINITION.sub(" ", text)  # [Name]: url
     # a host never starts with «[» or «<»: `http://[user@pass:]<server>` is an argument shape
     return [m.rstrip(".,;:*'") for m in URL.findall(text) if re.match(r"https?://\w", m)]
 
@@ -1025,7 +1082,7 @@ def reads_english(paragraph: str) -> bool:
     or a title («Extra Packages for Enterprise Linux», «The Movie Database»)."""
     code_free = MYST_SPAN.sub(lambda m: m.group(0) if m.group(1) else " ", paragraph)
     code_free = re.sub(r"(?<![*\w])\*(?!\*)[^*\n]+?(?<!\*)\*(?![*\w])", " ", code_free)
-    code_free = re.sub(r"(?m)^\s*\[[^\]\n]+\]:\s*\S+.*$", " ", code_free)  # [Name]: url definitions
+    code_free = LINK_DEFINITION.sub(" ", code_free)  # [Name]: url definitions
     # quotes, URLs, addresses, PHP written as text ($this->inc('x')), command-line flags (-it, --force)
     text = re.sub(r"«[^»]*»|<?https?://\S+|\S+@\S+|\$\w+(?:->\w+|\([^)]*\))*|(?<![\w-])--?\w[\w-]*", " ", plain(code_free))
     # a hyphenated compound is one word (plug-and-play, AGPL-3.0-or-later)

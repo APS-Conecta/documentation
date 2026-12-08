@@ -1,7 +1,7 @@
 # AGENTS.md — documentation
 
 Gate: what `.github/workflows/build.yml` runs — actionlint, then `make html test fidelity
-term-check rebrand-check linkcheck check-site` — plus `make structure` (the `docs` workflow).
+term-check readme-check rebrand-check linkcheck check-site` — plus `make structure` (the `docs` workflow).
 `APS_ORG_ROOT=<dir> tools/roster.sh` clones the roster (every `catalogo.yml` repository) there;
 run the gate with that `APS_ORG_ROOT`, `SUITE_SRC=$APS_ORG_ROOT/gestion-aio` and `gh`
 authenticated. A step you could not run is named in the pull request.
