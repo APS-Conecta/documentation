@@ -17,7 +17,7 @@ resumen: "Aplicación Nextcloud 34 que registra en audit.log cada escritura que 
 | Identificador de aplicación | `auditoria` |
 | Compatibilidad | Nextcloud 34, PHP 8.2 o superior |
 | Ruta | `POST /ocs/v2.php/apps/auditoria/api/v1/escrituras`, con `tool` y `objectId` |
-| Quién registra | Solo la ExApp `mcp_connector`: la sesión lleva `app_api`, que AppAPI fija después de comprobar el secreto de `EX-APP-ID`; cualquier otra llamada recibe HTTP 403 |
+| Quién registra | Solo la ExApp `mcp_connector`: la sesión lleva `app_api`, que AppAPI fija después de comprobar el secreto de `EX-APP-ID`. Una llamada sin usuario recibe HTTP 401; la de otra ExApp o la que el usuario hace con su propia contraseña recibe HTTP 403 |
 | Rechazo | HTTP 400 cuando falta la herramienta o el identificador del objeto |
 | Registro | Evento `CriticalActionPerformedEvent` con el usuario de la sesión, la herramienta y el identificador del objeto, que `admin_audit` escribe en `audit.log` |
 | Nivel de registro | `admin_audit` escribe en nivel info: una instancia con el nivel predeterminado (warn) descarta cada entrada, salvo que `log.condition` la deje pasar |
