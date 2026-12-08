@@ -13,7 +13,7 @@ Correr las compuertas de un repositorio antes de abrir un pull request y saber q
 | Compuerta | Dónde corre | Qué prueba |
 |---|---|---|
 | Documentación (`docs`) | Este sitio, en cada pull request y push | La estructura de cada página (`make structure`) y el barrido de secretos del rango; el idioma y el registro, en {doc}`/desarrollo/documentation` |
-| Pruebas, paquete y deriva de aps-common | Cada aplicación propia | Que el código pasa sus pruebas, que el paquete confirmado es la compilación de `src/` y que las copias de aps-common están al día |
+| Pruebas, paquete y deriva de aps-common | Cada aplicación propia | Que el código pasa sus pruebas, que la compilación produce el paquete y que las copias de aps-common están al día |
 | Humo de la aplicación | farmacia y estadistica, contra una instancia desechable | El cableado real: cabeceras OCS, escrituras, rechazos, paquete y contrato |
 | Compuertas estáticas de gestion-aio | Todo pull request y cada push a `main` de gestion-aio | Que el fork y la capa APS cumplen sus reglas sin levantar nada |
 | Aceptación en una máquina limpia | Pull requests de gestion-aio que tocan la instalación, y cada publicación | Que el comando único instala la suite en una máquina nueva y la actualiza desde la versión anterior |
@@ -44,14 +44,13 @@ El verificador canon de la era del gestor (repo-docs) se retiró con el corte: s
 
 1. Clonar aps-common junto al repositorio, en `../aps-common`, si falta.
 2. Ejecutar el objetivo `aps-drift` del Makefile.
-3. Instalar, revisar, probar y recompilar el frontend, y exigir que `js/` no cambie:
+3. Instalar, revisar, probar y compilar el frontend:
 
    ```bash
    npm ci
    npm run lint-js
    npm test
    npm run build
-   git diff --exit-code js/
    ```
 
 4. Ejecutar el objetivo `test`, siempre después de `npm test`: copia en `vendor/` un archivo de `node:test` con el que `npm test` fallaría.
@@ -63,9 +62,9 @@ El verificador canon de la era del gestor (repo-docs) se retiró con el corte: s
 | `aps-drift` | Que las copias confirmadas de aps-common —`vendor/aps/common/src`, `src/aps/` y el stub de prueba— son iguales al paquete. Usa `git status --porcelain`, que también ve un renombre |
 | `npm run lint-js` | ESLint sobre `src/`; la compuerta de la organización exige que cada configuración conserve `no-undef` como error y el plugin de Vue |
 | `npm test` | Las pruebas del frontend con Vitest |
-| `npm run build` y `git diff` | Que `js/` es exactamente la compilación de `src/`: el paquete confirmado es el despliegue |
+| `npm run build` | Que el frontend compila. En CI, el paso «The build produces the bundle» falla si la compilación no produce `js/farmacia-main.js` o `js/farmacia-main.js.LICENSE.txt` ([`ci.yml:72-78`](https://github.com/APS-Conecta/farmacia/blob/7c50c8a0ad65cc7d07ec7987e5cbbb1b1f048a99/.github/workflows/ci.yml#L72-L78)). `js/` no se confirma ([`.gitignore:16-22`](https://github.com/APS-Conecta/farmacia/blob/7c50c8a0ad65cc7d07ec7987e5cbbb1b1f048a99/.gitignore#L16-L22)): el flujo de publicación compila el paquete antes de empaquetarlo ([`app-release.yml:112-121`](https://github.com/APS-Conecta/.github/blob/064711df8c14749c1de0be7f4975cf737103eed9/.github/workflows/app-release.yml#L112-L121)) |
 | `test` | Las pruebas unitarias de PHPUnit, en un contenedor PHP sin Nextcloud |
-| `smoke` | Contra una instancia real: la respuesta 412 sin la cabecera `OCS-APIRequest` y 200 con ella, una escritura sin token CSRF, los rechazos 400 y 404, el icono, los huecos de `.htaccess`, el paquete confirmado y que `openapi.json` se regenera sin diferencias |
+| `smoke` | Contra una instancia real: la respuesta 412 sin la cabecera `OCS-APIRequest` y 200 con ella, una escritura sin token CSRF, los rechazos 400 y 404, el icono, los huecos de `.htaccess`, que la compilación produce el paquete y que `openapi.json` se regenera sin diferencias |
 
 En CI, `aps-drift` corre antes que `test`: el `composer install` del contenedor de pruebas corre como root y copia aps-common en `vendor/aps/common`, y el `rm -rf` de `aps-sync` no puede borrar esos archivos en el runner.
 
