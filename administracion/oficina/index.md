@@ -39,28 +39,23 @@ La aplicación `office` de la plataforma, una vista general que no edita documen
 
 ### Quién escribe cada clave del conector
 
-Bajo AIO, la conexión con el servidor de documentos tiene dos dueños, y el archivo `.env` del centro no lleva claves de oficina.
+Bajo AIO, la conexión con el servidor de documentos tiene dos dueños: el arranque del contenedor de Nextcloud de AIO y el paso «Office con Euro-Office» del Provisionador.
 
 | Clave de `eurooffice` | Dueño | Valor |
 |---|---|---|
-| `DocumentServerUrl` | Rutina compartida del arranque y la fase 14 | La dirección pública `https://<dominio o IP>/eurooffice`, desde la que el navegador carga el editor |
-| `jwt_secret` | Rutina compartida del arranque y la fase 14 | El secreto de su propio servidor de documentos |
-| `DocumentServerInternalUrl`, `StorageUrl` | La fase 14, solo en una instalación por IP | El servidor de documentos por su contenedor y la plataforma por el listener interno de apache |
-| `sameTab` | La fase 14 | `false` |
-| `customizationTheme` | La fase 14 | `default-light` |
-| `editFormats`, `defFormats` | La fase 14 | `odt`, `ods` y `odp` activados |
+| `DocumentServerUrl` | El arranque del contenedor de Nextcloud de AIO | La dirección pública `https://<dominio>/eurooffice`, desde la que el navegador carga el editor |
+| `jwt_secret` | El arranque del contenedor de Nextcloud de AIO | El secreto de su propio servidor de documentos |
+| `DocumentServerInternalUrl`, `StorageUrl` | El paso «Office con Euro-Office» | `http://nextcloud-aio-eurooffice/`, el servidor de documentos por su contenedor, y `http://nextcloud-aio-apache.nextcloud-aio:23973/`, la plataforma por el listener interno de apache |
+| `editFormats`, `defFormats` | El paso «Office con Euro-Office» | `odt`, `ods` y `odp` activados |
 
 Las razones de cada valor:
 
-- **Instalación por dominio.** Las URL internas quedan sin valor, así que las dos conexiones entre servidores recorren también la dirección pública. Por eso el servidor debe alcanzar su propio dominio.
-- **Instalación por IP.** La suite se publica con un certificado firmado por la CA del instalador, en el que el servidor de documentos no confía, y en una dirección privada desde la que se niega a leer. La fase 14 lleva entonces las dos conexiones entre servidores por dentro de la red del asistente.
-- **`sameTab`.** Cada documento se abre en una ventana nueva. Con el valor predeterminado, el editor reemplaza lo que la persona estaba mirando, incluida la carpeta desde la que lo abrió.
-- **`customizationTheme`.** El valor predeterminado sigue el tema del sistema operativo de cada equipo. La suite fija el tema claro en toda la interfaz para que un ajuste personal no cambie lo que ve el personal, y el editor era la última superficie fuera de esa decisión.
+- **Conexiones entre servidores.** La plataforma y el servidor de documentos se comunican por dentro de la red de la suite, como AIO conecta Collabora, así que esas dos conexiones no dependen del certificado de la suite.
 - **Formatos ODF.** El conector declara ODF como edición con pérdida. Por decisión del responsable, los documentos `odt`, `ods` y `odp` se editan mediante conversión a OOXML, con la pérdida de formato que eso implica; `editFormats` activa la edición y `defFormats` hace que un clic en **Archivos** los abra en el editor.
 
 ### Recuperación del servicio
 
-La aplicación permanece habilitada cuando el servidor de documentos tarda en iniciar. La configuración se aplaza para ese arranque y se aplica en el siguiente inicio, una vez disponible el servicio. La fase 14 utiliza la misma rutina después de instalar el conector.
+Si el servidor de documentos no responde dentro de 90 segundos, el arranque del contenedor de Nextcloud de AIO desactiva el conector `eurooffice` sin configurarlo; un arranque posterior, con el servidor disponible, lo vuelve a activar y lo configura. Durante la instalación, el paso «Office con Euro-Office» activa el conector, escribe sus claves y espera hasta 5 minutos a que Euro-Office responda a Nextcloud; si no responde, el paso falla con el motivo «Euro-Office no responde a Nextcloud. Presione «Reintentar» en unos minutos; si vuelve a ocurrir, contacte a APS Conecta.»
 
 ### Verificación
 

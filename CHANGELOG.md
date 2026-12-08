@@ -136,6 +136,13 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
   deleted repository's smoke test and divergence gate. Its posture table names the Provisionador's steps at
   APS-Conecta/gestion-aio@0e5b448 and Nextcloud's open app store, and drops the development stack, `lookup_server`,
   the leaked-password check, `weather_status` and IntraVox telemetry, which gestion-aio does not set.
+- Six pages (#395) that described the deleted repository's provisioning phases and tools state what the Provisionador
+  of APS-Conecta/gestion-aio@0e5b448 does: «Oficina» names AIO's container start and the «Office con Euro-Office» step
+  as the connector's two owners; «Usuarios y grupos» lists the groups and group folders of `aps/provisionador/teams.py`
+  and what «Retirar» does; «Operaciones» lists the backup, the daily jobs window and the host timers in UTC, without the
+  weekly re-provisioning or the firewall commands; «territorio» says that an administrator chooses the comuna in the
+  app; «Búsqueda de contenido en Archivos» names the step that builds the full-text index, and «Almacenamiento externo»
+  the step that adds the ISP's certificate.
 - «Territorio» user manual (#375): the export table lists ODS, the format APS-Conecta/territorio@78575bf offers
   (`lib/Service/ExportService.php:39`, `src/components/ExportDialog.vue:44,83`): an editable spreadsheet of Places,
   those with no location included, that keeps the IDs to update them on import; the export refuses a selection

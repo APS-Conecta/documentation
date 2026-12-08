@@ -33,37 +33,35 @@ La autorización de la suite es solo por grupos. Toda concesión toma un id de g
 
 ### El registro de grupos
 
-La fase 20 de la provisión es el registro de grupos: los crea con identificadores estables y nombres mostrados en español, y las concesiones nombran siempre el id. La lista de cargos compartidos vive solo en `20-groups.sh`; los cargos propios de un centro se declaran en `SITE_ROLES`, en el archivo del sitio.
+El paso «Grupos y equipos» del Provisionador crea los grupos con identificadores estables y nombres mostrados en español, y las concesiones nombran siempre el id. La lista de cargos compartidos, con la categoría de cada uno, vive solo en `aps/provisionador/teams.py` de gestion-aio.
 
 | Grupo | Id | Quién lo integra | Quién lo declara |
 |---|---|---|---|
-| Todo el personal | `all-staff` | Toda cuenta | La fase 20 |
-| Categorías | `cat-jefaturas`, `cat-clinicos`, `cat-tecnicos`, `cat-administrativos` | Quien ocupa un cargo, según la categoría del cargo | La fase 20 |
-| Cargos compartidos | Grupos `role-*` | Quien ocupa el cargo | La fase 20 |
-| Cargos propios del centro | Grupos `role-*` adicionales | Quien ocupa el cargo | `SITE_ROLES`, en el archivo del sitio |
-| Equipos | `prog-*` (programas) y `sector-*` (sectores) | Las personas del equipo | `SITE_TEAMS`, en el archivo del sitio |
-| Administración | `admin` | La persona marcada en `primer_admin` | El asistente de AIO |
-| Intranet | `IntraVox Users`, `IntraVox Editors`, `IntraVox Admins` | `all-staff` pasa a `IntraVox Users`; `cat-jefaturas` y `role-oirs`, a `IntraVox Editors` | IntraVox, con el mapa de la provisión |
+| Todo el personal | `all-staff` | Toda cuenta | El paso «Grupos y equipos» |
+| Personal fuera del equipo directivo | `staff-recovery` | Toda cuenta del personal fuera del equipo directivo (`role-director-cesfam`, `role-subdirector-jefe-tecnico`, `role-secretario-direccion`); las jefaturas restablecen sus contraseñas | El paso «Grupos y equipos» |
+| Categorías | `cat-jefaturas`, `cat-clinicos`, `cat-tecnicos`, `cat-administrativos` | Quien ocupa un cargo, según la categoría del cargo | El paso «Grupos y equipos» |
+| Cargos compartidos | Grupos `role-*` | Quien ocupa el cargo | El paso «Grupos y equipos» |
+| Administración | `admin` | La persona marcada con «sí» en la columna «Primer administrador» de la planilla del personal | El asistente de AIO |
 
-- **Los grupos no se anidan.** Un cargo no concede nada por «pertenecer» a una categoría: la cuenta que ocupa el cargo entra también a su categoría, y el tercer campo de cada cargo declara cuál.
-- **Las categorías son fijas.** Son lo que hace comparable la matriz de acceso de un centro con la de otro, así que un centro no las define. Un cargo propio empieza con `role-` y nombra una de las cuatro categorías; si no, la fase 20 se detiene.
-- **La intranet.** En IntraVox, `IntraVox Users` solo lee, `IntraVox Editors` lee, escribe y crea páginas, e `IntraVox Admins` tiene acceso completo; la preparación del motor suma a este último, una vez, a la administración de la plataforma.
+- **Los grupos no se anidan.** Un cargo no concede nada por «pertenecer» a una categoría: la cuenta que ocupa el cargo entra también a su categoría, y `teams.py` declara cuál.
+- **Las categorías son fijas.** `teams.py` declara las cuatro, y un centro no las define.
 
 ### Carpetas de equipo y permisos
 
-Los documentos del centro viven en carpetas de equipo (Group Folders). Estas carpetas no se anidan, así que los nombres de montaje con barra —`Programas/…`, `Unidades/…`, `Sectores/…`— dan el aspecto de árbol: `Transversal` es una sola carpeta, y cada programa, unidad y sector es la suya.
+Los documentos del centro viven en carpetas de equipo (Group Folders). Estas carpetas no se anidan, así que los nombres de montaje con barra —`Unidades/…`, `Sectores/…`, `Programas/…`— dan el aspecto de árbol: cada unidad, sector y programa es su propia carpeta.
 
-La matriz de acceso es del centro: el archivo del sitio la declara en `SITE_ACL`, una fila `carpeta|grupo|permisos` por concesión, y la fase 40 la aplica. En la próxima versión incluye tres niveles:
+El paso «Carpetas de equipo y permisos» del Provisionador crea las carpetas con los permisos que `teams.py` declara para cada grupo. Cada grupo con permisos en una carpeta la gestiona: lee, escribe, elimina y comparte (máscara 31).
 
-| Nivel | Campo de permisos | Máscara | Uso en la matriz predeterminada |
-|---|---|---|---|
-| Lectura | Vacío | 1 | `Transversal` para `all-staff` |
-| Lectura y compartir | `read share` | 17 | Unidades con un cargo responsable, para `cat-jefaturas` |
-| Gestión y compartir | `read write delete share` | 31 | Grupos responsables, incluida `Unidades/Dirección` para `cat-jefaturas` |
+| Carpeta | Grupos con permisos | Paso que la crea |
+|---|---|---|
+| `Unidades/SOME`, `Unidades/Farmacia`, `Unidades/Dental`, `Unidades/OIRS`, `Unidades/Estadística-REM` | `all-staff` | «Carpetas de equipo y permisos» |
+| `Unidades/Dirección`, `Unidades/Subdirección` | `role-director-cesfam`, `role-subdirector-jefe-tecnico`, `role-secretario-direccion` | «Carpetas de equipo y permisos» |
+| `Sectores/Sector <nombre>`, una por sector de «Equipos» | `all-staff` | «Carpetas de equipo y permisos» |
+| `Programas/<nombre>`, una por programa de «Equipos» | `all-staff` | «Carpetas de equipo y permisos» |
+| `Unidades/Recursos Humanos`, solo con la aplicación «Recursos Humanos» marcada en «Revisar» | `role-director-cesfam`, `role-subdirector-jefe-tecnico`, `role-secretario-direccion`, `role-recursos-humanos` | «Carpetas de equipo y permisos» |
+| `Intranet`, la carpeta de las páginas de IntraVox | `all-staff`, `admin` | «Página de bienvenida» |
 
-La gestión incluye eliminar: con solo leer y escribir, una carpeta admite agregar pero no quitar, y una subida equivocada queda para siempre; además, mover un archivo exige eliminarlo en el origen. Las carpetas de equipo guardan su propia papelera, así que lo eliminado se recupera. Toda concesión que existe en estas carpetas sin estar declarada se retira: borrar una fila de `SITE_ACL` quita el acceso.
-
-El modelo es de refinamiento por permiso, sin reglas de denegación: una denegación anularía lo que concede otro de los grupos de una persona con varios cargos. El refinamiento por subcarpeta espera la matriz validada con un establecimiento.
+La gestión incluye eliminar: con solo leer y escribir, una carpeta admite agregar pero no quitar, y una subida equivocada queda para siempre; además, mover un archivo exige eliminarlo en el origen. Las carpetas de equipo guardan su propia papelera, así que lo eliminado se recupera. Los pasos retiran los permisos de cualquier otro grupo; una actualización conserva los que la administración agregó después de «Listo». La carpeta `Unidades/Recursos Humanos` recibe sus permisos solo al crearse: desde entonces, la aplicación administra sus grupos.
 
 ### Cuentas
 
@@ -85,14 +83,12 @@ Guardar como CSV UTF-8 con separador `;` y cargar el archivo en «Cargar equipos
 
 En la próxima versión, una coincidencia con una cuenta reservada muestra la fila y la lista completa del establecimiento. Corrija el identificador de la persona y repita la carga.
 
-### Bajas y divergencia
+### Bajas
 
-La provisión nunca elimina una cuenta. La verificación de divergencia compara las cuentas vivas con las declaradas —la planilla, las cuentas de cargo y la administración de la instalación—, y una cuenta viva sin declarar la hace fallar: el informe nombra la orden que la eliminaría y recuerda que eliminar una cuenta elimina sus archivos. Con la verificación en rojo, la re-provisión semanal queda fallida; {doc}`/administracion/operaciones/index` describe cómo llega el aviso. Un grupo vivo sin declarar también aparece, con la advertencia de revisar que no sea el único con acceso a una carpeta antes de eliminarlo.
+La instalación nunca elimina una cuenta. Una persona retirada con «Retirar», en «Equipos», conserva su cuenta, sus archivos y lo que compartió, desactivada y fuera de los grupos que administra la instalación (los de `teams.py` y `admin`); lo mismo ocurre con una persona que una planilla corregida deja fuera, hasta que otra planilla la vuelva a incluir. Una planilla corregida también saca a una persona de los grupos administrados que ya no le da. Los demás grupos, y las cuentas que la instalación no creó, quedan como los tiene Nextcloud. Después de «Listo», la página de usuarios de Nextcloud administra las cuentas: una actualización no vuelve a aplicar la planilla.
 
 ### Compromisos y límites
 
-- **Las pertenencias solo crecen.** La provisión agrega a cada persona a los grupos que declara su fila y nunca quita una pertenencia: quitar un equipo de una fila deja a la persona en ese grupo. En los grupos de la intranet, la regla está registrada como decisión: quien sale conserva la lectura.
-- **Las reglas de la intranet se escriben una vez.** La carpeta de IntraVox es la única con reglas de acceso: cada página de equipo recibe una denegación de base para `IntraVox Users` y permisos de lectura para su equipo y para `cat-jefaturas`, escritos al crear la página. Si una provisión se detiene entre la creación de la página y sus reglas, la siguiente no las vuelve a escribir: se recuperan a mano o borrando la carpeta de esa página y volviendo a provisionar.
 - **La actividad.** El flujo de actividad puede mostrar nombres de elementos que una regla de acceso oculta: los nombres sensibles no van en subcarpetas restringidas.
 - **Segundo factor y contraseñas.** Ningún proveedor de autenticación de dos factores está activado ni se exige, y queda diferido. De la política de contraseñas, la suite fija solo la comprobación de contraseñas filtradas, y la apaga: ningún prefijo de hash sale del servidor, a costa de que una contraseña filtrada ya no se rechace. El cambio de la contraseña inicial se pide a cada persona; el sistema no lo exige.
 
