@@ -24,10 +24,9 @@ import upstreamlib as u  # noqa: E402
 
 structure = importlib.import_module("check-structure")
 
-ORG = "APS-Conecta"
-# The repositories whose releases carry the shots: gestion-aio's release run attaches the acceptance
-# run's shot of each suite app with a screen, and buscador-documental's attaches its own.
-SOURCES = ("gestion-aio", "buscador-documental")
+# The repositories whose releases carry the shots, by full name: gestion-aio's release run attaches
+# the acceptance run's shot of each suite app with a screen, and buscador-documental's attaches its own.
+SOURCES = ("APS-Conecta/gestion-aio", "APS-Conecta/buscador-documental")
 CAPTURES = structure.CAPTURES
 # A published release as one JSON line: its tag, when it was published and its assets' names.
 RELEASES_JQ = ".[] | select(.draft | not) | {tag_name, published_at, assets: [.assets[].name]}"
@@ -39,14 +38,14 @@ def gh(args: list[str]) -> str:
 
 
 def releases(repo: str) -> list[dict]:
-    """The published releases of ORG/repo, every page of them."""
-    out = gh(["api", "--paginate", f"repos/{ORG}/{repo}/releases?per_page=100", "--jq", RELEASES_JQ])
+    """The published releases of `repo`, a SOURCES full name, every page of them."""
+    out = gh(["api", "--paginate", f"repos/{repo}/releases?per_page=100", "--jq", RELEASES_JQ])
     return [json.loads(line) for line in out.splitlines()]
 
 
 def download(repo: str, tag: str, asset: str, path: Path) -> None:
-    """The asset of ORG/repo's release `tag`, written to `path`."""
-    gh(["release", "download", tag, "--repo", f"{ORG}/{repo}", "--pattern", asset,
+    """The asset of `repo`'s release `tag`, written to `path`."""
+    gh(["release", "download", tag, "--repo", repo, "--pattern", asset,
         "--output", str(path), "--clobber"])
 
 
@@ -59,13 +58,13 @@ def main(argv: list[str]) -> int:
         asset = f"{row['repo']}.png"
         hit = next(((repo, rel["tag_name"]) for repo, rel in newest_first if asset in rel["assets"]), None)
         if hit is None:
-            sources = " ni de ".join(f"{ORG}/{repo}" for repo in SOURCES)
+            sources = " ni de ".join(SOURCES)
             print(f"AVISO {row['repo']}: falta la captura (ninguna versión de {sources} lleva {asset})")
             missing += 1
             continue
         name = f"{u.slug_for(row['repo'])}.png"
         download(*hit, asset, CAPTURES / name)
-        print(f"[fetch-captures] {structure.CAPTURES_DIR}/{name}: {asset} de {ORG}/{hit[0]} {hit[1]}")
+        print(f"[fetch-captures] {structure.CAPTURES_DIR}/{name}: {asset} de {hit[0]} {hit[1]}")
     print(f"[fetch-captures] {len(rows)} fila(s) con screen: true; {len(rows) - missing} captura(s),"
           f" {missing} sin versión que la lleve")
     return 0

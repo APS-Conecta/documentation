@@ -37,8 +37,8 @@ SUITE = [
 ]
 # What GitHub lists today: buscador-documental's only release carries no shot.
 WITHOUT_BUSCADOR_SHOT = {
-    "gestion-aio": SUITE,
-    "buscador-documental": [release("v0.1.0", "2026-10-24T14:35:11Z", "buscador_documental.tar.gz")],
+    "APS-Conecta/gestion-aio": SUITE,
+    "APS-Conecta/buscador-documental": [release("v0.1.0", "2026-10-24T14:35:11Z", "buscador_documental.tar.gz")],
 }
 
 
@@ -59,8 +59,8 @@ class FetchCapturesTest(unittest.TestCase):
     def test_each_flagged_row_takes_its_shot_from_the_newest_release_that_carries_it(self):
         code, out, files = fetched(WITHOUT_BUSCADOR_SHOT)
         self.assertEqual(files, {
-            "intravox.png": "gestion-aio v0.0.0-ci.3 IntraVox.png",
-            "totem.png": "gestion-aio v0.0.0-ci.1 totem.png",
+            "intravox.png": "APS-Conecta/gestion-aio v0.0.0-ci.3 IntraVox.png",
+            "totem.png": "APS-Conecta/gestion-aio v0.0.0-ci.1 totem.png",
             **HAND_MADE,
         })
         self.assertEqual(code, 0)
@@ -75,8 +75,8 @@ class FetchCapturesTest(unittest.TestCase):
 
     def test_buscador_documentals_shot_comes_from_its_own_release(self):
         buscador = [release("v1.2.0", "2026-12-04T10:00:00Z", "buscador_documental.tar.gz", "buscador-documental.png")]
-        code, out, files = fetched({"gestion-aio": SUITE, "buscador-documental": buscador})
-        self.assertEqual(files["buscador-documental.png"], "buscador-documental v1.2.0 buscador-documental.png")
+        code, out, files = fetched({"APS-Conecta/gestion-aio": SUITE, "APS-Conecta/buscador-documental": buscador})
+        self.assertEqual(files["buscador-documental.png"], "APS-Conecta/buscador-documental v1.2.0 buscador-documental.png")
         self.assertNotIn(BUSCADOR_MISSING, out.splitlines())
         self.assertIn("[fetch-captures] 3 fila(s) con screen: true; 3 captura(s), 0 sin versión que la lleve",
                       out.splitlines())
