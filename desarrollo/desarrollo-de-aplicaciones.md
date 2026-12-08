@@ -58,7 +58,7 @@ Después de editar aps-common:
 2. Confirmar en la aplicación los archivos que copió `aps-sync`.
 3. Ejecutar el objetivo `aps-drift`: vuelve a ejecutar `aps-sync` y falla si las copias confirmadas difieren del paquete, de modo que antes del paso 2 falla con cualquier archivo que `aps-sync` haya cambiado. El CI de farmacia corre este objetivo ([`Makefile:106-112`](https://github.com/APS-Conecta/farmacia/blob/7c50c8a0ad65cc7d07ec7987e5cbbb1b1f048a99/Makefile#L106-L112)) en el job «PHP tests» ([`ci.yml:48`](https://github.com/APS-Conecta/farmacia/blob/7c50c8a0ad65cc7d07ec7987e5cbbb1b1f048a99/.github/workflows/ci.yml#L48)) sobre el árbol confirmado.
 
-territorio, farmacia y estadistica consumen las cuatro superficies; epidemiologia, solo la mitad JS. Un cambio incompatible pone en rojo el `aps-drift` de CI de las tres primeras hasta que vuelven a sincronizar; el CI de epidemiologia no tiene ese paso.
+Seis aplicaciones copian aps-common con `aps-sync`: recursos-humanos, estadistica, totem, territorio y farmacia consumen las cuatro superficies; epidemiologia, solo la mitad JS. Un cambio incompatible pone en rojo el `aps-drift` de CI de las cinco primeras hasta que vuelven a sincronizar; el CI de epidemiologia no tiene ese paso. La tabla «Consumidores y cerco» de {doc}`/desarrollo/aps-common` cita cada copia y cada compuerta.
 
 ### 4. El paquete del frontend
 
