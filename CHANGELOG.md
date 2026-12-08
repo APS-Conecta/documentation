@@ -131,6 +131,9 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- files-upload-guard's catalogue `status` (#404), which the catalogue page shows, names the latest release, v0.1.2,
+  and says that the suite installs the app among its default apps (APS-Conecta/gestion-aio@0e5b448
+  `aps/provisionador/apps.json:5`, `aps/provisionador/steps/apps.py:72-78`), in place of v0.1.1 and a pending integration.
 - «IntraVox» developer page (#394): the deleted repository's per-section seeding, its section rows, its interrupted
   seeding and its storage-folder rename leave the page. «Muro», the `MOUNT_NAME_INVALID` row and the invariants state
   what the «Página de bienvenida» step of APS-Conecta/gestion-aio@0e5b448 and APS-Conecta/IntraVox@488bfff do: the step
@@ -192,6 +195,11 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
   code style with the `style` target before the PHP suite, and its command block runs `npm ci` before `make test`;
   «Calidad» says that the `test` target first runs `style`, whose ESLint step runs on the host after `npm ci`, and
   then the PHP suite inside `Dockerfile.test`. Both cite the `style` target at APS-Conecta/aps-common@38c4b1a.
+- «AIO» (desarrollo) (#400) states the fork layout of APS-Conecta/gestion-aio@0e5b448: the licence is
+  `AGPL-3.0-or-later`, as the repository's landing, the SPDX header its `AGENTS.md` asks of each new file and upstream
+  files such as `php/src/Data/OfficeSuite.php` declare, and AIO's page links the repository as its source code; `php/`
+  is AIO's page, the mastercontainer's interface, whose Playwright suite and new upstream texts the page names as
+  such; the fork builds the suite's own images.
 - «AIO» (administración) (#389) states the install flow of APS-Conecta/gestion-aio@0e5b448: the one command checks the
   server, verifies the bundle's sha256, installs Docker Engine when missing, starts the mastercontainer and the
   Provisionador and prints the one-time link; store apps come from Nextcloud's open app store; the lock file lives in
