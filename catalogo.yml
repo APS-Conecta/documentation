@@ -32,6 +32,7 @@ repos:
       - proyecto/novedades/instalador.md
     depends_on: [IntraVox, farmacia, estadistica, epidemiologia, territorio]
     status: "Activa — el repositorio de la suite desde 2026-11-11, en reemplazo de gestion e instalador"
+    readme: .github/README.md
     screen: true
   - repo: IntraVox
     kind: nextcloud-app
