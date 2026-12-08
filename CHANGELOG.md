@@ -131,6 +131,12 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- «Instalar APS Conecta Gestión (un comando)» (#408) lists the wizard's six screens and adds the «Almacenamiento» step of
+  APS-Conecta/gestion-aio@0e5b448: the files disk, the backup destination, the disks' refusals and the room each
+  part needs. The one command's disk line asks for 21 GB, and 27 GB is what the system disk needs at «Almacenamiento»
+  with everything on it; the space check falls back to `/var/lib` when `/var/lib/docker` is missing; the command's
+  table adds its leftover-volume line; «Revisar» lists «Archivos del personal»; the components leave HaRP off; the
+  nightly backup goes to the chosen destination.
 - «IntraVox» developer page (#394): the deleted repository's per-section seeding, its section rows, its interrupted
   seeding and its storage-folder rename leave the page. «Muro», the `MOUNT_NAME_INVALID` row and the invariants state
   what the «Página de bienvenida» step of APS-Conecta/gestion-aio@0e5b448 and APS-Conecta/IntraVox@488bfff do: the step
