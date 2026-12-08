@@ -47,6 +47,9 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
   `screen` only as `true`. `about-sync` writes and reads back each row's About box: description
   (`role`), website (the developer page) and topics; it skips archived repositories, and
   `--dry-run` reports each drifting field.
+- The «Contribuir» page (#355): `tools/gen-contribuir.py` links `_generated/contribuir.md` to
+  the `CONTRIBUTING.md` of the build's `.github` clone, so the site shows the org's text and keeps
+  no copy of it; a clone without the file fails the build.
 - The «Escriba Virtual» pages (#319): `usuario/escriba-virtual.md` for the Secretario de actas
   (recording a Meeting, pausing, Interrumpida Meetings, Destinos, the Acta anterior, listening,
   «Rehacer acta», «Finalizar» and the one-day rule) and `administracion/ia/escriba-virtual.md`

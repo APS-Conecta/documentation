@@ -2,24 +2,20 @@
 tipo: referencia
 audiencia: desarrollo
 apps: [gestion-aio]
-resumen: "Cómo se mantiene el fork de nextcloud/all-in-one, hoy en instalador: un solo árbol, la declaración, las compuertas y la fusión de upstream."
+resumen: "Cómo se mantiene el fork de nextcloud/all-in-one en gestion-aio: un solo árbol, la declaración, las compuertas y la fusión de upstream."
 ---
 # AIO
 
 ## Resumen
 
-```{note}
-Los cambios del plan de actualización corresponden a la próxima versión. Consulte su estado en {doc}`/proyecto/novedades/instalador` y seleccione una versión publicada para instalar.
-```
 
-
-El fork de [nextcloud/all-in-one](https://github.com/nextcloud/all-in-one) desde el que se construyen las imágenes de cada instalación de la suite vive en el repositorio [APS-Conecta/gestion-aio](https://github.com/APS-Conecta/gestion-aio), que absorbió también el paquete del host y la cadena de publicación: el repositorio APS-Conecta/AIO fue su primera casa y se eliminó una vez absorbido; su historia de commits sigue completa en instalador. Lo que los cambios del fork hacen en una instalación está en {doc}`/administracion/aio`; esta página describe cómo se mantiene el fork, y el repositorio que hoy lo contiene —bootstrap firmado, `VERSION` y cadena de publicación— tiene su propia referencia en {doc}`instalador </desarrollo/instalador>`.
+El fork de [nextcloud/all-in-one](https://github.com/nextcloud/all-in-one) desde el que se construyen las imágenes de cada instalación de la suite vive en el repositorio [APS-Conecta/gestion-aio](https://github.com/APS-Conecta/gestion-aio), junto con el paquete del host y la cadena de publicación. Lo que los cambios del fork hacen en una instalación está en {doc}`/administracion/aio`; esta página describe cómo se mantiene el fork, y gestion-aio tiene su propia referencia en {doc}`/desarrollo/gestion-aio`.
 
 El fork sigue una regla única: `main` es **un solo árbol** —la historia de upstream más los cambios del fork como bytes confirmados, de primera clase—. Los cambios no viajan como archivos aparte ni por ramas de integración: cada cambio es un commit del propio árbol, y una versión de upstream llega como llega cualquier cambio, con una fusión deliberada en `main`, y después una versión corriente. Los números que la declaración del fork asigna a cada cambio son atribución —qué cambio debe qué garantía—, no archivos aparte.
 
 `main` nunca recibe envíos forzados: es de solo anexo y un retroceso es un revert. Cambiar un archivo que upstream distribuye es editar el archivo, con la declaración y las compuertas sosteniendo cada garantía.
 
-El fork conserva sin cambios el `LICENSE` de upstream (AGPL-3.0); su identificador SPDX está en la tabla de componentes del {doc}`/aviso`. La fuente correspondiente completa de cada imagen de la suite es el repositorio instalador en la etiqueta de la suite: el árbol de la etiqueta es toda ella.
+El fork conserva sin cambios el `LICENSE` de upstream (AGPL-3.0); su identificador SPDX está en la tabla de componentes del {doc}`/aviso`. La fuente correspondiente completa de cada imagen de la suite es el repositorio gestion-aio en la etiqueta de la suite: el árbol de la etiqueta es toda ella.
 
 ## Tabla
 
@@ -61,7 +57,7 @@ La suite Playwright del asistente (`php/tests`) está traducida y verifica el te
 
 ### Contribuir
 
-El `AGENTS.md` del repositorio lleva las reglas del fork: commits convencionales con el ámbito `instalador`, el tráiler `Assisted-by` en cada commit asistido, y los textos del asistente solo con la declaración leída —una redacción que se mueve sin mover su fila enrojece la compuerta—. Una falla de las herramientas del fork, ya corregida, se registra como una fila de `BUGS.md`: el razonamiento junto al código y la compuerta que impide que vuelva, en `scripts/brand-gate.sh` o `scripts/acquisition-gate.sh`. Los problemas abiertos viven en el gestor de issues; {doc}`/proyecto/errores-conocidos` reúne los de la suite.
+El `AGENTS.md` del repositorio lleva las reglas del fork: commits convencionales cuyo ámbito nombra el componente, el tráiler `Assisted-by` en cada commit asistido, y los textos del asistente solo con la declaración leída —una redacción que se mueve sin mover su fila enrojece la compuerta—. Una falla de las herramientas del fork, ya corregida, se registra como una fila de `BUGS.md`: el razonamiento junto al código y la compuerta que impide que vuelva, en `scripts/brand-gate.sh` o `scripts/acquisition-gate.sh`. Los problemas abiertos viven en el gestor de issues; {doc}`/proyecto/errores-conocidos` reúne los de la suite.
 
 ### Deuda técnica y límites
 

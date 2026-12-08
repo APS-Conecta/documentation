@@ -31,7 +31,7 @@ Los clientes de escritorio y móviles se descargan desde [nextcloud.com/install]
 (como-se-conectan-las-llamadas)=
 ### Disponibilidad
 
-En la próxima versión, Talk se incluye en el conjunto fijo de la suite y la instalación prepara la conexión de llamadas durante el aprovisionamiento. La administración confirma la disponibilidad en la versión instalada. Consulte {doc}`/proyecto/novedades/instalador`.
+En la próxima versión, Talk se incluye en el conjunto fijo de la suite y la instalación prepara la conexión de llamadas durante el aprovisionamiento. La administración confirma la disponibilidad en la versión instalada.
 
 Si una llamada presenta un problema, indique a la administración la hora, si afectó al audio o al video y si ocurrió dentro o fuera de la red del establecimiento. Esa información permite revisar la conexión correspondiente.
 

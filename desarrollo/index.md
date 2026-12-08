@@ -19,8 +19,8 @@ Marca <marca>
 Calidad <calidad>
 Estándares de código <estandares-de-codigo>
 Licencias <licencias>
+Contribuir <../_generated/contribuir>
 gestion-aio <gestion-aio>
-gestion <gestion>
 AIO <aio>
 IntraVox <intravox>
 farmacia <farmacia>

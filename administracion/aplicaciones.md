@@ -176,10 +176,6 @@ Ejemplo: si `categories.json` está disponible en `https://apps.nextcloud.com/ap
 
 ## En APS Conecta Gestión
 
-```{note}
-Los cambios del plan de actualización corresponden a la próxima versión. Consulte su estado en {doc}`/proyecto/novedades/instalador` y seleccione una versión publicada para instalar.
-```
-
 
 En APS Conecta Gestión la tienda de aplicaciones está cerrada: la imagen del servidor fija `NC_appstoreenabled` en `"0"`, de modo que ninguna vía —`occ`, las tareas de fondo o esta página— descarga de la tienda sin que alguien lo haya decidido. La puerta se abre solo para el comando que instala o actualiza una aplicación de la tienda, una a una, y se cierra con él. Ninguna imagen lleva una aplicación: cada una llega en su momento, por el canal que declara el manifiesto de la suite (`apps.json`, en el repositorio instalador):
 

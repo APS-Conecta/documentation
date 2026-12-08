@@ -24,14 +24,10 @@ repos:
       - administracion/mapas-base.md
       - administracion/operaciones/index.md
       - desarrollo/gestion-aio.md
-      - desarrollo/gestion.md
       - desarrollo/aio.md
-      - desarrollo/instalador.md
       - proyecto/novedades/gestion-aio.md
-      - proyecto/novedades/gestion.md
-      - proyecto/novedades/instalador.md
     depends_on: [IntraVox, farmacia, estadistica, epidemiologia, territorio]
-    status: "Activa — el repositorio de la suite desde 2026-11-11, en reemplazo de gestion e instalador"
+    status: "Activa"
     readme: .github/README.md
     screen: true
   - repo: IntraVox
