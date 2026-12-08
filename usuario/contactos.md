@@ -198,7 +198,7 @@ Los elementos compartidos entre dos contactos se mostrarán en la aplicación de
 
 ## En APS Conecta Gestión
 
-APS Conecta Gestión instala la aplicación **Contactos** en todas sus instalaciones, así que no hace falta instalarla: la tienda de aplicaciones está desactivada.
+APS Conecta Gestión instala la aplicación **Contactos** en todas sus instalaciones, así que no hace falta instalarla.
 
 ### El directorio del personal
 

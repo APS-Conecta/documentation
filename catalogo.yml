@@ -134,7 +134,7 @@ repos:
       - usuario/archivos/index.md
       - proyecto/novedades/files-upload-guard.md
     depends_on: [gestion-aio]
-    status: "Publicada en v0.1.1; integración en la próxima versión de la suite"
+    status: "Publicada en v0.1.2; la suite la instala entre sus aplicaciones por defecto"
   - repo: files-fulltextsearch
     kind: nextcloud-app
     role: "Proveedor de búsqueda en archivos para Nextcloud 34: conserva el identificador real del usuario al completar los resultados y se distribuye mediante una publicación firmada."
@@ -144,7 +144,7 @@ repos:
       - usuario/archivos/index.md
       - proyecto/novedades/files-fulltextsearch.md
     depends_on: [gestion-aio]
-    status: "Publicada en v34.0.3; integración en la próxima versión de la suite"
+    status: "Publicada en v34.0.3; la suite la instala entre sus aplicaciones por defecto"
     readme: .github/README.md
     screen: true
   - repo: eurooffice

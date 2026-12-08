@@ -2,7 +2,7 @@
 tipo: guia
 audiencia: administracion
 apps: [gestion-aio]
-resumen: "Instalar la suite en un servidor limpio: el comando único, las cinco pantallas del asistente, el personal, las contraseñas y las copias."
+resumen: "Instalar la suite en un servidor limpio: el comando único, las seis pantallas del asistente, el personal, los discos, las contraseñas y las copias."
 ---
 # Instalar APS Conecta Gestión (un comando)
 
@@ -10,7 +10,7 @@ resumen: "Instalar la suite en un servidor limpio: el comando único, las cinco 
 
 Instalar APS Conecta Gestión (un comando) para un establecimiento (un CESFAM, CECOSF o SAPU) en un servidor limpio.
 
-Un solo comando prepara el servidor e imprime un enlace. El enlace abre el asistente de instalación, que recorre cinco pantallas: «Centro», «Dirección», «Equipos», «Revisar» y «Listo». El asistente no pide contraseñas y la instalación no abre puertos en el router.
+Un solo comando prepara el servidor e imprime un enlace. El enlace abre el asistente de instalación, que recorre seis pantallas: «Centro», «Dirección», «Equipos», «Almacenamiento», «Revisar» y «Listo». El asistente no pide contraseñas y la instalación no abre puertos en el router.
 
 Al terminar, el personal abre la suite en `https://<centro>.gestion.apsconecta.cl`, sin advertencia de certificado, y el archivo de contraseñas reúne la primera contraseña de cada cuenta.
 
@@ -19,7 +19,7 @@ Al terminar, el personal abre la suite en `https://<centro>.gestion.apsconecta.c
 - Un servidor con:
   - procesador x86_64;
   - al menos 2 núcleos de CPU y 6 GiB de memoria;
-  - al menos 27 GB libres en `/var/lib/docker` (o en `/var/lib`, si Docker no está instalado): la suite y su primera copia de seguridad nocturna, que queda en el mismo disco;
+  - al menos 21 GB libres en `/var/lib/docker` (o en `/var/lib`, si esa carpeta no existe), en el disco del sistema, para la suite. Si ese disco guarda además los archivos del personal y la copia de seguridad de cada noche, necesita unos 28 GB libres antes del comando, 27 GB al llegar a [«Almacenamiento»](#instalar-gestion-aio-almacenamiento);
   - Ubuntu, Debian o un sistema basado en ellos (Linux Mint, LMDE…), si Docker no está instalado: el comando instala Docker Engine solo en esos sistemas; con Docker ya instalado, sirve cualquier Linux;
   - acceso a internet;
   - los puertos 80, 443 (TCP y UDP), 8080, 8081 y 8443 libres.
@@ -50,8 +50,9 @@ La [IA local](#instalar-gestion-aio-ia-local), opcional, necesita memoria por so
    | «la arquitectura del procesador es …; se requiere x86_64» | El procesador no es x86_64 (por ejemplo, ARM). La suite no se instala en ese servidor. |
    | «tiene … GiB de memoria; se requieren al menos 6 GiB» | Falta memoria. |
    | «tiene … núcleo(s) de CPU; se requieren al menos 2» | Faltan núcleos de CPU. |
-   | «tiene … GB libres en …; se requieren al menos 27 GB» | Falta espacio en la carpeta indicada. |
+   | «tiene … GB libres en …; se requieren al menos 21 GB» | Falta espacio en la carpeta indicada. |
    | «Docker no está instalado y el instalador solo lo instala en Ubuntu, Debian o un sistema basado en ellos (…)» | El servidor no tiene Docker y su sistema no se basa en Ubuntu ni en Debian. Instalar Docker Engine y volver a ejecutar el comando. |
+   | «Docker conserva el volumen nextcloud_aio_mastercontainer de una instalación anterior de Nextcloud All-in-One, que el instalador no toca; elimínelo, o use otro servidor, antes de volver a ejecutar el instalador» | El servidor conserva la configuración de otra instalación de Nextcloud All-in-One. Eliminar ese volumen, o usar otro servidor, y volver a ejecutar el comando. |
 
 Si el comando ya se ejecutó en ese servidor, lo que hace depende de la versión que el servidor tiene instalada:
 
@@ -84,7 +85,7 @@ El navegador que abre el enlace conserva su sesión hasta «Listo». El asistent
 ### 3. Centro
 
 :::{figure} ../capturas/asistente-centro.png
-:alt: Paso «Centro» del asistente: filtros de región, comuna, tipo y nombre, la lista de establecimientos del registro DEIS y el mapa.
+:alt: Paso «Centro» (1 de 6) del asistente: filtros de región, comuna, tipo y nombre, la lista de establecimientos del registro DEIS, el mapa y el botón «Confirmar centro».
 
 «Centro» al abrirse, antes de elegir el establecimiento.
 :::
@@ -101,7 +102,7 @@ La zona horaria se deduce de la ubicación: `Pacific/Easter` en Isla de Pascua, 
 «Dirección» obtiene por sí sola, del servicio de nombres de APS Conecta, el nombre de la suite: `<centro>.gestion.apsconecta.cl`. No pide ningún dato.
 
 :::{figure} ../capturas/asistente-direccion.png
-:alt: Paso «Dirección» del asistente con el nombre de la suite asignado y el botón «Continuar».
+:alt: Paso «Dirección» (2 de 6) del asistente: el nombre de la suite, el mensaje «Dirección asignada: https://…» y el botón «Continuar».
 
 «Dirección» con el nombre que obtuvo para la suite; en esta instalación de prueba, bajo `ci.gestion.apsconecta.cl`.
 :::
@@ -147,7 +148,7 @@ Si el mensaje sigue después de la excepción en el router, compruebe que el com
 5. Presionar «Continuar».
 
 :::{figure} ../capturas/asistente-equipos.png
-:alt: Paso «Equipos» del asistente: dos sectores y un programa con sus carpetas, y la lista del personal de la planilla subida.
+:alt: Paso «Equipos» (3 de 6) del asistente: dos sectores y un programa con sus carpetas, «Descargar la planilla», «Subir la planilla completa» y la lista del personal de la planilla subida.
 
 «Equipos» con los sectores, los programas y el personal de la planilla.
 :::
@@ -209,12 +210,61 @@ Hasta «Listo», «Equipos» acepta una planilla corregida y «Retirar». Los ca
 
 Una planilla corregida actualiza el nombre, el correo y el cargo de cada persona. Con un cargo distinto, la persona sale de los grupos de su cargo y su categoría anteriores y entra a los nuevos. Si la planilla deja fuera a una persona cuya cuenta la instalación ya creó, esa persona se retira: la lista la muestra como «Retirado/a: ya no está en la planilla». Una persona que aún no tenía cuenta simplemente no se crea. Las cuentas creadas fuera del asistente nunca se retiran.
 
-### 6. Revisar
+(instalar-gestion-aio-almacenamiento)=
+### 6. Almacenamiento
 
-«Revisar» resume lo que se instalará: el centro, la dirección, los equipos, las personas, las cuentas de cargo, los componentes, las aplicaciones, la IA local y las copias de seguridad.
+«Almacenamiento» lista los discos del servidor y lo que puede guardar cada uno: los archivos del personal y la copia de seguridad de cada noche. La instalación deja montado cada disco elegido en cada arranque del servidor, y no formatea ni borra ningún disco.
+
+1. En «Archivos del personal», revisar el disco marcado «Se usará»: el asistente marca el disco con más espacio libre que puede guardarlos. Para usar otro, elegir uno marcado «Disponible». El disco de los archivos no cambia una vez presionado «Instalar».
+2. En «Copias de seguridad», elegir dónde se guarda la copia de seguridad de cada noche:
+   - «Carpeta de copias de este servidor, /var/backups/aps-conecta», en el disco del sistema;
+   - otro disco del servidor, también un disco USB: la copia queda en su carpeta `aps-conecta/copias`;
+   - «Otro computador (SSH)»: un computador del establecimiento o un servicio de copias con Borg, como indica [Copias en otro computador](#instalar-gestion-aio-ssh).
+3. Presionar «Continuar». El botón se activa cuando los archivos del personal tienen disco y la copia de seguridad tiene destino.
+
+:::{figure} ../capturas/asistente-almacenamiento.png
+:alt: Paso «Almacenamiento» (4 de 6) del asistente: en «Archivos del personal», el disco del sistema y un segundo disco marcado «Se usará»; en «Copias de seguridad», la carpeta de copias del servidor marcada «Se usará», el segundo disco y «Otro computador (SSH)»; y el botón «Continuar».
+
+«Almacenamiento» con los archivos del personal en un segundo disco y la copia de seguridad de cada noche en la carpeta de copias del servidor.
+:::
+
+Si ningún otro disco puede guardar la copia de seguridad y el disco del sistema tiene espacio para ella, el asistente ya marca la carpeta de copias del servidor. Con los archivos del personal en el disco del sistema, AIO los guarda en su propio volumen; en otro disco, en su carpeta `aps-conecta/archivos`.
+
+Cada disco muestra su tamaño y su espacio libre. Un disco distinto del disco del sistema necesita el formato ext4, xfs o btrfs. El que no puede guardar una parte aparece como «No disponible», con su motivo:
+
+| Motivo | Significado |
+|---|---|
+| «sin formato» | El disco no tiene un sistema de archivos. |
+| «formato de Windows» | El disco tiene formato NTFS, exFAT o FAT. |
+| «formato …, no compatible» | El disco tiene otro formato. |
+| «no se pudo leer su espacio libre» | El asistente no pudo leer el espacio libre del disco. |
+| «disco USB: solo para copias» | Un disco USB guarda solo la copia de seguridad, para que un cable desconectado no detenga la suite. |
+| «sin espacio suficiente» | Falta espacio libre para esa parte. |
+
+Antes de «Instalar», un disco puede guardar una parte solo con espacio libre para ella: 1 GB para los archivos que crea la instalación, 5 GB para la primera copia de seguridad, 6 GB si guarda ambas. El disco del sistema necesita además los 21 GB de la suite.
+
+Si la copia de seguridad queda en el mismo disco que los archivos del personal, «Almacenamiento» advierte «La copia de seguridad queda en el mismo disco que los archivos del personal: si ese disco falla, se pierden ambos. Para protegerlos, conecte otro disco al servidor.». La advertencia no impide continuar.
+
+Hasta «Listo», salvo en una actualización, el destino de la copia de seguridad puede cambiar en «Almacenamiento». Un cambio después de «Instalar» repite los pasos «Almacenamiento» y «Copias de seguridad», y luego la comparación del final de la instalación. Mientras la instalación está en curso, el asistente responde «Espere a que termine la instalación en curso para cambiar el destino de la copia de seguridad.».
+
+En una actualización, el disco de los archivos del personal es el que ya usa la suite, y «Almacenamiento» muestra «La actualización mantiene la copia de seguridad de cada noche en …, donde AIO la guarda; su destino se cambia en la página de AIO, como explica el manual.».
+
+(instalar-gestion-aio-ssh)=
+#### Copias en otro computador
+
+El otro computador recibe la copia de seguridad por SSH, en un repositorio de Borg, con la clave de AIO. Necesita Borg instalado para el usuario de la copia.
+
+1. Elegir «Otro computador (SSH)» y completar «Nombre o dirección», «Puerto», «Usuario» y «Carpeta», la del repositorio en el otro computador.
+2. Presionar «Probar la conexión».
+3. Si la prueba falla, leer el motivo que muestra el asistente y corregirlo. Cuando el otro computador no acepta la clave de AIO, agregar en él la clave pública que el asistente muestra bajo «Agregue esta clave pública de AIO a ~/.ssh/authorized_keys del usuario en el otro computador; un servicio de copias con Borg la pide al crear el repositorio:».
+4. Presionar «Probar de nuevo» y esperar «El otro computador responde: la copia de seguridad de cada noche irá allí.».
+
+### 7. Revisar
+
+«Revisar» resume lo que se instalará: «Centro», «Dirección», «Equipos», «Personas», «Cuentas de cargo», «Componentes», «Aplicaciones», «Aplicaciones opcionales», «IA local», «Archivos del personal» y «Copias de seguridad».
 
 :::{figure} ../capturas/asistente-revisar.png
-:alt: Paso «Revisar» completo: centro, dirección, equipos, personas, cuentas de cargo, componentes, aplicaciones, aplicaciones opcionales, IA local, copias de seguridad y el botón «Instalar».
+:alt: Paso «Revisar» (5 de 6) completo: centro, dirección, equipos, personas, cuentas de cargo, componentes, aplicaciones, las aplicaciones opcionales y la IA local marcadas, archivos del personal, copias de seguridad y el botón «Instalar».
 
 «Revisar» completo, antes de presionar «Instalar».
 :::
@@ -224,7 +274,7 @@ Una planilla corregida actualiza el nombre, el correo y el cargo de cada persona
 3. En «IA local», marcarla si el establecimiento la usará. Sin marcar, queda desactivada.
 4. Presionar «Instalar».
 
-Los componentes se instalan siempre: Talk, Euro-Office, Imaginary (vistas previas de imágenes), ClamAV (antivirus), búsqueda de texto completo y HaRP (servidor de aplicaciones externas). Si el servidor alcanza el mínimo de grabación de Requisitos, la lista incluye además el «Grabador de Talk», sin que haya que elegirlo.
+Los componentes se instalan siempre: «Talk», «Euro-Office», «Imaginary» (vistas previas de imágenes), «ClamAV (antivirus)» y «Búsqueda de texto completo». Si el servidor alcanza el mínimo de grabación de Requisitos, la lista incluye además el «Grabador de Talk», sin que haya que elegirlo. Los demás componentes opcionales de AIO, HaRP entre ellos, quedan desactivados.
 
 (instalar-gestion-aio-ia-local)=
 #### La IA local
@@ -240,7 +290,7 @@ La IA local es un modelo de lenguaje que corre en el propio servidor, en el cont
 La página muestra el avance de cada paso de la instalación y de cada contenedor. Descargar e iniciar los contenedores puede tardar varios minutos. La instalación sigue en el servidor aunque se cierre la página.
 
 :::{figure} ../capturas/asistente-progreso.png
-:alt: Avance de la instalación: el estado de cada contenedor, de «En espera» a «En ejecución», y el registro de la instalación.
+:alt: Avance de la instalación en el paso «Revisar» (5 de 6): el estado de cada contenedor, de «En espera» a «En ejecución», y el registro de la instalación.
 
 El avance de la instalación mientras AIO descarga e inicia los contenedores.
 :::
@@ -252,12 +302,12 @@ Un paso que falla no detiene a los que no dependen de él. Sus dependientes qued
 
 Con todos los pasos completados, la instalación compara la suite en marcha con lo que cada paso debía dejar. Una diferencia vuelve a poner en rojo su paso. «Listo» aparece solo cuando todo está completo y la comparación no encuentra diferencias. Si un motivo se repite, contacte a APS Conecta; el registro del asistente se lee en el servidor con `journalctl -u aps-provisionador`.
 
-### 7. Listo
+### 8. Listo
 
-«Listo» muestra «APS Conecta Gestión quedó instalada. El personal del establecimiento la abre en esta dirección:» y la dirección. Al llegar a «Listo», el asistente se cierra y su enlace deja de funcionar.
+«Listo» muestra «APS Conecta Gestión quedó instalada. El personal del establecimiento la abre en esta dirección:» y la dirección. Debajo, indica dónde quedan los archivos del personal y la copia de seguridad de cada noche. Al llegar a «Listo», el asistente se cierra y su enlace deja de funcionar.
 
 :::{figure} ../capturas/asistente-listo.png
-:alt: Paso «Listo»: la dirección de la suite, el botón «Descargar el archivo de contraseñas» y el aviso de que el enlace del asistente ya no funciona.
+:alt: Paso «Listo» (6 de 6): la dirección de la suite, la comprobación de que este equipo la abre, dónde quedan los archivos del personal y la copia de seguridad, el botón «Descargar el archivo de contraseñas», el aviso de que el enlace del asistente ya no funciona y el registro de la instalación.
 
 «Listo», con la dirección de la suite y el archivo de contraseñas.
 :::
@@ -338,9 +388,9 @@ La contraseña se escribe en la pregunta del comando y no se ve al escribirla: n
 
 ### Las copias de seguridad
 
-La copia de seguridad de AIO queda activa sin configurar nada. Corre cada noche a las 06:00 UTC (las 02:00 o las 03:00 en Chile continental) y guarda las copias en la carpeta `/var/backups/aps-conecta` del servidor. Durante la copia, los contenedores se detienen y se reinician al terminar. Las copias están cifradas: para restaurar una en otro servidor se necesita la contraseña de cifrado del archivo de contraseñas.
+La copia de seguridad de AIO corre cada noche a las 06:00 UTC (las 02:00 o las 03:00 en Chile continental) y se guarda en el destino elegido en [«Almacenamiento»](#instalar-gestion-aio-almacenamiento): la carpeta `/var/backups/aps-conecta` del servidor, la carpeta `aps-conecta/copias` de otro disco o un repositorio en otro computador por SSH. La instalación prueba el destino antes de «Listo». Durante la copia, los contenedores se detienen y se reinician al terminar. Las copias están cifradas: para restaurar una en otro servidor se necesita la contraseña de cifrado del archivo de contraseñas.
 
-Para guardar las copias en otro disco o restaurar una copia, use la página de AIO en `https://<centro>.gestion.apsconecta.cl:8080`, con la frase de contraseña del archivo de contraseñas. El navegador advierte que la conexión no es privada: esa página usa un certificado interno de AIO. Mientras la suite está en marcha, esa página bloquea el inicio de sesión directo y explica cómo desbloquearlo.
+Después de «Listo», para cambiar el destino de las copias o restaurar una copia, use la página de AIO en `https://<centro>.gestion.apsconecta.cl:8080`, con la frase de contraseña del archivo de contraseñas. El navegador advierte que la conexión no es privada: esa página usa un certificado interno de AIO. Mientras la suite está en marcha, esa página bloquea el inicio de sesión directo y explica cómo desbloquearlo.
 
 ## Verificación
 
@@ -361,6 +411,8 @@ Para guardar las copias en otro disco o restaurar una copia, use la página de A
 | «El servicio de nombres de APS Conecta limita las direcciones que se obtienen desde una misma red cada día y cada semana. …» | Presionar «Reintentar» más tarde. |
 | «La dirección … ya está en uso por otra instalación. …» | Seguir [Pedir que se libere el nombre](#instalar-gestion-aio-liberar). |
 | «La planilla tiene errores: corríjalos y súbala de nuevo.» | Corregir cada línea que indica el asistente y subir la planilla otra vez. |
+| «Ningún disco del servidor tiene espacio suficiente para los archivos del personal. …» | Liberar espacio o conectar otro disco y volver a abrir [«Almacenamiento»](#instalar-gestion-aio-almacenamiento). |
+| «Ningún disco del servidor tiene espacio suficiente para la copia de seguridad. …» | Liberar espacio o conectar otro disco y volver a abrir [«Almacenamiento»](#instalar-gestion-aio-almacenamiento). |
 | «No se pudo confirmar el cierre del asistente. …» | Volver a ejecutar el comando: imprime un enlace nuevo para descargar el archivo de contraseñas o, si el asistente ya se cerró, la ruta del archivo en el servidor. |
 | «Este equipo no logra abrir https://…» | Seguir [Si un computador no abre la dirección](#instalar-gestion-aio-router). |
 | «El servidor tiene … GiB de memoria y APS Conecta Gestión usa 6 GiB: no queda memoria para la IA local. …» | Desactivar la IA local en «Revisar», o ampliar la memoria del servidor y presionar «Reintentar». |

@@ -87,7 +87,7 @@ Las aplicaciones usan glifos de un solo color de Material Design Icons, el conju
 - La ficha de tokens de marca, el CSS y los logotipos llevan la licencia que fija {doc}`licencias`.
 - Las fuentes, la OFL 1.1: nunca se reducen a un subconjunto ni se renombran.
 - Los conjuntos de iconos, MIT o Apache-2.0, conservando su aviso.
-- El tema y las aplicaciones propias, AGPL-3.0-or-later.
+- El tema y las aplicaciones propias, AGPL-3.0-or-later; el fork de IntraVox, la AGPL-3.0 de su upstream.
 
 ### Lema
 

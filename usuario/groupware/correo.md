@@ -594,4 +594,4 @@ Para ver la lista completa de los atajos admitidos, consultar los ajustes del co
 
 ## En APS Conecta Gestión
 
-APS Conecta Gestión no incluye Correo. La suite instala un conjunto fijo de aplicaciones y deja desactivada la tienda de aplicaciones: Correo no aparece en el menú y no se puede agregar desde la interfaz.
+APS Conecta Gestión no instala Correo.

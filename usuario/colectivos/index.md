@@ -22,7 +22,7 @@ Un espacio propio para escribir y organizarse en colaboración. Collectives est�
 
 ## En APS Conecta Gestión
 
-APS Conecta Gestión no incluye Cuadernos (Collectives). La suite instala un conjunto fijo de aplicaciones y deja desactivada la tienda de aplicaciones: Cuadernos no aparece en el menú y no se puede agregar desde la interfaz. Los documentos de cada equipo viven en las carpetas de grupo de su área ([Archivos](../archivos/index.md)), y la información institucional, en la intranet ([Inicio](../inicio.md)).
+APS Conecta Gestión no instala Cuadernos (Collectives). Los documentos de cada equipo viven en las carpetas de grupo de su área ([Archivos](../archivos/index.md)), y la información institucional, en la intranet ([Inicio](../inicio.md)).
 
 ```{toctree}
 :maxdepth: 1

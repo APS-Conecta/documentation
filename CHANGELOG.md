@@ -35,6 +35,17 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- «Territorio» pages (#376), checked against APS-Conecta/territorio@7699b22: the developer page states how the
+  Boundary features are loaded with `tools/boundary-features.php` and `occ territorio:import … --boundary`, which keeps
+  their Dataset off the ordinary reads of `FeatureMapper`, and refreshed by re-running both, and what the
+  `EnsureSeedData` repair step writes on install and after every migration; the user manual adds «Planilla ODS de
+  activos», the template, review, update and undo flow of «Importar y deshacer». The developer page drops the
+  `AnalisisView.vue` and `IndiceView.vue` aliases, which territorio removed (`CHANGELOG.md:510`).
+- Per-app captures (#356): `make captures` (`tools/fetch-captures.py`) writes each
+  `screen: true` row's capture to `capturas/<slug>.png` from the newest release of gestion-aio or
+  buscador-documental that carries `<repo>.png`, test pre-releases included, and reports a row no
+  release carries; the `build` workflow runs it before the site build, `make html` publishes every
+  file of `capturas/` under `_images/`, and `check-site` checks each one is served there.
 - README rule and checks (#353): «Idioma y registro» in `desarrollo/documentation.md` sets the
   README shape of APS-Conecta/.github#22, its fork landing and its image rule; `make readme-check`
   (`check-structure --readmes`, `term-check --readmes`) and `gen-inicio-rapido` report each
@@ -120,10 +131,65 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
-- «Buscador Documental» (#381): the `make -C app test-e2e-ui` line counts the 15 Playwright tests that
-  `app/tests/ui/ui.spec.mjs` runs at APS-Conecta/buscador-documental@6547bc2, names each of them, and names the
-  release screenshot that `app/tests/e2e/ui.sh` keeps in `app/dist/buscador-documental.png` and that the `shot` job
-  of `.github/workflows/release.yml` attaches to the release a `v*` tag publishes.
+- «Almacenamiento externo» (#430) states what APS-Conecta/gestion-aio@0e5b448 does with the External storage app: the
+  Suite manifest does not list it, no Provisionador step turns it on or checks it, and the mastercontainer starts with
+  no `NEXTCLOUD_STARTUP_APPS`, so Nextcloud's first install installs or enables AIO's default list, which leaves it out.
+  The «Carpetas de equipo y permisos» step creates the group folders, and the page names the mastercontainer, its
+  `docker run` in `aps/bootstrap/mastercontainer.sh` and AIO's backup where it said «el asistente» or «la provisión».
+- «Licencias» (desarrollo) and the components table (#428) give gestion-aio's licence as `AGPL-3.0-or-later`, as the
+  «Licencia» section of its landing and the SPDX header of upstream files it keeps unchanged from v14.4.3, such as
+  `php/src/Data/OfficeSuite.php`, declare (APS-Conecta/gestion-aio@0e5b448 `.github/README.md:103`,
+  `php/src/Data/OfficeSuite.php:7`); the AGPL-3.0-only components «Licencias» names are the `AGPL-3.0-only` rows of
+  `componentes.yml`: the `eurooffice` connector, the Euro-Office document server and OnlyOffice Document Server.
+- Four user pages (#435) state APS-Conecta/gestion-aio v1.1.0's folder model: «Compartir archivos» says that whoever
+  manages a folder shares its documents; «Inicio (IntraVox)» describes the welcome page the Provisionador writes (the
+  greeting, the folders paragraph and the «Archivos», «Calendario», «Contactos» and «Talk» links, with «Inicio» alone in
+  the menu); «Oficina» and «Crear un documento con Euro-Office» give no read-only folder example. `Transversal`, the
+  Jefaturas' read-only access and «En la próxima versión» leave the four pages.
+- files-fulltextsearch's catalogue `status` (#427), which the catalogue page shows, names the latest release, v34.0.3,
+  and says that the suite installs the app among its default apps (APS-Conecta/gestion-aio@0e5b448
+  `aps/provisionador/apps.json:6`, `aps/provisionador/steps/apps.py:72-78`), in place of a pending integration.
+- «AIO» (administración, #407) states what APS-Conecta/gestion-aio@0e5b448 does on the lines left from the deleted
+  installer: the «Inicio de la suite» step's waits, the release's own images and digest pins, the first password on
+  stdin, the data folder on the server, AIO's upload limit, ClamAV's scan size and its 90-second start wait, Talk's
+  TURN, STUN and signaling at the suite's name on port 443, the acceptance call, the wait for the recording server,
+  the «Aplicaciones» step's failures and the log panel's stylesheet URL. It names the mastercontainer and AIO's page
+  where it said «el asistente», and drops the session recovery, the next-version and IP-install sentences, the
+  Protección de cargas 0.1.2 note, the scanner's chunked-upload and encrypted-archive claims, the 68-message count,
+  the 90-second store wait and the domain-or-IP limit.
+- «Instalar APS Conecta Gestión (un comando)» (#408) lists the wizard's six screens and adds the «Almacenamiento» step of
+  APS-Conecta/gestion-aio@0e5b448: the files disk, the backup destination, the disks' refusals and the room each
+  part needs. The one command's disk line asks for 21 GB, and 27 GB is what the system disk needs at «Almacenamiento»
+  with everything on it; the space check falls back to `/var/lib` when `/var/lib/docker` is missing; the command's
+  table adds its leftover-volume line; «Revisar» lists «Archivos del personal»; the components leave HaRP off; the
+  nightly backup goes to the chosen destination.
+- files-upload-guard's catalogue `status` (#404), which the catalogue page shows, names the latest release, v0.1.2,
+  and says that the suite installs the app among its default apps (APS-Conecta/gestion-aio@0e5b448
+  `aps/provisionador/apps.json:5`, `aps/provisionador/steps/apps.py:72-78`), in place of v0.1.1 and a pending integration.
+- «IntraVox» developer page (#394): the deleted repository's per-section seeding, its section rows, its interrupted
+  seeding and its storage-folder rename leave the page. «Muro», the `MOUNT_NAME_INVALID` row and the invariants state
+  what the «Página de bienvenida» step of APS-Conecta/gestion-aio@0e5b448 and APS-Conecta/IntraVox@488bfff do: the step
+  writes the home page and the menu only where the Intranet folder lacks them and marks no wall; an empty
+  `groupfolder_name` reads as `IntraVox`; with the Dashboard off, a login without IntraVox lands on the first enabled app of the person's own app order, else on Files.
+- «Seguridad» (#393) checks the posture of a gestion-aio install with `occ config:list` in the
+  `nextcloud-aio-nextcloud` container, the read that the Provisionador's end-of-install check makes, in place of the
+  deleted repository's smoke test and divergence gate. Its posture table names the Provisionador's steps at
+  APS-Conecta/gestion-aio@0e5b448 and Nextcloud's open app store, and drops the development stack, `lookup_server`,
+  the leaked-password check, `weather_status` and IntraVox telemetry, which gestion-aio does not set.
+- Six pages (#395) that described the deleted repository's provisioning phases and tools state what the Provisionador
+  of APS-Conecta/gestion-aio@0e5b448 does: «Oficina» names AIO's container start and the «Office con Euro-Office» step
+  as the connector's two owners; «Usuarios y grupos» lists the groups and group folders of `aps/provisionador/teams.py`
+  and what «Retirar» does; «Operaciones» lists the backup, the daily jobs window and the host timers in UTC, without the
+  weekly re-provisioning or the firewall commands; «territorio» says that an administrator chooses the comuna in the
+  app; «Búsqueda de contenido en Archivos» names the step that builds the full-text index, and «Almacenamiento externo»
+  the step that adds the ISP's certificate.
+- «Territorio» user manual (#375): the export table lists ODS, the format APS-Conecta/territorio@78575bf offers
+  (`lib/Service/ExportService.php:39`, `src/components/ExportDialog.vue:44,83`): an editable spreadsheet of Places,
+  those with no location included, that keeps the IDs to update them on import; the export refuses a selection
+  that holds a Zone, a Route or a territorial division (`lib/Service/ExportService.php:98-99`), and «Análisis»
+  with «Tipo de activo» set to «Lugar» leaves only Places (`src/analytics.js:20,45`); map layers and search filter the
+  map, the list and «Índice», and «Análisis» has its own filters, whose results «Exportar resultados» exports
+  (`src/components/AnalysisView.vue:10`, `src/App.vue:259-260,519-520,580`).
 - «Epidemiología» (#373): `js/` and `css/` are build output that a clone builds with `npm ci && npm run build` and
   the signed release carries built, a real installation installs the signed release with no build step, the update
   steps apply to a clone that `EPI_CONTAINER` serves, build the frontend and run `occ upgrade` there, «Añadir una
@@ -138,6 +204,9 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 - epidemiologia's catalogue `role` (#372), which the catalogue page and epidemiologia's About description show,
   names the three publishers whose information the app shows, MINSAL, the ISP and the OPS/OMS (APS-Conecta/epidemiologia@aaa923c
   `appinfo/info.xml:8-9`, `src/pure.js:35-51`), and holds no word of the _Avoid_ lists of epidemiologia's `CONTEXT.md`.
+- «Epidemiología» (usuario) (#396): the `resumen` names the informe semanal de Circulación de Virus Respiratorios
+  and the Tablero ETI e IRAG, and the steps of «Consultar el Tablero ETI e IRAG» name the pane by that name, as
+  APS-Conecta/epidemiologia@aaa923c `CONTEXT.md:59-60` and `:71` and `src/panes.js:60` and `:65` set.
 - «Auditoría» (#370): the «Quién registra» row says that a call without a user receives HTTP 401, and that a call
   from another ExApp or with the user's own password receives HTTP 403, as APS-Conecta/auditoria@d470b1a's
   `tests/integration/AuditLogTest.php` expects.
@@ -149,16 +218,43 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
   pantalla de sala announces the llamado with a Spanish voice; its Ventanilla row names the main button that follows
   the turno's estado and, with a turno llamado, «Llamar de nuevo» and «No se presentó» (totem@0f675f2
   `README.md:15`).
+- totem's «Novedades» page (#387): outside the Ventanilla's button labels, copied from totem@fb74812 (v0.3.0)
+  `src/box/BoxView.vue`, and the clause on the statistics board, which the owner's exception at
+  APS-Conecta/totem@0f675f2 `CONTEXT.md:9` keeps, its v0.3.0 row holds no word of the _Avoid_ lists of that
+  `CONTEXT.md`: the paciente saca su turno en el tótem, preferente o general, and the ventanilla shows the main
+  button that follows the turno's estado and, with a turno llamado, «Llamar de nuevo» and «No se presentó».
 - «aps-common» and «Calidad» (#363): «aps-common» says that the package's first CI job checks each language's
   code style with the `style` target before the PHP suite, and its command block runs `npm ci` before `make test`;
   «Calidad» says that the `test` target first runs `style`, whose ESLint step runs on the host after `npm ci`, and
   then the PHP suite inside `Dockerfile.test`. Both cite the `style` target at APS-Conecta/aps-common@38c4b1a.
+- «AIO» (desarrollo) (#400) states the fork layout of APS-Conecta/gestion-aio@0e5b448: the licence is
+  `AGPL-3.0-or-later`, as the repository's landing, the SPDX header its `AGENTS.md` asks of each new file and upstream
+  files such as `php/src/Data/OfficeSuite.php` declare, and AIO's page links the repository as its source code; `php/`
+  is AIO's page, the mastercontainer's interface, whose Playwright suite and new upstream texts the page names as
+  such; the fork builds the suite's own images.
+- «AIO» (administración) (#389) states the install flow of APS-Conecta/gestion-aio@0e5b448: the one command checks the
+  server, verifies the bundle's sha256, installs Docker Engine when missing, starts the mastercontainer and the
+  Provisionador and prints the one-time link; store apps come from Nextcloud's open app store; the lock file lives in
+  the Provisionador's folder; an upgrade reruns the one command; the containers are `nextcloud-aio-*`. The bundle
+  signature, the `aps-conecta` command and its subcommands, the proxy profile, the provisioning phases, the silent
+  install, the commune data import and the AppAPI section leave the page.
 - Pages that named the deleted `gestion` and `instalador` repositories (#364) state what gestion-aio does at
   APS-Conecta/gestion-aio@02cde2f, or drop the line where gestion-aio has no counterpart: the install folder
   `/opt/aps-conecta/gestion`, the suite manifest `aps/provisionador/apps.json`, the Provisionador's steps, the static
   gates and CI of gestion-aio on «AIO» and «Calidad», and the adaptations table of the legal notice. The «Entorno»
   page, the development stack of «Arquitectura» and the organization drift gate leave the site. «Documentación»,
   «Estadística», «IntraVox» and «files-fulltextsearch» drop the ADR numbers of the deleted `gestion` repository.
+- files-upload-guard pages (#378) say that gestion-aio installs the app among the suite's default apps from its
+  newest signed release the running Nextcloud admits (APS-Conecta/gestion-aio@02cde2f `aps/provisionador/apps.json:5`),
+  and the developer page cites gestion-aio's `aps/keep-list.txt:57` for why the suite keeps the app and when it
+  goes; its tests row names the 13 checks of `tests/staging.php` (APS-Conecta/files-upload-guard@b971b84), and
+  the deleted installer's phase, ADR and acceptance test leave the pages.
+- «Buscador Documental» (#382): the S6 «Pila» line says that `js/` and `css/` are built and not committed, as
+  ADR-0016's amendment of 2026-10-23 decides; the `make -C app build-js` line says that `.github/workflows/release.yml`
+  builds and packs the bundle through the org's shared workflow on each pull request and `v*` tag; the
+  `make -C app test-js` line gives no test count and names the four source rules of `app/src/test/lint.test.js`; the
+  S4 «Búsqueda» line says that page 1 rechecks the ranked list in order and stores the ids of at most 100 readable
+  files, as `Searcher` does at APS-Conecta/buscador-documental@6547bc2.
 - «IA» pages (#340): the developer page lists ia's decision records 0001–0006, each with its rule at
   APS-Conecta/ia@5a04470, and the «Escriba Virtual» admin page says that the Recording and Transcript files stay
   out of backups while parts of the Transcript pass through the database, which the nightly backup copies, until the

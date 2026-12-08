@@ -24,10 +24,9 @@ no existe, el repositorio se omite con línea de bitácora. Fallos duros
 Report (APS-Conecta/.github#22): the site's own row (`documentation`) reads
 this checkout's README (upstreamlib.readme_path), never a clone under
 APS_ORG_ROOT, and is reported but never included: its own README is no
-development content. Each row with code (has_code) whose README lacks the
-section prints as an AVISO line per repository (upstreamlib.report_readme);
-only REQUIRED fails the build until upstreamlib.README_ENFORCED turns those
-lines into errors.
+development content. Each row with code (has_code) that owes a README
+(upstreamlib.owes_readme) and lacks the section prints as an ERROR line per
+repository (upstreamlib.report_readme) and fails the build.
 """
 from __future__ import annotations
 
@@ -51,11 +50,6 @@ NEXT_H2_RE = re.compile(r"^##\s")
 # The front matter of every page the generator writes: a guide.
 FRONT_MATTER = "---\ntipo: guia\n---\n\n"
 
-# Repositorios cuya sección de inicio rápido el sitio no puede perder: si un README
-# la retira o la traduce, la compilación falla (la página es la puerta de entrada
-# de quien desarrolla sobre ese repositorio).
-REQUIRED = {"aps-common", "Databases", "epidemiologia", "estadistica", "farmacia"}
-
 
 def fail(msg: str) -> None:
     print(f"[inicio-rapido] ERROR: {msg}", file=sys.stderr)
@@ -64,11 +58,6 @@ def fail(msg: str) -> None:
 
 def note(msg: str) -> None:
     print(f"[inicio-rapido] {msg}")
-
-
-def slug_for(repo: str) -> str:
-    """Regla de slug de los hubs (Fase 3): repo.lower(); `.github` → github-org."""
-    return "github-org" if repo == ".github" else repo.lower()
 
 
 def load_roster() -> list[dict]:
@@ -89,7 +78,7 @@ def load_roster() -> list[dict]:
         readme = u.readme_name(row)
         if not isinstance(readme, str) or not readme.strip():
             fail(f"fila {row['repo']}: clave `readme` malformada: {readme!r}")
-        roster.append({"repo": row["repo"], "readme": readme})
+        roster.append({**row, "readme": readme})
     return roster
 
 
@@ -117,7 +106,7 @@ def classify(row: dict) -> tuple[str, Path, tuple[int, int] | None]:
     clone = u.clone_dir(row)
     if not clone.is_dir():
         fail(f"checkout ausente: {clone}")
-    hub = REPO_ROOT / "desarrollo" / f"{slug_for(repo)}.md"
+    hub = REPO_ROOT / "desarrollo" / f"{u.slug_for(repo)}.md"
     if not hub.is_file():
         fail(f"hub ausente para {repo}: {hub}")
     readme = u.readme_path(row)
@@ -135,8 +124,9 @@ def has_code(row: dict) -> bool:
 
 
 def section_findings(row: dict, kind: str) -> list[str]:
-    """The section every row with code owes (APS-Conecta/.github#22), when it is missing."""
-    if kind == "hit" or not has_code(row):
+    """The missing section as a finding (APS-Conecta/.github#22): a row owes it when it has code and
+    owes a README."""
+    if kind == "hit" or not u.owes_readme(row) or not has_code(row):
         return []
     return ["sin la sección «Inicio rápido de desarrollo»" + (f" ({u.README_ABSENT})" if kind == "missing" else "")]
 
@@ -167,7 +157,7 @@ def emit_page(repo: str, readme: Path, span: tuple[int, int]) -> None:
         f":end-line: {end}\n"
         "```\n"
     )
-    (OUT_DIR / f"{slug_for(repo)}.md").write_text(page, encoding="utf-8")
+    (OUT_DIR / f"{u.slug_for(repo)}.md").write_text(page, encoding="utf-8")
 
 
 def emit_index(hits: list[str]) -> None:
@@ -186,7 +176,7 @@ def emit_index(hits: list[str]) -> None:
             "\n"
         )
         for repo in hits:
-            page += f"{repo} <{slug_for(repo)}>\n"
+            page += f"{repo} <{u.slug_for(repo)}>\n"
         page += "```\n"
     else:
         page += "Ningún repositorio del catálogo declara aún la sección.\n"
@@ -220,12 +210,8 @@ def main() -> int:
             emit_page(row["repo"], readme, span)
             note(f"incluido {row['repo']}: {row['readme']}:{start + 1}-{end}")
             hits.append(row["repo"])
-    perdidos = REQUIRED - set(hits)
-    if perdidos:
-        fail(f"inicio rápido ausente en {sorted(perdidos)}: su README perdió la sección "
-             "«Inicio rápido de desarrollo» o el clon está ausente bajo APS_ORG_ROOT")
     if failing:
-        fail(f"{failing} README sin «Inicio rápido de desarrollo» (upstreamlib.README_ENFORCED)")
+        fail(f"{failing} README sin «Inicio rápido de desarrollo»")
     emit_index(hits)
     included = [row for row in roster if row["repo"] != u.SITE_REPO]
     note(f"{len(hits)}/{len(included)} incluyen; {len(included) - len(hits)} omitidos")

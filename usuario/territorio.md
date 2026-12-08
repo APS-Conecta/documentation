@@ -108,6 +108,30 @@ Cada registro es un lugar, una zona o una ruta según su forma en el mapa: una u
 El botón {guilabel}`Dibujar Sector` dibuja sectores; las zonas y las rutas entran al registro al importar un archivo GeoJSON, KML o KMZ con {guilabel}`Importar / deshacer`, en la lista de activos. Un CSV solo trae lugares, con su latitud y longitud.
 El mismo diálogo permite deshacer un lote importado.
 
+### Planilla ODS de activos
+
+Una planilla ODS agrega o actualiza lugares en bloque, incluidos los que aún no tienen coordenadas; las zonas y las rutas se importan en GeoJSON.
+
+1. En la lista de activos, pulsar {guilabel}`Importar / deshacer`, que abre el diálogo {guilabel}`Importar y deshacer`.
+2. Pulsar {guilabel}`Descargar plantilla ODS` y completar una fila por lugar en la hoja «Activos», sin cambiar sus encabezados. «Nombre», «Categoría» y «Subcategoría» son obligatorios y usan los códigos o nombres de la hoja «Clasificación». La latitud y la longitud son opcionales, pero van juntas: la aplicación no busca coordenadas a partir de la dirección.
+3. Escribir el {guilabel}`Conjunto de datos`, elegir la planilla en {guilabel}`Archivo` o con {guilabel}`Desde archivos de Nextcloud`, y pulsar {guilabel}`Revisar planilla`.
+4. La pantalla {guilabel}`Revisar antes de importar` no guarda nada: cuenta los activos nuevos, las actualizaciones, las filas con errores y los posibles duplicados, y muestra cada fila.
+5. Para corregir una fila con una clasificación desconocida, elegir la categoría y la subcategoría en {guilabel}`Corregir clasificación de fila …` y pulsar {guilabel}`Aplicar clasificación`. La fila corregida queda sin marcar; las filas que no cambiaron conservan su elección.
+6. Marcar las filas que se importan. Al abrir esa pantalla quedan marcadas las filas válidas sin posibles duplicados; {guilabel}`Seleccionar válidos sin posibles duplicados` vuelve a esa elección y {guilabel}`Omitir todos` desmarca todas. Una fila marcada con posibles duplicados se importa solo después de comprobarlos y marcar {guilabel}`Revisé las coincidencias y quiero importar esta fila como …`.
+7. Pulsar {guilabel}`Confirmar importación`.
+
+Una celda opcional vacía conserva el dato guardado.
+Para borrar un dato de un activo que se actualiza, se abre {guilabel}`Ver cambios y campos opcionales` en su fila y se marca el campo en {guilabel}`Borrar información existente (opcional)`.
+Una fila que falta en la planilla no retira ningún activo.
+
+Para actualizar activos existentes, primero se exportan en ODS, como indica «Exportación de datos», y se conservan las columnas «ID (no modificar)» y «Revisión (no modificar)»: identifican cada activo, y la fila de un activo que cambió después de la exportación queda con error y no se importa.
+Un activo nuevo deja ambas celdas vacías.
+Una exportación ODS sin datos de contacto se puede volver a importar sin perderlos, porque sus celdas vacías conservan los contactos guardados.
+Un cambio hecho con la planilla cuenta como una edición local: conserva la procedencia del activo, y una nueva importación de su origen no lo sobrescribe.
+Una importación confirmada se deshace con {guilabel}`Deshacer`, en {guilabel}`Importaciones recientes` del mismo diálogo.
+
+El diálogo, la pantalla de revisión y la plantilla están en el código de Territorio: [`ImportDialog.vue`](https://github.com/APS-Conecta/territorio/blob/7699b2289e33d3bbcb90290d3bfa313639a6e074/src/components/ImportDialog.vue), [`OdsReview.vue`](https://github.com/APS-Conecta/territorio/blob/7699b2289e33d3bbcb90290d3bfa313639a6e074/src/components/OdsReview.vue), [`odsReview.js`](https://github.com/APS-Conecta/territorio/blob/7699b2289e33d3bbcb90290d3bfa313639a6e074/src/odsReview.js), [`OdsAssets.php`](https://github.com/APS-Conecta/territorio/blob/7699b2289e33d3bbcb90290d3bfa313639a6e074/lib/Service/OdsAssets.php) y [`OdsImportService.php`](https://github.com/APS-Conecta/territorio/blob/7699b2289e33d3bbcb90290d3bfa313639a6e074/lib/Service/OdsImportService.php); sus reglas, en el [ADR 0024](https://github.com/APS-Conecta/territorio/blob/7699b2289e33d3bbcb90290d3bfa313639a6e074/docs/adr/0024-ods-imports-are-reviewed-registry-edits.md).
+
 ### Filtrado por capas y gestión de taxonomía
 
 1. Pulsar el botón {guilabel}`Tipo de Activo` en la barra superior.
@@ -144,7 +168,8 @@ Un sector dibujado a mano, sin elegir calles, es igual de válido, y siempre se 
 
 ### Vistas complementarias: Índice, Análisis y Duplicados
 
-Las capas y la búsqueda filtran a la vez el mapa, la lista, el {guilabel}`Índice` y el {guilabel}`Análisis`.
+Las capas y la búsqueda filtran a la vez el mapa, la lista y el {guilabel}`Índice`.
+El {guilabel}`Análisis` tiene filtros propios, que los filtros del mapa no cambian.
 La cola de {guilabel}`Posibles duplicados` no se filtra: lista lo que espera una decisión.
 
 - **{guilabel}`Índice`**: despliega los registros activos en una tabla a pantalla completa. Permite ordenar por cualquier columna, ocultar o mostrar columnas desde {guilabel}`Columnas` y abrir la ficha de cualquier registro. {guilabel}`← Volver al mapa` regresa al mapa, igual que la pestaña {guilabel}`Mapa`.
@@ -161,12 +186,14 @@ La cola de {guilabel}`Posibles duplicados` no se filtra: lista lo que espera una
 
 | Formato | Contenido |
 |---|---|
+| ODS | Planilla editable de lugares, incluidos los que aún no tienen ubicación: conserva los ID para actualizar los activos al volver a importarla. La exportación se rechaza si la selección incluye zonas, rutas o divisiones territoriales: en {guilabel}`Análisis`, elija {guilabel}`Lugar` en {guilabel}`Tipo de activo` y pulse {guilabel}`Exportar resultados`, o use GeoJSON. |
 | GeoJSON | Completo: se puede volver a importar. |
 | CSV | Para planilla de cálculo: sirve para leer, ordenar e imprimir, y no vuelve a importarse. |
 | KML | Solo nombre y ubicación, para Google Earth. |
 | KMZ | El KML comprimido. |
 
-La exportación lleva los registros activos que muestran el mapa y la lista, con las capas y la búsqueda aplicadas.
+{guilabel}`Exportar`, en la lista, lleva los registros activos que muestran el mapa y la lista, con las capas y la búsqueda aplicadas.
+{guilabel}`Exportar resultados`, en el {guilabel}`Análisis`, lleva los registros que dejan sus filtros propios.
 Un GeoJSON que se piensa volver a importar se exporta con datos de contacto: sin ellos, el archivo queda marcado como parcial y la importación lo rechaza.
 Una exportación con datos de contacto pide la contraseña y queda registrada: quién exportó, cuándo, en qué formato y cuántos registros.
 La administración consulta ese registro en la sección {guilabel}`Territorio` de las configuraciones de administración.

@@ -8,7 +8,7 @@ resumen: "Protección de cargas WebDAV para Nextcloud 34: preparación temporal,
 
 ## Resumen
 
-[files-upload-guard](https://github.com/APS-Conecta/files-upload-guard) es el componente interno que conserva el archivo anterior cuando una carga WebDAV se rechaza y prepara el primer acceso a las carpetas de equipo. La fase 12 lo instala desde su publicación firmada. Su integración corresponde a la próxima versión de APS Conecta Gestión.
+[files-upload-guard](https://github.com/APS-Conecta/files-upload-guard) es el componente interno que conserva el archivo anterior cuando una carga WebDAV se rechaza y prepara el primer acceso a las carpetas de equipo. [gestion-aio](https://github.com/APS-Conecta/gestion-aio) lo instala entre las aplicaciones por defecto de APS Conecta Gestión, desde la publicación firmada más reciente compatible con la versión de Nextcloud en marcha.
 
 ## Tabla
 
@@ -22,14 +22,12 @@ resumen: "Protección de cargas WebDAV para Nextcloud 34: preparación temporal,
 | Cargas por fragmentos | Nextcloud gestiona los PUT temporales; el MOVE final conserva la protección del archivo de destino |
 | Permisos del destino | Nextcloud conserva la comprobación UPDATE |
 | Publicación | Flujo compartido con `php-only: true` y firma contra `apps.pub` |
-| Pruebas | Trece comprobaciones de almacenamiento nativo; primera carga de sector y unidad, permisos e integridad en la instalación de la suite |
+| Pruebas | Trece comprobaciones de almacenamiento nativo (`tests/staging.php`), que ejecuta el trabajo «Native storage contract» de CI |
 | Cambios publicados | {doc}`/proyecto/novedades/files-upload-guard` |
 
 ## Notas
 
-ADR-0022 autoriza exclusivamente la clase privada `OC\Files\Storage\Wrapper\Wrapper` y el patrón de nombres temporales de Nextcloud 34. El envoltorio se retira cuando una versión oficial compatible supera las pruebas de conservación, permisos y cargas fragmentadas; el listener se retira cuando supera las pruebas de primer acceso. La aplicación se retira al cumplirse ambas condiciones, incluida su instalación y actualización. El núcleo, DAV y el antivirus de tienda conservan sus archivos originales. El seguimiento técnico registra la comprobación de sustituciones y permisos antes de aceptar la integración.
-
-La aceptación por IP crea cuentas nuevas y realiza un PUT antes de cualquier PROPFIND. Comprueba HTTP 201 en sectores y unidades, HTTP 403 para lectura y HTTP 404 para una cuenta ajena. Verifica el contenido, la ausencia de archivos rechazados y la eliminación de los datos de prueba.
+La aplicación usa una sola clase privada de Nextcloud: su envoltorio `StagingGuard` extiende `OC\Files\Storage\Wrapper\Wrapper` y reconoce el patrón de nombres temporales de Nextcloud 34. `aps/keep-list.txt` de gestion-aio registra por qué la suite instala esta aplicación propia: en Nextcloud 34, una sustitución infectada que se rechaza elimina el archivo limpio anterior ([nextcloud/server#62853](https://github.com/nextcloud/server/issues/62853)). La aplicación se retira cuando una versión de Nextcloud 34 prepare las sustituciones en una ubicación temporal.
 
 ```{toctree}
 :maxdepth: 1
