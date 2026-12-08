@@ -35,6 +35,11 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Per-app captures (#356): `make captures` (`tools/fetch-captures.py`) writes each
+  `screen: true` row's capture to `capturas/<slug>.png` from the newest release of gestion-aio or
+  buscador-documental that carries `<repo>.png`, test pre-releases included, and reports a row no
+  release carries; the `build` workflow runs it before the site build, `make html` publishes every
+  file of `capturas/` under `_images/`, and `check-site` checks each one is served there.
 - README rule and checks (#353): «Idioma y registro» in `desarrollo/documentation.md` sets the
   README shape of APS-Conecta/.github#22, its fork landing and its image rule; `make readme-check`
   (`check-structure --readmes`, `term-check --readmes`) and `gen-inicio-rapido` report each
