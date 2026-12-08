@@ -131,6 +131,11 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- Four user pages (#435) state APS-Conecta/gestion-aio v1.1.0's folder model: «Compartir archivos» says that whoever
+  manages a folder shares its documents; «Inicio (IntraVox)» describes the welcome page the Provisionador writes (the
+  greeting, the folders paragraph and the «Archivos», «Calendario», «Contactos» and «Talk» links, with «Inicio» alone in
+  the menu); «Oficina» and «Crear un documento con Euro-Office» give no read-only folder example. `Transversal`, the
+  Jefaturas' read-only access and «En la próxima versión» leave the four pages.
 - files-fulltextsearch's catalogue `status` (#427), which the catalogue page shows, names the latest release, v34.0.3,
   and says that the suite installs the app among its default apps (APS-Conecta/gestion-aio@0e5b448
   `aps/provisionador/apps.json:6`, `aps/provisionador/steps/apps.py:72-78`), in place of a pending integration.
