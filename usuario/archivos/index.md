@@ -29,7 +29,7 @@ Una cuenta nueva comienza con su carpeta personal sin documentos de ejemplo. Gua
 
 Puede cargar documentos en su sector o unidad desde el primer acceso. Los permisos de sus grupos determinan las carpetas donde puede guardar archivos.
 
-El antivirus analiza cada archivo que se carga y elimina el que está infectado. El análisis en segundo plano también elimina un archivo que resulte infectado más tarde.
+El antivirus analiza cada archivo que se carga y elimina el que está infectado. El análisis en segundo plano también elimina un archivo que resulte infectado más tarde. Si el antivirus no responde, la carga se rechaza: espere y repítala; si el problema continúa, contacte a la administración.
 
 Si se rechaza una sustitución, el archivo anterior se conserva. Ante un error de carga, revise Archivos antes de repetirla.
 
