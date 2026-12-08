@@ -19,15 +19,15 @@
 #   asset    archivo de terceros que sirve el tema; `id` = ruta en gestion-aio
 #   data     datos de terceros que distribuye la suite; `id` = ruta en gestion-aio
 #
-# AIO: el LICENSE upstream es la AGPL v3 sin cláusula «o posterior» (GitHub la detecta como AGPL-3.0,
-# que en SPDX equivale a AGPL-3.0-only). Upstreams de eurooffice e IntraVox leídos del info.xml del
+# Upstreams de eurooffice e IntraVox leídos del info.xml del
 # paquete y del padre del fork en GitHub (2026-10-09); licencias de las imágenes base leídas del
 # propio upstream el 2026-10-24; las de Collabora, Whiteboard, HAProxy y OnlyOffice, el 2026-11-04.
 #
 # Fuente de las licencias: esta tabla es el inventario de terceros de la organización (las
 # licencias se verificaron contra cada proyecto el 2026-07-19 y 2026-07-30, contra el info.xml de
 # cada paquete y contra cada upstream de imagen el 2026-10-24; la de IntraVox, contra su
-# composer.json y su package.json el 2026-12-08).
+# composer.json y su package.json el 2026-12-08; la de gestion-aio, contra la sección «Licencia» de
+# su portada y los encabezados SPDX del código de upstream que conserva sin cambios, el 2026-12-08).
 
 components:
   # ---- Servicios (imágenes base de los contenedores que la suite distribuye)
@@ -76,7 +76,7 @@ components:
   - {name: Inicio (IntraVox), kind: own-app, id: intravox, upstream: "https://github.com/nextcloud/IntraVox", fork: "https://github.com/APS-Conecta/IntraVox", licence: AGPL-3.0, changes: "Fork con funciones locales: muros y páginas protegidas, portada de bienvenida administrada, raíz de almacenamiento con nombre para el personal y el idioma español por defecto (IntraVox ADR-0001)."}
 
   # ---- Instalador
-  - {name: Nextcloud All-in-One (gestion-aio), kind: fork, id: gestion-aio, upstream: "https://github.com/nextcloud/all-in-one", fork: "https://github.com/APS-Conecta/gestion-aio", licence: AGPL-3.0-only, changes: "Asistente en español de Chile con la marca y el nombre del producto, Euro-Office como única suite ofimática, tienda de aplicaciones cerrada que abre solo para sus comandos acotados, autoactualización y contenedores comunitarios desactivados, aplicaciones desde sus publicaciones firmadas y solo el tema en la imagen, imágenes propias en el registro, valores por defecto de APS, certificado del instalador y base de datos única con pgvector."}
+  - {name: Nextcloud All-in-One (gestion-aio), kind: fork, id: gestion-aio, upstream: "https://github.com/nextcloud/all-in-one", fork: "https://github.com/APS-Conecta/gestion-aio", licence: AGPL-3.0-or-later, changes: "Asistente en español de Chile con la marca y el nombre del producto, Euro-Office como única suite ofimática, tienda de aplicaciones cerrada que abre solo para sus comandos acotados, autoactualización y contenedores comunitarios desactivados, aplicaciones desde sus publicaciones firmadas y solo el tema en la imagen, imágenes propias en el registro, valores por defecto de APS, certificado del instalador y base de datos única con pgvector."}
 
   # ---- Recursos del tema
   - {name: Tipografía Fraunces, kind: asset, id: aps/brand, upstream: "https://github.com/undercasetype/Fraunces", licence: OFL-1.1, changes: "Servida en WOFF2."}
