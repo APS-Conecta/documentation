@@ -16,7 +16,7 @@ Decisiones de diseño:
 - **Una página es una carpeta.** La página `<pageId>/` contiene `<pageId>.json` (widgets y diseño) y `_media/`, dentro de una carpeta de grupo. La página hereda de la carpeta todo lo que Nextcloud da a una carpeta —compartir, ACL, versiones, papelera— e IntraVox no reimplementa nada de eso.
 - **La identidad es el `uniqueId`, nunca la carpeta.** El nombre de la carpeta se deriva del título y solo es único entre hermanas (una colisión recibe el sufijo `-2`, `-3`); renombrar o sufijar una carpeta no rompe enlaces, compartidos ni grupos de traducción.
 - **Doce widgets.** Texto, título, imagen, enlaces, separador, vídeo, noticias, personas, calendario, fuente, historia fotográfica e historia de archivos (`ALLOWED_WIDGET_TYPES` en `lib/Service/Sanitize/PageShapeSanitizer.php`); el saneador descarta cualquier otro tipo y admite como máximo cinco columnas.
-- **Comunicación de la organización, no productividad personal.** IntraVox publica para un público amplio; el Dashboard es la vista personal de cada cuenta. En la suite, la capa personal se queda en páginas de equipo con ACL, porque el personal usa computadores compartidos en sesiones cortas.
+- **Comunicación de la organización, no productividad personal.** IntraVox publica para un público amplio; el Dashboard es la vista personal de cada cuenta.
 
 El repositorio se mantiene como fork con funciones locales ([ADR-0001](https://github.com/APS-Conecta/IntraVox/blob/main/docs/adr/0001-fork-with-local-features.md)): el upstream es el motor y se incorpora; las diferencias del fork son pocas y quedan registradas. Una incorporación desde el upstream que toca una de ellas vuelve a leer ese ADR antes de fusionarse.
 
@@ -26,7 +26,7 @@ El repositorio se mantiene como fork con funciones locales ([ADR-0001](https://g
 | Raíz de almacenamiento | El nombre de la carpeta de grupo es un valor de la app, `groupfolder_name` (por defecto `IntraVox`), leído por una sola clase, `MountName`, que usan todas las resoluciones de rutas, el único recortador de rutas y los enlaces a Archivos. | `CHANGELOG.md`, `[3.2.0]` |
 | Siembra gestionada | `occ intravox:import --skip-existing` (`ManagedTreeImporter`) nunca sobrescribe una página, un archivo ni una imagen existente. | `CHANGELOG.md`, `[3.2.0]` |
 | Muros | Una página con `"protected": true` rechaza eliminarse y moverse en el servidor; se edita, título incluido. | `CHANGELOG.md`, `[3.2.0]` |
-| Datos de demostración | Sin descarga remota: la única fuente es `demo-data/<lang>/` empaquetado, y el paso de reparación posterior a la migración solo converge la carpeta de grupo, los grupos y los permisos, sin contenido. | `CHANGELOG.md`, `[Unreleased]` |
+| Datos de demostración | Sin descarga remota: la única fuente es `demo-data/<lang>/` empaquetado, y el paso de reparación posterior a la migración solo converge la carpeta de grupo, los grupos y los permisos, sin contenido. | `CHANGELOG.md`, `[3.2.0]` |
 | Plegado compartido | `slugifyHeading` pliega los títulos con la regla compartida de aps-common, copiada en `src/aps/` por el objetivo `aps-sync` del `Makefile` del fork; `scripts/check-aps-parity.mjs` fija los anclajes byte a byte, porque están guardados en las páginas y en los enlaces compartidos. | `Makefile`, `src/utils/headingAnchors.js` |
 | Documentación | Los enlaces `<documentation>` de `appinfo/info.xml` apuntan a la documentación del fork; el corpus en neerlandés y las comparaciones comerciales del upstream están retirados. | ADR-0001 |
 
@@ -182,6 +182,5 @@ La reversión es los mismos tres comandos con `IntraVox`, más `IV_MOUNT=IntraVo
 - **Evolución de la portada.** Una página que ya existe queda como la dejó el personal: un cambio en la portada que escribe gestion-aio llega solo a las instalaciones que aún no la tienen.
 - **Tamaño.** El tarball pesa 46 MB y trae 1546 archivos: la forma de envío del upstream, con traducciones automáticas, datos de demostración y vitrinas.
 - **Traducción y nombre.** Las pestañas del panel «Estructura de páginas» (`Pages`, `On this page`) no tienen traducción en `l10n/es.json` y se muestran en inglés. La entrada de la barra de aplicaciones dice «IntraVox», mientras que el instalador y la portada la llaman «Inicio».
-- **Registro de cambios.** Todo lo posterior a 3.1.0 está bajo `[Unreleased]` en `CHANGELOG.md`, aunque `appinfo/info.xml` declara 3.1.7 y existen las etiquetas `v3.1.1-aps1` a `v3.1.7-aps1`.
 - **Análisis estático.** La línea base de PHPStan (`phpstan-baseline.neon`) tiene 158 entradas; la regla del fork es que solo se reduce.
 - **Espejo.** El repositorio de GitHub es un espejo que recibe `main` y las etiquetas; las ramas de trabajo se desarrollan y se validan antes del espejo.
