@@ -29,6 +29,12 @@ TOTEM_ABOUT = {
 }
 # One drifting value per field, as the API returns it.
 DRIFT = {"description": "Old role.", "homepage": None, "topics": ["cesfam", "chile", "nextcloud"]}
+# The About box the aps-common row asks for: a row that is not a Nextcloud app.
+APS_COMMON_ABOUT = {
+    "description": "Reglas de texto compartidas.",
+    "homepage": "https://aps-conecta.github.io/documentation/desarrollo/aps-common.html",
+    "topics": ["aps-conecta", "atencion-primaria", "chile", "salud"],
+}
 TOTEM_PATCH = "repos/APS-Conecta/totem"
 TOTEM_TOPICS = "repos/APS-Conecta/totem/topics"
 
@@ -62,6 +68,14 @@ def totem_repo(archived=False, **fields):
     return FakeGitHub({"totem": {**TOTEM_ABOUT, "archived": archived, **fields}})
 
 
+def beside_drifting_aps_common(totem):
+    """totem as given, then aps-common with a drifting description: the row that must still be written."""
+    return FakeGitHub({
+        "totem": totem,
+        "aps-common": {**APS_COMMON_ABOUT, "description": DRIFT["description"], "archived": False},
+    })
+
+
 def run(rows, github, dry):
     out = io.StringIO()
     with contextlib.redirect_stdout(out):
@@ -75,12 +89,18 @@ def drifting(out):
 
 
 class DriftReportTest(unittest.TestCase):
+    def assert_only_aps_common_written(self, github, out):
+        """The positive control: the aps-common row after totem's is still reported and written."""
+        self.assertEqual(drifting(out), ["aps-common: description"])
+        self.assertEqual(github.writes, [("PATCH", "repos/APS-Conecta/aps-common")])
+        self.assertIn("aps-common: description written", out)
+        self.assertIn("2 repositories, 1 with drift\n", out)
+
     def test_a_repo_in_sync_reports_no_drift_and_writes_nothing(self):
-        github = totem_repo()
-        out = run([TOTEM], github, dry=False)
+        github = beside_drifting_aps_common({**TOTEM_ABOUT, "archived": False})
+        out = run([TOTEM, APS_COMMON], github, dry=False)
         self.assertIn("totem: in sync", out)
-        self.assertEqual(drifting(out), [])
-        self.assertEqual(github.writes, [])
+        self.assert_only_aps_common_written(github, out)
 
     def test_each_drifting_field_is_reported_alone_in_dry_run(self):
         for field, value in DRIFT.items():
@@ -96,20 +116,25 @@ class DriftReportTest(unittest.TestCase):
         self.assertIn("totem: in sync", run([TOTEM], github, dry=True))
 
     def test_a_row_that_is_not_a_nextcloud_app_wants_only_the_shared_topics(self):
-        github = FakeGitHub({"aps-common": {
-            "description": "Reglas de texto compartidas.",
-            "homepage": "https://aps-conecta.github.io/documentation/desarrollo/aps-common.html",
-            "topics": ["aps-conecta", "atencion-primaria", "chile", "salud"],
-            "archived": False,
-        }})
+        github = FakeGitHub({"aps-common": {**APS_COMMON_ABOUT, "archived": False}})
         self.assertIn("aps-common: in sync", run([APS_COMMON], github, dry=True))
 
+    def test_an_app_in_design_row_wants_the_nextcloud_topics_too(self):
+        row = {"repo": "buscador-documental", "kind": "app-in-design", "role": "Buscador.",
+               "manuals": ["desarrollo/buscador-documental.md"]}
+        github = FakeGitHub({"buscador-documental": {
+            "description": "Buscador.",
+            "homepage": "https://aps-conecta.github.io/documentation/desarrollo/buscador-documental.html",
+            "topics": TOTEM_ABOUT["topics"],
+            "archived": False,
+        }})
+        self.assertIn("buscador-documental: in sync", run([row], github, dry=True))
+
     def test_an_archived_repo_is_skipped_even_when_it_drifts(self):
-        github = totem_repo(archived=True, **DRIFT)
-        out = run([TOTEM], github, dry=False)
+        github = beside_drifting_aps_common({**TOTEM_ABOUT, "archived": True, **DRIFT})
+        out = run([TOTEM, APS_COMMON], github, dry=False)
         self.assertIn("totem: archived, skipped", out)
-        self.assertEqual(drifting(out), [])
-        self.assertEqual(github.writes, [])
+        self.assert_only_aps_common_written(github, out)
 
 
 class WriteTest(unittest.TestCase):
