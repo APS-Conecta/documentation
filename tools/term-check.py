@@ -14,7 +14,12 @@ Fails on:
 Prose excludes code, roles ({guilabel} is the interface's own wording), URLs and «quoted» text
 (a message or an example someone types): upstreamlib.prose / style_problems.
 
+`--readmes` reads each catalogue row's README instead (check_readme: the `evitar` variants, the
+register and English paragraphs) and reports per repo through upstreamlib.readme_pass, failing
+only once upstreamlib.README_ENFORCED is on; it needs no upstream clone.
+
     python3 tools/term-check.py [page.md …]
+    python3 tools/term-check.py --readmes
 """
 from __future__ import annotations
 
@@ -58,8 +63,17 @@ def check_english(text: str) -> list[str]:
     ]
 
 
+def check_readme(text: str, gl: dict) -> list[str]:
+    """A catalogue README in the site's Spanish (APS-Conecta/.github#22): no `evitar` variant, no
+    tuteo or vosotros, no paragraph that reads as English; code excluded. A README weaves no
+    upstream text, so a block it quotes is read without a source."""
+    return check_page(text, gl, lambda block: ("", {})) + check_english(text)
+
+
 def main(argv: list[str]) -> int:
     gl = yaml.safe_load((u.ROOT / "glosario.yml").read_text(encoding="utf-8"))
+    if argv == ["--readmes"]:
+        return 1 if u.readme_pass("term-check", lambda row, text: check_readme(text, gl)) else 0
     updir, cfg = u.upstream_dir(), u.config()
     if not (updir / ".git").exists():
         print(f"[term-check] no upstream clone at {updir} — run make upstream", file=sys.stderr)

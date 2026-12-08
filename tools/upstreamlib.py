@@ -56,6 +56,58 @@ def org_root() -> Path:
     return Path(os.environ.get("APS_ORG_ROOT", "/opt/aps-conecta-org"))
 
 
+# ------------------------------------------------------------------- catalogue READMEs
+
+SITE_REPO = "documentation"  # this site's own catalogo.yml row
+README_DEFAULT = "README.md"
+# The README checks' one switch (APS-Conecta/.github#22): off, each README finding prints as
+# AVISO and the check that found it stays green; on, it prints as ERROR and fails that check.
+README_ENFORCED = False
+
+
+def catalogue_rows() -> list[dict]:
+    """The rows of catalogo.yml, the site's roster."""
+    return yaml.safe_load(CATALOGUE.read_text(encoding="utf-8"))["repos"]
+
+
+def clone_dir(row: dict) -> Path:
+    """A catalogue row's checkout: this one for the site's own row, its clone under org_root()
+    for every other row."""
+    return ROOT if row["repo"] == SITE_REPO else org_root() / row["repo"]
+
+
+def readme_name(row: dict) -> str:
+    """The README a catalogue row registers: its `readme` key, README.md by default."""
+    return row.get("readme", README_DEFAULT)
+
+
+def readme_path(row: dict) -> Path:
+    return clone_dir(row) / readme_name(row)
+
+
+def report_readme(row: dict, findings: list[str]) -> int:
+    """Print one row's README findings, AVISO in report mode and ERROR once README_ENFORCED is
+    on; return how many fail the check."""
+    level = "ERROR" if README_ENFORCED else "AVISO"
+    for finding in findings:
+        print(f"{level} {row['repo']}/{readme_name(row)}: {finding}")
+    return len(findings) if README_ENFORCED else 0
+
+
+def readme_pass(tool: str, check) -> int:
+    """check(row, text) → findings over every catalogue row's README, reported per repo (an
+    absent README is a finding too); returns how many fail the check."""
+    rows = catalogue_rows()
+    found = failing = 0
+    for row in rows:
+        path = readme_path(row)
+        findings = check(row, path.read_text(encoding="utf-8")) if path.is_file() else ["el README no existe"]
+        found += len(findings)
+        failing += report_readme(row, findings)
+    print(f"[{tool}] {len(rows)} README(s); {found} hallazgo(s), {failing} con error")
+    return failing
+
+
 def upstream_dir() -> Path:
     """The sparse clone tools/fetch-upstream.sh maintains."""
     return Path(os.environ.get("UPSTREAM_DIR", ROOT / "_generated" / "upstream"))
@@ -864,7 +916,7 @@ def ui_strings() -> dict[str, set[str]]:
         # Suite apps publish from their own repositories: their Spanish comes from each
         # repository's checkout (the catalogue's nextcloud-app rows); app-store apps come
         # from each upstream's checkout (apps_dir). No vendored tarball is ever read.
-        catalog = yaml.safe_load((ROOT / "catalogo.yml").read_text(encoding="utf-8"))["repos"]
+        catalog = catalogue_rows()
         l10n_roots = [org_root() / row["repo"] for row in catalog if row["kind"] == "nextcloud-app"]
         l10n_roots += [apps_dir() / app for app, _ in store_apps()]
         for repo in l10n_roots:

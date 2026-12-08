@@ -116,6 +116,7 @@ make html
 make test
 make fidelity
 make term-check
+make readme-check
 make rebrand-check
 make linkcheck
 make check-site
@@ -127,6 +128,7 @@ make check-site
 | `test` | Las pruebas unitarias de `tools/` y las autopruebas de los generadores |
 | `fidelity` | Que cada bloque tejido dice lo que dice su fuente upstream, con cobertura completa |
 | `term-check` | Las formas aprobadas de `glosario.yml` y el registro «usted» o impersonal |
+| `readme-check` | En modo informe, el `README` de cada fila del catálogo: la forma, la imagen, el registro y el idioma |
 | `rebrand-check` | Que el sitio compilado nombra el producto «APS Conecta Gestión» |
 | `linkcheck` | Que los enlaces de la prosa de APS responden |
 | `check-site` | El sitio servido bajo un subdirectorio, con Playwright: marca, fuentes, tema y aislamiento de terceros |
