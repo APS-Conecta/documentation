@@ -131,6 +131,11 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- «Usuarios y grupos» (#437) names AIO as the source of the `admin` group, as APS-Conecta/gestion-aio@0e5b448 runs it:
+  Nextcloud's first install, which AIO's Nextcloud container runs with the administrator `admin`, creates the group with
+  that account in it; the person marked in «Primer administrador» joins it through the «Cuentas del personal» step. The
+  group «Todo el personal» holds every cargo account and the account of each person the staff spreadsheet lists, except
+  a person retired with «Retirar».
 - «Almacenamiento externo» (#430) states what APS-Conecta/gestion-aio@0e5b448 does with the External storage app: the
   Suite manifest does not list it, no Provisionador step turns it on or checks it, and the mastercontainer starts with
   no `NEXTCLOUD_STARTUP_APPS`, so Nextcloud's first install installs or enables AIO's default list, which leaves it out.
