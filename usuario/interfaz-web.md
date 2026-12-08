@@ -157,7 +157,7 @@ APS Conecta Gestión configura la interfaz igual para todo el personal del estab
 - **Nombre del centro.** La barra superior y la página de inicio de sesión muestran el nombre corto del establecimiento junto a la marca de APS Conecta. En la pantalla de un teléfono, la barra superior muestra solo el logotipo.
 - **Idioma.** La interfaz está siempre en español, con fechas y números en el formato de Chile. El idioma del navegador no la cambia.
 - **Apariencia.** La suite fija el tema claro con los colores de APS Conecta. El tema oscuro, el de alto contraste y los fondos o colores personales que describe la sección «Acceso universal» no están disponibles.
-- **Aplicaciones.** El conjunto de aplicaciones es fijo y la tienda de aplicaciones está desactivada: ninguna aplicación se agrega desde la interfaz.
+- **Aplicaciones.** Además de las aplicaciones de la plataforma base, la suite instala las suyas, como Inicio, Epidemiología y Territorio, y las opcionales que se eligieron en su asistente de instalación, como Farmacia o «IA».
 - **Archivos de una cuenta nueva.** Una cuenta nueva empieza con su carpeta personal vacía, sin archivos ni carpetas de ejemplo; el trabajo del centro está en las carpetas de equipo. Por la misma razón, la cuenta no recibe plantillas para crear documentos nuevos.
 
 Para entrar por primera vez:
