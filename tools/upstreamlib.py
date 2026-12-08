@@ -73,7 +73,7 @@ def catalogue_rows() -> list[dict]:
 
 
 def slug_for(repo: str) -> str:
-    """Regla de slug de los hubs (Fase 3): repo.lower(); `.github` → github-org."""
+    """The hubs' slug of a repository: its name in lower case; `.github` → github-org."""
     return "github-org" if repo == ".github" else repo.lower()
 
 

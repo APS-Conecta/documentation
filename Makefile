@@ -63,8 +63,6 @@ clean:
 # Served-site gate: depends on the html build, serves _build/html at a
 # /documentation/ subpath, and asserts the families of tools/check-site.py's
 # header via Playwright.
-# Separate .PHONY declaration: the Makefile chain is append-only, so this
-# stanza never edits any line an earlier phase wrote.
 check-site: html
 	python3 tools/check-site.py
 
