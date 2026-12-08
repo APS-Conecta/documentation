@@ -37,7 +37,7 @@ El paso «Grupos y equipos» del Provisionador crea los grupos con identificador
 
 | Grupo | Id | Quién lo integra | Quién lo declara |
 |---|---|---|---|
-| Todo el personal | `all-staff` | Toda cuenta que crean los pasos «Cuentas de cargo» y «Cuentas del personal» | El paso «Grupos y equipos» |
+| Todo el personal | `all-staff` | Cada cuenta de cargo y la cuenta de cada persona de la planilla del personal, salvo la de una persona retirada con «Retirar» | El paso «Grupos y equipos» |
 | Personal fuera del equipo directivo | `staff-recovery` | Toda cuenta del personal fuera del equipo directivo (`role-director-cesfam`, `role-subdirector-jefe-tecnico`, `role-secretario-direccion`); las jefaturas restablecen sus contraseñas | El paso «Grupos y equipos» |
 | Categorías | `cat-jefaturas`, `cat-clinicos`, `cat-tecnicos`, `cat-administrativos` | Quien ocupa un cargo, según la categoría del cargo | El paso «Grupos y equipos» |
 | Cargos compartidos | Grupos `role-*` | Quien ocupa el cargo | El paso «Grupos y equipos» |
