@@ -120,6 +120,9 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- «Auditoría» (#370): the «Quién registra» row says that a call without a user receives HTTP 401, and that a call
+  from another ExApp or with the user's own password receives HTTP 403, as APS-Conecta/auditoria@d470b1a's
+  `tests/integration/AuditLogTest.php` expects.
 - «aps-common» and «Calidad» (#363): «aps-common» says that the package's first CI job checks each language's
   code style with the `style` target before the PHP suite, and its command block runs `npm ci` before `make test`;
   «Calidad» says that the `test` target first runs `style`, whose ESLint step runs on the host after `npm ci`, and
