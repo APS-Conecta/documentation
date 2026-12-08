@@ -9,7 +9,7 @@ resumen: "Las fases del aprovisionamiento en su orden fijo: qué escribe cada un
 ## Resumen
 
 ```{note}
-Los cambios del plan de actualización corresponden a la próxima versión. Consulte su estado en {doc}`/proyecto/novedades/instalador` y seleccione una versión publicada para instalar.
+Los cambios del plan de actualización corresponden a la próxima versión. Consulte su estado en {doc}`/proyecto/novedades/gestion-aio` y seleccione una versión publicada para instalar.
 ```
 
 El ejecutor `provisioning/seed.sh` es el único escritor del estado declarado de la instancia: ningún procedimiento la modifica desde la interfaz de administración ni con comandos `occ` sueltos. Las cuentas del personal llegan aparte, con la carga de la planilla, y en AIO la inicialización del contenedor de Nextcloud y la fase 14 comparten la configuración de Oficina. La inicialización también configura `trusted_domains`.

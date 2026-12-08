@@ -33,7 +33,7 @@ Gracias a la asociación de {vendor}`Nextcloud` con Collabora, {vendor}`Nextclou
 ## En APS Conecta Gestión
 
 ```{note}
-Los cambios del plan de actualización corresponden a la próxima versión. Consulte su estado en {doc}`/proyecto/novedades/instalador` y seleccione una versión publicada para instalar.
+Los cambios del plan de actualización corresponden a la próxima versión. Consulte su estado en {doc}`/proyecto/novedades/gestion-aio` y seleccione una versión publicada para instalar.
 ```
 
 La oficina de APS Conecta Gestión utiliza Euro-Office DocumentServer oficial 9.3.7-1 y el conector oficial `eurooffice`, identificado como «Nextcloud Office». El instalador configura este editor como servicio de oficina de la suite.

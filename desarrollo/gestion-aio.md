@@ -8,7 +8,7 @@ resumen: "gestion-aio, el repositorio de la suite: el fork de Nextcloud All-in-O
 
 ## Resumen
 
-gestion-aio es el repositorio de APS Conecta Gestión: un fork de [Nextcloud All-in-One](https://github.com/nextcloud/all-in-one) que se mantiene lo más cerca posible de upstream, más la capa APS. Reemplaza a los repositorios gestion e instalador, eliminados. Sus reglas de trabajo están en `AGENTS.md` y su vocabulario en `CONTEXT.md`, ambos en inglés.
+gestion-aio es el repositorio de APS Conecta Gestión: un fork de [Nextcloud All-in-One](https://github.com/nextcloud/all-in-one) que se mantiene lo más cerca posible de upstream, más la capa APS. Sus reglas de trabajo están en `AGENTS.md` y su vocabulario en `CONTEXT.md`, ambos en inglés.
 
 ## Tabla
 

@@ -15,7 +15,7 @@ Las páginas de {doc}`instalación </administracion/instalacion/index>`, tejidas
 La instalación completa es una línea en el servidor y ocho pasos — cuatro del servidor y cuatro del navegador —, descritos paso a paso en el manual del instalador, en inglés, y en la guía clínica, en español, ambos en la carpeta `aps/` de Gestión. Esta página explica el diseño del instalador, lo que cambia y sus límites.
 
 ```{note}
-Los cambios del plan de actualización corresponden a la próxima versión. Consulte su estado en {doc}`/proyecto/novedades/instalador` y seleccione una versión publicada para instalar.
+Los cambios del plan de actualización corresponden a la próxima versión. Consulte su estado en {doc}`/proyecto/novedades/gestion-aio` y seleccione una versión publicada para instalar.
 ```
 
 ## Diseño
@@ -256,7 +256,7 @@ La aceptación de la versión comprueba el envío y la lectura del mismo texto e
 
 ## Compromisos y límites
 
-El perfil de grabación continúa en las etapas del {doc}`plan de cambios </proyecto/novedades/instalador>`. La próxima versión prepara la confianza del grabador oficial con la CA pública de la instalación por IP. Python y Firefox verifican el certificado de la suite. La grabación dispone de un tiempo limitado para responder durante el inicio; una demora conserva Talk y deja pendiente su configuración.
+El perfil de grabación continúa en las etapas del {doc}`plan de cambios </proyecto/novedades/gestion-aio>`. La próxima versión prepara la confianza del grabador oficial con la CA pública de la instalación por IP. Python y Firefox verifican el certificado de la suite. La grabación dispone de un tiempo limitado para responder durante el inicio; una demora conserva Talk y deja pendiente su configuración.
 
 - **Mensajes en inglés.** El asistente muestra 68 mensajes que nacen en código PHP que el fork no traduce: los cambios PHP declarados son de comportamiento, no de textos. La declaración del fork lleva la lista completa, por archivo.
 - **Red al actualizar.** La tienda de aplicaciones dispone de 90 segundos para responder. Si continúa inaccesible, el inicio termina con error. Revise la conexión y repita la operación.

@@ -177,7 +177,7 @@ Ejemplo: si `categories.json` está disponible en `https://apps.nextcloud.com/ap
 ## En APS Conecta Gestión
 
 ```{note}
-Los cambios del plan de actualización corresponden a la próxima versión. Consulte su estado en {doc}`/proyecto/novedades/instalador` y seleccione una versión publicada para instalar.
+Los cambios del plan de actualización corresponden a la próxima versión. Consulte su estado en {doc}`/proyecto/novedades/gestion-aio` y seleccione una versión publicada para instalar.
 ```
 
 
