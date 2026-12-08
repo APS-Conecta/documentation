@@ -112,7 +112,7 @@ Un solo ajuste está pensado para cambiarse, y tiene un valor por omisión que f
 | `notify_groups` | Qué grupos reciben el aviso cuando una fuente lleva 2, 7 o 30 días sin poder leerse | `["admin"]`, compilado en el código: una instalación nueva no tiene fila | Configuración de la aplicación: `occ config:app:set epidemiologia notify_groups --value='["admin","epi"]' --type=array` |
 | `probe_failures_<fuente>`, `probe_failing_since_<fuente>` | Los contadores de fallas consecutivas que leen la notificación y Administración → Visión general | ausentes hasta el primer sondeo | Configuración de la aplicación, escrita solo por `ProbeRecord`: no fijar a mano |
 | `backfilled_<fuente>` | Que un flujo ya recorrió sus dos páginas anteriores; borrarlo hace que la siguiente pasada profunda las recorra otra vez | ausente hasta ese recorrido | Configuración de la aplicación, escrita solo por `AlertRepository::converge()`: no fijar a mano |
-| `EPI_CONTAINER`, `EPI_USER`, `EPI_BASE` | Con qué contenedor, usuario y dirección base conversan los scripts de desarrollo | `apsconecta-gestion-nextcloud-1`, `admin`, `http://localhost:8180` | Entorno, leído por `scripts/*.sh` |
+| `EPI_CONTAINER`, `EPI_USER`, `EPI_BASE` | Con qué contenedor, usuario y dirección base conversan los scripts de desarrollo | `aps-conecta-nextcloud`, `admin`, `http://localhost:8180` | Entorno, leído por `scripts/*.sh` |
 
 Los tiempos de caché son constantes, no ajustes: una hora de frescura, treinta días como última copia buena y, detrás de cada fuente, una tabla que sobrevive a la caché (`AlertRepository`, `IspReportRepository`). Un ajuste ahí permitiría que una instancia se configurara hasta mostrar como vigente una alerta que el MINSAL ya retiró.
 
@@ -120,13 +120,13 @@ Los tiempos de caché son constantes, no ajustes: una hora de frescura, treinta 
 
 El primer arranque de un entorno de desarrollo está en el inicio rápido del README del repositorio. En una instalación real lo que cambia es la actualización: subir `<version>` en `appinfo/info.xml` es el mecanismo de entrega, porque deja la instancia en «requiere actualización» hasta que corre `occ upgrade`, y esa actualización hace llegar las migraciones, el paso de reparación y los trabajos en segundo plano.
 
-1. Hacer `git pull` en el clon.
-2. Ejecutar `docker exec -u www-data apsconecta-gestion-nextcloud-1 php occ upgrade`.
+1. Hacer `git pull` en el clon y compilar el frontend: `npm ci && npm run build`.
+2. Ejecutar `occ upgrade` en el contenedor de Nextcloud que sirve el clon: `docker exec -u www-data "${EPI_CONTAINER:-aps-conecta-nextcloud}" php occ upgrade`.
 3. Reiniciar el contenedor web: los procesos web guardan las rutas y el estado de la aplicación en APCu, que `occ` no limpia (ver {ref}`epidemiologia-trampas`).
 
 Antes de actualizar desde una versión anterior a la 0.11.0, respaldar la base de datos: su migración reescribe la clave primaria de `epidemiologia_alert` y Nextcloud no tiene migraciones de retroceso.
 
-`js/` y `css/` están versionados, así que desplegar no requiere Node en el servidor; quien modifique `src/` ejecuta `npm run build` y confirma el resultado, y `scripts/smoke.sh` avisa si el bundle quedó atrás. `node_modules` no debe vivir en la raíz web de una instalación de producción: `.htaccess` lo cierra, pero depende de Apache y se aplica a cualquier persona, autenticada o no. Lo correcto es compilar en otro lugar y desplegar solo lo necesario.
+`js/` y `css/` son resultado de la compilación y `.gitignore` los excluye: un clon necesita `npm ci && npm run build` antes de que la aplicación funcione, y la versión firmada lleva el bundle ya compilado, porque la publicación (`.github/workflows/release.yml`) lo compila antes de empaquetar `epidemiologia.tar.gz`. `scripts/smoke.sh`, cuando encuentra `npm` y `node_modules`, ejecuta `npm run build` y comprueba que produzca `js/epidemiologia-main.mjs` y `css/epidemiologia-style.css`. `node_modules` no debe vivir en la raíz web de una instalación de producción: `.htaccess` lo cierra, pero depende de Apache y se aplica a cualquier persona, autenticada o no. Lo correcto es compilar en otro lugar y desplegar solo lo necesario.
 
 ### Añadir una fuente
 

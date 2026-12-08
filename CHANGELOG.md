@@ -120,6 +120,10 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- «Epidemiología» (#373): `js/` and `css/` are build output that a clone builds with `npm ci && npm run build` and
+  the signed release carries built, the update steps build the frontend and run `occ upgrade` in `EPI_CONTAINER`,
+  and that variable's default is `aps-conecta-nextcloud`, as APS-Conecta/epidemiologia@41ce445's `.gitignore` and
+  `scripts/*.sh` set.
 - «Auditoría» (#370): the «Quién registra» row says that a call without a user receives HTTP 401, and that a call
   from another ExApp or with the user's own password receives HTTP 403, as APS-Conecta/auditoria@d470b1a's
   `tests/integration/AuditLogTest.php` expects.
