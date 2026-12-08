@@ -4,14 +4,20 @@ Every fidelity rule has a passing fixture and a planted violation, so a rule tha
 shows up here before it shows up as a wrong page on the site.
 """
 
+import contextlib
 import importlib.util
+import io
+import os
 import sys
+import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import re
 
 from docutils import nodes
+import yaml
 
 TOOLS = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(TOOLS))
@@ -25,6 +31,49 @@ def load(name):
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
+
+
+@contextlib.contextmanager
+def fixture_org(files):
+    """A temporary APS_ORG_ROOT holding `files` (path under the root → text), set for the block."""
+    with tempfile.TemporaryDirectory() as tmp:
+        for rel, text in files.items():
+            (Path(tmp) / rel).parent.mkdir(parents=True, exist_ok=True)
+            (Path(tmp) / rel).write_text(text, encoding="utf-8")
+        with mock.patch.dict(os.environ, {"APS_ORG_ROOT": tmp}):
+            yield Path(tmp)
+
+
+@contextlib.contextmanager
+def fixture_catalogue(rows, files):
+    """fixture_org whose catalogo.yml, holding `rows`, stands in for the site's (upstreamlib.CATALOGUE)."""
+    with fixture_org(files) as root:
+        (root / "catalogo.yml").write_text(yaml.safe_dump({"repos": rows}, allow_unicode=True), encoding="utf-8")
+        with mock.patch.object(u, "CATALOGUE", root / "catalogo.yml"):
+            yield root
+
+
+def readme_report(main, row, text):
+    """What `<tool> --readmes` prints for one fixture row whose README is `text`: (exit code, the
+    row's findings, the whole output)."""
+    readme = f"{row['repo']}/{row.get('readme', 'README.md')}"
+    with fixture_catalogue([row], {readme: text}):
+        code, out = run_main(main, ["--readmes"])
+    prefix = f"AVISO {readme}: "
+    return code, [ln[len(prefix):] for ln in out.splitlines() if ln.startswith(prefix)], out
+
+
+def readme_checks_enforced():
+    """upstreamlib.README_ENFORCED on for the block: the README checks' findings fail."""
+    return mock.patch.object(u, "README_ENFORCED", True)
+
+
+def run_main(main, argv):
+    """A tool's main(argv) as its command runs it: (exit code, what it printed)."""
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        code = main(argv)
+    return code, out.getvalue()
 
 
 fidelity = load("upstream-fidelity")
