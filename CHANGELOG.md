@@ -131,6 +131,11 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- «Licencias» (desarrollo) and the components table (#428) give gestion-aio's licence as `AGPL-3.0-or-later`, as the
+  «Licencia» section of its landing and the SPDX header of upstream files it keeps unchanged from v14.4.3, such as
+  `php/src/Data/OfficeSuite.php`, declare (APS-Conecta/gestion-aio@0e5b448 `.github/README.md:103`,
+  `php/src/Data/OfficeSuite.php:7`); the AGPL-3.0-only components «Licencias» names are the `AGPL-3.0-only` rows of
+  `componentes.yml`: the `eurooffice` connector, the Euro-Office document server and OnlyOffice Document Server.
 - Four user pages (#435) state APS-Conecta/gestion-aio v1.1.0's folder model: «Compartir archivos» says that whoever
   manages a folder shares its documents; «Inicio (IntraVox)» describes the welcome page the Provisionador writes (the
   greeting, the folders paragraph and the «Archivos», «Calendario», «Contactos» and «Talk» links, with «Inicio» alone in
