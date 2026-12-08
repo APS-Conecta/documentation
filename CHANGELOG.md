@@ -154,6 +154,12 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
   code style with the `style` target before the PHP suite, and its command block runs `npm ci` before `make test`;
   «Calidad» says that the `test` target first runs `style`, whose ESLint step runs on the host after `npm ci`, and
   then the PHP suite inside `Dockerfile.test`. Both cite the `style` target at APS-Conecta/aps-common@38c4b1a.
+- «AIO» (administración) (#389) states the install flow of APS-Conecta/gestion-aio@0e5b448: the one command checks the
+  server, verifies the bundle's sha256, installs Docker Engine when missing, starts the mastercontainer and the
+  Provisionador and prints the one-time link; store apps come from Nextcloud's open app store; the lock file lives in
+  the Provisionador's folder; an upgrade reruns the one command; the containers are `nextcloud-aio-*`. The bundle
+  signature, the `aps-conecta` command and its subcommands, the proxy profile, the provisioning phases, the silent
+  install, the commune data import and the AppAPI section leave the page.
 - Pages that named the deleted `gestion` and `instalador` repositories (#364) state what gestion-aio does at
   APS-Conecta/gestion-aio@02cde2f, or drop the line where gestion-aio has no counterpart: the install folder
   `/opt/aps-conecta/gestion`, the suite manifest `aps/provisionador/apps.json`, the Provisionador's steps, the static
