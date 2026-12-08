@@ -11,7 +11,7 @@ from docutils.core import publish_doctree
 from myst_parser.parsers.docutils_ import Parser
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from test_upstream import ORG_DEFAULTS_ROW, fixture_catalogue, load, run_main  # noqa: E402
+from test_upstream import APP_KIND_ROW, ORG_DEFAULTS_ROW, fixture_catalogue, load, run_main  # noqa: E402
 
 gir = load("gen-inicio-rapido")
 
@@ -19,18 +19,20 @@ CI = {"totem/.github/workflows/ci.yml": "name: ci\n"}
 WITH = "# Totem\n\n## Inicio rápido de desarrollo\n\n1. Ejecutar `make`.\n"
 WITHOUT = {"totem/README.md": "# Totem\n\n## Qué hace\n\n- Turnos.\n"}
 FINDING = "ERROR totem/README.md: sin la sección «Inicio rápido de desarrollo»"
+# The fixture catalogue: one totem row.
+TOTEM_ROWS = ({"repo": "totem"},)
 
 
 class SectionReportTest(unittest.TestCase):
     """The generator's run over a fixture catalogue of `rows`, totem by default."""
 
     @contextlib.contextmanager
-    def generated(self, files, rows=({"repo": "totem"},)):
+    def generated(self, files, rows=TOTEM_ROWS):
         """The generator's (exit code, output) and the folder it wrote the pages to, kept for the block."""
         with fixture_catalogue(list(rows), files) as root, mock.patch.object(gir, "OUT_DIR", root / "out"):
             yield run_main(lambda argv: gir.main(), []), root / "out"
 
-    def run_generator(self, files, rows=({"repo": "totem"},)):
+    def run_generator(self, files, rows=TOTEM_ROWS):
         with self.generated(files, rows) as (result, _):
             return result
 
@@ -50,7 +52,7 @@ class SectionReportTest(unittest.TestCase):
         code, out = self.run_generator(files, [ORG_DEFAULTS_ROW])
         self.assertEqual(code, 0)
         self.assertNotIn(".github/README.md", out)
-        code, out = self.run_generator(files, [{**ORG_DEFAULTS_ROW, "kind": "app"}])
+        code, out = self.run_generator(files, [APP_KIND_ROW])
         self.assertEqual(code, 1)
         self.assertIn("ERROR .github/README.md: sin la sección «Inicio rápido de desarrollo» (el README no existe)\n", out)
 

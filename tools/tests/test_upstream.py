@@ -65,13 +65,17 @@ def readme_report(main, row, text):
 
 # The `.github` row as catalogo.yml lists it.
 ORG_DEFAULTS_ROW = {"repo": ".github", "kind": "org-defaults"}
+# The same row with the kind `app`.
+APP_KIND_ROW = {**ORG_DEFAULTS_ROW, "kind": "app"}
+# What `<tool> --readmes` reports for APP_KIND_ROW with no README: (exit code, the row's findings).
+APP_KIND_REPORT = (1, ["el README no existe"])
 
 
 def org_defaults_reports(main):
-    """`<tool> --readmes` over ORG_DEFAULTS_ROW with no README, then over the same row with another
-    kind: ((exit code, the whole output), (exit code, the row's findings))."""
+    """`<tool> --readmes` over ORG_DEFAULTS_ROW with no README, then over APP_KIND_ROW:
+    ((exit code, the whole output), (exit code, the row's findings))."""
     code, _, out = readme_report(main, ORG_DEFAULTS_ROW, None)
-    return (code, out), readme_report(main, {**ORG_DEFAULTS_ROW, "kind": "app"}, None)[:2]
+    return (code, out), readme_report(main, APP_KIND_ROW, None)[:2]
 
 
 def run_main(main, argv):

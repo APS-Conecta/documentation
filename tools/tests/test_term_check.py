@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from test_upstream import load, org_defaults_reports, readme_report  # noqa: E402
+from test_upstream import APP_KIND_REPORT, load, org_defaults_reports, readme_report  # noqa: E402
 
 tc = load("term-check")
 
@@ -97,7 +97,7 @@ class ReadmeTest(unittest.TestCase):
 
     def test_the_org_defaults_row_owes_no_readme(self):
         self.assertEqual(org_defaults_reports(tc.main),
-                         ((0, "[term-check] 0 README(s); 0 hallazgo(s)\n"), (1, ["el README no existe"])))
+                         ((0, "[term-check] 0 README(s); 0 hallazgo(s)\n"), APP_KIND_REPORT))
 
 
 if __name__ == "__main__":
