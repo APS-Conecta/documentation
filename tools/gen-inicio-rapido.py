@@ -91,19 +91,20 @@ def load_roster() -> list[dict]:
 
 
 def scan(repo: str, readme: Path) -> tuple[int, int] | None:
-    """Tramo [título .. siguiente H2) en líneas 1-basadas, o None si no hay título."""
+    """The section's [heading .. next H2) as 0-based line indices, read alike by the include's
+    `:start-line:`/`:end-line:` and by a Python slice; None without the heading."""
     try:
         lines = readme.read_text(encoding="utf-8").splitlines()
     except (OSError, UnicodeDecodeError) as exc:
         fail(f"{repo}: no se puede leer {readme}: {exc}")
     for i, line in enumerate(lines):
         if HEADING_RE.match(line):
-            end = len(lines) + 1  # hasta el fin del archivo…
+            end = len(lines)  # up to the end of the file…
             for j in range(i + 1, len(lines)):
                 if NEXT_H2_RE.match(lines[j]):
-                    end = j + 1  # …o exclusivo en el siguiente H2
+                    end = j  # …or to the next H2, exclusive
                     break
-            return i + 1, end
+            return i, end
     return None
 
 
@@ -150,7 +151,7 @@ def span_reads_english(span_text: str) -> str | None:
 
 def emit_page(repo: str, readme: Path, span: tuple[int, int]) -> None:
     """Página por acierto: front matter, H1 sintetizado y el tramo incluido."""
-    heading_ln, end_ln = span
+    start, end = span
     rel = os.path.relpath(os.path.abspath(readme), os.path.abspath(OUT_DIR))
     page = (
         "---\n"
@@ -162,8 +163,8 @@ def emit_page(repo: str, readme: Path, span: tuple[int, int]) -> None:
         "El texto proviene del README de registro del repositorio, incluido al momento de compilar el sitio.\n"
         "\n"
         f"```{{include}} {rel}\n"
-        f":start-line: {heading_ln - 1}\n"
-        f":end-line: {end_ln}\n"
+        f":start-line: {start}\n"
+        f":end-line: {end}\n"
         "```\n"
     )
     (OUT_DIR / f"{slug_for(repo)}.md").write_text(page, encoding="utf-8")
@@ -214,14 +215,13 @@ def main() -> int:
             note(f"omitido {row['repo']}: {row['readme']} sin sección «Inicio rápido de desarrollo»")
         else:
             assert span is not None
-            heading_ln, end_ln = span
-            span_text = "\n".join(
-                readme.read_text(encoding="utf-8").splitlines()[heading_ln - 1 : end_ln - 1])
+            start, end = span
+            span_text = "\n".join(readme.read_text(encoding="utf-8").splitlines()[start:end])
             english = span_reads_english(span_text)
             if english is not None:
                 fail(f"{row['repo']}: un párrafo del inicio rápido se lee como inglés: «{english}»")
             emit_page(row["repo"], readme, span)
-            note(f"incluido {row['repo']}: {row['readme']}:{span[0]}-{span[1] - 1}")
+            note(f"incluido {row['repo']}: {row['readme']}:{start + 1}-{end}")
             hits.append(row["repo"])
     perdidos = REQUIRED - set(hits)
     if perdidos:
