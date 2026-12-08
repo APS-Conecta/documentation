@@ -23,7 +23,7 @@ La tabla de componentes de terceros que distribuye la suite, con su origen, vers
 | farmacia, estadistica, epidemiologia, territorio, aps-common, Databases, `.github` | `LICENSE` | El mismo texto de la GNU AGPL v3 en todos; la organización la declara AGPL-3.0-or-later |
 | IntraVox | `LICENSE`, `composer.json` y `package.json` | El mismo texto de la GNU AGPL v3; `composer.json` y `package.json` declaran AGPL-3.0, como los de upstream |
 | documentation | `LICENSE` y `COPYING` | AGPL-3.0-or-later para las herramientas de compilación; CC BY 3.0 para el texto y las capturas del sitio |
-| gestion-aio, el fork de AIO | `LICENSE` de upstream, la portada `.github/README.md` y los encabezados SPDX | El texto de la GNU AGPL v3 de upstream, sin cambios; la sección «Licencia» de la portada y los encabezados SPDX, también los del código de upstream que el fork conserva sin cambios, declaran AGPL-3.0-or-later |
+| gestion-aio, el fork de AIO | `LICENSE` de upstream, la portada `.github/README.md` y los encabezados SPDX | El texto de la GNU AGPL v3 de upstream, sin cambios; declaran AGPL-3.0-or-later la sección «Licencia» de la portada, el encabezado SPDX que su `AGENTS.md` pide en cada archivo nuevo y el de archivos de upstream como `php/src/Data/OfficeSuite.php` |
 
 En este sitio, `REUSE.toml` asigna cada ruta: la prosa de las páginas es CC-BY-3.0; `conf.py`, el `Makefile`, `tools/` y `_templates/` son AGPL-3.0-or-later; y `_static/css/aps-brand.css`, el mapeo de la marca, está reservado.
 
