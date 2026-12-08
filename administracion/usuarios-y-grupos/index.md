@@ -37,11 +37,11 @@ El paso «Grupos y equipos» del Provisionador crea los grupos con identificador
 
 | Grupo | Id | Quién lo integra | Quién lo declara |
 |---|---|---|---|
-| Todo el personal | `all-staff` | Toda cuenta | El paso «Grupos y equipos» |
+| Todo el personal | `all-staff` | Toda cuenta que crean los pasos «Cuentas de cargo» y «Cuentas del personal» | El paso «Grupos y equipos» |
 | Personal fuera del equipo directivo | `staff-recovery` | Toda cuenta del personal fuera del equipo directivo (`role-director-cesfam`, `role-subdirector-jefe-tecnico`, `role-secretario-direccion`); las jefaturas restablecen sus contraseñas | El paso «Grupos y equipos» |
 | Categorías | `cat-jefaturas`, `cat-clinicos`, `cat-tecnicos`, `cat-administrativos` | Quien ocupa un cargo, según la categoría del cargo | El paso «Grupos y equipos» |
 | Cargos compartidos | Grupos `role-*` | Quien ocupa el cargo | El paso «Grupos y equipos» |
-| Administración | `admin` | La persona marcada con «sí» en la columna «Primer administrador» de la planilla del personal | El asistente de AIO |
+| Administración | `admin` | El usuario `admin`, administrador de la suite, y la persona marcada con «sí» en la columna «Primer administrador» de la planilla del personal | AIO, cuya primera instalación de la plataforma crea el grupo con el administrador de la suite |
 
 - **Los grupos no se anidan.** Un cargo no concede nada por «pertenecer» a una categoría: la cuenta que ocupa el cargo entra también a su categoría, y `teams.py` declara cuál.
 - **Las categorías son fijas.** `teams.py` declara las cuatro, y un centro no las define.
