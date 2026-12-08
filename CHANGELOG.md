@@ -131,6 +131,11 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- «Almacenamiento externo» (#430) states what APS-Conecta/gestion-aio@0e5b448 does with the External storage app: the
+  Suite manifest does not list it, no Provisionador step turns it on or checks it, and the mastercontainer starts with
+  no `NEXTCLOUD_STARTUP_APPS`, so Nextcloud's first install installs or enables AIO's default list, which leaves it out.
+  The «Carpetas de equipo y permisos» step creates the group folders, and the page names the mastercontainer, its
+  `docker run` in `aps/bootstrap/mastercontainer.sh` and AIO's backup where it said «el asistente» or «la provisión».
 - «Licencias» (desarrollo) and the components table (#428) give gestion-aio's licence as `AGPL-3.0-or-later`, as the
   «Licencia» section of its landing and the SPDX header of upstream files it keeps unchanged from v14.4.3, such as
   `php/src/Data/OfficeSuite.php`, declare (APS-Conecta/gestion-aio@0e5b448 `.github/README.md:103`,
