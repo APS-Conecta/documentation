@@ -35,7 +35,7 @@ Gracias a la asociación de {vendor}`Nextcloud` con Collabora, {vendor}`Nextclou
 La oficina de APS Conecta Gestión utiliza Euro-Office DocumentServer oficial 9.3.7-1 y el conector oficial `eurooffice`, identificado como «Nextcloud Office». El instalador configura este editor como servicio de oficina de la suite.
 
 
-La aplicación `office` de la plataforma, una vista general que no edita documentos ni está conectada al editor, queda desactivada por la política de aplicaciones: una superficie sin función y con un nombre confuso es peor que ninguna.
+El paso «Office con Euro-Office» del Provisionador activa también la aplicación `office` de la plataforma, para todo el personal: crea y lista los documentos, y Euro-Office los abre por defecto.
 
 ### Quién escribe cada clave del conector
 
@@ -59,18 +59,9 @@ Si el servidor de documentos no responde dentro de 90 segundos, el arranque del 
 
 ### Verificación
 
-La verificación de oficina, `scripts/office-smoke.sh`, forma parte de la revalidación posterior a cada actualización y falla ante el primer tramo roto:
+El control de aceptación de la oficina, `aps/acceptance/checks/75-office.py` de gestion-aio, corre en la corrida de aceptación en máquina limpia de cada versión antes de que pase a «Latest»; su encabezado dice lo que comprueba.
 
-1. El conector `eurooffice` está activado y conserva su firma oficial.
-2. `occ integrity:check-app eurooffice` verifica los archivos del paquete.
-3. `/eurooffice/healthcheck` responde correctamente y devuelve `true` por la ruta pública, a través de apache: es el tramo que se corta con NAT de horquilla o DNS dividido mientras el contenedor sigue sano.
-4. La comprobación del propio conector prueba de una vez el healthcheck, el JWT, la versión mínima y una conversión real de un documento `docx` a través de `StorageUrl`.
-5. La versión nativa coincide con la fijada en el Dockerfile de la suite, basado en DocumentServer 9.3.7-1.
-6. La imagen del servidor de documentos es la de AIO o la del canal de la suite; cualquier otra, incluidas las de Collabora y OnlyOffice, falla.
-
-La aceptación del editor incluye apertura desde el navegador, edición simultánea y lectura de los cambios guardados. La fidelidad de cada formato se comprueba con documentos representativos.
-
-Un error de «token» o de seguridad al abrir un documento apunta primero a la dirección del editor y después al secreto. El editor informa una falla de token cuando no logra cargarse: en el caso registrado, los secretos coincidían y la causa era una `DocumentServerUrl` que el navegador no alcanzaba. Una URL `http://` bajo una suite servida por `https://` queda además bloqueada como contenido mixto. Bajo AIO, el primer paso es confirmar que `DocumentServerUrl` tiene la forma pública.
+Un error de «token» o de seguridad al abrir un documento apunta a una de las dos claves que escribe el arranque del contenedor de Nextcloud de AIO, `DocumentServerUrl` y `jwt_secret`. Cada arranque de ese contenedor vuelve a escribir ambas, `DocumentServerUrl` con la forma pública `https://<dominio>/eurooffice`.
 
 ### Compromisos y límites
 

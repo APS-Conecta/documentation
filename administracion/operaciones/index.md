@@ -43,10 +43,10 @@ El arranque de una línea (`install.sh`) instala los dos temporizadores. El de l
 
 La copia de la instancia es la de borg que trae el asistente; {doc}`backup` y {doc}`restore` describen la copia manual de la plataforma base, que la suite no usa.
 
-- **Alcance.** El paso 6 del instalador programa la copia diaria en `/srv/aps-conecta/respaldos` y suma `/opt/aps-conecta`, con las credenciales selladas y el registro del sitio, a su alcance. La copia de borg es incremental, comprimida y cifrada.
+- **Alcance.** El paso «Copias de seguridad» del Provisionador programa la copia diaria de AIO en el destino elegido en «Almacenamiento»: sin disco de copias ni otro computador, la carpeta `/var/backups/aps-conecta` del disco del sistema. El paso no suma carpetas del servidor a la copia, así que la carpeta de instalación, `/opt/aps-conecta/gestion`, y la del Provisionador, `/var/lib/aps-conecta/provisionador`, quedan fuera. La copia de borg es incremental, comprimida y cifrada.
 - **La clave.** El asistente muestra la clave de cifrado de las copias. Sin ella, ninguna copia se restaura: guardarla en un lugar seguro.
 - **El disco.** La carpeta de las copias está en el mismo disco que la instancia. Copiarla fuera del servidor, a un disco externo u otra máquina, es lo que protege ante la falla de ese disco.
-- **La restauración.** Borg restaura la instancia desde el asistente. Los directorios adicionales se respaldan pero no se restauran con ella: `/opt/aps-conecta` se recupera a mano desde el archivo de borg, con la receta de la [documentación de AIO](https://github.com/nextcloud/all-in-one#pro-tip-backup-archives-access).
+- **La restauración.** Borg restaura la instancia desde la página de AIO.
 - **El mapa base.** No hay nada que respaldar: el navegador carga las teselas de OpenStreetMap y la suite no guarda ninguna copia. Una instalación anterior puede conservar un archivo de 1,04 GB, fuera de la copia, hasta que se retire ({doc}`/administracion/mapas-base`).
 
 ### Actualizaciones
@@ -55,20 +55,20 @@ La suite se actualiza como un conjunto, con cada versión publicada, y nunca un 
 
 - AIO desactiva el actualizador web de la plataforma.
 - La aplicación de avisos de actualización queda restringida al grupo `admin`, porque anuncia actualizaciones que no se pueden aplicar sobre una imagen fijada.
-- El asistente de la suite no ofrece actualizar su propio contenedor, y la casilla de actualización automática de su pantalla de copias se deja sin marcar.
+- El asistente de la suite no ofrece actualizar su propio contenedor, y sus actualizaciones automáticas, que el paso «Copias de seguridad» deja activadas, mantienen cada noche, después de la copia, los contenedores en las imágenes que fija la versión publicada y actualizan las aplicaciones de la tienda.
 
-Cada versión nueva se instala primero en un servidor de ensayo, exactamente como lo haría un centro, y ese ensayo es el registro de aceptación. Después de actualizar un centro, la revalidación corre tres verificaciones de solo lectura —humo, oficina y divergencia— y las informa todas, aunque una falle: el resultado es el conjunto. La guía clínica, en «Tras actualizar», da el comando, y su sección 10 lista ocho revisiones manuales para cada actualización mayor.
+Cada versión pasa a «Latest» solo después de que la corrida de aceptación en máquina limpia la instala con el comando de instalación y pasan todos sus controles. Para actualizar un centro se ejecuta de nuevo el comando de instalación: la suite se detiene y cada paso de instalación salvo el de las personas se ejecuta de nuevo.
 
 ### Migración
 
-{doc}`migrating` describe el traslado de una instancia a otro servidor. En la suite, un centro que corre la versión anterior, sobre Docker Compose, pasa a AIO solo con la herramienta de MIGRATION.md, ensayada antes contra un servidor desechable. Una copia hecha por un Nextcloud AIO estándar no se restaura en la suite.
+{doc}`migrating` describe el traslado de una instancia a otro servidor. En la suite, el traslado restaura en el otro servidor una copia de AIO, con la contraseña de cifrado de la copia que guarda el archivo de contraseñas.
 
 ### Compromisos y límites
 
-- **Objetivos de recuperación.** No hay tiempos ni puntos de recuperación (RTO/RPO) definidos: el documento de arquitectura los mantiene diferidos, con el resto de la postura de producción.
+- **Objetivos de recuperación.** No hay tiempos ni puntos de recuperación (RTO/RPO) definidos.
 - **Hora de la copia.** AIO corre en UTC, y el paso «Copias de seguridad» fija las 06:00, que son las 02:00 o las 03:00 en Chile continental según el horario. La sección de copias del asistente de AIO acepta otra hora en UTC, pero una actualización de la suite vuelve a fijar las 06:00.
 - **Centros sin conexión.** Al arrancar con una imagen nueva, un centro sin red queda esperando la consulta a la tienda de aplicaciones, que es comportamiento de la plataforma base y termina cuando la consulta vence o vuelve la red.
-- **Instalaciones antiguas.** Una instalación de la versión 0.3.0 o anterior usa los nombres de contenedor de AIO original y no se actualiza: se reinstala.
+- **Otras instalaciones de Nextcloud All-in-One.** El comando de instalación no actualiza un servidor con otra instalación de Nextcloud All-in-One ni con el volumen `nextcloud_aio_mastercontainer` que una dejó: se detiene sin modificar nada.
 
 ```{toctree}
 :maxdepth: 1

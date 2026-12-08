@@ -65,23 +65,23 @@ La gestión incluye eliminar: con solo leer y escribir, una carpeta admite agreg
 
 ### Cuentas
 
-Las cuentas son locales de la plataforma: la provisión las crea con `occ user:add`. Las páginas de LDAP y de OpenID Connect de esta sección describen integraciones que la provisión no configura.
+Las cuentas son locales de la plataforma: los pasos «Cuentas de cargo» y «Cuentas del personal» del Provisionador las crean con `occ user:add`. Las páginas de LDAP y de OpenID Connect de esta sección describen integraciones que la instalación no configura.
 
-- **Cuentas de cargo.** La provisión crea una cuenta por puesto: `director`, `subdirector`, `jefe.farmacia`, `jefe.some`, un jefe por sector (`jefe.<sector>`) y uno por cada cargo propio de la categoría `cat-jefaturas`. Cada una entra a su cargo, a `cat-jefaturas` y a `all-staff`, y la de un jefe de sector también a su equipo de sector.
-- **Personas.** La planilla de personal es un archivo UTF-8 con seis columnas separadas por punto y coma: `usuario;nombre;apellidos;correo;grupos;primer_admin`. No lleva contraseñas. La columna `grupos` nombra los sectores, programas y cargos; `all-staff` y la categoría de cada cargo se agregan solos. Exactamente una fila lleva `sí` en `primer_admin`, y esa persona entra al grupo `admin`, que no se escribe en `grupos`. Los cargos no van en la planilla: sus cuentas ya existen.
-- **Credenciales.** La provisión genera cada contraseña y la sella en `/opt/aps-conecta/credentials.txt`, con permiso 0600: una fila por persona y una por cuenta de cargo. El sellado es acumulativo: un usuario sellado conserva su contraseña para siempre, y uno que sale de la planilla y vuelve encuentra su fila intacta. El archivo se conserva, porque la re-provisión semanal lo lee para crear las cuentas que falten.
+- **Cuentas de cargo.** El paso «Cuentas de cargo» crea una cuenta por puesto: `director`, `subdirector`, `jefe.farmacia`, `jefe.some` y una jefatura por sector (`jefe.<sector>`, como `jefe.norte`). Cada una entra a su cargo, a `cat-jefaturas` y a `all-staff`, y la que queda fuera del equipo directivo también a `staff-recovery`.
+- **Personas.** La planilla del personal tiene seis columnas: «Usuario», «Nombre», «Apellidos», «Correo», «Cargo» y «Primer administrador». No lleva contraseñas. «Cargo» queda vacío o nombra uno de los cargos compartidos; el paso «Cuentas del personal» pone la cuenta en `all-staff`, fuera del equipo directivo también en `staff-recovery`, y en el cargo y su categoría. Exactamente una persona lleva «sí» en «Primer administrador», y esa persona entra al grupo `admin`. Los sectores y los programas no van en la planilla: un equipo es una carpeta compartida sin lista de miembros.
+- **Credenciales.** La instalación genera la primera contraseña de cada cuenta que crea y el archivo de contraseñas la guarda en `/var/lib/aps-conecta/provisionador/contrasenas.txt`, que solo `root` lee; el asistente lo entrega en «Listo». Una cuenta conserva su primera contraseña: una nueva ejecución o un nombre nuevo no la cambian. Una persona cuya cuenta ya existía conserva su contraseña y no aparece en el archivo.
 
-La guía clínica, en «La planilla de usuarios» y «Las credenciales», da el formato completo y el ritual de entrega.
+La hoja «Instrucciones» de la planilla explica cada columna, con un ejemplo, y cómo completarla, guardarla y subirla.
 
 ### Preparar la planilla
 
-Descargar la {download}`plantilla en blanco </recursos/plantilla-usuarios.csv>` y el {download}`ejemplo con datos ficticios </recursos/ejemplo-usuarios.csv>`.
+En «Equipos», el botón «Descargar la planilla» del Provisionador entrega un libro de Excel hecho para el establecimiento, con las hojas «Instrucciones» y «Personal»; en «Personal», cada celda de «Cargo» ofrece la lista de los cargos, y cada una de «Primer administrador», «sí» o «no».
 
-Completar desde la segunda fila y conservar los seis encabezados. Usar un identificador único en minúsculas para cada persona; el correo es opcional. Separar los códigos de `grupos` con espacios y marcar exactamente un `sí` en `primer_admin`; las demás filas llevan `no`. Las contraseñas se generan durante la carga.
+Escribir una persona por fila en la hoja «Personal», desde la fila 2, sin cambiar la primera. El usuario tiene hasta 64 letras minúsculas sin tildes, números, puntos y guiones, comienza con una letra o un número y no se repite; el correo es opcional. Con «Cargo» vacío, la persona tiene igual su cuenta, en «Todo el personal». Marcar «sí» en «Primer administrador» para una sola persona; las demás llevan «no» o quedan vacías. Las contraseñas se generan durante la instalación.
 
-Guardar como CSV UTF-8 con separador `;` y cargar el archivo en «Cargar equipos y personas». Los grupos corresponden a «Grupos válidos» del establecimiento. El botón «Descargar plantilla» del Provisionador genera un ejemplo con los equipos guardados para ese centro. Sustituir los datos ficticios por las personas del establecimiento antes de cargar.
+Guardar el libro como Excel (.xlsx), o la hoja «Personal» como CSV delimitado por «;», y subirlo con «Subir la planilla completa». Si tiene errores, la página los nombra por línea y la planilla no carga a ninguna persona: corregirlos y subirla de nuevo.
 
-En la próxima versión, una coincidencia con una cuenta reservada muestra la fila y la lista completa del establecimiento. Corrija el identificador de la persona y repita la carga.
+Un usuario reservado, `admin` o el de una cuenta de cargo, es un error de su línea, que nombra la cuenta que lo reserva. Cambiar el usuario de esa persona y subir la planilla de nuevo.
 
 ### Bajas
 
@@ -89,7 +89,6 @@ La instalación nunca elimina una cuenta. Una persona retirada con «Retirar», 
 
 ### Compromisos y límites
 
-- **La actividad.** El flujo de actividad puede mostrar nombres de elementos que una regla de acceso oculta: los nombres sensibles no van en subcarpetas restringidas.
 - **Segundo factor y contraseñas.** Ningún proveedor de autenticación de dos factores está activado ni se exige, y queda diferido. De la política de contraseñas, la suite fija solo la comprobación de contraseñas filtradas, y la apaga: ningún prefijo de hash sale del servidor, a costa de que una contraseña filtrada ya no se rechace. El cambio de la contraseña inicial se pide a cada persona; el sistema no lo exige.
 
 ```{toctree}
