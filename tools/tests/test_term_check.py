@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from test_upstream import load, readme_checks_enforced, readme_report  # noqa: E402
+from test_upstream import load, org_defaults_reports, readme_report  # noqa: E402
 
 tc = load("term-check")
 
@@ -88,18 +88,16 @@ class ReadmeTest(unittest.TestCase):
              "párrafo en inglés: «Run the tests before you open a pull request.»"),
         ):
             code, found, _ = readme_report(tc.main, self.ROW, f"# Totem\n\n{bad}\n")
-            self.assertEqual((code, found), (0, [finding]), bad)
+            self.assertEqual((code, found), (1, [finding]), bad)
 
     def test_code_is_excluded(self):
         text = ("# Totem\n\nEjecutar las pruebas con `run the tests for you`.\n\n"
                 "```bash\n# Run the tests before you open a pull request\nmake test\n```\n")
         self.assertEqual(readme_report(tc.main, self.ROW, text)[:2], (0, []))
 
-    def test_the_switch_turns_findings_into_failures(self):
-        with readme_checks_enforced():
-            code, _, out = readme_report(tc.main, self.ROW, "# Totem\n\nHaz clic en Guardar.\n")
-        self.assertEqual(code, 1)
-        self.assertIn("ERROR totem/README.md: «Haz»: register is «usted» or impersonal", out)
+    def test_the_org_defaults_row_owes_no_readme(self):
+        self.assertEqual(org_defaults_reports(tc.main),
+                         ((0, "[term-check] 0 README(s); 0 hallazgo(s)\n"), (1, ["el README no existe"])))
 
 
 if __name__ == "__main__":

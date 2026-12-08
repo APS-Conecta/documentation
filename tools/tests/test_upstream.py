@@ -54,25 +54,34 @@ def fixture_catalogue(rows, files):
 
 
 def readme_report(main, row, text):
-    """What `<tool> --readmes` prints for one fixture row whose README is `text`: (exit code, the
-    row's findings, the whole output)."""
+    """What `<tool> --readmes` prints for one fixture row whose README is `text` (None: no README):
+    (exit code, the row's findings, the whole output)."""
     readme = f"{row['repo']}/{row.get('readme', 'README.md')}"
-    with fixture_catalogue([row], {readme: text}):
+    with fixture_catalogue([row], {} if text is None else {readme: text}):
         code, out = run_main(main, ["--readmes"])
-    prefix = f"AVISO {readme}: "
+    prefix = f"ERROR {readme}: "
     return code, [ln[len(prefix):] for ln in out.splitlines() if ln.startswith(prefix)], out
 
 
-def readme_checks_enforced():
-    """upstreamlib.README_ENFORCED on for the block: the README checks' findings fail."""
-    return mock.patch.object(u, "README_ENFORCED", True)
+# The `.github` row as catalogo.yml lists it.
+ORG_DEFAULTS_ROW = {"repo": ".github", "kind": "org-defaults"}
+
+
+def org_defaults_reports(main):
+    """`<tool> --readmes` over ORG_DEFAULTS_ROW with no README, then over the same row with another
+    kind: ((exit code, the whole output), (exit code, the row's findings))."""
+    code, _, out = readme_report(main, ORG_DEFAULTS_ROW, None)
+    return (code, out), readme_report(main, {**ORG_DEFAULTS_ROW, "kind": "app"}, None)[:2]
 
 
 def run_main(main, argv):
-    """A tool's main(argv) as its command runs it: (exit code, what it printed)."""
+    """A tool's main(argv) as its command runs it, a sys.exit included: (exit code, what it printed)."""
     out = io.StringIO()
     with contextlib.redirect_stdout(out):
-        code = main(argv)
+        try:
+            code = main(argv)
+        except SystemExit as stop:
+            code = stop.code
     return code, out.getvalue()
 
 

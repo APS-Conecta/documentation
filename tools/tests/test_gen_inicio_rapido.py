@@ -11,38 +11,50 @@ from docutils.core import publish_doctree
 from myst_parser.parsers.docutils_ import Parser
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from test_upstream import fixture_catalogue, load, readme_checks_enforced, run_main  # noqa: E402
+from test_upstream import ORG_DEFAULTS_ROW, fixture_catalogue, load, run_main  # noqa: E402
 
 gir = load("gen-inicio-rapido")
 
 CI = {"totem/.github/workflows/ci.yml": "name: ci\n"}
 WITH = "# Totem\n\n## Inicio rápido de desarrollo\n\n1. Ejecutar `make`.\n"
 WITHOUT = {"totem/README.md": "# Totem\n\n## Qué hace\n\n- Turnos.\n"}
-FINDING = "AVISO totem/README.md: sin la sección «Inicio rápido de desarrollo»"
+FINDING = "ERROR totem/README.md: sin la sección «Inicio rápido de desarrollo»"
 
 
 class SectionReportTest(unittest.TestCase):
     """The generator's run over a fixture catalogue: the REQUIRED rows carry the section, totem varies."""
 
     @contextlib.contextmanager
-    def generated(self, files):
+    def generated(self, files, rows=({"repo": "totem"},)):
         """The generator's (exit code, output) and the folder it wrote the pages to, kept for the block."""
-        rows = [{"repo": r} for r in sorted(gir.REQUIRED) + ["totem"]]
+        rows = [{"repo": r} for r in sorted(gir.REQUIRED)] + list(rows)
         files = {**files, **{f"{r}/README.md": WITH for r in sorted(gir.REQUIRED)}}
         with fixture_catalogue(rows, files) as root, mock.patch.object(gir, "OUT_DIR", root / "out"):
             yield run_main(lambda argv: gir.main(), []), root / "out"
 
-    def run_generator(self, files):
-        with self.generated(files) as (result, _):
+    def run_generator(self, files, rows=({"repo": "totem"},)):
+        with self.generated(files, rows) as (result, _):
             return result
 
-    def test_a_row_with_code_and_no_section_is_reported_and_the_generator_stays_green(self):
+    def test_a_row_with_code_and_no_section_fails_the_generator(self):
         code, out = self.run_generator({**CI, **WITHOUT})
-        self.assertEqual(code, 0)
+        self.assertEqual(code, 1)
         self.assertIn(FINDING + "\n", out)
 
-    def test_a_row_with_code_and_no_readme_is_reported(self):
-        self.assertIn(FINDING + " (el README no existe)\n", self.run_generator({**CI, "totem/LICENSE": "x\n"})[1])
+    def test_a_row_with_code_and_no_readme_fails_the_generator(self):
+        code, out = self.run_generator({**CI, "totem/LICENSE": "x\n"})
+        self.assertEqual(code, 1)
+        self.assertIn(FINDING + " (el README no existe)\n", out)
+
+    def test_the_org_defaults_row_owes_no_section(self):
+        # a `.github` row with code and no README
+        files = {".github/.github/workflows/ci.yml": "name: ci\n"}
+        code, out = self.run_generator(files, [ORG_DEFAULTS_ROW])
+        self.assertEqual(code, 0)
+        self.assertNotIn(".github/README.md", out)
+        code, out = self.run_generator(files, [{**ORG_DEFAULTS_ROW, "kind": "app"}])
+        self.assertEqual(code, 1)
+        self.assertIn("ERROR .github/README.md: sin la sección «Inicio rápido de desarrollo» (el README no existe)\n", out)
 
     def test_a_row_with_the_section_or_without_code_is_not(self):
         for files in ({**CI, "totem/README.md": WITH}, WITHOUT):
@@ -60,11 +72,6 @@ class SectionReportTest(unittest.TestCase):
                                       settings_overrides={"halt_level": 2})
                 self.assertEqual([t.astext() for t in doc.findall(nodes.title)][1:], ["Inicio rápido de desarrollo"])
                 self.assertIn("Ejecutar make.", doc.astext())
-
-    def test_the_switch_turns_the_finding_into_a_failure(self):
-        with readme_checks_enforced(), self.assertRaises(SystemExit) as exit_:
-            self.run_generator({**CI, **WITHOUT})
-        self.assertEqual(exit_.exception.code, 1)
 
 
 if __name__ == "__main__":

@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from test_upstream import fixture_catalogue, load, readme_checks_enforced, readme_report, run_main  # noqa: E402
+from test_upstream import fixture_catalogue, load, org_defaults_reports, readme_report, run_main  # noqa: E402
 
 cs = load("check-structure")
 
@@ -114,7 +114,8 @@ class ReadmeShapeTest(unittest.TestCase):
 
     def findings(self, row, text):
         code, found, _ = readme_report(cs.main, row, text)
-        self.assertEqual(code, 0)
+        # any finding fails the check
+        self.assertEqual(code, 1 if found else 0)
         return found
 
     def test_a_readme_in_the_shape_has_no_findings(self):
@@ -187,26 +188,24 @@ class ReadmeShapeTest(unittest.TestCase):
 
 
 class ReadmeReportTest(unittest.TestCase):
-    """Report mode, the switch, an absent README and the site's own row."""
+    """Findings fail the check, an absent README, the site's own row and the org-defaults row."""
 
     ROWS = [APP, {"repo": "farmacia"}, {"repo": "documentation"}]
     FILES = {"totem/README.md": readme("Develop"), "documentation/README.md": readme("Ajeno")}
 
-    def test_findings_print_per_repo_and_the_check_stays_green(self):
+    def test_findings_print_per_repo_and_fail_the_check(self):
         with fixture_catalogue(self.ROWS, self.FILES):
-            code, out = run_main(cs.main, ["--readmes"])
-        self.assertEqual(code, 0)
-        self.assertIn("AVISO totem/README.md: H2 'Develop' no pertenece al esqueleto README\n", out)
-        self.assertIn("AVISO farmacia/README.md: el README no existe\n", out)
-        # the site's own row reads this checkout's README, never a clone under APS_ORG_ROOT
-        self.assertNotIn("'Ajeno'", out)
-
-    def test_the_switch_turns_findings_into_failures(self):
-        with fixture_catalogue(self.ROWS, self.FILES), readme_checks_enforced():
             code, out = run_main(cs.main, ["--readmes"])
         self.assertEqual(code, 1)
         self.assertIn("ERROR totem/README.md: H2 'Develop' no pertenece al esqueleto README\n", out)
+        self.assertIn("ERROR farmacia/README.md: el README no existe\n", out)
         self.assertNotIn("AVISO ", out)
+        # the site's own row reads this checkout's README, never a clone under APS_ORG_ROOT
+        self.assertNotIn("'Ajeno'", out)
+
+    def test_the_org_defaults_row_owes_no_readme(self):
+        self.assertEqual(org_defaults_reports(cs.main),
+                         ((0, "[check-structure] 0 README(s); 0 hallazgo(s)\n"), (1, ["el README no existe"])))
 
 
 if __name__ == "__main__":
