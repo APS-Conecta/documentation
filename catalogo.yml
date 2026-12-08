@@ -37,7 +37,7 @@ repos:
       - usuario/inicio.md
       - desarrollo/intravox.md
       - proyecto/novedades/intravox.md
-    depends_on: [aps-common]
+    depends_on: []
     status: "En la suite desde v3.1.0-aps1 (2026-09-25)"
     readme: .github/README.md
     screen: true
