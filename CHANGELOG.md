@@ -35,6 +35,11 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Per-app captures (#356): `make captures` (`tools/fetch-captures.py`) writes each
+  `screen: true` row's capture to `capturas/<slug>.png` from the newest release of gestion-aio or
+  buscador-documental that carries `<repo>.png`, test pre-releases included, and reports a row no
+  release carries; the `build` workflow runs it before the site build, `make html` publishes every
+  file of `capturas/` under `_images/`, and `check-site` checks each one is served there.
 - README rule and checks (#353): «Idioma y registro» in `desarrollo/documentation.md` sets the
   README shape of APS-Conecta/.github#22, its fork landing and its image rule; `make readme-check`
   (`check-structure --readmes`, `term-check --readmes`) and `gen-inicio-rapido` report each
@@ -120,6 +125,18 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- «Seguridad» (#393) checks the posture of a gestion-aio install with `occ config:list` in the
+  `nextcloud-aio-nextcloud` container, the read that the Provisionador's end-of-install check makes, in place of the
+  deleted repository's smoke test and divergence gate. Its posture table names the Provisionador's steps at
+  APS-Conecta/gestion-aio@0e5b448 and Nextcloud's open app store, and drops the development stack, `lookup_server`,
+  the leaked-password check, `weather_status` and IntraVox telemetry, which gestion-aio does not set.
+- «Territorio» user manual (#375): the export table lists ODS, the format APS-Conecta/territorio@78575bf offers
+  (`lib/Service/ExportService.php:39`, `src/components/ExportDialog.vue:44,83`): an editable spreadsheet of Places,
+  those with no location included, that keeps the IDs to update them on import; the export refuses a selection
+  that holds a Zone, a Route or a territorial division (`lib/Service/ExportService.php:98-99`), and «Análisis»
+  with «Tipo de activo» set to «Lugar» leaves only Places (`src/analytics.js:20,45`); map layers and search filter the
+  map, the list and «Índice», and «Análisis» has its own filters, whose results «Exportar resultados» exports
+  (`src/components/AnalysisView.vue:10`, `src/App.vue:259-260,519-520,580`).
 - «Epidemiología» (#373): `js/` and `css/` are build output that a clone builds with `npm ci && npm run build` and
   the signed release carries built, a real installation installs the signed release with no build step, the update
   steps apply to a clone that `EPI_CONTAINER` serves, build the frontend and run `occ upgrade` there, «Añadir una
@@ -145,16 +162,32 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
   pantalla de sala announces the llamado with a Spanish voice; its Ventanilla row names the main button that follows
   the turno's estado and, with a turno llamado, «Llamar de nuevo» and «No se presentó» (totem@0f675f2
   `README.md:15`).
+- totem's «Novedades» page (#387): outside the Ventanilla's button labels, copied from totem@fb74812 (v0.3.0)
+  `src/box/BoxView.vue`, and the clause on the statistics board, which the owner's exception at
+  APS-Conecta/totem@0f675f2 `CONTEXT.md:9` keeps, its v0.3.0 row holds no word of the _Avoid_ lists of that
+  `CONTEXT.md`: the paciente saca su turno en el tótem, preferente o general, and the ventanilla shows the main
+  button that follows the turno's estado and, with a turno llamado, «Llamar de nuevo» and «No se presentó».
 - «aps-common» and «Calidad» (#363): «aps-common» says that the package's first CI job checks each language's
   code style with the `style` target before the PHP suite, and its command block runs `npm ci` before `make test`;
   «Calidad» says that the `test` target first runs `style`, whose ESLint step runs on the host after `npm ci`, and
   then the PHP suite inside `Dockerfile.test`. Both cite the `style` target at APS-Conecta/aps-common@38c4b1a.
+- «AIO» (administración) (#389) states the install flow of APS-Conecta/gestion-aio@0e5b448: the one command checks the
+  server, verifies the bundle's sha256, installs Docker Engine when missing, starts the mastercontainer and the
+  Provisionador and prints the one-time link; store apps come from Nextcloud's open app store; the lock file lives in
+  the Provisionador's folder; an upgrade reruns the one command; the containers are `nextcloud-aio-*`. The bundle
+  signature, the `aps-conecta` command and its subcommands, the proxy profile, the provisioning phases, the silent
+  install, the commune data import and the AppAPI section leave the page.
 - Pages that named the deleted `gestion` and `instalador` repositories (#364) state what gestion-aio does at
   APS-Conecta/gestion-aio@02cde2f, or drop the line where gestion-aio has no counterpart: the install folder
   `/opt/aps-conecta/gestion`, the suite manifest `aps/provisionador/apps.json`, the Provisionador's steps, the static
   gates and CI of gestion-aio on «AIO» and «Calidad», and the adaptations table of the legal notice. The «Entorno»
   page, the development stack of «Arquitectura» and the organization drift gate leave the site. «Documentación»,
   «Estadística», «IntraVox» and «files-fulltextsearch» drop the ADR numbers of the deleted `gestion` repository.
+- files-upload-guard pages (#378) say that gestion-aio installs the app among the suite's default apps from its
+  newest signed release the running Nextcloud admits (APS-Conecta/gestion-aio@02cde2f `aps/provisionador/apps.json:5`),
+  and the developer page cites gestion-aio's `aps/keep-list.txt:57` for why the suite keeps the app and when it
+  goes; its tests row names the 13 checks of `tests/staging.php` (APS-Conecta/files-upload-guard@b971b84), and
+  the deleted installer's phase, ADR and acceptance test leave the pages.
 - «IA» pages (#340): the developer page lists ia's decision records 0001–0006, each with its rule at
   APS-Conecta/ia@5a04470, and the «Escriba Virtual» admin page says that the Recording and Transcript files stay
   out of backups while parts of the Transcript pass through the database, which the nightly backup copies, until the

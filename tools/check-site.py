@@ -3,13 +3,15 @@
 #
 # Serves the built site at a /documentation/ subpath (stylesheet-relative assets
 # must survive the real base URL https://aps-conecta.github.io/documentation/),
-# then asserts five families. --url skips the local server and reuses the same
+# then asserts the families below. --url skips the local server and reuses the same
 # assertions against a deployed site (the owner's post-merge check).
 #
 # families, evaluated in order; exit 1 names the first failed family:
 #   docs      documentElement.lang == 'es'; a visible Spanish <h1>; <link rel="icon">
 #   brand     HTTP 200 x6 under _static/ — the token file, 2 woff2 + 2 logo SVG + the favicon
 #             (delivery, via context.request; the page only fetches faces in use)
+#   captures  HTTP 200 for every file of capturas/ under _images/, the URL a README embeds: the
+#             hand-made captures and the per-app ones `make captures` fetched
 #   fonts     after document.fonts.ready, fonts.check('400 1em "Nunito Sans"') and
 #             ('600 1em "Fraunces"') are both true, and both faces are loaded —
 #             use, not just delivery (check() alone is vacuously true with no
@@ -27,6 +29,7 @@
 
 import argparse
 import functools
+import importlib
 import os
 import re
 import shutil
@@ -53,6 +56,7 @@ SIDEBAR_RGB = "rgb(83, 21, 168)"  # #5315a8, --aps-violet-dark — Furo's --colo
 NARROW_PAGES = ("", "aviso.html", "_generated/catalogo.html")
 SEARCH_QUERY, SEARCH_EXPECT, SEARCH_FILTER = "vademécum", "usuario/farmacia", "usuario"
 BRAND_CSS = "css/aps-brand.css"
+CAPTURES = importlib.import_module("check-structure").CAPTURES  # the site's capturas/
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -94,7 +98,7 @@ def serve(root, base):
 
 def main():
     ap = argparse.ArgumentParser(
-        description="Playwright gate on the served site: docs/brand/fonts/theme/responsive/search/isolation."
+        description="Playwright gate on the served site: docs/brand/captures/fonts/theme/responsive/search/isolation."
     )
     ap.add_argument("--root", default="_build/html",
                     help="built site root (default: %(default)s)")
@@ -161,6 +165,15 @@ def main():
                 elif not resp.body():
                     errs.append(f"{asset} -> HTTP 200 but empty body")
             check_family("brand", errs)
+
+            # captures: every file of capturas/ delivers under _images/.
+            errs = []
+            for capture in sorted(CAPTURES.iterdir()):
+                served = f"_images/{capture.name}"
+                resp = context.request.get(urljoin(base_url, served))
+                if not resp.ok:
+                    errs.append(f"{served} -> HTTP {resp.status}")
+            check_family("captures", errs)
 
             # fonts: the declared faces exist, loaded, and the check() calls hold
             # (check() alone is vacuously true when no @font-face is declared at all).

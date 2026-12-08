@@ -186,8 +186,10 @@ README_SECTIONS = ["Qué hace", "Estructura", "Requisitos", "Instalación", "Ini
                    "Publicación de versiones", "Documentación", "Licencia"]
 FORK_LANDING = ".github/README.md"
 FORK_SECTIONS = README_SECTIONS[:-1] + ["Proyecto original"] + README_SECTIONS[-1:]
-# A published capture: a file of capturas/, which the site build publishes under _images/.
+# A published capture: a file of capturas/, which `make html` publishes under _images/ (the
+# hand-made ones and the per-app ones tools/fetch-captures.py writes).
 CAPTURES_DIR = "capturas"
+CAPTURES = REPO_ROOT / CAPTURES_DIR
 CAPTURES_URL = "https://aps-conecta.github.io/documentation/_images/"
 
 # Images as GitHub renders them: Markdown `![alt](src "title")` or `![alt][ref]`, and HTML
@@ -214,13 +216,15 @@ def readme_problems(row: dict, text: str, captures: set) -> list:
     """What one catalogue README owes (APS-Conecta/.github#22): H2s of the README shape (the
     fork landing's on a FORK_LANDING row), spelled as the shape spells them and in its order; a
     capture on a `screen: true` row; and each image that is no badge served from the captures."""
+    # PyYAML: imported on the README path only, as in _images
+    import upstreamlib as u
     fork = row.get("readme") == FORK_LANDING
     names = FORK_SECTIONS if fork else README_SECTIONS
     got = _h2s(text)
     out = _order_problems(got, names, "README de fork" if fork else "README")
     out += [f"H2 '{h}' renombra '{n}'" for h in got for n in names if h != n and _fold(h) == _fold(n)]
     images = _images(text)
-    if row.get("screen") is True and not images:
+    if u.has_screen(row) and not images:
         out.append("falta la captura de pantalla (la fila lleva screen: true)")
     out += [f"la imagen '{src}' no es una captura publicada del sitio ({CAPTURES_URL}<archivo de capturas/>)"
             for src in images if not (src.startswith(CAPTURES_URL) and src[len(CAPTURES_URL):] in captures)]
@@ -240,7 +244,7 @@ def main(argv: list[str]) -> int:
     if argv == ["--readmes"]:
         # PyYAML: the page pass stays stdlib-only, as the docs job runs it on the bare runner Python
         import upstreamlib as u
-        captures = {p.name for p in (REPO_ROOT / CAPTURES_DIR).iterdir()}
+        captures = {p.name for p in CAPTURES.iterdir()}
         return 1 if u.readme_pass("check-structure", lambda row, text: readme_problems(row, text, captures)) else 0
     files = argv or tracked_pages()
     catalog = catalog_repos()
