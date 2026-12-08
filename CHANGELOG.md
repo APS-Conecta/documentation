@@ -120,6 +120,11 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- «Seguridad» (#393) checks the posture of a gestion-aio install with `occ config:list` in the
+  `nextcloud-aio-nextcloud` container, the read that the Provisionador's end-of-install check makes, in place of the
+  deleted repository's smoke test and divergence gate. Its posture table names the Provisionador's steps at
+  APS-Conecta/gestion-aio@0e5b448 and Nextcloud's open app store, and drops the development stack, `lookup_server`,
+  the leaked-password check, `weather_status` and IntraVox telemetry, which gestion-aio does not set.
 - «aps-common» (#380): the «Slug» row says that a slug keeps the letters `a` to `z` and the digits `0` to `9` of the
   fold, with one `_` per run of other characters between them and none at the ends, as `Text::slugFor()` builds it
   at APS-Conecta/aps-common@2e9c4f5; the «Plegado» row says that the PHP half removes combining marks (`\p{Mn}`) and
