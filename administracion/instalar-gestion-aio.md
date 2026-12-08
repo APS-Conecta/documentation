@@ -85,7 +85,7 @@ El navegador que abre el enlace conserva su sesión hasta «Listo». El asistent
 ### 3. Centro
 
 :::{figure} ../capturas/asistente-centro.png
-:alt: Paso «Centro» del asistente: filtros de región, comuna, tipo y nombre, la lista de establecimientos del registro DEIS y el mapa.
+:alt: Paso «Centro» (1 de 6) del asistente: filtros de región, comuna, tipo y nombre, la lista de establecimientos del registro DEIS, el mapa y el botón «Confirmar centro».
 
 «Centro» al abrirse, antes de elegir el establecimiento.
 :::
@@ -102,7 +102,7 @@ La zona horaria se deduce de la ubicación: `Pacific/Easter` en Isla de Pascua, 
 «Dirección» obtiene por sí sola, del servicio de nombres de APS Conecta, el nombre de la suite: `<centro>.gestion.apsconecta.cl`. No pide ningún dato.
 
 :::{figure} ../capturas/asistente-direccion.png
-:alt: Paso «Dirección» del asistente con el nombre de la suite asignado y el botón «Continuar».
+:alt: Paso «Dirección» (2 de 6) del asistente: el nombre de la suite, el mensaje «Dirección asignada: https://…» y el botón «Continuar».
 
 «Dirección» con el nombre que obtuvo para la suite; en esta instalación de prueba, bajo `ci.gestion.apsconecta.cl`.
 :::
@@ -148,7 +148,7 @@ Si el mensaje sigue después de la excepción en el router, compruebe que el com
 5. Presionar «Continuar».
 
 :::{figure} ../capturas/asistente-equipos.png
-:alt: Paso «Equipos» del asistente: dos sectores y un programa con sus carpetas, y la lista del personal de la planilla subida.
+:alt: Paso «Equipos» (3 de 6) del asistente: dos sectores y un programa con sus carpetas, «Descargar la planilla», «Subir la planilla completa» y la lista del personal de la planilla subida.
 
 «Equipos» con los sectores, los programas y el personal de la planilla.
 :::
@@ -222,6 +222,12 @@ Una planilla corregida actualiza el nombre, el correo y el cargo de cada persona
    - «Otro computador (SSH)»: un computador del establecimiento o un servicio de copias con Borg, como indica [Copias en otro computador](#instalar-gestion-aio-ssh).
 3. Presionar «Continuar». El botón se activa cuando los archivos del personal tienen disco y la copia de seguridad tiene destino.
 
+:::{figure} ../capturas/asistente-almacenamiento.png
+:alt: Paso «Almacenamiento» (4 de 6) del asistente: en «Archivos del personal», el disco del sistema y un segundo disco marcado «Se usará»; en «Copias de seguridad», la carpeta de copias del servidor marcada «Se usará», el segundo disco y «Otro computador (SSH)»; y el botón «Continuar».
+
+«Almacenamiento» con los archivos del personal en un segundo disco y la copia de seguridad de cada noche en la carpeta de copias del servidor.
+:::
+
 Si ningún otro disco puede guardar la copia de seguridad y el disco del sistema tiene espacio para ella, el asistente ya marca la carpeta de copias del servidor. Con los archivos del personal en el disco del sistema, AIO los guarda en su propio volumen; en otro disco, en su carpeta `aps-conecta/archivos`.
 
 Cada disco muestra su tamaño y su espacio libre. Un disco distinto del disco del sistema necesita el formato ext4, xfs o btrfs. El que no puede guardar una parte aparece como «No disponible», con su motivo:
@@ -258,7 +264,7 @@ El otro computador recibe la copia de seguridad por SSH, en un repositorio de Bo
 «Revisar» resume lo que se instalará: «Centro», «Dirección», «Equipos», «Personas», «Cuentas de cargo», «Componentes», «Aplicaciones», «Aplicaciones opcionales», «IA local», «Archivos del personal» y «Copias de seguridad».
 
 :::{figure} ../capturas/asistente-revisar.png
-:alt: Paso «Revisar» completo: centro, dirección, equipos, personas, cuentas de cargo, componentes, aplicaciones, aplicaciones opcionales, IA local, copias de seguridad y el botón «Instalar».
+:alt: Paso «Revisar» (5 de 6) completo: centro, dirección, equipos, personas, cuentas de cargo, componentes, aplicaciones, las aplicaciones opcionales y la IA local marcadas, archivos del personal, copias de seguridad y el botón «Instalar».
 
 «Revisar» completo, antes de presionar «Instalar».
 :::
@@ -284,7 +290,7 @@ La IA local es un modelo de lenguaje que corre en el propio servidor, en el cont
 La página muestra el avance de cada paso de la instalación y de cada contenedor. Descargar e iniciar los contenedores puede tardar varios minutos. La instalación sigue en el servidor aunque se cierre la página.
 
 :::{figure} ../capturas/asistente-progreso.png
-:alt: Avance de la instalación: el estado de cada contenedor, de «En espera» a «En ejecución», y el registro de la instalación.
+:alt: Avance de la instalación en el paso «Revisar» (5 de 6): el estado de cada contenedor, de «En espera» a «En ejecución», y el registro de la instalación.
 
 El avance de la instalación mientras AIO descarga e inicia los contenedores.
 :::
@@ -301,7 +307,7 @@ Con todos los pasos completados, la instalación compara la suite en marcha con 
 «Listo» muestra «APS Conecta Gestión quedó instalada. El personal del establecimiento la abre en esta dirección:» y la dirección. Debajo, indica dónde quedan los archivos del personal y la copia de seguridad de cada noche. Al llegar a «Listo», el asistente se cierra y su enlace deja de funcionar.
 
 :::{figure} ../capturas/asistente-listo.png
-:alt: Paso «Listo»: la dirección de la suite, el botón «Descargar el archivo de contraseñas» y el aviso de que el enlace del asistente ya no funciona.
+:alt: Paso «Listo» (6 de 6): la dirección de la suite, la comprobación de que este equipo la abre, dónde quedan los archivos del personal y la copia de seguridad, el botón «Descargar el archivo de contraseñas», el aviso de que el enlace del asistente ya no funciona y el registro de la instalación.
 
 «Listo», con la dirección de la suite y el archivo de contraseñas.
 :::
