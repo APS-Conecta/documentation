@@ -11,6 +11,7 @@
 
 html: brand upstream generate
 	sphinx-build -W --keep-going -b html . _build/html
+	cp capturas/* _build/html/_images/
 	python3 -m pagefind
 
 linkcheck: brand upstream generate
@@ -60,8 +61,8 @@ clean:
 	rm -rf _build _generated
 
 # Served-site gate: depends on the html build, serves _build/html at a
-# /documentation/ subpath, and asserts the c10 families (docs/brand/fonts/
-# theme/isolation) via Playwright — see tools/check-site.py.
+# /documentation/ subpath, and asserts the families of tools/check-site.py's
+# header via Playwright.
 # Separate .PHONY declaration: the Makefile chain is append-only, so this
 # stanza never edits any line an earlier phase wrote.
 check-site: html
@@ -77,3 +78,11 @@ readme-check:
 	python3 tools/term-check.py --readmes
 
 .PHONY: readme-check
+
+# Each screen-flagged app's capture, fetched into capturas/<slug>.png from the newest release that
+# carries it (tools/fetch-captures.py); html publishes every file of capturas/ under _images/, the
+# URL a README embeds. Run it before html; gh reads its own session or GH_TOKEN.
+captures:
+	python3 tools/fetch-captures.py
+
+.PHONY: captures

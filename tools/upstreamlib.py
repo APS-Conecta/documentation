@@ -72,6 +72,16 @@ def catalogue_rows() -> list[dict]:
     return yaml.safe_load(CATALOGUE.read_text(encoding="utf-8"))["repos"]
 
 
+def slug_for(repo: str) -> str:
+    """Regla de slug de los hubs (Fase 3): repo.lower(); `.github` → github-org."""
+    return "github-org" if repo == ".github" else repo.lower()
+
+
+def has_screen(row: dict) -> bool:
+    """A catalogue row of an app with a screen: its `screen: true`."""
+    return row.get("screen") is True
+
+
 def clone_dir(row: dict) -> Path:
     """A catalogue row's checkout: this one for the site's own row, its clone under org_root()
     for every other row."""

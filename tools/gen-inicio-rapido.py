@@ -66,11 +66,6 @@ def note(msg: str) -> None:
     print(f"[inicio-rapido] {msg}")
 
 
-def slug_for(repo: str) -> str:
-    """Regla de slug de los hubs (Fase 3): repo.lower(); `.github` → github-org."""
-    return "github-org" if repo == ".github" else repo.lower()
-
-
 def load_roster() -> list[dict]:
     """catalogo.yml → filas, validando lo consumido."""
     try:
@@ -117,7 +112,7 @@ def classify(row: dict) -> tuple[str, Path, tuple[int, int] | None]:
     clone = u.clone_dir(row)
     if not clone.is_dir():
         fail(f"checkout ausente: {clone}")
-    hub = REPO_ROOT / "desarrollo" / f"{slug_for(repo)}.md"
+    hub = REPO_ROOT / "desarrollo" / f"{u.slug_for(repo)}.md"
     if not hub.is_file():
         fail(f"hub ausente para {repo}: {hub}")
     readme = u.readme_path(row)
@@ -167,7 +162,7 @@ def emit_page(repo: str, readme: Path, span: tuple[int, int]) -> None:
         f":end-line: {end}\n"
         "```\n"
     )
-    (OUT_DIR / f"{slug_for(repo)}.md").write_text(page, encoding="utf-8")
+    (OUT_DIR / f"{u.slug_for(repo)}.md").write_text(page, encoding="utf-8")
 
 
 def emit_index(hits: list[str]) -> None:
@@ -186,7 +181,7 @@ def emit_index(hits: list[str]) -> None:
             "\n"
         )
         for repo in hits:
-            page += f"{repo} <{slug_for(repo)}>\n"
+            page += f"{repo} <{u.slug_for(repo)}>\n"
         page += "```\n"
     else:
         page += "Ningún repositorio del catálogo declara aún la sección.\n"
