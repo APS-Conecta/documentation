@@ -28,7 +28,7 @@ Después, el mismo comando instala Docker Engine desde los paquetes oficiales de
 
 ### Revisión del servidor
 
-Antes de cambiar nada, el comando revisa el servidor: el procesador x86_64, la memoria, los núcleos de CPU, el espacio libre en `/var/lib/docker` (o en `/var/lib`, si Docker no está instalado) y, si falta Docker, un sistema basado en Ubuntu o Debian, los únicos donde el comando lo instala. Un servidor que no cumple se rechaza con una línea por cada requisito que falta, sin modificar nada; {doc}`/administracion/instalar-gestion-aio` explica cada línea.
+Antes de cambiar nada, el comando revisa el servidor: el procesador x86_64, la memoria, los núcleos de CPU, el espacio libre en `/var/lib/docker` (o en `/var/lib`, si esa carpeta no existe) y, si falta Docker, un sistema basado en Ubuntu o Debian, los únicos donde el comando lo instala. Un servidor que no cumple se rechaza con una línea por cada requisito que falta, sin modificar nada; {doc}`/administracion/instalar-gestion-aio` explica cada línea.
 
 Otra instalación de Nextcloud All-in-One, o el volumen `nextcloud_aio_mastercontainer` que dejó, detiene la instalación sin modificar nada: elimínela o use otro servidor. Un servidor con una versión de la suite más nueva que la del comando tampoco se modifica. Si falta la carpeta `/opt/aps-conecta/gestion` de una instalación de la misma versión, ejecutar de nuevo el comando la repone.
 
