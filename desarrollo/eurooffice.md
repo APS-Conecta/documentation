@@ -1,7 +1,7 @@
 ---
 tipo: referencia
 audiencia: desarrollo
-apps: [gestion-aio]
+apps: [gestion-aio, eurooffice]
 resumen: "Edición de documentos, planillas y presentaciones con el conector oficial y DocumentServer oficial."
 ---
 # eurooffice
@@ -11,6 +11,8 @@ resumen: "Edición de documentos, planillas y presentaciones con el conector ofi
 La suite instala el [conector oficial de Euro-Office](https://github.com/Euro-Office/eurooffice-nextcloud) desde la tienda de aplicaciones de Nextcloud. El servidor utiliza [Euro-Office DocumentServer](https://github.com/Euro-Office/DocumentServer). Ambos conservan el código oficial.
 
 APS Conecta configura las direcciones pública e interna, la autenticación JWT y la conexión con Nextcloud.
+
+El repositorio [eurooffice](https://github.com/APS-Conecta/eurooffice) es un fork propio del conector, publicado en v11.0.7; la suite no lo instala.
 
 ## Tabla
 
@@ -25,3 +27,10 @@ APS Conecta configura las direcciones pública e interna, la autenticación JWT 
 ## Notas
 
 La configuración pertenece a la suite; la identidad y los archivos del conector pertenecen al proyecto oficial.
+
+```{toctree}
+:maxdepth: 1
+
+Referencia de rutas y comandos del fork <../_generated/referencia/eurooffice>
+Mapa de módulos del fork <../_generated/mapa/eurooffice>
+```

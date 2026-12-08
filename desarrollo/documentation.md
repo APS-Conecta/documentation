@@ -46,7 +46,7 @@ El `README` sigue este orden: título H1, una oración tomada del `role` del cat
 
 | Archivo | Dueño de | Lo consumen |
 | --- | --- | --- |
-| `catalogo.yml` | Los repositorios de la organización: tipo, rol, manuales, dependencias y estado | `tools/gen-catalogo.py`, que escribe {doc}`/_generated/catalogo`; `tools/about-sync.py`, que replica cada rol en la descripción del repositorio en GitHub |
+| `catalogo.yml` | Los repositorios de la organización: tipo, rol, manuales, dependencias, estado y si la aplicación tiene pantalla | `tools/gen-catalogo.py`, que escribe {doc}`/_generated/catalogo`; `tools/about-sync.py`, que escribe la ficha de cada repositorio en GitHub: descripción, sitio web y temas |
 | `upstream.yml` | De dónde sale el texto de la plataforma base y en qué rama, cómo se nombra el producto y en qué página se teje cada documento | `tools/upstreamlib.py`, su único lector, del que dependen la extensión `_ext/upstream.py`, `tools/upstream-fidelity.py` y el tejido por lotes |
 | `glosario.yml` | Los términos de la interfaz y los términos técnicos aprobados, con sus variantes que se evitan | `tools/gen-glosario.py`, que escribe {doc}`/_generated/glosario`, y `tools/term-check.py` |
 | `componentes.yml` | Origen, licencia SPDX y modificaciones de cada componente | `tools/gen-componentes.py`, que escribe la tabla de componentes del aviso legal y falla si un componente distribuido no tiene fila |
@@ -72,7 +72,7 @@ El objetivo `generate` del `Makefile` corre los generadores antes de cada compil
 
 | Generador | Escribe |
 | --- | --- |
-| `tools/gen-catalogo.py` | El catálogo de repositorios, con la tabla de dependencias y la semilla de URL privadas que `linkcheck` omite. Valida la nómina, la paridad con la lista de aplicaciones de la suite (`aps/provisionador/apps.json` de gestion-aio), y que cada manual declarado exista y lleve su repositorio en `apps`. |
+| `tools/gen-catalogo.py` | El catálogo de repositorios, con la tabla de dependencias y la semilla de URL privadas que `linkcheck` omite. Valida la nómina, la paridad con la lista de aplicaciones de la suite (`aps/provisionador/apps.json` de gestion-aio), que cada manual declarado exista y lleve su repositorio en `apps`, que cada fila tenga su página de desarrollo —su primer manual bajo `desarrollo/`—, que ninguna fila figure en `out_of_scope` y que `screen` solo valga `true`. |
 | `tools/gen-referencia.py` | La referencia de cada aplicación (comandos `occ`, ajustes y rutas) desde `appinfo/info.xml` y `appinfo/routes.php`. Degrada, nunca omite: una superficie vacía se declara con una frase «Sin …», y una entrada que no se puede interpretar corta la compilación. |
 | `tools/gen-mapa.py` | El mapa de módulos de cada repositorio, extraído con graphify, salvo los valores por defecto de la organización y este sitio. |
 | `tools/gen-inicio-rapido.py` | La sección «Inicio rápido de desarrollo» del README de cada repositorio, incluida en {doc}`/_generated/inicio-rapido/index`. |
@@ -97,7 +97,7 @@ El flujo `build` corre en cada pull request, en cada push a `main` y a diario, p
 
 El flujo `docs` corre `make structure` —la estructura de las páginas: encabezado tipado y esqueleto de secciones— y, mientras el escaneo nativo de secretos de GitHub no esté activado en este repositorio, el barrido `gitleaks` del rango de commits del pull request. El título del pull request, en inglés, es regla de esta página: la sección «Idioma y registro» la fija.
 
-Dos flujos más completan el repositorio: `about-sync` replica los roles de `catalogo.yml` en las descripciones de los repositorios cuando cambia el catálogo, e `ia-check` comprueba cada lunes que ningún modelo ni bot escriba en los repositorios sin estar declarado en `ia.yml`.
+Dos flujos más completan el repositorio. `about-sync` corre cuando cambian `catalogo.yml`, `tools/about-sync.py` o `tools/gen-catalogo.py`, o a pedido: en cada repositorio del catálogo que no esté archivado, `tools/about-sync.py` compara la descripción (el `role` de la fila), el sitio web (su página de desarrollo en este sitio) y los temas (`aps-conecta`, `atencion-primaria`, `salud` y `chile`, más `nextcloud` y `nextcloud-app` en las filas de tipo «Aplicación Nextcloud» y «Aplicación sin publicar»), escribe los campos que difieren y los vuelve a leer para verificarlos; con `--dry-run` solo informa cada campo que difiere. `ia-check` comprueba cada lunes que ningún modelo ni bot escriba en los repositorios sin estar declarado en `ia.yml`.
 
 Las capturas de pantalla del manual (el inicio de sesión, «Inicio» y los pasos del asistente de instalación) se guardan en `capturas/` y vienen del artefacto `acceptance-screenshots` de la ejecución que publica cada versión de APS Conecta Gestión. La actualización del manual de cada versión las renueva a mano; nada lo automatiza. Las capturas de «IA» (`capturas/ia-*.png`) vienen de la instancia desechable de desarrollo del repositorio ia, con su `main` y datos de ejemplo. Las de «Recursos Humanos» (`capturas/recursos-humanos-*.png`) vienen de la instancia desechable de desarrollo del repositorio recursos-humanos, con su `main` y datos de ejemplo.
 
