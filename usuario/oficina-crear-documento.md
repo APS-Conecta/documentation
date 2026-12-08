@@ -40,7 +40,7 @@ Si hay plantillas disponibles, antes de crear el archivo aparece la ventana «El
 
 ## Problemas frecuentes
 
-**No aparece el botón + o el menú no ofrece «Nuevo documento».** Si falta el botón **+**, la cuenta tiene solo lectura en la carpeta, como **Transversal** para quien no pertenece a las Jefaturas: abrir una carpeta que la cuenta gestiona o pedir el cambio de permisos a la administración del centro. Si el botón **+** aparece pero el menú no ofrece las opciones de Euro-Office, Euro-Office no tiene una conexión válida con su servidor de documentos: avisar a la administración del centro.
+**No aparece el botón + o el menú no ofrece «Nuevo documento».** Si falta el botón **+**, la cuenta tiene solo lectura en la carpeta: abrir una carpeta que la cuenta gestiona o pedir el cambio de permisos a la administración del centro. Si el botón **+** aparece pero el menú no ofrece las opciones de Euro-Office, Euro-Office no tiene una conexión válida con su servidor de documentos: avisar a la administración del centro.
 
 **Aparece «Este nombre ya está en uso.»** La carpeta ya tiene un archivo con ese nombre y el botón {guilabel}`Crear` queda desactivado. Escribir otro nombre.
 
