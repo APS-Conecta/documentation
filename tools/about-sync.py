@@ -3,11 +3,11 @@
 """Syncs each catalogo.yml row into its repository's GitHub About box.
 
 Three fields per row: description = the row's `role`; homepage = the row's developer page on
-the site; topics = TOPICS, plus NEXTCLOUD_TOPICS for a `nextcloud-app` row. Per row: read the
-repository, skip it when archived, report each drifting field; then (not with `--dry-run`)
-write the drifting fields, read them back and exit 1 when any still drifts. Only catalogue rows
-are read, and gen-catalogo's load_rows refuses a row that is on `out_of_scope`. The token
-travels in the environment (`GH_TOKEN`), never in argv or a URL.
+the site; topics = TOPICS, plus NEXTCLOUD_TOPICS for a `nextcloud-app` or `app-in-design` row.
+Per row: read the repository, skip it when archived, report each drifting field; then (not with
+`--dry-run`) write the drifting fields, read them back and exit 1 when any still drifts. Only
+catalogue rows are read, and gen-catalogo's load_rows refuses a row that is on `out_of_scope`.
+The token travels in the environment (`GH_TOKEN`), never in argv or a URL.
 """
 from __future__ import annotations
 
@@ -24,6 +24,8 @@ ORG = catalogue.ORG
 SITE = "https://aps-conecta.github.io/documentation/"
 TOPICS = ("aps-conecta", "atencion-primaria", "salud", "chile")
 NEXTCLOUD_TOPICS = ("nextcloud", "nextcloud-app")
+# The kinds whose repository is a Nextcloud app, published or not.
+NEXTCLOUD_KINDS = ("nextcloud-app", "app-in-design")
 
 
 def fail(msg: str) -> None:
@@ -41,7 +43,7 @@ def gh(args: list[str]) -> str:
 
 def wanted(row: dict) -> dict:
     """The About box the row asks for."""
-    topics = TOPICS + (NEXTCLOUD_TOPICS if row["kind"] == "nextcloud-app" else ())
+    topics = TOPICS + (NEXTCLOUD_TOPICS if row["kind"] in NEXTCLOUD_KINDS else ())
     page = catalogue.developer_page(row).removesuffix(".md")
     return {"description": row["role"], "homepage": f"{SITE}{page}.html", "topics": sorted(topics)}
 
