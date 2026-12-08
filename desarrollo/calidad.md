@@ -24,7 +24,7 @@ Correr las compuertas de un repositorio antes de abrir un pull request y saber q
 - Docker: las pruebas de PHP de las aplicaciones y su instancia de prueba corren en contenedores.
 - Node.js y `npm ci` en cada aplicación; las aplicaciones usan npm, no pnpm.
 - Python 3 para el verificador de documentación.
-- En una aplicación propia, la copia hermana de aps-common en `../aps-common`. aps-common es privado: si el clon falla, los pasos que lo necesitan se nombran como no corridos, y ningún workflow se edita para sortearlo.
+- En una aplicación propia, la copia hermana de aps-common en `../aps-common`. El clon de aps-common no necesita llave; si falla, los pasos que lo necesitan se nombran como no corridos, y ningún workflow se edita para sortearlo.
 
 ## Pasos
 
@@ -128,5 +128,4 @@ make check-site
 ## Problemas frecuentes
 
 - **`npm test` falla después del objetivo `test`.** El objetivo `test` deja en `vendor/` un archivo de `node:test`. Correr `npm test` antes que `test`.
-- **El clon de aps-common falla con «could not read Username».** aps-common es privado. En CI se clona con una llave de despliegue; sin ella, el paso falla a la vista.
 - **Las rutas de una instancia nueva responden 404.** Los procesos web guardan en caché las rutas y el estado de las aplicaciones; `instance-up` reinicia el servidor después de activar la aplicación.
