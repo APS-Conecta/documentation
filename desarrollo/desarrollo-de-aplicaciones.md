@@ -2,7 +2,7 @@
 tipo: tutorial
 audiencia: desarrollo
 apps: [farmacia, estadistica, territorio, aps-common, gestion-aio]
-resumen: "Cómo se arma una aplicación propia: la plantilla farmacia, aps-common, los textos en español, el paquete confirmado, los arneses y la entrada a gestion."
+resumen: "Cómo se arma una aplicación propia: la plantilla farmacia, aps-common, los textos en español, el paquete compilado, los arneses y la entrada a gestion."
 ---
 # Desarrollo de aplicaciones
 
@@ -50,7 +50,7 @@ La instancia fija el idioma: el paso «Idioma y formato regional» del Provision
 
 aps-common reúne las reglas de texto que dos o más aplicaciones deben cumplir igual: el dialecto CSV, el plegado de texto y los slugs, la postura de rechazo y la forma única del error del cliente. Es una biblioteca de Composer, no una aplicación: no tiene `appinfo`, rutas ni base de datos, y no depende de ninguna clase OCP salvo un trait de rechazo acoplado a propósito.
 
-El paquete se distribuye como un subárbol confirmado dentro de cada aplicación —`vendor/aps/common/src` para PHP y `src/aps/` para JS— porque el paquete de una versión es `git archive` del árbol rastreado. `vendor/autoload.php` no se confirma, así que `Application.php` registra un cargador PSR-4 para `APS\Common\`.
+El paquete se distribuye como un subárbol confirmado dentro de cada aplicación —`vendor/aps/common/src` para PHP y `src/aps/` para JS— porque la publicación empaqueta el directorio de la aplicación tal como lo deja su paso de compilación ([`pack-app.sh:108`](https://github.com/APS-Conecta/.github/blob/064711df8c14749c1de0be7f4975cf737103eed9/scripts/pack-app.sh#L108)), que de forma predeterminada corre `npm ci && npm run build` y no `composer install` ([`app-release.yml:52-54`](https://github.com/APS-Conecta/.github/blob/064711df8c14749c1de0be7f4975cf737103eed9/.github/workflows/app-release.yml#L52-L54)). `vendor/autoload.php` no se confirma, así que `Application.php` registra un cargador PSR-4 para `APS\Common\`.
 
 Después de editar aps-common:
 
@@ -62,14 +62,11 @@ Seis aplicaciones copian aps-common con `aps-sync`: recursos-humanos, estadistic
 
 ### 4. El paquete del frontend
 
-`js/` se confirma: el paquete compilado es lo que se despliega, y un `src/` que cambia sin recompilar entrega una aplicación distinta del repositorio. Después de cambiar `src/`, ejecutar `npm run build` y confirmar en el mismo pull request `js/farmacia-main.js` y su `.LICENSE.txt`; nunca `*.js.map` ni `node_modules/`.
+`js/` no se confirma: el `.gitignore` de farmacia lo excluye ([`.gitignore:16-22`](https://github.com/APS-Conecta/farmacia/blob/7c50c8a0ad65cc7d07ec7987e5cbbb1b1f048a99/.gitignore#L16-L22)), junto con `*.js.map` ([`:23`](https://github.com/APS-Conecta/farmacia/blob/7c50c8a0ad65cc7d07ec7987e5cbbb1b1f048a99/.gitignore#L23)) y `node_modules/` ([`:1`](https://github.com/APS-Conecta/farmacia/blob/7c50c8a0ad65cc7d07ec7987e5cbbb1b1f048a99/.gitignore#L1)). El paquete llega a la publicación compilado por el flujo de publicación: el paso «Build» del flujo compartido `app-release.yml` corre la compilación de la aplicación antes del paso «Pack» ([`app-release.yml:112-121`](https://github.com/APS-Conecta/.github/blob/064711df8c14749c1de0be7f4975cf737103eed9/.github/workflows/app-release.yml#L112-L121)), y `pack-app.sh` rechaza la publicación si git rastrea un paquete en la raíz de `js/` ([`pack-app.sh:94-95`](https://github.com/APS-Conecta/.github/blob/064711df8c14749c1de0be7f4975cf737103eed9/scripts/pack-app.sh#L94-L95)) o si la compilación no dejó ninguno ahí ([`pack-app.sh:120`](https://github.com/APS-Conecta/.github/blob/064711df8c14749c1de0be7f4975cf737103eed9/scripts/pack-app.sh#L120)). Un clon necesita `npm ci` y `npm run build` antes de que la aplicación funcione.
 
-CI recompila y exige que `js/` quede sin diferencias:
+CI comprueba que la compilación produce el paquete: el paso «The build produces the bundle» del job «Frontend tests, lint and bundle» corre `npm run build` y falla si falta `js/farmacia-main.js` o `js/farmacia-main.js.LICENSE.txt` ([`ci.yml:72-78`](https://github.com/APS-Conecta/farmacia/blob/7c50c8a0ad65cc7d07ec7987e5cbbb1b1f048a99/.github/workflows/ci.yml#L72-L78)).
 
-```bash
-npm run build
-git diff --exit-code js/
-```
+estadistica ([`.gitignore:26`](https://github.com/APS-Conecta/estadistica/blob/33fe02e52badfc7291c77390d5c66f678e011130/.gitignore#L26)), territorio ([`.gitignore:20`](https://github.com/APS-Conecta/territorio/blob/1c0cfb00af37c5356a7840ede418eeb37173fd3b/.gitignore#L20)), epidemiologia ([`.gitignore:13`](https://github.com/APS-Conecta/epidemiologia/blob/c1834e4d7cf9790a2ed0c920e35040a41d5c4d21/.gitignore#L13)) y recursos-humanos ([`.gitignore:11`](https://github.com/APS-Conecta/recursos-humanos/blob/b7b763cc2b70acd4fa9d98143d82f9d7c46bc1df/.gitignore#L11)) también excluyen `/js/`. totem excluye `/js/*.js` y `/js/*.js.LICENSE.txt` ([`.gitignore:22-23`](https://github.com/APS-Conecta/totem/blob/ca7f077b4d8737512b2ff9dd9847b7060c4c737f/.gitignore#L22-L23)) y confirma `js/tts/`, donde están las dos voces de Piper que su publicación lleva tal cual ([`release.yml:14-16`](https://github.com/APS-Conecta/totem/blob/ca7f077b4d8737512b2ff9dd9847b7060c4c737f/.github/workflows/release.yml#L14-L16)).
 
 farmacia, estadistica y territorio compilan con `@nextcloud/webpack-vue-config`; epidemiologia, con `@nextcloud/vite-config`.
 
