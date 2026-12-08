@@ -144,7 +144,8 @@ Un sector dibujado a mano, sin elegir calles, es igual de válido, y siempre se 
 
 ### Vistas complementarias: Índice, Análisis y Duplicados
 
-Las capas y la búsqueda filtran a la vez el mapa, la lista, el {guilabel}`Índice` y el {guilabel}`Análisis`.
+Las capas y la búsqueda filtran a la vez el mapa, la lista y el {guilabel}`Índice`.
+El {guilabel}`Análisis` tiene filtros propios, que los filtros del mapa no cambian.
 La cola de {guilabel}`Posibles duplicados` no se filtra: lista lo que espera una decisión.
 
 - **{guilabel}`Índice`**: despliega los registros activos en una tabla a pantalla completa. Permite ordenar por cualquier columna, ocultar o mostrar columnas desde {guilabel}`Columnas` y abrir la ficha de cualquier registro. {guilabel}`← Volver al mapa` regresa al mapa, igual que la pestaña {guilabel}`Mapa`.
@@ -167,7 +168,8 @@ La cola de {guilabel}`Posibles duplicados` no se filtra: lista lo que espera una
 | KML | Solo nombre y ubicación, para Google Earth. |
 | KMZ | El KML comprimido. |
 
-La exportación lleva los registros activos que muestran el mapa y la lista, con las capas y la búsqueda aplicadas.
+{guilabel}`Exportar`, en la lista, lleva los registros activos que muestran el mapa y la lista, con las capas y la búsqueda aplicadas.
+{guilabel}`Exportar resultados`, en el {guilabel}`Análisis`, lleva los registros que dejan sus filtros propios.
 Un GeoJSON que se piensa volver a importar se exporta con datos de contacto: sin ellos, el archivo queda marcado como parcial y la importación lo rechaza.
 Una exportación con datos de contacto pide la contraseña y queda registrada: quién exportó, cuándo, en qué formato y cuántos registros.
 La administración consulta ese registro en la sección {guilabel}`Territorio` de las configuraciones de administración.
