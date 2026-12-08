@@ -9,13 +9,13 @@ resumen: "Cómo se mantiene el fork de nextcloud/all-in-one en gestion-aio: un s
 ## Resumen
 
 
-El fork de [nextcloud/all-in-one](https://github.com/nextcloud/all-in-one) desde el que se construyen las imágenes de cada instalación de la suite vive en el repositorio [APS-Conecta/gestion-aio](https://github.com/APS-Conecta/gestion-aio), junto con el paquete del host y la cadena de publicación. Lo que los cambios del fork hacen en una instalación está en {doc}`/administracion/aio`; esta página describe cómo se mantiene el fork, y gestion-aio tiene su propia referencia en {doc}`/desarrollo/gestion-aio`.
+El fork de [nextcloud/all-in-one](https://github.com/nextcloud/all-in-one) desde el que se construyen las imágenes propias de la suite vive en el repositorio [APS-Conecta/gestion-aio](https://github.com/APS-Conecta/gestion-aio), junto con el paquete del host y la cadena de publicación. Lo que los cambios del fork hacen en una instalación está en {doc}`/administracion/aio`; esta página describe cómo se mantiene el fork, y gestion-aio tiene su propia referencia en {doc}`/desarrollo/gestion-aio`.
 
 El fork sigue una regla única: `main` es **un solo árbol** —la historia de upstream más los cambios del fork como bytes confirmados, de primera clase—. Los cambios no viajan como archivos aparte ni por ramas de integración: cada cambio es un commit del propio árbol, y una versión de upstream llega como llega cualquier cambio, con una fusión deliberada en `main`, y después una versión corriente. `aps/keep-list.txt` nombra cada ruta donde el fork difiere de upstream, con su razón.
 
 `main` nunca recibe envíos forzados: es de solo anexo y un retroceso es un revert. Cambiar un archivo que upstream distribuye es editar el archivo y agregar su fila a `aps/keep-list.txt`, que la compuerta de conformidad exige.
 
-El fork conserva sin cambios el `LICENSE` de upstream (AGPL-3.0); su identificador SPDX está en la tabla de componentes del {doc}`/aviso`. La fuente correspondiente completa de cada imagen de la suite es el repositorio gestion-aio en la etiqueta de la suite: el árbol de la etiqueta es toda ella.
+El fork conserva sin cambios el `LICENSE` de upstream, el texto de la GNU Affero General Public License versión 3. Su licencia es `AGPL-3.0-or-later`: la declaran la portada del repositorio, el encabezado SPDX que su `AGENTS.md` pide en cada archivo nuevo y el de archivos de upstream como `php/src/Data/OfficeSuite.php`. La página de AIO enlaza el repositorio gestion-aio como su código fuente.
 
 ## Tabla
 
@@ -25,7 +25,7 @@ El fork conserva sin cambios el `LICENSE` de upstream (AGPL-3.0); su identificad
 |---|---|---|
 | `main` | La historia de upstream más los cambios del fork como bytes confirmados | La fusión deliberada de upstream, y los cambios propios por pull request |
 | `readme.md` | El README de upstream, sin cambios | La fusión de upstream |
-| `php/` | El asistente —el contenedor maestro— de upstream, con los cambios que nombra `aps/keep-list.txt` | Pull request |
+| `php/` | La página de AIO —la interfaz del contenedor maestro— de upstream, con los cambios que nombra `aps/keep-list.txt` | Pull request |
 | `Containers/` | Los Dockerfiles de los servicios de AIO, con los cambios que nombra `aps/keep-list.txt` | Pull request |
 | `aps/` | La capa APS, cuyas rutas describe {doc}`/desarrollo/gestion-aio` | Pull request |
 | `.github/workflows/` | Los flujos `aps-*`; los de upstream están desactivados | Pull request |
@@ -53,9 +53,9 @@ Una versión de upstream llega como una fusión deliberada en `main`, resuelta a
 
 Nada fusiona upstream ni publica una versión por su cuenta: una versión se publica cuando alguien despacha `aps-release.yml` desde `main` con su número.
 
-### La suite Playwright del asistente
+### La suite Playwright de la página de AIO
 
-La suite Playwright del asistente (`php/tests`) es la de upstream, sin cambios.
+La suite Playwright de la página de AIO (`php/tests`) es la de upstream, sin cambios.
 
 ### Contribuir
 
@@ -64,5 +64,5 @@ El `AGENTS.md` del repositorio lleva las reglas del fork: commits convencionales
 ### Deuda técnica y límites
 
 - **La fusión es manual y deliberada.** Nadie automatiza la llegada de upstream: si publica una corrección, la organización decide la fusión y la versión que la lleva.
-- **Textos nuevos de upstream.** Una fusión que agrega textos del asistente en inglés los deja en inglés.
+- **Textos nuevos de upstream.** Una fusión que agrega textos en inglés a la página de AIO los deja en inglés.
 - **Límites de la instalación.** Los que ve un establecimiento, como los mensajes PHP en inglés, están en {doc}`AIO </administracion/aio>`.
