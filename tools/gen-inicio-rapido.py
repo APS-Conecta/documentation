@@ -48,6 +48,9 @@ OUT_DIR = REPO_ROOT / "_generated" / "inicio-rapido"
 HEADING_RE = re.compile(r"^##\s+Inicio r[áa]pido de desarrollo\s*$")
 NEXT_H2_RE = re.compile(r"^##\s")
 
+# The front matter of every page the generator writes: a guide.
+FRONT_MATTER = "---\ntipo: guia\n---\n\n"
+
 # Repositorios cuya sección de inicio rápido el sitio no puede perder: si un README
 # la retira o la traduce, la compilación falla (la página es la puerta de entrada
 # de quien desarrolla sobre ese repositorio).
@@ -154,11 +157,8 @@ def emit_page(repo: str, readme: Path, span: tuple[int, int]) -> None:
     start, end = span
     rel = os.path.relpath(os.path.abspath(readme), os.path.abspath(OUT_DIR))
     page = (
-        "---\n"
-        "tipo: guia\n"
-        "---\n"
-        "\n"
-        f"# Inicio rápido — {repo}\n"
+        FRONT_MATTER
+        + f"# Inicio rápido — {repo}\n"
         "\n"
         "El texto proviene del README de registro del repositorio, incluido al momento de compilar el sitio.\n"
         "\n"
@@ -173,11 +173,8 @@ def emit_page(repo: str, readme: Path, span: tuple[int, int]) -> None:
 def emit_index(hits: list[str]) -> None:
     """Índice siempre emitido: toctree con aciertos, o la frase de degradación."""
     page = (
-        "---\n"
-        "tipo: guia\n"
-        "---\n"
-        "\n"
-        "# Inicio rápido de desarrollo\n"
+        FRONT_MATTER
+        + "# Inicio rápido de desarrollo\n"
         "\n"
     )
     if hits:
