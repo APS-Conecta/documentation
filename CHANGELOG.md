@@ -120,9 +120,11 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
-- «aps-common» (#380): the «Slug» row says that a slug keeps the letters `a` to `z` and the digits `0` to
-  `9` of the fold, with one `_` per run of other characters between them and none at the ends, as
-  `Text::slugFor()` builds it at APS-Conecta/aps-common@2e9c4f5.
+- «aps-common» (#380): the «Slug» row says that a slug keeps the letters `a` to `z` and the digits `0` to `9` of the
+  fold, with one `_` per run of other characters between them and none at the ends, as `Text::slugFor()` builds it
+  at APS-Conecta/aps-common@2e9c4f5; the «Plegado» row says that the PHP half removes combining marks (`\p{Mn}`) and
+  the JS half removes the characters with the Unicode `Diacritic` property (`\p{Diacritic}`), spacing signs such as
+  `^` and `·` included, as `Text::fold()` and `fold` in `js/filters.js` do at that commit.
 - totem's catalogue `role` (#367), which the catalogue page and totem's About description show, says what totem
   does in the terms of totem's glossary (APS-Conecta/totem@0f675f2 `CONTEXT.md`) and holds no word of its _Avoid_
   lists: the paciente saca su turno en el tótem, the ventanilla calls it and the pantalla de sala announces it.
