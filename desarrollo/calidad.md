@@ -110,12 +110,12 @@ make check-site
 
 | Objetivo | Qué prueba |
 |---|---|
-| `captures` | En modo informe, que cada fila con `screen: true` tenga su captura en una versión publicada; descarga la de la versión más reciente que la lleva |
+| `captures` | Que cada fila con `screen: true` tenga su captura en una versión publicada; descarga la de la versión más reciente que la lleva |
 | `html` | Que el sitio compila con `-W --keep-going` después de obtener la marca, el clon upstream y las páginas generadas; la tabla de componentes falla si gestion-aio distribuye algo que `componentes.yml` no declara, o al revés |
 | `test` | Las pruebas unitarias de `tools/` y las autopruebas de los generadores |
 | `fidelity` | Que cada bloque tejido dice lo que dice su fuente upstream, con cobertura completa |
 | `term-check` | Las formas aprobadas de `glosario.yml` y el registro «usted» o impersonal |
-| `readme-check` | En modo informe, el `README` de cada fila del catálogo: la forma, la imagen, el registro y el idioma |
+| `readme-check` | El `README` de cada fila del catálogo salvo la de tipo `org-defaults`: la forma, la imagen, el registro y el idioma |
 | `rebrand-check` | Que el sitio compilado nombra el producto «APS Conecta Gestión» |
 | `linkcheck` | Que los enlaces de la prosa de APS responden |
 | `check-site` | El sitio servido bajo un subdirectorio, con Playwright: marca, capturas, fuentes, tema y aislamiento de terceros |
