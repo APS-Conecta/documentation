@@ -15,8 +15,8 @@ Prose excludes code, roles ({guilabel} is the interface's own wording), URLs and
 (a message or an example someone types): upstreamlib.prose / style_problems.
 
 `--readmes` reads each catalogue row's README instead (check_readme: the `evitar` variants, the
-register and English paragraphs) and reports per repo through upstreamlib.readme_pass, failing
-only once upstreamlib.README_ENFORCED is on; it needs no upstream clone.
+register and English paragraphs) and reports per repo through upstreamlib.readme_pass, failing on
+any finding; it needs no upstream clone.
 
     python3 tools/term-check.py [page.md …]
     python3 tools/term-check.py --readmes

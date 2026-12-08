@@ -7,8 +7,8 @@ A catalogo.yml row with `screen: true` gets capturas/<slug>.png, the hubs' slug 
 published release of a SOURCES repository that carries it, test pre-releases included. Only those
 slug names are written, so the hand-made captures stay as they are, and `make html` publishes every
 file of capturas/ under _images/, the URL a README embeds (check-structure's CAPTURES_URL). A
-flagged row that no release carries is reported as AVISO and fails nothing: failing on it is the
-README checks' job once README_ENFORCED is on. The token travels in the environment (GH_TOKEN),
+flagged row that no release carries is a README finding (upstreamlib.report_readme) and fails the
+fetch once every other row's capture is written. The token travels in the environment (GH_TOKEN),
 never in argv or a URL.
 """
 from __future__ import annotations
@@ -59,15 +59,14 @@ def main(argv: list[str]) -> int:
         hit = next(((repo, rel["tag_name"]) for repo, rel in newest_first if asset in rel["assets"]), None)
         if hit is None:
             sources = " ni de ".join(SOURCES)
-            print(f"AVISO {row['repo']}: falta la captura (ninguna versión de {sources} lleva {asset})")
-            missing += 1
+            missing += u.report_readme(row, [f"falta la captura (ninguna versión de {sources} lleva {asset})"])
             continue
         name = f"{u.slug_for(row['repo'])}.png"
         download(*hit, asset, CAPTURES / name)
         print(f"[fetch-captures] {structure.CAPTURES_DIR}/{name}: {asset} de {hit[0]} {hit[1]}")
     print(f"[fetch-captures] {len(rows)} fila(s) con screen: true; {len(rows) - missing} captura(s),"
           f" {missing} sin versión que la lleve")
-    return 0
+    return 1 if missing else 0
 
 
 if __name__ == "__main__":
