@@ -27,7 +27,7 @@ En la próxima versión, una cuenta nueva comienza con su carpeta personal sin d
 
 ### Cargar archivos
 
-En la próxima versión, puede cargar documentos en su sector o unidad desde el primer acceso. Los permisos de sus grupos determinan las carpetas donde puede guardar archivos.
+Puede cargar documentos en su sector o unidad desde el primer acceso. Los permisos de sus grupos determinan las carpetas donde puede guardar archivos.
 
 En la próxima versión, el antivirus analiza cada archivo antes de guardarlo. El límite corresponde al archivo completo, incluso cuando se carga por partes. Si recibe un rechazo, revise el contenido y el tamaño. Para un archivo comprimido cifrado, prepare una copia que el analizador pueda revisar. Si el servicio está temporalmente indisponible, espere y repita la carga; si el problema continúa, contacte a la administración.
 
