@@ -131,6 +131,9 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- files-fulltextsearch's catalogue `status` (#427), which the catalogue page shows, names the latest release, v34.0.3,
+  and says that the suite installs the app among its default apps (APS-Conecta/gestion-aio@0e5b448
+  `aps/provisionador/apps.json:6`, `aps/provisionador/steps/apps.py:72-78`), in place of a pending integration.
 - «Instalar APS Conecta Gestión (un comando)» (#408) lists the wizard's six screens and adds the «Almacenamiento» step of
   APS-Conecta/gestion-aio@0e5b448: the files disk, the backup destination, the disks' refusals and the room each
   part needs. The one command's disk line asks for 21 GB, and 27 GB is what the system disk needs at «Almacenamiento»
