@@ -27,6 +27,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = ROOT / "upstream.yml"
+CATALOGUE = ROOT / "catalogo.yml"  # the site's roster of repositories
 
 
 # ------------------------------------------------------------------- configuration

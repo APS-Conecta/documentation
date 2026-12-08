@@ -34,7 +34,6 @@ import yaml
 import upstreamlib as u
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-CATALOGO = REPO_ROOT / "catalogo.yml"
 OUT_DIR = REPO_ROOT / "_generated" / "inicio-rapido"
 ORG_ROOT = Path(os.environ.get("APS_ORG_ROOT", "/opt/aps-conecta-org"))
 EXCLUDED = "documentation"  # este sitio: su propio README no es contenido de desarrollo
@@ -66,9 +65,9 @@ def slug_for(repo: str) -> str:
 def load_roster() -> list[dict]:
     """catalogo.yml → filas menos `documentation`, validando lo consumido."""
     try:
-        doc = yaml.safe_load(CATALOGO.read_text(encoding="utf-8"))
+        doc = yaml.safe_load(u.CATALOGUE.read_text(encoding="utf-8"))
     except FileNotFoundError:
-        fail(f"no existe {CATALOGO}")
+        fail(f"no existe {u.CATALOGUE}")
     except (yaml.YAMLError, UnicodeDecodeError) as exc:
         fail(f"catalogo.yml no parsea: {exc}")
     rows = doc.get("repos") if isinstance(doc, dict) else None
