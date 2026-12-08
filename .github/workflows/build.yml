@@ -86,7 +86,7 @@ jobs:
         env:
           APS_ORG_ROOT: ${{ runner.temp }}/org
         run: make term-check
-      - name: README checks (every catalogue README; report mode until upstreamlib.README_ENFORCED)
+      - name: README checks (every README a catalogue row owes; any finding fails)
         env:
           APS_ORG_ROOT: ${{ runner.temp }}/org
         run: make readme-check
