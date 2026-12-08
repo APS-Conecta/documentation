@@ -62,9 +62,9 @@ SITE_REPO = "documentation"  # this site's own catalogo.yml row
 README_DEFAULT = "README.md"
 # the label the README checks print for a row whose README is absent
 README_ABSENT = "el README no existe"
-# The README checks' one switch (APS-Conecta/.github#22): off, each README finding prints as
-# AVISO and the check that found it stays green; on, it prints as ERROR and fails that check.
-README_ENFORCED = False
+# The catalogue kind of the `.github` row, which owes no README: APS-Conecta/.github#22 gives
+# `.github` «org profile, community files, issue forms, PR template» and no landing.
+ORG_DEFAULTS_KIND = "org-defaults"
 
 
 def catalogue_rows() -> list[dict]:
@@ -97,27 +97,29 @@ def readme_path(row: dict) -> Path:
     return clone_dir(row) / readme_name(row)
 
 
+def owes_readme(row: dict) -> bool:
+    """A catalogue row the README checks read: every row but the one of ORG_DEFAULTS_KIND."""
+    return row.get("kind") != ORG_DEFAULTS_KIND
+
+
 def report_readme(row: dict, findings: list[str]) -> int:
-    """Print one row's README findings, AVISO in report mode and ERROR once README_ENFORCED is
-    on; return how many fail the check."""
-    level = "ERROR" if README_ENFORCED else "AVISO"
+    """Print one row's README findings as ERROR lines; return how many, each one failing the check."""
     for finding in findings:
-        print(f"{level} {row['repo']}/{readme_name(row)}: {finding}")
-    return len(findings) if README_ENFORCED else 0
+        print(f"ERROR {row['repo']}/{readme_name(row)}: {finding}")
+    return len(findings)
 
 
 def readme_pass(tool: str, check) -> int:
-    """check(row, text) → findings over every catalogue row's README, reported per repo (an
-    absent README is a finding too); returns how many fail the check."""
-    rows = catalogue_rows()
-    found = failing = 0
+    """check(row, text) → findings over the README of every catalogue row that owes one, reported
+    per repo (an absent README is a finding too); returns how many there are."""
+    rows = [row for row in catalogue_rows() if owes_readme(row)]
+    found = 0
     for row in rows:
         path = readme_path(row)
         findings = check(row, path.read_text(encoding="utf-8")) if path.is_file() else [README_ABSENT]
-        found += len(findings)
-        failing += report_readme(row, findings)
-    print(f"[{tool}] {len(rows)} README(s); {found} hallazgo(s), {failing} con error")
-    return failing
+        found += report_readme(row, findings)
+    print(f"[{tool}] {len(rows)} README(s); {found} hallazgo(s)")
+    return found
 
 
 def upstream_dir() -> Path:

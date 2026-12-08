@@ -249,6 +249,12 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
   and the developer page cites gestion-aio's `aps/keep-list.txt:57` for why the suite keeps the app and when it
   goes; its tests row names the 13 checks of `tests/staging.php` (APS-Conecta/files-upload-guard@b971b84), and
   the deleted installer's phase, ADR and acceptance test leave the pages.
+- «Buscador Documental» (#382): the S6 «Pila» line says that `js/` and `css/` are built and not committed, as
+  ADR-0016's amendment of 2026-10-23 decides; the `make -C app build-js` line says that `.github/workflows/release.yml`
+  builds and packs the bundle through the org's shared workflow on each pull request and `v*` tag; the
+  `make -C app test-js` line gives no test count and names the four source rules of `app/src/test/lint.test.js`; the
+  S4 «Búsqueda» line says that page 1 rechecks the ranked list in order and stores the ids of at most 100 readable
+  files, as `Searcher` does at APS-Conecta/buscador-documental@6547bc2.
 - «IA» pages (#340): the developer page lists ia's decision records 0001–0006, each with its rule at
   APS-Conecta/ia@5a04470, and the «Escriba Virtual» admin page says that the Recording and Transcript files stay
   out of backups while parts of the Transcript pass through the database, which the nightly backup copies, until the

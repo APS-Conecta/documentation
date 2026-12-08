@@ -54,9 +54,9 @@ El paquete se distribuye como un subárbol confirmado dentro de cada aplicación
 
 Después de editar aps-common:
 
-1. En cada aplicación, ejecutar el objetivo `aps-sync` del Makefile: copia `src/`, el stub de prueba y `js/` del paquete a sus lugares confirmados.
-2. Ejecutar el objetivo `aps-drift`: falla si las copias confirmadas difieren del paquete.
-3. Confirmar el resultado en la aplicación.
+1. En cada aplicación, ejecutar el objetivo `aps-sync` del Makefile: copia `src/`, el stub de prueba y `js/` del paquete a sus lugares confirmados; el de epidemiologia copia solo `js/` ([`Makefile:39-44`](https://github.com/APS-Conecta/epidemiologia/blob/53b7013934365c3c796b403e6d91f4ed0f5dcf98/Makefile#L39-L44)).
+2. Confirmar en la aplicación los archivos que copió `aps-sync`.
+3. Ejecutar el objetivo `aps-drift`: vuelve a ejecutar `aps-sync` y falla si las copias confirmadas difieren del paquete, de modo que antes del paso 2 falla con cualquier archivo que `aps-sync` haya cambiado. El CI de farmacia corre este objetivo ([`Makefile:106-112`](https://github.com/APS-Conecta/farmacia/blob/7c50c8a0ad65cc7d07ec7987e5cbbb1b1f048a99/Makefile#L106-L112)) en el job «PHP tests» ([`ci.yml:48`](https://github.com/APS-Conecta/farmacia/blob/7c50c8a0ad65cc7d07ec7987e5cbbb1b1f048a99/.github/workflows/ci.yml#L48)) sobre el árbol confirmado.
 
 territorio, farmacia y estadistica consumen las cuatro superficies; epidemiologia, solo la mitad JS. Un cambio incompatible pone en rojo el `aps-drift` de CI de las tres primeras hasta que vuelven a sincronizar; el CI de epidemiologia no tiene ese paso.
 

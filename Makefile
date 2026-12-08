@@ -70,7 +70,7 @@ check-site: html
 
 # The catalogue READMEs (APS-Conecta/.github#22), read from APS_ORG_ROOT: shape, capture and
 # images (check-structure), glossary, register and English (term-check); gen-inicio-rapido
-# reports the missing section inside html. Report mode until upstreamlib.README_ENFORCED is on.
+# reports the missing section inside html. Any finding fails (upstreamlib.report_readme).
 readme-check:
 	python3 tools/check-structure.py --readmes
 	python3 tools/term-check.py --readmes
