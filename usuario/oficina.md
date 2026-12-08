@@ -12,10 +12,6 @@ Editar un documento, una hoja de cálculo o una presentación del establecimient
 
 Euro-Office corre como servidor de documentos dentro de la propia instalación del establecimiento: el contenido de los documentos no pasa por servicios de oficina externos. Es el único editor de oficina que la suite admite. No tiene un ícono propio entre las aplicaciones: se abre al hacer clic en un documento en **Archivos**.
 
-```{note}
-Las mejoras de recuperación corresponden a la próxima versión.
-```
-
 ## Requisitos
 
 - Una cuenta con permiso de gestión sobre la carpeta del documento. {doc}`/usuario/archivos/index` muestra quién gestiona cada carpeta.
@@ -57,7 +53,7 @@ El editor se muestra siempre claro, aunque el sistema operativo use el modo oscu
 
 **El servicio tarda en responder.** Avisar a la administración del establecimiento. La aplicación permanece habilitada y completa su configuración en el siguiente inicio de la suite.
 
-**El documento no se puede editar.** La carpeta da solo lectura a la cuenta, como **Transversal** a quien no pertenece a las Jefaturas. Pedir el cambio de permisos a la administración del centro.
+**El documento no se puede editar.** La carpeta da solo lectura a la cuenta. Pedir el cambio de permisos a la administración del centro.
 
 **Aparece «Se ha producido un error en el servicio de documentos».** El mensaje viene del servidor de documentos. Avisar a la administración del centro.
 
