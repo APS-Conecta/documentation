@@ -23,7 +23,7 @@ _static/            hoja de estilos de la marca sobre Furo y Pagefind
 _templates/         plantillas de Furo
 LICENSES/           texto de la licencia AGPL-3.0-or-later
 administracion/     manuales para la administración de una instalación
-capturas/           capturas de pantalla de los manuales
+capturas/           capturas de pantalla de los manuales y de cada aplicación con pantalla
 desarrollo/         manuales de desarrollo, con una página por repositorio
 docs/               instrucciones para agentes (en inglés)
 locales/            textos en español de la interfaz de Furo
@@ -84,7 +84,7 @@ COPYING             licencia del texto y las capturas
 
    ```console
    actionlint
-   make html test fidelity term-check readme-check rebrand-check linkcheck check-site structure
+   make captures html test fidelity term-check readme-check rebrand-check linkcheck check-site structure
    ```
 
 ## Publicación de versiones
