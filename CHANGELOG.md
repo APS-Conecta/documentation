@@ -139,6 +139,9 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 - epidemiologia's catalogue `role` (#372), which the catalogue page and epidemiologia's About description show,
   names the three publishers whose information the app shows, MINSAL, the ISP and the OPS/OMS (APS-Conecta/epidemiologia@aaa923c
   `appinfo/info.xml:8-9`, `src/pure.js:35-51`), and holds no word of the _Avoid_ lists of epidemiologia's `CONTEXT.md`.
+- «Epidemiología» (usuario) (#396): the `resumen` names the informe semanal de Circulación de Virus Respiratorios
+  and the Tablero ETI e IRAG, and the steps of «Consultar el Tablero ETI e IRAG» name the pane by that name, as
+  APS-Conecta/epidemiologia@aaa923c `CONTEXT.md:59-60` and `:71` and `src/panes.js:60` and `:65` set.
 - «Auditoría» (#370): the «Quién registra» row says that a call without a user receives HTTP 401, and that a call
   from another ExApp or with the user's own password receives HTTP 403, as APS-Conecta/auditoria@d470b1a's
   `tests/integration/AuditLogTest.php` expects.
