@@ -125,6 +125,18 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- «Seguridad» (#393) checks the posture of a gestion-aio install with `occ config:list` in the
+  `nextcloud-aio-nextcloud` container, the read that the Provisionador's end-of-install check makes, in place of the
+  deleted repository's smoke test and divergence gate. Its posture table names the Provisionador's steps at
+  APS-Conecta/gestion-aio@0e5b448 and Nextcloud's open app store, and drops the development stack, `lookup_server`,
+  the leaked-password check, `weather_status` and IntraVox telemetry, which gestion-aio does not set.
+- «Territorio» user manual (#375): the export table lists ODS, the format APS-Conecta/territorio@78575bf offers
+  (`lib/Service/ExportService.php:39`, `src/components/ExportDialog.vue:44,83`): an editable spreadsheet of Places,
+  those with no location included, that keeps the IDs to update them on import; the export refuses a selection
+  that holds a Zone, a Route or a territorial division (`lib/Service/ExportService.php:98-99`), and «Análisis»
+  with «Tipo de activo» set to «Lugar» leaves only Places (`src/analytics.js:20,45`); map layers and search filter the
+  map, the list and «Índice», and «Análisis» has its own filters, whose results «Exportar resultados» exports
+  (`src/components/AnalysisView.vue:10`, `src/App.vue:259-260,519-520,580`).
 - «Epidemiología» (#373): `js/` and `css/` are build output that a clone builds with `npm ci && npm run build` and
   the signed release carries built, a real installation installs the signed release with no build step, the update
   steps apply to a clone that `EPI_CONTAINER` serves, build the frontend and run `occ upgrade` there, «Añadir una
