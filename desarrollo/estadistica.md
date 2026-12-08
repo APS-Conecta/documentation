@@ -44,7 +44,7 @@ Las claves `deis_checked_at`, `deis_etags`, `deis_check_errors` y `deis_register
 
 **Invariante: el color y la tipografía son del tema.**
 La aplicación lee solo las variables CSS de Nextcloud y el tema de la suite, el color primario de Theming y las tipografías del `server.css` de gestion-aio ({doc}`/desarrollo/tema`), así que sigue el tema claro y el oscuro.
-`npm run lint-js` falla si un archivo de `src/` escribe un color (hexadecimal, `rgb()`, `hsl()` o un nombre de color en CSS o en un atributo de color de SVG) o una tipografía; ni la geometría SVG ni un comentario cuentan.
+La revisión de estilo compartida, en el job `style` de `.github/workflows/ci.yml`, fijada por el SHA de un commit, rechaza con archivo y línea un color literal o un nombre de color de CSS fuera del respaldo de un `var()`, una familia de fuentes que no sea solo llamadas a `var()` ni una palabra clave global de CSS, un tamaño de letra en px y un `<button>` simple ([`style-check.yml:19-22`](https://github.com/APS-Conecta/.github/blob/56370c5112d29bff0127b8edd7c718c6b4aa4daf/.github/workflows/style-check.yml#L19-L22)); lee las hojas de estilo, los bloques `<style>` y las plantillas de Vue, y no los scripts (sección «Las guardas» de {doc}`/desarrollo/tema`).
 `make test-browser` abre cada vista con el tema claro y con el oscuro, que fija como ajuste de usuario de Theming del administrador.
 
 La sección **Estadística** de las configuraciones de administración implementa `IDelegatedSettings`: un administrador la delega a cualquier grupo ({doc}`/administracion/servidor/admin-delegation-configuration`).
