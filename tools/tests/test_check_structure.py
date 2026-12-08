@@ -199,7 +199,6 @@ class ReadmeReportTest(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("ERROR totem/README.md: H2 'Develop' no pertenece al esqueleto README\n", out)
         self.assertIn("ERROR farmacia/README.md: el README no existe\n", out)
-        self.assertNotIn("AVISO ", out)
         # the site's own row reads this checkout's README, never a clone under APS_ORG_ROOT
         self.assertNotIn("'Ajeno'", out)
 

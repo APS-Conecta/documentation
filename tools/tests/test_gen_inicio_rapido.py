@@ -22,14 +22,12 @@ FINDING = "ERROR totem/README.md: sin la sección «Inicio rápido de desarrollo
 
 
 class SectionReportTest(unittest.TestCase):
-    """The generator's run over a fixture catalogue: the REQUIRED rows carry the section, totem varies."""
+    """The generator's run over a fixture catalogue of `rows`, totem by default."""
 
     @contextlib.contextmanager
     def generated(self, files, rows=({"repo": "totem"},)):
         """The generator's (exit code, output) and the folder it wrote the pages to, kept for the block."""
-        rows = [{"repo": r} for r in sorted(gir.REQUIRED)] + list(rows)
-        files = {**files, **{f"{r}/README.md": WITH for r in sorted(gir.REQUIRED)}}
-        with fixture_catalogue(rows, files) as root, mock.patch.object(gir, "OUT_DIR", root / "out"):
+        with fixture_catalogue(list(rows), files) as root, mock.patch.object(gir, "OUT_DIR", root / "out"):
             yield run_main(lambda argv: gir.main(), []), root / "out"
 
     def run_generator(self, files, rows=({"repo": "totem"},)):
