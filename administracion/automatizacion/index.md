@@ -14,14 +14,13 @@ Esta sección reúne, para quienes administran el servidor, las páginas de la p
 
 | Mecanismo | En APS Conecta Gestión | Página |
 |---|---|---|
-| Receptores de webhooks (`webhook_listeners`) | La provisión no activa ni desactiva la app y no registra ningún webhook: la política de aplicaciones la deja intacta, reservada para integraciones de la hoja de ruta. | {doc}`webhooks` |
-| Flujos de trabajo de Windmill | No disponible: la plataforma base pide una instancia independiente de Windmill y la app de integración de la tienda de aplicaciones; la suite no instala Windmill, la tienda está desactivada y la integración no está entre las aplicaciones de la suite. | {doc}`windmill` |
+| Receptores de webhooks (`webhook_listeners`) | El Provisionador de gestion-aio no activa ni desactiva la app y no registra ningún webhook. | {doc}`webhooks` |
+| Flujos de trabajo de Windmill | No incluidos: la plataforma base pide una instancia independiente de Windmill y la app de integración de la tienda de aplicaciones; la suite no instala Windmill y la integración no está entre las aplicaciones de la suite. | {doc}`windmill` |
 | Trabajos en segundo plano | Corren por cron, no por ajax, para que no dependan de que alguien cargue una página. | {doc}`/administracion/servidor/background-jobs-configuration` |
-| Tareas periódicas de la suite | La re-provisión semanal corre con un temporizador de systemd en el servidor. | {doc}`/administracion/operaciones/index` |
+| Tareas periódicas de la suite | Dos temporizadores de systemd en el servidor: `aps-apps.timer` actualiza cada noche, a las 06:15 UTC, las aplicaciones de la tienda, y `aps-address.timer` publica cada 10 minutos la dirección interna del servidor. El calendario de la página enlazada reúne además la copia de seguridad diaria y los trabajos diarios pesados. | {doc}`/administracion/operaciones/index` |
 
 ## Notas
 
-- **La reserva de los webhooks.** La política de aplicaciones deja reservados los webhooks para Paperless-ngx y para Analytics. La hoja de ruta mantiene Paperless-ngx como trabajo futuro, y Analytics pasó a formar parte de Estadística.
 - **Windmill empaquetado.** La app externa «Flow», que instalaba Windmill dentro de la plataforma como ExApp, está obsoleta desde la versión 33 de la plataforma base. {doc}`/administracion/exapps/index` describe la postura de la suite ante las ExApps.
 
 ```{toctree}
