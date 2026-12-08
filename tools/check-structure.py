@@ -16,7 +16,7 @@ in SITE_STRUCTURE (the profile constant); the craft that reads them lives here.
 
 `--readmes` reads each catalogue row's README instead (readme_problems: the README shape of
 APS-Conecta/.github#22, its capture and its images) and reports per repo through
-upstreamlib.readme_pass, failing only once upstreamlib.README_ENFORCED is on.
+upstreamlib.readme_pass, failing on any finding.
 
     python3 tools/check-structure.py [page.md …]
     python3 tools/check-structure.py --readmes
