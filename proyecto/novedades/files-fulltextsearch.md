@@ -8,7 +8,7 @@ resumen: "Cambios del proveedor de búsqueda en archivos, agrupados por versión
 
 ## Resumen
 
-Esta página registra el mantenimiento del proveedor de archivos para Nextcloud 34. La integración en APS Conecta Gestión corresponde a la próxima versión de la suite.
+Esta página registra el mantenimiento del proveedor de archivos para Nextcloud 34. APS Conecta Gestión instala el proveedor entre sus aplicaciones por defecto.
 
 ## Tabla
 
