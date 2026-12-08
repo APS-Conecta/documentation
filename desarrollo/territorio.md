@@ -18,6 +18,10 @@ El modelo tiene un solo tipo de registro con geometría (`Feature`), y su forma 
 Los sectores y las unidades vecinales son registros de ese mismo tipo, archivados en la categoría «División territorial»: historial, retiro, cursor de cambios, listas y reversión de importaciones se aplican a ellos sin una segunda implementación.
 La geometría se guarda como texto GeoJSON con su caja envolvente al lado, porque la base de datos no tiene PostGIS ni índice espacial.
 
+Al habilitar la aplicación corre el paso de reparación `EnsureSeedData`, que `appinfo/info.xml` registra para la instalación y para después de cada migración ([`appinfo/info.xml:50-61`](https://github.com/APS-Conecta/territorio/blob/7699b2289e33d3bbcb90290d3bfa313639a6e074/appinfo/info.xml#L50-L61)).
+El paso escribe el cursor de revisiones, las once categorías iniciales con sus subcategorías, la categoría «División territorial» con sus subcategorías y la rampa de colores ([`EnsureSeedData.php:247-252`](https://github.com/APS-Conecta/territorio/blob/7699b2289e33d3bbcb90290d3bfa313639a6e074/lib/Migration/EnsureSeedData.php#L247-L252)).
+El paso es idempotente, porque cada escritura tiene su propia guarda: el cursor y las once categorías se escriben solo cuando su tabla está vacía, así que una categoría renombrada o quitada no reaparece ([`EnsureSeedData.php:254-294`](https://github.com/APS-Conecta/territorio/blob/7699b2289e33d3bbcb90290d3bfa313639a6e074/lib/Migration/EnsureSeedData.php#L254-L294)); «División territorial» y cada una de sus subcategorías se agregan solo si falta su slug ([`EnsureSeedData.php:345-381`](https://github.com/APS-Conecta/territorio/blob/7699b2289e33d3bbcb90290d3bfa313639a6e074/lib/Migration/EnsureSeedData.php#L345-L381)); y la rampa cambia el color de una categoría sembrada solo mientras conserva el color anterior de la semilla ([`EnsureSeedData.php:296-343`](https://github.com/APS-Conecta/territorio/blob/7699b2289e33d3bbcb90290d3bfa313639a6e074/lib/Migration/EnsureSeedData.php#L296-L343)).
+
 | ADR | Decisión | Consecuencia en el código |
 |---|---|---|
 | 0001 | Aplicación propia y no una capa de la app Maps, que modela geografía personal. | La suite no instala `maps`. |
@@ -101,6 +105,20 @@ La lista completa de rutas, ajustes y comandos `occ` es la referencia generada:
 ```{include} ../_generated/attach/territorio.md
 ```
 
+### Carga de las líneas de límite
+
+Las líneas de límite, es decir, las calles, canales y vías férreas con nombre por las que puede pasar el límite de un sector, vienen de OpenStreetMap mediante una herramienta del repositorio, nunca mediante una llamada de la aplicación (ADR 0004; [`tools/boundary-features.php:5-16`](https://github.com/APS-Conecta/territorio/blob/7699b2289e33d3bbcb90290d3bfa313639a6e074/tools/boundary-features.php#L5-L16)):
+
+```bash
+php tools/boundary-features.php --bbox=<sur,oeste,norte,este> --source=<slug> > limites.geojson
+occ territorio:import limites.geojson --dataset=<slug> --label="Límites" --boundary
+```
+
+`--source` es opcional y vale `osm` si se omite ([`tools/boundary-features.php:182-184`](https://github.com/APS-Conecta/territorio/blob/7699b2289e33d3bbcb90290d3bfa313639a6e074/tools/boundary-features.php#L182-L184)), y `--label` nombra el conjunto de datos cuando es nuevo ([`lib/Command/Import.php:39-40`](https://github.com/APS-Conecta/territorio/blob/7699b2289e33d3bbcb90290d3bfa313639a6e074/lib/Command/Import.php#L39-L40)).
+`--boundary` marca el conjunto de datos como de líneas de límite ([`lib/Command/Import.php:49-54`](https://github.com/APS-Conecta/territorio/blob/7699b2289e33d3bbcb90290d3bfa313639a6e074/lib/Command/Import.php#L49-L54)), y `FeatureMapper::withoutBoundaries()` lo deja fuera de las lecturas ordinarias del registro, `findAll()`, `findChangedSince()`, `findPlaces()`, `findByIds()`, `findLiveIds()` y `findRetired()`: el mapa, la lista, las cuentas y el cursor de cambios no lo ven ([`lib/Db/FeatureMapper.php:525-548`](https://github.com/APS-Conecta/territorio/blob/7699b2289e33d3bbcb90290d3bfa313639a6e074/lib/Db/FeatureMapper.php#L525-L548)).
+El editor de sectores lee sus formas con `findBoundariesIn()`, solo las de la vista y mientras se construye un límite, y la búsqueda de calles lee con `boundaryNames()` sus nombres y cajas, nunca su forma ([`lib/Db/FeatureMapper.php:353-448`](https://github.com/APS-Conecta/territorio/blob/7699b2289e33d3bbcb90290d3bfa313639a6e074/lib/Db/FeatureMapper.php#L353-L448)).
+Para actualizarlas se repiten ambos comandos: cada línea lleva el id de OpenStreetMap (`way/<id>`) ([`tools/boundary-features.php:152-155`](https://github.com/APS-Conecta/territorio/blob/7699b2289e33d3bbcb90290d3bfa313639a6e074/tools/boundary-features.php#L152-L155)), y la importación empareja cada fila con el registro del mismo conjunto de datos e id externo, así que una línea redibujada en OpenStreetMap actualiza el registro que ya existe (ADR 0003; [`lib/Service/ImportService.php:497-501`](https://github.com/APS-Conecta/territorio/blob/7699b2289e33d3bbcb90290d3bfa313639a6e074/lib/Service/ImportService.php#L497-L501)).
+
 ### Arquitectura de interfaz y componentes Vue
 
 La interfaz de Territorio se estructura bajo el patrón de escritorio de Google Maps: un lienzo cartográfico a pantalla completa (100 % ancho y alto) complementado por una barra de comandos flotante superior y un panel lateral acoplable de 408 px en el costado izquierdo.
@@ -116,7 +134,7 @@ La interfaz de Territorio se estructura bajo el patrón de escritorio de Google 
 | `FeatureDetail` | `src/components/FeatureDetail.vue` | Ficha unificada de doble modo: **Modo Inspección** (tarjeta de lectura con los botones `Editar` y `Centrar`, y enlaces `tel:` y `mailto:` para el teléfono y el correo) y **Modo Edición** (formulario con escudo de duplicados integrado). Aloja internamente a `BoundaryPicker`. |
 | `FeatureList` | `src/components/FeatureList.vue` | Directorio de activos comunitarios en el panel izquierdo con barra de ordenación (`sortAssets`) y filtro por sector clínico. |
 | `TerritorioMap` | `src/components/TerritorioMap.vue` | Envoltorio del mapa Leaflet y Geoman. Expone métodos imperativos seguros (`panToLocation`, `fitStreetBounds`, `toggleDrawPolygon`) y gestiona eventos de dibujo sin reactividad de Vue en los objetos del mapa. |
-| `AnalysisView` / `IndexView` | `src/components/AnalysisView.vue`, `src/components/IndexView.vue` | Vistas a pantalla completa para análisis estadístico e índice tabular. Mantienen compatibilidad hacia atrás mediante alias (`AnalisisView.vue`, `IndiceView.vue`). |
+| `AnalysisView` / `IndexView` | `src/components/AnalysisView.vue`, `src/components/IndexView.vue` | Vistas a pantalla completa para análisis estadístico e índice tabular. |
 
 #### Escudo proactivo de duplicados (Proactive Duplicate Shield)
 
