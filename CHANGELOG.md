@@ -33,6 +33,11 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- README rule and checks (#353): «Idioma y registro» in `desarrollo/documentation.md` sets the
+  README shape of APS-Conecta/.github#22, its fork landing and its image rule; `make readme-check`
+  (`check-structure --readmes`, `term-check --readmes`) and `gen-inicio-rapido` report each
+  catalogue README's findings per repo, and `upstreamlib.README_ENFORCED` (off) turns them into
+  failures.
 - Catalogue rows for `auditoria`, `eurooffice` and `side_menu` (#352), with the `auditoria`
   developer and news pages; `context_agent`, `nextcloud-mcp-connector` and `spreed` join
   `out_of_scope`; each app with a screen carries `screen: true`. `gen-catalogo` requires every

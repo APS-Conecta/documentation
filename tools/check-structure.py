@@ -14,7 +14,12 @@ a woven block's own structure, never the page's.
 Imprime `ERROR <archivo>: <mensaje>` por hallazgo y sale 1 con cualquiera. The shapes live
 in SITE_STRUCTURE (the profile constant); the craft that reads them lives here.
 
+`--readmes` reads each catalogue row's README instead (readme_problems: the README shape of
+APS-Conecta/.github#22, its capture and its images) and reports per repo through
+upstreamlib.readme_pass, failing only once upstreamlib.README_ENFORCED is on.
+
     python3 tools/check-structure.py [page.md …]
+    python3 tools/check-structure.py --readmes
 """
 from __future__ import annotations
 
@@ -151,9 +156,18 @@ def problems(rel: str, text: str, catalog: list) -> list:
     else:
         return out
     names = [h.lstrip("?") for h in shape]
-    folded = [_fold(n) for n in names]
     got = _h2s(text[m.end():])
-    pos = -1
+    out += _order_problems(got, names, name)
+    have = {_fold(h) for h in got}
+    out += [f"esqueleto H2 de {name}: falta '{n}'"
+            for n, raw in zip(names, shape) if not raw.startswith("?") and _fold(n) not in have]
+    return out
+
+
+def _order_problems(got: list, names: list, name: str) -> list:
+    """Each H2 of `got` one of `names` (accents folded) and in their order."""
+    folded = [_fold(n) for n in names]
+    out, pos = [], -1
     for h in got:
         if _fold(h) not in folded:
             out.append(f"H2 '{h}' no pertenece al esqueleto {name}")
@@ -162,9 +176,54 @@ def problems(rel: str, text: str, catalog: list) -> list:
         if i < pos:
             out.append(f"H2 '{h}' está desordenado para {name} ({', '.join(names)})")
         pos = max(pos, i)
-    have = {_fold(h) for h in got}
-    out += [f"esqueleto H2 de {name}: falta '{n}'"
-            for n, raw in zip(names, shape) if not raw.startswith("?") and _fold(n) not in have]
+    return out
+
+
+# The README shape of APS-Conecta/.github#22, whose rule is the «Idioma y registro» section of
+# desarrollo/documentation.md: each H2 may be dropped when it does not apply, never renamed or
+# reordered; a fork landing (its row's `readme` is FORK_LANDING) adds «Proyecto original».
+README_SECTIONS = ["Qué hace", "Estructura", "Requisitos", "Instalación", "Inicio rápido de desarrollo",
+                   "Publicación de versiones", "Documentación", "Licencia"]
+FORK_LANDING = ".github/README.md"
+FORK_SECTIONS = README_SECTIONS[:-1] + ["Proyecto original"] + README_SECTIONS[-1:]
+# A published capture: a file of capturas/, which the site build publishes under _images/.
+CAPTURES_DIR = "capturas"
+CAPTURES_URL = "https://aps-conecta.github.io/documentation/_images/"
+
+# Images as GitHub renders them: Markdown `![alt](src "title")` or `![alt][ref]`, and HTML
+# `<img src>`. A badge is an image inside a link (Markdown or `<a>`), so it is no image here.
+LINK_TARGET = r"(?:\(\s*<?([^)\s>]+)>?[^)]*\)|\[([^\]]*)\])"  # `(src "title")` or `[ref]`
+MD_IMAGE = r"!\[[^\]]*\]" + LINK_TARGET
+HTML_IMAGE = r"<img\b[^>]*?\bsrc\s*=\s*[\"']([^\"']+)[\"'][^>]*>"
+IMAGE = re.compile(MD_IMAGE + "|" + HTML_IMAGE, re.I)
+BADGE = re.compile(r"\[\s*" + MD_IMAGE + r"\s*\]" + LINK_TARGET + r"|<a\b[^>]*>\s*" + HTML_IMAGE + r"\s*</a>", re.I)
+
+
+def _images(text: str) -> list:
+    """The src of each image outside code that is not a badge; `![alt][ref]` reads its
+    `[ref]: src` definition."""
+    # PyYAML: imported on the README path only, so the page pass stays stdlib-only
+    import upstreamlib as u
+    prose = "\n".join(ln for ln, fenced, _, _ in _fence_walk(text.split("\n")) if not fenced)
+    prose = BADGE.sub(" ", u.MYST_SPAN.sub(" ", prose))
+    refs = {ref.lower(): src for ref, src in u.LINK_DEFINITION.findall(prose)}
+    return [inline or html or refs.get(ref.lower(), f"[{ref}]") for inline, ref, html in IMAGE.findall(prose)]
+
+
+def readme_problems(row: dict, text: str, captures: set) -> list:
+    """What one catalogue README owes (APS-Conecta/.github#22): H2s of the README shape (the
+    fork landing's on a FORK_LANDING row), spelled as the shape spells them and in its order; a
+    capture on a `screen: true` row; and each image that is no badge served from the captures."""
+    fork = row.get("readme") == FORK_LANDING
+    names = FORK_SECTIONS if fork else README_SECTIONS
+    got = _h2s(text)
+    out = _order_problems(got, names, "README de fork" if fork else "README")
+    out += [f"H2 '{h}' renombra '{n}'" for h in got for n in names if h != n and _fold(h) == _fold(n)]
+    images = _images(text)
+    if row.get("screen") is True and not images:
+        out.append("falta la captura de pantalla (la fila lleva screen: true)")
+    out += [f"la imagen '{src}' no es una captura publicada del sitio ({CAPTURES_URL}<archivo de capturas/>)"
+            for src in images if not (src.startswith(CAPTURES_URL) and src[len(CAPTURES_URL):] in captures)]
     return out
 
 
@@ -178,6 +237,11 @@ def tracked_pages() -> list:
 
 
 def main(argv: list[str]) -> int:
+    if argv == ["--readmes"]:
+        # PyYAML: the page pass stays stdlib-only, as the docs job runs it on the bare runner Python
+        import upstreamlib as u
+        captures = {p.name for p in (REPO_ROOT / CAPTURES_DIR).iterdir()}
+        return 1 if u.readme_pass("check-structure", lambda row, text: readme_problems(row, text, captures)) else 0
     files = argv or tracked_pages()
     catalog = catalog_repos()
     n = 0

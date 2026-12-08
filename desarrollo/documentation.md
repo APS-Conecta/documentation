@@ -30,7 +30,7 @@ Cada página declara en su encabezado `tipo`, `audiencia`, `apps` y `resumen`, y
 
 La organización escribe en español lo que su personal lee y en inglés lo que solo una máquina o quien desarrolla lee. Un solo reparto, sin lista de repositorios:
 
-- **En español:** este sitio; el `README` de cada repositorio —los forks usan `.github/README.md`, con enlaces absolutos—; los archivos comunitarios de `.github`; y lo que el producto muestra a una persona: interfaz, mensajes y archivos sembrados. Los manuales viven solo en este sitio.
+- **En español:** este sitio; el `README` de cada repositorio, con la forma que se fija más abajo; los archivos comunitarios de `.github`; y lo que el producto muestra a una persona: interfaz, mensajes y archivos sembrados. Los manuales viven solo en este sitio.
 - **En inglés:** el código, los identificadores, los comentarios, los commits y los títulos de pull request —en inglés y con Conventional Commits—; los títulos y el cuerpo de las incidencias; `AGENTS.md`, `CLAUDE.md`, `CONTEXT.md` y `docs/agents`; los `README` de carpeta; los ADR; los modelos de amenazas; y el registro de cambios.
 - **Quedan como están:** el texto de upstream, el `readme.md` del instalador, los anclajes de encabezados ya publicados y la historia fechada. Los ADR existentes y las entradas de registro de cambios pasadas no se traducen.
 
@@ -40,7 +40,33 @@ Las decisiones que afectan a toda la organización viven como ADR en `docs/adr/`
 
 Junto al código, cada repositorio conserva: `README`, `LICENSE`/`LICENSES`, `THIRD-PARTY-NOTICES` donde se empaqueta código, el registro de cambios, `AGENTS.md` y el `CLAUDE.md` que ya exista —no se agregan ni se quitan—, `CONTEXT.md`, `docs/adr/`, `docs/agents/` y, en repositorios privados, el modelo de amenazas; además de los `README` de carpeta que declaran el contrato de su carpeta. Todo en inglés salvo el `README`. La prosa dirigida a personas que no va con el código —manuales, guías de operación, notas de diseño, `CONTRIBUTING`— vive en este sitio: el hecho que falta aterriza aquí primero y después el repositorio borra su copia.
 
-El `README` sigue este orden: título H1, una oración tomada del `role` del catálogo, una línea «Documentación: … · Catálogo: …» con los enlaces a su página de este sitio y al catálogo, la sección «Inicio rápido de desarrollo» y la sección «Licencia». El inicio rápido lleva pasos numerados en infinitivo con los comandos en código; sin enlaces, imágenes ni subtítulos; se omite solo cuando nada se construye ni corre. La sección de licencia declara el identificador SPDX y enlaza el {doc}`aviso legal </aviso>`. Un archivo que el código, una prueba, CI, el empaquetado o un artefacto publicado lee o enlaza se mueve solo en el pull request que repunta a ese lector; los enlaces públicos dentro de artefactos publicados dejan un ancla que siga resolviendo.
+El `README` de cada fila de `catalogo.yml` es la página de entrada del repositorio en GitHub y tiene una forma fija (APS-Conecta/.github#22):
+
+1. Un título H1 con el nombre visible del repositorio y, debajo, una oración: el `role` de su fila.
+2. Tres insignias: el estado del flujo principal de CI; la última versión publicada, que se omite cuando el repositorio no tiene versiones; y la licencia, una insignia estática con el identificador SPDX que enlaza a `LICENSE`.
+3. En una aplicación con pantalla, una captura, según la regla de la imagen.
+4. Las secciones H2, en este orden: «Qué hace», «Estructura», «Requisitos», «Instalación», «Inicio rápido de desarrollo», «Publicación de versiones», «Documentación» y «Licencia». Una sección se omite solo cuando no aplica —una biblioteca no tiene «Instalación»—; nunca se renombra ni cambia de lugar.
+
+Lo que dice cada sección:
+
+- **Qué hace:** de dos a cinco viñetas con hechos.
+- **Estructura:** un árbol en un bloque de código con las carpetas y los archivos clave del primer nivel, una línea cada uno, sin niveles más profundos.
+- **Requisitos:** las versiones exactas, leídas de los archivos de CI y de los manifiestos.
+- **Instalación:** en una aplicación de {vendor}`Nextcloud`, dos caminos: «En la suite», una línea que remite a gestion-aio, y la instalación manual en un {vendor}`Nextcloud` 34 existente desde la versión firmada, con los comandos exactos. En gestion-aio, la instalación de la suite con un solo comando.
+- **Inicio rápido de desarrollo:** pasos numerados en infinitivo con los comandos en código; sin enlaces, imágenes ni subtítulos. Lo lleva todo repositorio con código, es decir, con un flujo en `.github/workflows/`.
+- **Publicación de versiones:** cómo se publica una versión en ese repositorio, con los comandos.
+- **Documentación:** los enlaces a la página del repositorio en este sitio y a los manuales de la clave `manuals` de su fila.
+- **Licencia:** el identificador SPDX y un enlace al {doc}`aviso legal </aviso>`.
+
+Cada comando de «Instalación», «Inicio rápido de desarrollo» y «Publicación de versiones» se ejecuta en un clon nuevo antes de fusionar.
+
+**Fork.** Un fork muestra su página de entrada en `.github/README.md`, que GitHub presenta antes que el `README` de la raíz, con enlaces absolutos; el `README` de upstream en la raíz no se modifica. Su fila registra ese archivo en la clave `readme`. La forma es la misma, con dos cambios: «Qué hace» incluye lo que APS cambia respecto del original, y una sección «Proyecto original», antes de «Licencia», enlaza el repositorio original y su `README`.
+
+**Imagen.** Una fila con `screen: true` es una aplicación con pantalla: su `README` lleva, después de las insignias, una captura en español con texto alternativo en español. Una fila sin esa clave no lleva captura. Toda imagen del `README` que no es una insignia es una captura publicada del sitio, `https://aps-conecta.github.io/documentation/_images/<archivo>`, con `<archivo>` uno de los de `capturas/`. Una insignia es una imagen dentro de un enlace; la captura no lleva enlace.
+
+**Comprobación.** `make readme-check` lee el `README` de cada fila: el de este sitio en su propio checkout y los demás en los clones de `APS_ORG_ROOT`. `tools/check-structure.py --readmes` informa el `README` que falta, las secciones H2 desordenadas, renombradas o desconocidas, la captura que falta en una fila con `screen: true` y la imagen que no es una captura publicada. `tools/term-check.py --readmes` informa el tuteo, el «vosotros», las variantes `evitar` de `glosario.yml` y los párrafos en inglés, sin contar el código. `tools/gen-inicio-rapido.py`, dentro de `make html`, informa cada fila con código cuyo `README` no tiene «Inicio rápido de desarrollo». Cada hallazgo se imprime como `AVISO <repositorio>/<archivo>: …` y la compilación sigue en verde; la constante `README_ENFORCED` de `tools/upstreamlib.py` convierte esos hallazgos en errores que la hacen fallar. Mientras esté apagada, solo los repositorios de `REQUIRED` en `tools/gen-inicio-rapido.py` hacen fallar la compilación cuando su `README` pierde el inicio rápido.
+
+Un archivo que el código, una prueba, CI, el empaquetado o un artefacto publicado lee o enlaza se mueve solo en el pull request que repunta a ese lector; los enlaces públicos dentro de artefactos publicados dejan un ancla que siga resolviendo.
 
 ### Archivos fuente únicos
 
@@ -75,7 +101,7 @@ El objetivo `generate` del `Makefile` corre los generadores antes de cada compil
 | `tools/gen-catalogo.py` | El catálogo de repositorios, con la tabla de dependencias y la semilla de URL privadas que `linkcheck` omite. Valida la nómina, la paridad con la lista de aplicaciones de la suite (`aps/provisionador/apps.json` de gestion-aio), que cada manual declarado exista y lleve su repositorio en `apps`, que cada fila tenga su página de desarrollo —su primer manual bajo `desarrollo/`—, que ninguna fila figure en `out_of_scope` y que `screen` solo valga `true`. |
 | `tools/gen-referencia.py` | La referencia de cada aplicación (comandos `occ`, ajustes y rutas) desde `appinfo/info.xml` y `appinfo/routes.php`. Degrada, nunca omite: una superficie vacía se declara con una frase «Sin …», y una entrada que no se puede interpretar corta la compilación. |
 | `tools/gen-mapa.py` | El mapa de módulos de cada repositorio, extraído con graphify, salvo los valores por defecto de la organización y este sitio. |
-| `tools/gen-inicio-rapido.py` | La sección «Inicio rápido de desarrollo» del README de cada repositorio, incluida en {doc}`/_generated/inicio-rapido/index`. |
+| `tools/gen-inicio-rapido.py` | La sección «Inicio rápido de desarrollo» del README de cada repositorio, incluida en {doc}`/_generated/inicio-rapido/index`. Informa cada fila con código cuyo README no la tiene. |
 | `tools/gen-glosario.py` | El glosario. |
 | `tools/gen-componentes.py` | La tabla de componentes del aviso legal y la compuerta de deriva que la respalda. |
 | `tools/gen-ia.py` | La tabla de uso de inteligencia artificial del aviso legal. |
@@ -92,6 +118,7 @@ El flujo `build` corre en cada pull request, en cada push a `main` y a diario, p
 | `make test` | Las pruebas unitarias de `tools/tests` y las autopruebas de `gen-componentes` e `ia-check`. |
 | `make fidelity` | La fidelidad de cada bloque tejido y la cobertura de todos los documentos mapeados. |
 | `make term-check` | Las formas aprobadas de `glosario.yml`, el registro formal, «usted» o impersonal, sin tuteo, y ningún párrafo del sitio que se lea como inglés. |
+| `make readme-check` | El `README` de cada fila de `catalogo.yml`, en modo informe: la forma, la imagen, el registro y el idioma que fija la sección «Idioma y registro». |
 | `make rebrand-check` | Ninguna mención del nombre de la plataforma base fuera de los lugares que la regla de nombre deja intactos. |
 | `make linkcheck` | Los enlaces de la prosa de APS. |
 | `make check-site` | El sitio servido bajo `/documentation/`, con Playwright: idioma, marca, fuentes, tema claro, diseño angosto, búsqueda y ausencia de solicitudes a terceros. |
