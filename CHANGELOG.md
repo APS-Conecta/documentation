@@ -120,6 +120,9 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- epidemiologia's catalogue `role` (#372), which the catalogue page and epidemiologia's About description show,
+  names the three publishers whose information the app shows, MINSAL, the ISP and the OPS/OMS (APS-Conecta/epidemiologia@aaa923c
+  `appinfo/info.xml:8-9`), and holds no word of the _Avoid_ lists of epidemiologia's `CONTEXT.md`.
 - totem's catalogue `role` (#367), which the catalogue page and totem's About description show, says what totem
   does in the terms of totem's glossary (APS-Conecta/totem@0f675f2 `CONTEXT.md`) and holds no word of its _Avoid_
   lists: the paciente saca su turno en el tótem, the ventanilla calls it and the pantalla de sala announces it.
