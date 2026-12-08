@@ -118,7 +118,7 @@ Los tiempos de caché son constantes, no ajustes: una hora de frescura, treinta 
 
 ### Instalación y actualización
 
-El primer arranque de un entorno de desarrollo está en el inicio rápido del README del repositorio. En una instalación real lo que cambia es la actualización: subir `<version>` en `appinfo/info.xml` es el mecanismo de entrega, porque deja la instancia en «requiere actualización» hasta que corre `occ upgrade`, y esa actualización hace llegar las migraciones, el paso de reparación y los trabajos en segundo plano.
+El primer arranque de un entorno de desarrollo está en el inicio rápido del README del repositorio. Una instalación real, en la suite o en un Nextcloud 34 existente, instala la versión firmada, que no requiere compilar. En un clon servido por el contenedor de Nextcloud `EPI_CONTAINER`, lo que cambia es la actualización: subir `<version>` en `appinfo/info.xml` es el mecanismo de entrega, porque deja la instancia en «requiere actualización» hasta que corre `occ upgrade`, y esa actualización hace llegar las migraciones, el paso de reparación y los trabajos en segundo plano.
 
 1. Hacer `git pull` en el clon y compilar el frontend: `npm ci && npm run build`.
 2. Ejecutar `occ upgrade` en el contenedor de Nextcloud que sirve el clon: `docker exec -u www-data "${EPI_CONTAINER:-aps-conecta-nextcloud}" php occ upgrade`.
@@ -158,7 +158,7 @@ Interfaz:
 Compuertas que deben seguir en verde:
 
 1. `scripts/test.sh`: `SourcesTest` recorre `ALL` por todos los métodos y `AlertRepositoryTest` la recorre por `AlertRepositories`.
-2. `npm test` y luego `npm run build`, con el `js/` y el `css/` reconstruidos confirmados.
+2. `npm test` y luego `npm run build`, que debe producir `js/epidemiologia-main.mjs` y `css/epidemiologia-style.css`.
 3. `scripts/smoke.sh`: su línea `for source in …` nombra cada id a mano; agregar el nuevo.
 4. `scripts/layout.sh`: las verificaciones de sectores derivan del registro, y la verificación 7 vuelve a medir la navegación contra el ADR 0008.
 
