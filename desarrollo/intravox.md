@@ -16,16 +16,16 @@ Decisiones de diseño:
 - **Una página es una carpeta.** La página `<pageId>/` contiene `<pageId>.json` (widgets y diseño) y `_media/`, dentro de una carpeta de grupo. La página hereda de la carpeta todo lo que Nextcloud da a una carpeta —compartir, ACL, versiones, papelera— e IntraVox no reimplementa nada de eso.
 - **La identidad es el `uniqueId`, nunca la carpeta.** El nombre de la carpeta se deriva del título y solo es único entre hermanas (una colisión recibe el sufijo `-2`, `-3`); renombrar o sufijar una carpeta no rompe enlaces, compartidos ni grupos de traducción.
 - **Doce widgets.** Texto, título, imagen, enlaces, separador, vídeo, noticias, personas, calendario, fuente, historia fotográfica e historia de archivos (`ALLOWED_WIDGET_TYPES` en `lib/Service/Sanitize/PageShapeSanitizer.php`); el saneador descarta cualquier otro tipo y admite como máximo cinco columnas.
-- **Comunicación de la organización, no productividad personal.** IntraVox publica para un público amplio; el Dashboard es la vista personal de cada cuenta. En la suite, la capa personal se queda en páginas de equipo con ACL, porque el personal usa computadores compartidos en sesiones cortas (ADR-0012).
+- **Comunicación de la organización, no productividad personal.** IntraVox publica para un público amplio; el Dashboard es la vista personal de cada cuenta. En la suite, la capa personal se queda en páginas de equipo con ACL, porque el personal usa computadores compartidos en sesiones cortas.
 
 El repositorio se mantiene como fork con funciones locales ([ADR-0001](https://github.com/APS-Conecta/IntraVox/blob/main/docs/adr/0001-fork-with-local-features.md)): el upstream es el motor y se incorpora; las diferencias del fork son pocas y quedan registradas. Una incorporación desde el upstream que toca una de ellas vuelve a leer ese ADR antes de fusionarse.
 
 | Diferencia del fork | Qué hace | Registro |
 |---|---|---|
-| Idiomas | El valor por defecto de idiomas habilitados es `['es', 'en']` con `es` como principal (`lib/Service/LanguageService.php`). | ADR-0014 |
-| Raíz de almacenamiento | El nombre de la carpeta de grupo es un valor de la app, `groupfolder_name` (por defecto `IntraVox`), leído por una sola clase, `MountName`, que usan todas las resoluciones de rutas, el único recortador de rutas y los enlaces a Archivos. | ADR-0016 |
-| Siembra gestionada | `occ intravox:import --skip-existing` (`ManagedTreeImporter`) nunca sobrescribe una página, un archivo ni una imagen existente. | ADR-0015 |
-| Muros | Una página con `"protected": true` rechaza eliminarse y moverse en el servidor; se edita, título incluido. | `CHANGELOG.md`, `[Unreleased]` |
+| Idiomas | El valor por defecto de idiomas habilitados es `['es', 'en']` con `es` como principal (`lib/Service/LanguageService.php`). | `lib/Service/LanguageService.php` |
+| Raíz de almacenamiento | El nombre de la carpeta de grupo es un valor de la app, `groupfolder_name` (por defecto `IntraVox`), leído por una sola clase, `MountName`, que usan todas las resoluciones de rutas, el único recortador de rutas y los enlaces a Archivos. | `CHANGELOG.md`, `[3.2.0]` |
+| Siembra gestionada | `occ intravox:import --skip-existing` (`ManagedTreeImporter`) nunca sobrescribe una página, un archivo ni una imagen existente. | `CHANGELOG.md`, `[3.2.0]` |
+| Muros | Una página con `"protected": true` rechaza eliminarse y moverse en el servidor; se edita, título incluido. | `CHANGELOG.md`, `[3.2.0]` |
 | Datos de demostración | Sin descarga remota: la única fuente es `demo-data/<lang>/` empaquetado, y el paso de reparación posterior a la migración solo converge la carpeta de grupo, los grupos y los permisos, sin contenido. | `CHANGELOG.md`, `[Unreleased]` |
 | Plegado compartido | `slugifyHeading` pliega los títulos con la regla compartida de aps-common, copiada en `src/aps/` por el objetivo `aps-sync` del `Makefile` del fork; `scripts/check-aps-parity.mjs` fija los anclajes byte a byte, porque están guardados en las páginas y en los enlaces compartidos. | `Makefile`, `src/utils/headingAnchors.js` |
 | Documentación | Los enlaces `<documentation>` de `appinfo/info.xml` apuntan a la documentación del fork; el corpus en neerlandés y las comparaciones comerciales del upstream están retirados. | ADR-0001 |
@@ -33,9 +33,8 @@ El repositorio se mantiene como fork con funciones locales ([ADR-0001](https://g
 La suite instala el fork así:
 
 1. El manifiesto de la suite declara el fork (`source: fork`): en el momento de instalar, la resolución descarga su publicación firmada más reciente compatible con la versión de Nextcloud, la verifica contra la clave de aplicaciones y registra la versión en el candado.
-2. La fase 15 fija `defaultapp` en `intravox`: un inicio de sesión aterriza en la intranet (ADR-0010).
-3. La política de apps fija `intravox:telemetry_enabled:false`: la telemetría del motor viene activada por defecto y la suite la apaga con el literal `'false'` (`provisioning/app-policy.sh`).
-4. La fase 41 (`provisioning/phases/41-intravox.sh`) escribe `groupfolder_name` antes de `occ intravox:setup --skip-demo`, asigna los grupos del registro a los del motor, renderiza el árbol que el establecimiento declara y lo importa por sección, y escribe las ACL de las páginas de equipo. La guía de la portada —qué se siembra, el flujo editorial, el presupuesto de páginas y la recuperación— vive en esta página y en {doc}`/usuario/inicio`.
+2. El paso «Página de bienvenida» del Provisionador fija `defaultapp` en `intravox`, de modo que un inicio de sesión aterriza en la intranet, y `groupfolder_name` en «Intranet» antes de `occ intravox:setup --skip-demo`.
+3. El mismo paso concede la carpeta Intranet a todo el personal y a los administradores de Nextcloud, retira en ella los permisos de los grupos propios de IntraVox y escribe la portada, que nombra el establecimiento. La guía de la portada vive en {doc}`/usuario/inicio`.
 
 ## Contratos de componentes y API
 
@@ -177,6 +176,7 @@ La reversión es los mismos tres comandos con `IntraVox`, más `IV_MOUNT=IntraVo
 ## Deuda técnica y límites
 
 - **Presupuesto de páginas.** El motor declara un límite gratuito de 50 páginas por idioma (`LicenseService.php`), que en el código actual solo se informa en las Configuraciones de administración: `checkPageLimit()` tiene un único llamador, `getStats()`.
+- **Telemetría.** La suite no escribe `telemetry_enabled`, que en el motor vale `true` por defecto (`lib/Service/TelemetryService.php`).
 - **Vencimiento editorial.** Sin MetaVox, ningún aviso se despublica solo. El disparador de adopción es que el piloto informe despublicaciones olvidadas o que el volumen de avisos supere lo que se cambia a mano.
 - **Idioma de fuentes y pie.** Las fuentes y el pie de página consultan el idioma propio del lector; las cuentas de la planilla sin `core/lang` reciben `en` en esas dos superficies hasta que el motor consolide su fuente de idioma.
 - **Evolución de la portada.** Una página que ya existe queda como la dejó el personal: un cambio en la portada que escribe gestion-aio llega solo a las instalaciones que aún no la tienen.
