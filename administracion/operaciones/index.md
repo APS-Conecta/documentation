@@ -24,7 +24,7 @@ Esta sección reúne, para quienes administran el servidor, las páginas de la p
 
 ## En APS Conecta Gestión
 
-Un centro corre la suite sobre APS Conecta Gestión AIO. El asistente de instalación es dueño de los contenedores, un conjunto de imágenes versionadas que avanza junto, y el Provisionador de gestion-aio ejecuta los pasos de instalación sobre la instancia en marcha. Por eso el mantenimiento que describen las páginas de esta sección toma en la suite la forma que sigue.
+Un centro corre la suite sobre APS Conecta Gestión AIO. El contenedor maestro de AIO es dueño de los contenedores, un conjunto de imágenes versionadas que avanza junto, y el Provisionador de gestion-aio ejecuta los pasos de instalación sobre la instancia en marcha. Por eso el mantenimiento que describen las páginas de esta sección toma en la suite la forma que sigue.
 
 ### Calendario
 
@@ -41,13 +41,13 @@ El arranque de una línea (`install.sh`) instala los dos temporizadores. El de l
 
 ### Copias de seguridad
 
-La copia de la instancia es la de borg que trae el asistente; {doc}`backup` y {doc}`restore` describen la copia manual de la plataforma base, que la suite no usa.
+La copia de la instancia es la de AIO, basada en BorgBackup; {doc}`backup` y {doc}`restore` describen la copia manual de la plataforma base, que la suite no usa.
 
 - **Alcance.** El paso «Copias de seguridad» del Provisionador programa la copia diaria de AIO en el destino elegido en «Almacenamiento»: sin disco de copias ni otro computador, la carpeta `/var/backups/aps-conecta` del disco del sistema. El paso no suma carpetas del servidor a la copia, así que la carpeta de instalación, `/opt/aps-conecta/gestion`, y la del Provisionador, `/var/lib/aps-conecta/provisionador`, quedan fuera. La copia de borg es incremental, comprimida y cifrada.
-- **La clave.** El asistente muestra la clave de cifrado de las copias. Sin ella, ninguna copia se restaura: guardarla en un lugar seguro.
+- **La clave.** La página de AIO muestra la clave de cifrado de las copias. Sin ella, ninguna copia se restaura: guardarla en un lugar seguro.
 - **El disco.** La carpeta de las copias está en el mismo disco que la instancia. Copiarla fuera del servidor, a un disco externo u otra máquina, es lo que protege ante la falla de ese disco.
 - **La restauración.** Borg restaura la instancia desde la página de AIO.
-- **El mapa base.** No hay nada que respaldar: el navegador carga las teselas de OpenStreetMap y la suite no guarda ninguna copia. Una instalación anterior puede conservar un archivo de 1,04 GB, fuera de la copia, hasta que se retire ({doc}`/administracion/mapas-base`).
+- **El mapa base.** No hay nada que respaldar: el navegador carga las teselas de OpenStreetMap y la suite no guarda ninguna copia.
 
 ### Actualizaciones
 
@@ -55,7 +55,7 @@ La suite se actualiza como un conjunto, con cada versión publicada, y nunca un 
 
 - AIO desactiva el actualizador web de la plataforma.
 - La aplicación de avisos de actualización queda restringida al grupo `admin`, porque anuncia actualizaciones que no se pueden aplicar sobre una imagen fijada.
-- El asistente de la suite no ofrece actualizar su propio contenedor, y sus actualizaciones automáticas, que el paso «Copias de seguridad» deja activadas, mantienen cada noche, después de la copia, los contenedores en las imágenes que fija la versión publicada y actualizan las aplicaciones de la tienda.
+- La página de AIO no ofrece actualizar el contenedor maestro, que corre con la etiqueta de la versión publicada, y las actualizaciones automáticas de AIO, que el paso «Copias de seguridad» deja activadas, mantienen cada noche, después de la copia, los contenedores en las imágenes que fija la versión publicada y, los sábados, actualizan las aplicaciones de la tienda.
 
 Cada versión pasa a «Latest» solo después de que la corrida de aceptación en máquina limpia la instala con el comando de instalación y pasan todos sus controles. Para actualizar un centro se ejecuta de nuevo el comando de instalación: la suite se detiene y cada paso de instalación salvo el de las personas se ejecuta de nuevo.
 
@@ -66,7 +66,7 @@ Cada versión pasa a «Latest» solo después de que la corrida de aceptación e
 ### Compromisos y límites
 
 - **Objetivos de recuperación.** No hay tiempos ni puntos de recuperación (RTO/RPO) definidos.
-- **Hora de la copia.** AIO corre en UTC, y el paso «Copias de seguridad» fija las 06:00, que son las 02:00 o las 03:00 en Chile continental según el horario. La sección de copias del asistente de AIO acepta otra hora en UTC, pero una actualización de la suite vuelve a fijar las 06:00.
+- **Hora de la copia.** AIO corre en UTC, y el paso «Copias de seguridad» fija las 06:00, que son las 02:00 o las 03:00 en Chile continental según el horario. La sección «Copias de seguridad y restauración» de la página de AIO acepta otra hora en UTC, pero una actualización de la suite vuelve a fijar las 06:00.
 - **Centros sin conexión.** Al arrancar con una imagen nueva, un centro sin red queda esperando la consulta a la tienda de aplicaciones, que es comportamiento de la plataforma base y termina cuando la consulta vence o vuelve la red.
 - **Otras instalaciones de Nextcloud All-in-One.** El comando de instalación no actualiza un servidor con otra instalación de Nextcloud All-in-One ni con el volumen `nextcloud_aio_mastercontainer` que una dejó: se detiene sin modificar nada.
 
