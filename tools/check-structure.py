@@ -197,16 +197,16 @@ MD_IMAGE = r"!\[[^\]]*\]" + LINK_TARGET
 HTML_IMAGE = r"<img\b[^>]*?\bsrc\s*=\s*[\"']([^\"']+)[\"'][^>]*>"
 IMAGE = re.compile(MD_IMAGE + "|" + HTML_IMAGE, re.I)
 BADGE = re.compile(r"\[\s*" + MD_IMAGE + r"\s*\]" + LINK_TARGET + r"|<a\b[^>]*>\s*" + HTML_IMAGE + r"\s*</a>", re.I)
-LINK_DEFINITION = re.compile(r"^ {0,3}\[([^\]]+)\]:\s*<?([^\s>]+)", re.M)
-CODE_SPAN = re.compile(r"(`+)[^`\n]+?\1")
 
 
 def _images(text: str) -> list:
     """The src of each image outside code that is not a badge; `![alt][ref]` reads its
     `[ref]: src` definition."""
+    # PyYAML: imported on the README path only, so the page pass stays stdlib-only
+    import upstreamlib as u
     prose = "\n".join(ln for ln, fenced, _, _ in _fence_walk(text.split("\n")) if not fenced)
-    prose = BADGE.sub(" ", CODE_SPAN.sub(" ", prose))
-    refs = {ref.lower(): src for ref, src in LINK_DEFINITION.findall(prose)}
+    prose = BADGE.sub(" ", u.MYST_SPAN.sub(" ", prose))
+    refs = {ref.lower(): src for ref, src in u.LINK_DEFINITION.findall(prose)}
     return [inline or html or refs.get(ref.lower(), f"[{ref}]") for inline, ref, html in IMAGE.findall(prose)]
 
 

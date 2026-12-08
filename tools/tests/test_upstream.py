@@ -1367,16 +1367,13 @@ class LinkTargetTest(unittest.TestCase):
     def test_a_relative_link_resolves_to_the_upstream_site(self):
         # developer client_apis/OCS/index: `here <../../_static/openapi.html>`_ points into upstream's
         # built site; the page links that address, and the gate must expect it
-        import copy, os, tempfile
-        from unittest import mock
-        with tempfile.TemporaryDirectory() as td:
-            Path(td, "compose.yaml").write_text("image: nextcloud:34\n")
+        import copy
+        with fixture_org({"compose.yaml": "image: nextcloud:34\n"}):
             cfg = copy.deepcopy(CFG)
             cfg["source"]["major_from"] = {"file": "compose.yaml", "pattern": r"image:\s*nextcloud:(\d+)"}
             cfg["source"]["external"]["developer_manual"] = "https://docs.example/{major}/d/{path}.html"
-            with mock.patch.dict(os.environ, {"APS_ORG_ROOT": td}):
-                got = u.rst_links("Read it `here <../../_static/openapi.html>`_.\n",
-                                  "developer_manual/client_apis/OCS/index", cfg)
+            got = u.rst_links("Read it `here <../../_static/openapi.html>`_.\n",
+                              "developer_manual/client_apis/OCS/index", cfg)
         self.assertEqual(got, {"https://docs.example/34/d/_static/openapi.html"})
 
 

@@ -16,17 +16,18 @@ fatal con -W) y con la frase de degradación cuando no hay ninguno.
 
 El README de registro es la clave opcional `readme` de cada fila (por
 defecto `README.md`; IntraVox registra `.github/README.md`), resuelto
-bajo `${APS_ORG_ROOT:-/opt/aps-conecta-org}` —el de `documentation`, este
-sitio, en este checkout (upstreamlib.readme_path)— sin rutas alternativas:
-si no existe, el repositorio se omite con línea de bitácora. `documentation`
-nunca se incluye: su propio README no es contenido de desarrollo. Fallos
-duros (exit 1, nombrando el repositorio): clon ausente, fila malformada o
-hub `desarrollo/<slug>.md` ausente. Determinista: sin marcas de tiempo.
+bajo `${APS_ORG_ROOT:-/opt/aps-conecta-org}` — sin rutas alternativas: si
+no existe, el repositorio se omite con línea de bitácora. Fallos duros
+(exit 1, nombrando el repositorio): clon ausente, fila malformada o hub
+`desarrollo/<slug>.md` ausente. Determinista: sin marcas de tiempo.
 
-Informe (APS-Conecta/.github#22): cada fila con código (has_code) cuyo
-README no tiene la sección se imprime como AVISO por repositorio
-(upstreamlib.report_readme); solo REQUIRED hace fallar la compilación
-hasta que upstreamlib.README_ENFORCED vuelva errores esos avisos.
+Report (APS-Conecta/.github#22): the site's own row (`documentation`) reads
+this checkout's README (upstreamlib.readme_path), never a clone under
+APS_ORG_ROOT, and is reported but never included: its own README is no
+development content. Each row with code (has_code) whose README lacks the
+section prints as an AVISO line per repository (upstreamlib.report_readme);
+only REQUIRED fails the build until upstreamlib.README_ENFORCED turns those
+lines into errors.
 """
 from __future__ import annotations
 
@@ -133,7 +134,7 @@ def section_findings(row: dict, kind: str) -> list[str]:
     """The section every row with code owes (APS-Conecta/.github#22), when it is missing."""
     if kind == "hit" or not has_code(row):
         return []
-    return ["sin la sección «Inicio rápido de desarrollo»" + (" (el README no existe)" if kind == "missing" else "")]
+    return ["sin la sección «Inicio rápido de desarrollo»" + (f" ({u.README_ABSENT})" if kind == "missing" else "")]
 
 
 def span_reads_english(span_text: str) -> str | None:

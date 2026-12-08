@@ -42,7 +42,7 @@ Junto al código, cada repositorio conserva: `README`, `LICENSE`/`LICENSES`, `TH
 
 El `README` de cada fila de `catalogo.yml` es la página de entrada del repositorio en GitHub y tiene una forma fija (APS-Conecta/.github#22):
 
-1. Un título H1 con el nombre del repositorio y, debajo, una oración: el `role` de su fila.
+1. Un título H1 con el nombre visible del repositorio y, debajo, una oración: el `role` de su fila.
 2. Tres insignias: el estado del flujo principal de CI; la última versión publicada, que se omite cuando el repositorio no tiene versiones; y la licencia, una insignia estática con el identificador SPDX que enlaza a `LICENSE`.
 3. En una aplicación con pantalla, una captura, según la regla de la imagen.
 4. Las secciones H2, en este orden: «Qué hace», «Estructura», «Requisitos», «Instalación», «Inicio rápido de desarrollo», «Publicación de versiones», «Documentación» y «Licencia». Una sección se omite solo cuando no aplica —una biblioteca no tiene «Instalación»—; nunca se renombra ni cambia de lugar.
