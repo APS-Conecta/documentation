@@ -107,7 +107,7 @@ repos:
     screen: true
   - repo: epidemiologia
     kind: nextcloud-app
-    role: "Información epidemiológica del MINSAL (alertas, IRAG, dashboard) — app Nextcloud 34 para el personal del CESFAM."
+    role: "Información epidemiológica que publican el MINSAL, el ISP y la OPS/OMS — app Nextcloud 34 para el personal del CESFAM."
     manuals:
       - usuario/epidemiologia.md
       - desarrollo/epidemiologia.md

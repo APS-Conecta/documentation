@@ -125,6 +125,9 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
   at APS-Conecta/aps-common@2e9c4f5; the «Plegado» row says that the PHP half removes combining marks (`\p{Mn}`) and
   the JS half removes the characters with the Unicode `Diacritic` property (`\p{Diacritic}`), spacing signs such as
   `^` and `·` included, as `Text::fold()` and `fold` in `js/filters.js` do at that commit.
+- epidemiologia's catalogue `role` (#372), which the catalogue page and epidemiologia's About description show,
+  names the three publishers whose information the app shows, MINSAL, the ISP and the OPS/OMS (APS-Conecta/epidemiologia@aaa923c
+  `appinfo/info.xml:8-9`, `src/pure.js:35-51`), and holds no word of the _Avoid_ lists of epidemiologia's `CONTEXT.md`.
 - «Auditoría» (#370): the «Quién registra» row says that a call without a user receives HTTP 401, and that a call
   from another ExApp or with the user's own password receives HTTP 403, as APS-Conecta/auditoria@d470b1a's
   `tests/integration/AuditLogTest.php` expects.
