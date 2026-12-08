@@ -131,6 +131,11 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- «IntraVox» developer page (#394): the deleted repository's per-section seeding, its section rows, its interrupted
+  seeding and its storage-folder rename leave the page. «Muro», the `MOUNT_NAME_INVALID` row and the invariants state
+  what the «Página de bienvenida» step of APS-Conecta/gestion-aio@0e5b448 and APS-Conecta/IntraVox@488bfff do: the step
+  writes the home page and the menu only where the Intranet folder lacks them and marks no wall; an empty
+  `groupfolder_name` reads as `IntraVox`; with the Dashboard off, a login without IntraVox lands on the first enabled app of the person's own app order, else on Files.
 - «Seguridad» (#393) checks the posture of a gestion-aio install with `occ config:list` in the
   `nextcloud-aio-nextcloud` container, the read that the Provisionador's end-of-install check makes, in place of the
   deleted repository's smoke test and divergence gate. Its posture table names the Provisionador's steps at
