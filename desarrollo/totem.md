@@ -17,7 +17,7 @@ Sus cuatro superficies:
 |---|---|---|
 | Tótem | `/apps/totem/totem` (y `/apps/totem/totem/<slug>` por tótem configurado) | Anónima, táctil: dos toques, unidad y preferente, y el ticket imprime |
 | Pantalla de sala | `/apps/totem/display/<pantalla>` | Anónima: el llamado, los llamados recientes, campanillas y la voz en español |
-| Ventanilla | `/apps/totem/box` | Con sesión: un botón guiado por estado — llamar siguiente, iniciar atención, finalizar atención |
+| Ventanilla | `/apps/totem/box` | Con sesión: un botón principal que sigue el estado del turno («Llamar siguiente», «Iniciar atención» y «Finalizar atención») y, con un turno llamado, «Llamar de nuevo» y «No se presentó» |
 | Estadísticas | `/apps/totem/estadisticas` | Con sesión: conteos absolutos de tickets por día, semana o mes, por sector, unidad y preferente, con descarga CSV |
 
 La dirección de un tótem o de una pantalla sale de su nombre cuando se crea el registro y no cambia aunque se renombre; si otro registro renombrado todavía ocupa esa dirección, la nueva lleva `-2`, `-3` y así sucesivamente. Dos tótems, o dos pantallas, no pueden llevar el mismo nombre, ni al crearlos ni al renombrarlos; las tildes, las mayúsculas, los espacios y la puntuación no cuentan.
