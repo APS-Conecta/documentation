@@ -47,7 +47,7 @@ Las aplicaciones las instala el paso «Aplicaciones» del Provisionador, y el te
 
 | Dato | Dónde vive |
 |---|---|
-| Documentos del establecimiento | El volumen de datos de la plataforma; nunca en git. |
+| Documentos del establecimiento | El volumen de datos de AIO o, si «Almacenamiento» llevó los archivos del personal a otro disco, la carpeta `aps-conecta/archivos` de ese disco; nunca en git. |
 | Cuentas, grupos, carpetas de grupo, permisos, índice de archivos | PostgreSQL. |
 | Caché y bloqueos | Redis, efímero. |
 | Receta del estado deseado y ejecutor de la instalación | El repositorio gestion-aio: el Provisionador, el manifiesto de la suite, el registro de establecimientos y el tema, bajo `aps/`. |
