@@ -131,6 +131,9 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- files-upload-guard's catalogue `status` (#404), which the catalogue page shows, names the latest release, v0.1.2,
+  and says that the suite installs the app among its default apps (APS-Conecta/gestion-aio@0e5b448
+  `aps/provisionador/apps.json:5`, `aps/provisionador/steps/apps.py:72-78`), in place of v0.1.1 and a pending integration.
 - «IntraVox» developer page (#394): the deleted repository's per-section seeding, its section rows, its interrupted
   seeding and its storage-folder rename leave the page. «Muro», the `MOUNT_NAME_INVALID` row and the invariants state
   what the «Página de bienvenida» step of APS-Conecta/gestion-aio@0e5b448 and APS-Conecta/IntraVox@488bfff do: the step
