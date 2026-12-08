@@ -131,6 +131,16 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- «Licencias» (desarrollo) and the components table (#428) give gestion-aio's licence as `AGPL-3.0-or-later`, as the
+  «Licencia» section of its landing and the SPDX header of upstream files it keeps unchanged from v14.4.3, such as
+  `php/src/Data/OfficeSuite.php`, declare (APS-Conecta/gestion-aio@0e5b448 `.github/README.md:103`,
+  `php/src/Data/OfficeSuite.php:7`); the AGPL-3.0-only components «Licencias» names are the `AGPL-3.0-only` rows of
+  `componentes.yml`: the `eurooffice` connector, the Euro-Office document server and OnlyOffice Document Server.
+- Four user pages (#435) state APS-Conecta/gestion-aio v1.1.0's folder model: «Compartir archivos» says that whoever
+  manages a folder shares its documents; «Inicio (IntraVox)» describes the welcome page the Provisionador writes (the
+  greeting, the folders paragraph and the «Archivos», «Calendario», «Contactos» and «Talk» links, with «Inicio» alone in
+  the menu); «Oficina» and «Crear un documento con Euro-Office» give no read-only folder example. `Transversal`, the
+  Jefaturas' read-only access and «En la próxima versión» leave the four pages.
 - files-fulltextsearch's catalogue `status` (#427), which the catalogue page shows, names the latest release, v34.0.3,
   and says that the suite installs the app among its default apps (APS-Conecta/gestion-aio@0e5b448
   `aps/provisionador/apps.json:6`, `aps/provisionador/steps/apps.py:72-78`), in place of a pending integration.
