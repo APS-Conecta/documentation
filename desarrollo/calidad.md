@@ -78,7 +78,7 @@ Las demás aplicaciones varían sobre la plantilla:
 
 ### En aps-common
 
-El paquete compartido corre su suite de PHP con el objetivo `test`, dentro de `Dockerfile.test`, que incluye la extensión `intl`: sin ella, las pruebas de acentos pasan sin correr. La mitad JS corre su corpus de conformidad:
+El paquete compartido corre el objetivo `test`, que primero ejecuta el objetivo `style` ([`Makefile:26`](https://github.com/APS-Conecta/aps-common/blob/38c4b1a53c13d98fba1d815e397479bc3c3a7b20/Makefile#L26)), cuyo paso de ESLint corre en el anfitrión después de `npm ci`, y luego la suite de PHP dentro de `Dockerfile.test`, que incluye la extensión `intl`: sin ella, las pruebas de acentos pasan sin correr. La mitad JS corre su corpus de conformidad:
 
 ```bash
 node --test js/*.test.js
