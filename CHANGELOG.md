@@ -35,6 +35,12 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- «Territorio» pages (#376), checked against APS-Conecta/territorio@7699b22: the developer page states how the
+  Boundary features are loaded with `tools/boundary-features.php` and `occ territorio:import … --boundary`, which keeps
+  their Dataset off the ordinary reads of `FeatureMapper`, and refreshed by re-running both, and what the
+  `EnsureSeedData` repair step writes on install and after every migration; the user manual adds «Planilla ODS de
+  activos», the template, review, update and undo flow of «Importar y deshacer». The developer page drops the
+  `AnalisisView.vue` and `IndiceView.vue` aliases, which territorio removed (`CHANGELOG.md:510`).
 - Per-app captures (#356): `make captures` (`tools/fetch-captures.py`) writes each
   `screen: true` row's capture to `capturas/<slug>.png` from the newest release of gestion-aio or
   buscador-documental that carries `<repo>.png`, test pre-releases included, and reports a row no
