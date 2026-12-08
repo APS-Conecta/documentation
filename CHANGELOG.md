@@ -9,6 +9,8 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- The README is the site repository's landing (#354): the catalogue row's `role`, the CI and
+  licence badges, and the sections of the README rule in `desarrollo/documentation.md`.
 - Office, Talk and Custom Menu use official packages; manuals, attribution and UI string sources follow their upstream repositories.
 
 - `upstream-fidelity` allows cuts (owner ruling, gestion#178): a block may omit upstream
