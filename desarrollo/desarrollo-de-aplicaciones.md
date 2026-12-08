@@ -18,7 +18,7 @@ Una aplicación propia depende de Nextcloud solo a través de las API públicas 
 
 - Docker: las pruebas unitarias corren en un contenedor PHP sin Nextcloud, y la instancia de prueba es una composición de Docker.
 - Node.js en una de las versiones que fija `engines` en `package.json`: 20, 22 o 24.
-- Una copia de aps-common junto al repositorio de la aplicación, en `../aps-common`: los objetivos del Makefile resuelven el paquete en esa ruta. aps-common es privado; en CI se clona con una llave de despliegue de solo lectura.
+- Una copia de aps-common junto al repositorio de la aplicación, en `../aps-common`: los objetivos del Makefile resuelven el paquete en esa ruta. El clon de aps-common no necesita llave, tampoco en CI.
 
 ## Recorrido
 
