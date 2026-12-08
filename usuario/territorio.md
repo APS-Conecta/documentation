@@ -161,6 +161,7 @@ La cola de {guilabel}`Posibles duplicados` no se filtra: lista lo que espera una
 
 | Formato | Contenido |
 |---|---|
+| ODS | Planilla editable de lugares, incluidos los que aún no tienen ubicación: conserva los ID para actualizar los activos al volver a importarla. La exportación se rechaza si la selección incluye zonas, rutas o divisiones territoriales: en {guilabel}`Análisis`, elija {guilabel}`Lugar` en {guilabel}`Tipo de activo` y pulse {guilabel}`Exportar resultados`, o use GeoJSON. |
 | GeoJSON | Completo: se puede volver a importar. |
 | CSV | Para planilla de cálculo: sirve para leer, ordenar e imprimir, y no vuelve a importarse. |
 | KML | Solo nombre y ubicación, para Google Earth. |

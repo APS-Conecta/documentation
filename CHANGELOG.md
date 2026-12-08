@@ -120,6 +120,11 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- «Territorio» user manual (#375): the export table lists ODS, the format APS-Conecta/territorio@78575bf offers
+  (`lib/Service/ExportService.php:39`, `src/components/ExportDialog.vue:44,83`): an editable spreadsheet of Places,
+  those with no location included, that keeps the IDs to update them on import; the export refuses a selection
+  that holds a Zone, a Route or a territorial division (`lib/Service/ExportService.php:98-99`), and «Análisis»
+  with «Tipo de activo» set to «Lugar» leaves only Places (`src/analytics.js:20,45`).
 - «Epidemiología» (#373): `js/` and `css/` are build output that a clone builds with `npm ci && npm run build` and
   the signed release carries built, a real installation installs the signed release with no build step, the update
   steps apply to a clone that `EPI_CONTAINER` serves, build the frontend and run `occ upgrade` there, «Añadir una
