@@ -13,7 +13,7 @@ Editar un documento, una hoja de cálculo o una presentación del establecimient
 Euro-Office corre como servidor de documentos dentro de la propia instalación del establecimiento: el contenido de los documentos no pasa por servicios de oficina externos. Es el único editor de oficina que la suite admite. No tiene un ícono propio entre las aplicaciones: se abre al hacer clic en un documento en **Archivos**.
 
 ```{note}
-Las mejoras de recuperación corresponden a la próxima versión; {doc}`/proyecto/novedades/gestion-aio` indica su estado.
+Las mejoras de recuperación corresponden a la próxima versión.
 ```
 
 ## Requisitos
