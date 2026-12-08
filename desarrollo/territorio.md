@@ -10,7 +10,7 @@ resumen: "Contratos de territorio: superficies OCS e inyección, ciclo de vida d
 ## Propósito y diseño
 
 Territorio es la base de conocimiento territorial que un CESFAM mantiene sobre la población que atiende: qué subdivisiones oficiales existen, cómo el establecimiento las reparte entre sus equipos y qué hay físicamente en el territorio.
-Es una aplicación de Nextcloud 34 de APS Conecta, con el código en el repositorio privado `territorio`; su vocabulario está en `CONTEXT.md` y sus decisiones en `docs/adr/`.
+Es una aplicación de Nextcloud 34 de APS Conecta, con el código en el repositorio público `territorio`; su vocabulario está en `CONTEXT.md` y sus decisiones en `docs/adr/`.
 Una instalación sirve a una comuna y al territorio de un CESFAM dentro de ella; qué comuna es, es configuración y no código.
 La aplicación no guarda información de pacientes, pero sí nombres, teléfonos y correos de dirigentes de juntas de vecinos, que son datos personales según la ley chilena.
 
