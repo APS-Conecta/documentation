@@ -8,7 +8,7 @@ resumen: "Dónde se consulta el trabajo pendiente de toda la suite: cada aplicac
 
 ## Resumen
 
-El trabajo pendiente vive como issues en el repositorio de la pieza que cambia: gestion, cada aplicación, AIO, IntraVox o esta documentación. Estas búsquedas reúnen los issues abiertos de todos los repositorios de la organización APS-Conecta, de modo que el listado cubre la suite completa. «Trabajo abierto» es todo lo que no es un error; los errores tienen su propia página, {doc}`errores-conocidos`. La búsqueda pública excluye los issues etiquetados `security-critical`.
+El trabajo pendiente vive como issues en el repositorio de la pieza que cambia: gestion-aio, cada aplicación, IntraVox o esta documentación. Estas búsquedas reúnen los issues abiertos de todos los repositorios de la organización APS-Conecta, de modo que el listado cubre la suite completa. «Trabajo abierto» es todo lo que no es un error; los errores tienen su propia página, {doc}`errores-conocidos`. La búsqueda pública excluye los issues etiquetados `security-critical`.
 
 ## Tabla
 
