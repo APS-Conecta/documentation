@@ -114,20 +114,23 @@ El flujo `build` corre en cada pull request, en cada push a `main` y a diario, p
 
 | Compuerta | Qué prueba |
 | --- | --- |
-| `make html` | Obtiene la marca y el texto original, corre los generadores, compila con advertencias como errores y construye el índice de Pagefind. |
+| `make captures` | En modo informe, la captura de cada fila con `screen: true`: la descarga de la versión más reciente que la lleva e informa la fila que ninguna versión lleva. |
+| `make html` | Obtiene la marca y el texto original, corre los generadores, compila con advertencias como errores, publica cada archivo de `capturas/` bajo `_images/` y construye el índice de Pagefind. |
 | `make test` | Las pruebas unitarias de `tools/tests` y las autopruebas de `gen-componentes` e `ia-check`. |
 | `make fidelity` | La fidelidad de cada bloque tejido y la cobertura de todos los documentos mapeados. |
 | `make term-check` | Las formas aprobadas de `glosario.yml`, el registro formal, «usted» o impersonal, sin tuteo, y ningún párrafo del sitio que se lea como inglés. |
 | `make readme-check` | El `README` de cada fila de `catalogo.yml`, en modo informe: la forma, la imagen, el registro y el idioma que fija la sección «Idioma y registro». |
 | `make rebrand-check` | Ninguna mención del nombre de la plataforma base fuera de los lugares que la regla de nombre deja intactos. |
 | `make linkcheck` | Los enlaces de la prosa de APS. |
-| `make check-site` | El sitio servido bajo `/documentation/`, con Playwright: idioma, marca, fuentes, tema claro, diseño angosto, búsqueda y ausencia de solicitudes a terceros. |
+| `make check-site` | El sitio servido bajo `/documentation/`, con Playwright: idioma, marca, capturas, fuentes, tema claro, diseño angosto, búsqueda y ausencia de solicitudes a terceros. |
 
 El flujo `docs` corre `make structure` —la estructura de las páginas: encabezado tipado y esqueleto de secciones— y, mientras el escaneo nativo de secretos de GitHub no esté activado en este repositorio, el barrido `gitleaks` del rango de commits del pull request. El título del pull request, en inglés, es regla de esta página: la sección «Idioma y registro» la fija.
 
 Dos flujos más completan el repositorio. `about-sync` corre cuando cambian `catalogo.yml`, `tools/about-sync.py` o `tools/gen-catalogo.py`, o a pedido: en cada repositorio del catálogo que no esté archivado, `tools/about-sync.py` compara la descripción (el `role` de la fila), el sitio web (su página de desarrollo en este sitio) y los temas (`aps-conecta`, `atencion-primaria`, `salud` y `chile`, más `nextcloud` y `nextcloud-app` en las filas de tipo «Aplicación Nextcloud» y «Aplicación sin publicar»), escribe los campos que difieren y los vuelve a leer para verificarlos; con `--dry-run` solo informa cada campo que difiere. `ia-check` comprueba cada lunes que ningún modelo ni bot escriba en los repositorios sin estar declarado en `ia.yml`.
 
 Las capturas de pantalla del manual (el inicio de sesión, «Inicio» y los pasos del asistente de instalación) se guardan en `capturas/` y vienen del artefacto `acceptance-screenshots` de la ejecución que publica cada versión de APS Conecta Gestión. La actualización del manual de cada versión las renueva a mano; nada lo automatiza. Las capturas de «IA» (`capturas/ia-*.png`) vienen de la instancia desechable de desarrollo del repositorio ia, con su `main` y datos de ejemplo. Las de «Recursos Humanos» (`capturas/recursos-humanos-*.png`) vienen de la instancia desechable de desarrollo del repositorio recursos-humanos, con su `main` y datos de ejemplo.
+
+La captura de cada aplicación con pantalla, una fila de `catalogo.yml` con `screen: true`, no se guarda en el repositorio: `make captures` (`tools/fetch-captures.py`) descarga en `capturas/<slug>.png`, con `<slug>` el nombre del repositorio en minúsculas, el archivo `<repositorio>.png` de la versión publicada más reciente de gestion-aio o de buscador-documental que lo lleva, prepublicaciones de prueba incluidas. La ejecución que publica cada versión de gestion-aio adjunta una captura por aplicación de la suite con pantalla, y la publicación de cada versión de buscador-documental adjunta la suya. El flujo `build` la descarga en cada compilación y publica el sitio con cada push a `main` y a diario, así que `https://aps-conecta.github.io/documentation/_images/<slug>.png` es una URL estable que muestra la captura de la versión más reciente que la lleva desde la publicación siguiente a esa versión.
 
 ## Compromisos y límites
 
