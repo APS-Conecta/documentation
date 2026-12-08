@@ -1,51 +1,107 @@
 # documentation
 
-Sitio de documentación de APS-Conecta: la fuente única, en español, de las guías para el personal de salud, los administradores de instalación y los desarrolladores de la organización.
+Documentación de APS Conecta: manuales de usuario, administración y desarrollo
 
-## Qué es
+[![Estado de CI](https://github.com/APS-Conecta/documentation/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/APS-Conecta/documentation/actions/workflows/build.yml)
+[![Licencia](https://img.shields.io/badge/licencia-AGPL--3.0--or--later%20AND%20CC--BY--3.0-blue)](LICENSE)
 
-Este repositorio contiene el sitio de documentación pública de APS-Conecta, generado con Sphinx y diseñado para publicarse mediante GitHub Pages. No contiene código de producto: las aplicaciones, la distribución, las bibliotecas y los datos viven en sus propios repositorios, y este sitio solo los documenta y enlaza. La frontera que conviene no confundir: la instalación y la operación de la plataforma se describen aquí, pero se ejecutan desde el repositorio de cada componente.
+## Qué hace
 
-## Documentación
+- Publica el sitio de documentación de APS Conecta en GitHub Pages, <https://aps-conecta.github.io/documentation/>, compilado con Sphinx y MyST desde `main`.
+- Reúne en español los manuales de cuatro audiencias: el personal del centro de salud, la administración de una instalación, el desarrollo y el seguimiento público del proyecto.
+- Genera en cada compilación el catálogo de repositorios, la referencia de cada aplicación, los mapas de módulos y el glosario, a partir de `catalogo.yml`, `glosario.yml` y los repositorios del catálogo.
+- Teje en sus páginas los manuales oficiales de la plataforma base y cita la fuente de cada bloque.
+- Comprueba cada pull request con las compuertas de los flujos `build` y `docs`, definidas en `.github/workflows/`.
 
-El sitio se organiza por audiencia:
+## Estructura
 
-- **usuario**: guías para el personal que usa la plataforma a diario — interfaz web, archivos, oficina, conversación, calendario, contactos, perfil y seguridad, y las aplicaciones Farmacia, Estadística, Epidemiología y Territorio, además del inicio IntraVox.
-- **administración**: instalación, arquitectura, aprovisionamiento, usuarios y grupos, oficina, mapas base, seguridad y operaciones para quien mantiene una instalación.
-- **desarrollo**: entorno, desarrollo de aplicaciones, tema, calidad y licencias, con una página de referencia por repositorio de la organización.
-- **proyecto**: catálogo de repositorios y seguimiento público del trabajo.
+```text
+.github/            flujos de CI: build, docs, about-sync e ia-check
+.githooks/          hook de commit que rechaza los archivos con secretos
+_ext/               extensiones de Sphinx: tejido, nombre del producto y filtros de búsqueda
+_static/            hoja de estilos de la marca sobre Furo y Pagefind
+_templates/         plantillas de Furo
+LICENSES/           texto de la licencia AGPL-3.0-or-later
+administracion/     manuales para la administración de una instalación
+capturas/           capturas de pantalla de los manuales
+desarrollo/         manuales de desarrollo, con una página por repositorio
+docs/               instrucciones para agentes (en inglés)
+locales/            textos en español de la interfaz de Furo
+proyecto/           catálogo de repositorios, novedades y seguimiento público
+recursos/           planillas CSV para descargar
+tools/              generadores, comprobaciones y sus pruebas
+usuario/            guías para el personal del centro de salud
+catalogo.yml        repositorios de la organización: tipo, rol, manuales y pantalla
+glosario.yml        términos aprobados y variantes que se evitan
+upstream.yml        fuentes del texto de la plataforma base
+conf.py             configuración de Sphinx
+Makefile            compilación, generadores y compuertas
+requirements.txt    dependencias de Python con versión fijada
+LICENSE             licencia del código de compilación
+COPYING             licencia del texto y las capturas
+```
 
-Las páginas de aviso legal, distribución derivada, marcas y licencias se publican como parte del sitio.
+## Requisitos
 
-## Estado
-
-Estado al 2026-10-18: el sitio está construido y se publica en [GitHub Pages](https://aps-conecta.github.io/documentation/) desde `main`; el flujo `build` lo regenera cada día y en cada fusión. Los cuatro árboles de contenido (usuario, administración, desarrollo y proyecto) tienen páginas, con una página de referencia por repositorio de la organización. Quedan páginas de borrador en el catálogo, entre ellas las de `buscador-documental`, cuyos textos completos viven todavía en ese repositorio.
+- Python 3.12, la versión de `.github/workflows/build.yml`.
+- Las dependencias de `requirements.txt`: Sphinx 9.1.0, myst-parser 5.1.0, Furo 2025.12.19, Pagefind 1.5.2 y graphifyy 0.8.33; además, PyYAML y Playwright con Chromium, que CI instala sin versión fijada.
+- actionlint 1.7.12, la versión que instala CI.
+- Git y la CLI `gh` autenticada con lectura de los repositorios de `catalogo.yml`.
 
 ## Inicio rápido de desarrollo
 
-Requisitos: Python 3.11 o superior.
+1. Crear un entorno virtual de Python y activarlo:
 
-1. Clonar el repositorio y entrar en él:
+   ```console
+   python3 -m venv .venv
+   . .venv/bin/activate
+   ```
+
+2. Clonar el repositorio, entrar en él y activar el hook de commit:
 
    ```console
    git clone https://github.com/APS-Conecta/documentation.git
    cd documentation
+   git config core.hooksPath .githooks
    ```
 
-2. Instalar las dependencias de compilación:
+3. Instalar las dependencias y el navegador de las pruebas del sitio:
 
    ```console
-   pip install -r requirements.txt
+   pip install -r requirements.txt pyyaml playwright
+   playwright install --only-shell chromium
    ```
 
-3. Compilar el sitio:
+4. Clonar los repositorios del catálogo junto al sitio:
 
    ```console
-   make html
+   export APS_ORG_ROOT="$PWD/../aps-conecta-org"
+   export SUITE_SRC="$APS_ORG_ROOT/gestion-aio"
+   tools/roster.sh
    ```
 
-   El resultado queda en `_build/html/index.html`.
+5. Revisar los flujos de CI, compilar el sitio en `_build/html` y correr las compuertas:
+
+   ```console
+   actionlint
+   make html test fidelity term-check readme-check rebrand-check linkcheck check-site structure
+   ```
+
+## Publicación de versiones
+
+El sitio no publica versiones numeradas: cada fusión en `main` y la ejecución diaria del flujo `build` compilan el sitio, y su trabajo `deploy` lo publica en GitHub Pages.
+
+1. Fusionar el pull request en `main`.
+2. Seguir la publicación:
+
+   ```console
+   gh run list --workflow build.yml --branch main --limit 1
+   ```
+
+## Documentación
+
+- [documentation](https://aps-conecta.github.io/documentation/desarrollo/documentation.html): cómo se construye el sitio, sus archivos fuente únicos, el tejido, los generadores y las compuertas.
 
 ## Licencia
 
-El texto del sitio está cubierto por Creative Commons Atribución 3.0 Unported y el código de soporte (generadores y configuración de compilación) por AGPL-3.0-or-later; los textos legales íntegros viven en `COPYING` y `LICENSE` en la raíz de este repositorio. Las marcas y el logotipo de la organización quedan fuera de esas licencias; el detalle está en la página de [aviso y marcas](https://aps-conecta.github.io/documentation/aviso.html).
+El código de compilación del sitio está bajo `AGPL-3.0-or-later` (`LICENSE`) y su texto y sus capturas de pantalla bajo `CC-BY-3.0` (`COPYING`). Las marcas y el logotipo de APS Conecta quedan fuera de esas licencias; el detalle está en el [aviso legal](https://aps-conecta.github.io/documentation/aviso.html).
