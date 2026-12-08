@@ -131,6 +131,11 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- Four user pages (#435) state APS-Conecta/gestion-aio v1.1.0's folder model: «Compartir archivos» says that whoever
+  manages a folder shares its documents; «Inicio (IntraVox)» describes the welcome page the Provisionador writes (the
+  greeting, the folders paragraph and the «Archivos», «Calendario», «Contactos» and «Talk» links, with «Inicio» alone in
+  the menu); «Oficina» and «Crear un documento con Euro-Office» give no read-only folder example. `Transversal`, the
+  Jefaturas' read-only access and «En la próxima versión» leave the four pages.
 - «AIO» (administración, #407) states what APS-Conecta/gestion-aio@0e5b448 does on the lines left from the deleted
   installer: the «Inicio de la suite» step's waits, the release's own images and digest pins, the first password on
   stdin, the data folder on the server, AIO's upload limit, ClamAV's scan size and its 90-second start wait, Talk's
