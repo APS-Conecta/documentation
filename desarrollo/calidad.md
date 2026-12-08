@@ -2,7 +2,7 @@
 tipo: guia
 audiencia: desarrollo
 apps: [gestion-aio, farmacia, estadistica, territorio, epidemiologia, IntraVox, aps-common, documentation]
-resumen: "Las compuertas que corre cada repositorio antes de fusionar —documentación, pruebas, paquete, deriva, humo y arranque limpio— y qué prueba cada una."
+resumen: "Las compuertas que corre cada repositorio antes de fusionar —documentación, pruebas, paquete, deriva, humo y aceptación limpia— y qué prueba cada una."
 ---
 # Calidad
 
@@ -15,14 +15,13 @@ Correr las compuertas de un repositorio antes de abrir un pull request y saber q
 | Documentación (`docs`) | Este sitio, en cada pull request y push | La estructura de cada página (`make structure`) y el barrido de secretos del rango; el idioma y el registro, en {doc}`/desarrollo/documentation` |
 | Pruebas, paquete y deriva de aps-common | Cada aplicación propia | Que el código pasa sus pruebas, que el paquete confirmado es la compilación de `src/` y que las copias de aps-common están al día |
 | Humo de la aplicación | farmacia y estadistica, contra una instancia desechable | El cableado real: cabeceras OCS, escrituras, rechazos, paquete y contrato |
-| Chequeos estáticos de gestion | Todo pull request de gestion | Que la receta de la suite es coherente sin levantar nada |
-| Deriva de la organización | CI de gestion | Que las aplicaciones comparten la forma de sus pruebas, sus objetivos, sus reglas de ESLint y su copia de aps-common |
-| Clean boot | Pull requests de gestion que tocan la instalación, y cada semana | Que un establecimiento se instala desde cero en AIO y converge |
+| Compuertas estáticas de gestion-aio | Todo pull request y cada push a `main` de gestion-aio | Que el fork y la capa APS cumplen sus reglas sin levantar nada |
+| Aceptación en una máquina limpia | Pull requests de gestion-aio que tocan la instalación, y cada publicación | Que el comando único instala la suite en una máquina nueva y la actualiza desde la versión anterior |
 | Compilación del sitio | Este repositorio | Que el sitio compila sin advertencias, fiel a sus fuentes y con el nombre del producto |
 
 ## Requisitos
 
-- Docker: las pruebas de PHP de las aplicaciones, su instancia de prueba y la pila AIO que prueba el humo de gestion corren en contenedores.
+- Docker: las pruebas de PHP de las aplicaciones y su instancia de prueba corren en contenedores.
 - Node.js y `npm ci` en cada aplicación; las aplicaciones usan npm, no pnpm.
 - Python 3 para el verificador de documentación.
 - En una aplicación propia, la copia hermana de aps-common en `../aps-common`. aps-common es privado: si el clon falla, los pasos que lo necesitan se nombran como no corridos, y ningún workflow se edita para sortearlo.
@@ -86,26 +85,12 @@ node --test js/*.test.js
 
 El `aps-drift` de cada aplicación prueba que su copia coincide con el paquete; solo este job prueba que el paquete funciona.
 
-### En gestion
+### En gestion-aio
 
-| Job | Cuándo | Qué prueba |
+| Flujo | Cuándo | Qué prueba |
 |---|---|---|
-| Secret scan | Todo pull request y cada push a `main` | gitleaks sobre todo el historial, con los hallazgos ocultos en el registro; un hallazgo falla el job |
-| Static gate | Todo pull request y cada push a `main` | Los objetivos `setup` y `test` sin ninguna pila: los chequeos estáticos |
-| Org drift | Todo pull request y cada push a `main` | `scripts/check-org-drift.sh` sobre territorio, farmacia y estadistica |
-| Clean boot | Pull requests que cambian lo que lee una instalación, cada lunes y a pedido | La instalación completa sobre un banco de pruebas AIO desechable |
-
-Los chequeos estáticos de `test` corren todos y suman los fallos, de modo que un fallo no oculta los demás. Entre ellos: que la configuración de Compose resuelve, que todo script rastreado pasa `bash -n`, las autopruebas de las herramientas congeladas del repositorio, que todo servicio vuelve tras un reinicio, que ningún `.env` lleva los secretos publicados de la plantilla, que cada SVG del tema se analiza como XML y que cada `url()` de `server.css` existe en disco. Varios chequeos incluyen su mitad negativa, que les da una entrada alterada y exige el fallo: una compuerta que no puede ponerse roja no es una compuerta.
-
-Con una pila AIO en marcha, `test` agrega chequeos contra las plantillas del contenedor —entre ellos, que las llamadas a `Template::printPage()` del núcleo sigan siendo las siete conocidas— y corre el humo y el humo de oficina. Sin esa pila, los informa como omitidos.
-
-El humo (`smoke`) prueba una instancia AIO en marcha: el contenedor y la instalación, PostgreSQL y Redis, `/status.php` con el nombre del producto, los trabajos de fondo por cron, el manifiesto web, la política de aplicaciones, que el inicio de sesión no ofrezca mantener la sesión, que ninguna aplicación parchada conserve su firma, que las pantallas heredadas sigan fuera del alcance HTTP —un host no confiable rebota con 302— y que el tema activo traiga `core/css/guest.css` y `defaults.php`, que la carpeta del administrador no traiga los archivos de ejemplo, que la tienda esté apagada y que la dirección del editor de oficina coincida con cómo se alcanza la instancia. El humo de oficina prueba que Euro-Office responde por su ruta pública, que su versión es la que fija la suite y que la imagen viene de uno de los dos orígenes que la suite acepta.
-
-La deriva de la organización compara territorio, farmacia y estadistica: `phpunit.xml` y `phpunit.integration.xml` byte a byte, los objetivos centrales del Makefile, las reglas fijadas de ESLint y que sus copias de aps-common sean iguales entre sí y al paquete. No compara `ci.yml`, que es propio de cada aplicación por diseño.
-
-En la próxima versión, ambos trabajos de Clean boot usan HTTPS por IP en 443 y la autoridad certificadora de la suite. Uno comprueba la instalación nueva y el otro recorre su ciclo de vida. El banco reutiliza la revisión previa, el certificado y el comando del instalador.
-
-Clean boot instala un establecimiento generado con el mismo comando silencioso que usa una clínica, y termina con el contrato de entrega: una segunda siembra que no escribe nada, la compuerta de divergencia en verde, un reinicio con la tienda apagada, una nueva siembra que converge y el objetivo `test` con el humo de oficina respondiendo. Una segunda siembra no debe escribir nada: el registro de la siembra es la aserción.
+| [`aps-gates.yml`](https://github.com/APS-Conecta/gestion-aio/blob/main/.github/workflows/aps-gates.yml) | Todo pull request y cada push a `main` | Que el título del pull request es un Conventional Commit en inglés, las compuertas estáticas de `aps/gates/run.sh` ({doc}`/desarrollo/aio`) y que solo estén activos los flujos que admite el `AGENTS.md` del repositorio |
+| [`aps-release.yml`](https://github.com/APS-Conecta/gestion-aio/blob/main/.github/workflows/aps-release.yml) | Pull requests que cambian una ruta de su filtro `paths`, y a pedido: sin versión, una compilación de prueba; con versión, una publicación | Las imágenes propias, el paquete y una prepublicación; el comando único en ejecutores nuevos y la aceptación en una máquina limpia, también como actualización desde la versión anterior. Su encabezado describe el recorrido |
 
 ### En este sitio de documentación
 
@@ -124,7 +109,7 @@ make check-site
 
 | Objetivo | Qué prueba |
 |---|---|
-| `html` | Que el sitio compila con `-W --keep-going` después de obtener la marca, el clon upstream y las páginas generadas; la tabla de componentes falla si gestion distribuye algo que `componentes.yml` no declara, o al revés |
+| `html` | Que el sitio compila con `-W --keep-going` después de obtener la marca, el clon upstream y las páginas generadas; la tabla de componentes falla si gestion-aio distribuye algo que `componentes.yml` no declara, o al revés |
 | `test` | Las pruebas unitarias de `tools/` y las autopruebas de los generadores |
 | `fidelity` | Que cada bloque tejido dice lo que dice su fuente upstream, con cobertura completa |
 | `term-check` | Las formas aprobadas de `glosario.yml` y el registro «usted» o impersonal |
@@ -136,7 +121,6 @@ make check-site
 ## Verificación
 
 - Cada comando de los pasos termina con código 0.
-- El `test` de gestion imprime una línea `ok:` o `FAIL:` por chequeo y una línea `skipped:` por cada bloque que no pudo correr.
 - El pull request nombra lo que corrió y lo que no.
 
 ## Problemas frecuentes
@@ -144,5 +128,3 @@ make check-site
 - **`npm test` falla después del objetivo `test`.** El objetivo `test` deja en `vendor/` un archivo de `node:test`. Correr `npm test` antes que `test`.
 - **El clon de aps-common falla con «could not read Username».** aps-common es privado. En CI se clona con una llave de despliegue; sin ella, el paso falla a la vista.
 - **Las rutas de una instancia nueva responden 404.** Los procesos web guardan en caché las rutas y el estado de las aplicaciones; `instance-up` reinicia el servidor después de activar la aplicación.
-- **El `test` de gestion informa «skipped: no running AIO stack».** Es la compuerta solo estática: no hay una pila AIO en marcha.
-- **Clean boot no corre en un pull request.** El workflow filtra rutas: el tema y los archivos de instalación sí lo disparan. Revise las rutas declaradas en `cleanboot.yml`.

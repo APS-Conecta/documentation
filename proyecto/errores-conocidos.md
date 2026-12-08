@@ -8,7 +8,7 @@ resumen: "Dónde se consultan los errores conocidos de toda la suite: cada aplic
 
 ## Resumen
 
-Cada error se registra como issue en el repositorio de la pieza afectada: gestion, cada aplicación, AIO, IntraVox o esta documentación. Lleva la etiqueta `bug` o el tipo «Bug». Estas búsquedas reúnen los errores abiertos de todos los repositorios de la organización APS-Conecta, de modo que el listado cubre la suite completa y no un repositorio aislado. La búsqueda pública excluye los issues etiquetados `security-critical`, que se gestionan por separado.
+Cada error se registra como issue en el repositorio de la pieza afectada: gestion-aio, cada aplicación, IntraVox o esta documentación. Lleva la etiqueta `bug` o el tipo «Bug». Estas búsquedas reúnen los errores abiertos de todos los repositorios de la organización APS-Conecta, de modo que el listado cubre la suite completa y no un repositorio aislado. La búsqueda pública excluye los issues etiquetados `security-critical`, que se gestionan por separado.
 
 ## Tabla
 
