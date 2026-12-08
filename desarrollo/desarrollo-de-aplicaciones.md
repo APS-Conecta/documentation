@@ -8,7 +8,7 @@ resumen: "Cómo se arma una aplicación propia: la plantilla farmacia, aps-commo
 
 ## Objetivo
 
-Este recorrido sigue una aplicación propia de la suite desde su repositorio hasta el paquete que la provisión de gestion instala en cada establecimiento. La plantilla es farmacia: su CI es la plantilla de la organización para una aplicación de la suite, y estadistica se cortó de ella.
+Este recorrido sigue una aplicación propia de la suite desde su repositorio hasta el paquete que el Provisionador de gestion-aio instala en cada establecimiento. La plantilla es farmacia: su CI es la plantilla de la organización para una aplicación de la suite, y estadistica se cortó de ella.
 
 Lo genérico de la plataforma —manifiesto, arranque, rutas, controladores, base de datos, trabajos de fondo, comandos y frontend— está en {doc}`/desarrollo/plataforma/app-development/index` y en {doc}`/desarrollo/plataforma/basics/index`. Esta página cubre lo que la organización agrega encima, y por qué.
 
@@ -19,7 +19,6 @@ Una aplicación propia depende de Nextcloud solo a través de las API públicas 
 - Docker: las pruebas unitarias corren en un contenedor PHP sin Nextcloud, y la instancia de prueba es una composición de Docker.
 - Node.js en una de las versiones que fija `engines` en `package.json`: 20, 22 o 24.
 - Una copia de aps-common junto al repositorio de la aplicación, en `../aps-common`: los objetivos del Makefile resuelven el paquete en esa ruta. aps-common es privado; en CI se clona con una llave de despliegue de solo lectura.
-- Una copia de gestion, para probar la aplicación dentro de la suite.
 
 ## Recorrido
 
@@ -45,7 +44,7 @@ Las rutas y los comandos `occ` de cada aplicación se publican como referencia g
 
 La interfaz se escribe en español; el código, los comentarios, los commits y los pull requests, en inglés. farmacia y estadistica escriben lo que lee una persona como literales en español y no usan `t()` ni `$l->t()`. territorio escribe literales en `src/`, sin `t()` de `@nextcloud/l10n`, y en PHP usa `$this->l->t('…')` solo donde `IL10N` ya está inyectado.
 
-La instancia fija el idioma: la fase `10-locale` de gestion establece `default_language` y `force_language` en `es`, y la configuración regional en `es_CL`, de modo que una preferencia del navegador no cambia lo que ve el personal. El mecanismo de traducción de la plataforma está en {doc}`/desarrollo/plataforma/basics/translations`.
+La instancia fija el idioma: el paso «Idioma y formato regional» del Provisionador de gestion-aio establece `default_language` y `force_language` en `es`, y la configuración regional en `es_CL`, de modo que una preferencia del navegador no cambia lo que ve el personal. El mecanismo de traducción de la plataforma está en {doc}`/desarrollo/plataforma/basics/translations`.
 
 ### 3. aps-common, el paquete compartido
 
@@ -76,7 +75,7 @@ farmacia, estadistica y territorio compilan con `@nextcloud/webpack-vue-config`;
 
 ### 5. Los dos arneses de prueba
 
-El Makefile separa dos arneses a propósito: pruebas unitarias en un contenedor PHP sin Nextcloud, rápidas y predeterminadas, y una instancia desechable de Nextcloud 34 con PostgreSQL 18 para lo que el contenedor no puede correr: los mappers, la siembra y `occ`. La instancia no es la pila de gestion: no usa su `.env` ni sus datos.
+El Makefile separa dos arneses a propósito: pruebas unitarias en un contenedor PHP sin Nextcloud, rápidas y predeterminadas, y una instancia desechable de Nextcloud 34 con PostgreSQL 18 para lo que el contenedor no puede correr: los mappers, la siembra y `occ`.
 
 | Objetivo | Qué hace |
 |---|---|
@@ -94,24 +93,13 @@ Después de activar la aplicación, `instance-up` reinicia el servidor web: los 
 
 La suite de integración corre dentro de la instancia contra su PostgreSQL real con el objetivo `integration`, después de `deps` e `instance-up`; ningún job de CI la corre.
 
-La compuerta de deriva de la organización, en el CI de gestion, exige que territorio, farmacia y estadistica conserven los objetivos `test`, `clean`, `instance-up`, `instance-occ`, `instance-down`, `instance-clean`, `aps-sync` y `aps-drift`. Compara además `phpunit.xml` y `phpunit.integration.xml` byte a byte y las reglas fijadas de `eslint.config.mjs`. Las compuertas de la plantilla están en {doc}`calidad`.
+Las compuertas de la plantilla están en {doc}`calidad`.
 
 ### 6. La entrada a la suite
 
-Mientras se desarrolla, la aplicación es una aplicación de laboratorio: un clon en `apps/<id>` de gestion, declarado en `dev/lab-apps.sh`, que nunca viaja en una versión. La provisión actúa sobre una entrada de laboratorio solo donde existe `apps/<id>/.git`, de modo que en un establecimiento el archivo no hace nada.
+Para entrar en la suite, la aplicación publica versiones firmadas desde su propio repositorio con el flujo compartido de la organización, y su fila del manifiesto de la suite (`aps/provisionador/apps.json`, en gestion-aio) la declara: el paso «Aplicaciones» del Provisionador instala la publicación más reciente que admite el Nextcloud en marcha, comprobada antes de desempacarla, y el archivo de candado registra su etiqueta. Un establecimiento la recibe así, nunca desde la tienda de aplicaciones.
 
-Para trabajar dentro de la suite, clonar la aplicación en `apps/<id>` de gestion y converger con los objetivos `fix-mount-perms` y `seed` de su Makefile. Con el directorio presente, la provisión deja el clon intacto en vez de instalar la versión registrada encima.
-
-La provisión decide por un hecho, no por una bandera:
-
-| `apps/<id>/.git` | Qué hace la provisión | Por qué |
-|---|---|---|
-| Ausente: un servidor | Instala la versión del candado —la publicación ya verificada— y reconcilia el esquema | La misma siembra produce la misma instancia |
-| Presente: un desarrollador | Comprueba la versión, corre `occ upgrade` si cambió y nunca sobrescribe | Una siembra nunca descarta trabajo en curso |
-
-Al promoverla, la aplicación publica versiones firmadas desde su propio repositorio con el flujo compartido de la organización, y su fila del manifiesto de la suite (`apps.json`, en instalador) la declara: la instalación la resuelve y verifica en el momento de instalar, y el candado fija la versión que quedó. Un establecimiento la recibe así, nunca por la tienda de aplicaciones, que la suite mantiene cerrada.
-
-Una aplicación cortada de la plantilla, como estadistica, entra además en el clon del CI de gestion y en la compuerta de deriva al promoverse; toda aplicación promovida se declara en `componentes.yml` de este sitio.
+Toda aplicación de la suite se declara en `componentes.yml` de este sitio.
 
 ## Resultado
 
@@ -119,7 +107,6 @@ La aplicación pasa sus compuertas, la suite la instala desde su propia release 
 
 ### Deuda y límites
 
-- La deriva entre aplicaciones se vigila solo en territorio, farmacia y estadistica; epidemiologia se suma por comprobación cuando su árbol llegue a la forma común, y `ci.yml` es propio de cada aplicación por diseño.
 - El CI de epidemiologia no comprueba la deriva de aps-common.
 - La suite de integración no corre en CI.
-- El paquete que instala gestion queda atrás del `main` de la aplicación hasta el siguiente hito: farmacia lleva en `main` cambios no publicados sobre la etiqueta 0.11.1.
+- La suite instala la publicación más reciente de cada aplicación, que queda atrás de su `main` hasta la siguiente publicación.

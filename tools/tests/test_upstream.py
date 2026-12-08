@@ -467,7 +467,7 @@ class FidelityTest(unittest.TestCase):
         self.assertTrue(any("labels" in f for f in found), found)
 
     def test_a_cut_passes(self):
-        # owner 2026-10-29 (gestion#178): a suite removal may cut upstream lines
+        # a suite removal may cut upstream lines
         self.assertEqual(self.check(GOOD.replace(" Leer [la guía](https://example.org/g).", ""))[0], [])
         kept = "### Navegar\n\nHacer clic en el nombre de una carpeta de la lista para abrirla.\n"
         self.assertEqual(self.check(kept)[0], [])
@@ -1434,8 +1434,8 @@ class ServerUiStringsTest(unittest.TestCase):
 
 class StoreUiStringsTest(unittest.TestCase):
     """The suite's store apps (spreed, calendar…) are not APS repositories: their Spanish UI
-    strings come from their own upstream l10n, fetched next to the server's (never from the old
-    gestion's retired vendored tarballs). Only upstream-fidelity reads them."""
+    strings come from their own upstream l10n, fetched next to the server's. Only
+    upstream-fidelity reads them."""
 
     def test_the_manifest_store_apps_resolve_to_upstream_repos(self):
         # componentes.yml `kind: app` without a `fork:` field is the app-store set: each row

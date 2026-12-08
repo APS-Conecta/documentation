@@ -177,7 +177,7 @@ Ejemplo: si `categories.json` está disponible en `https://apps.nextcloud.com/ap
 ## En APS Conecta Gestión
 
 
-En APS Conecta Gestión la tienda de aplicaciones está cerrada: la imagen del servidor fija `NC_appstoreenabled` en `"0"`, de modo que ninguna vía —`occ`, las tareas de fondo o esta página— descarga de la tienda sin que alguien lo haya decidido. La puerta se abre solo para el comando que instala o actualiza una aplicación de la tienda, una a una, y se cierra con él. Ninguna imagen lleva una aplicación: cada una llega en su momento, por el canal que declara el manifiesto de la suite (`apps.json`, en el repositorio instalador):
+En APS Conecta Gestión, cada aplicación que la suite agrega llega por el canal que declara el manifiesto de la suite (`aps/provisionador/apps.json`, en gestion-aio): las propias y los forks, desde la publicación firmada de su repositorio; las de la tienda, desde la tienda de aplicaciones de Nextcloud, como en una instalación de Nextcloud sin cambios:
 
 | Canal | Aplicaciones | Cómo llegan |
 |---|---|---|

@@ -27,7 +27,7 @@ resumen: "Proveedor de búsqueda de archivos para Nextcloud 34: identidad del us
 
 La [corrección de origen](https://github.com/nextcloud/files_fulltextsearch/pull/463) conserva las consultas de autorización y utiliza el identificador real al completar el resultado. El paquete mantiene la interfaz y la licencia originales. La construcción compila la configuración de administración y copia el script heredado a su ruta habitual sin alterar sus bytes.
 
-ADR-0023 registra dos aplicaciones de tienda y este proveedor firmado. El retorno requiere una publicación compatible de tienda que incluya la corrección, una migración de canal y bloqueo de versión verificada, y las mismas pruebas de instalación y búsqueda. El seguimiento técnico registra la integración.
+`aps/keep-list.txt` de gestion-aio registra por qué la suite instala este fork en lugar de la publicación de la tienda: la de Nextcloud 34 no encuentra archivos de una cuenta cuyo nombre de usuario tiene un punto, y el fork se retira cuando la publicación de la tienda incluya la corrección.
 
 ```{toctree}
 :maxdepth: 1
