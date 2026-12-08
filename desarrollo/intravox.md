@@ -9,7 +9,7 @@ resumen: "Contratos del fork APS de IntraVox: páginas en una carpeta de grupo, 
 
 ## Propósito y diseño
 
-IntraVox es la intranet de la suite: el fork de APS Conecta de IntraVox, la aplicación de VoxCloud (`nextcloud/IntraVox`), que la suite instala como aplicación propia. Los equipos de comunicaciones publican y el personal lee. El personal la encuentra como «Inicio», la portada del establecimiento ({doc}`/usuario/inicio`).
+IntraVox es la intranet de la suite: el fork de APS Conecta de IntraVox, la aplicación de VoxCloud (`nextcloud/IntraVox`), que la suite instala como aplicación propia. Todo el personal lee y edita las páginas de la intranet. El personal la encuentra como «Inicio», la portada del establecimiento ({doc}`/usuario/inicio`).
 
 Decisiones de diseño:
 
@@ -27,7 +27,7 @@ El repositorio se mantiene como fork con funciones locales ([ADR-0001](https://g
 | Siembra gestionada | `occ intravox:import --skip-existing` (`ManagedTreeImporter`) nunca sobrescribe una página, un archivo ni una imagen existente. | `CHANGELOG.md`, `[3.2.0]` |
 | Muros | Una página con `"protected": true` rechaza eliminarse y moverse en el servidor; se edita, título incluido. | `CHANGELOG.md`, `[3.2.0]` |
 | Datos de demostración | Sin descarga remota: la única fuente es `demo-data/<lang>/` empaquetado, y el paso de reparación posterior a la migración solo converge la carpeta de grupo, los grupos y los permisos, sin contenido. | `CHANGELOG.md`, `[3.2.0]` |
-| Plegado compartido | `slugifyHeading` pliega los títulos con la regla compartida de aps-common, copiada en `src/aps/` por el objetivo `aps-sync` del `Makefile` del fork; `scripts/check-aps-parity.mjs` fija los anclajes byte a byte, porque están guardados en las páginas y en los enlaces compartidos. | `Makefile`, `src/utils/headingAnchors.js` |
+| Plegado compartido | `slugifyHeading` pliega los títulos con la regla compartida de aps-common, escrita en línea en `src/utils/headingAnchors.js`: el fork no exige `aps/common`. `scripts/check-slug-parity.mjs` fija los anclajes byte a byte, porque están guardados en las páginas y en los enlaces compartidos. | `CHANGELOG.md`, `[3.2.0]` |
 | Documentación | Los enlaces `<documentation>` de `appinfo/info.xml` apuntan a la documentación del fork; el corpus en neerlandés y las comparaciones comerciales del upstream están retirados. | ADR-0001 |
 
 La suite instala el fork así:
@@ -44,11 +44,13 @@ La lista de rutas es la referencia generada, {doc}`/_generated/referencia/intrav
 |---|---|---|
 | Cualquier cuenta con sesión | 120 | Páginas, medios, navegación, comentarios |
 | Administración | 12 | Datos de demostración, idiomas, datos huérfanos |
-| Administración, comprobada en el cuerpo | 22 | Ajustes, licencia, operaciones masivas, liberar un bloqueo ajeno |
+| Administración, comprobada en el cuerpo | 22 | Ajustes, licencia, operaciones masivas |
 | Administración de la carpeta de equipo, comprobada en el cuerpo | 6 | Exportar e importar ZIP y Confluence |
 | Anónima | 19 | `/feed/{token}`, `/api/share/{token}/…`, `/s/{shareToken}`, `/api/health` |
 
-La superficie OCS externa (`/api/v1/pages` y sus medios) admite autenticación básica. `openapi.json` describe la API (OpenAPI 3.1.0, versión 3.1.7). La protección de fuerza bruta de la plataforma puede responder 429 en cualquier ruta autenticada tras credenciales erróneas repetidas, y sigue respondiendo 429 aunque las credenciales ya sean correctas, hasta que vence la ventana: un cliente trata el 401 como terminal y no reintenta.
+Entre esas 22, la tabla del fork cuenta `forceReleaseLock`, que libera un bloqueo ajeno; su guarda, `PermissionService::isAdmin()`, exige lectura, modificación, creación y eliminación en la carpeta de grupo, y en la suite todo el personal las tiene.
+
+La superficie OCS externa (`/api/v1/pages` y sus medios) admite autenticación básica. `openapi.json` describe la API (OpenAPI 3.1.0, versión 3.2.2). La protección de fuerza bruta de la plataforma puede responder 429 en cualquier ruta autenticada tras credenciales erróneas repetidas, y sigue respondiendo 429 aunque las credenciales ya sean correctas, hasta que vence la ventana: un cliente trata el 401 como terminal y no reintenta.
 
 Contrato de la página:
 
@@ -84,7 +86,7 @@ Mapa de módulos <../_generated/mapa/intravox>
 | `scheduled` | Fecha de publicación futura | Quienes pueden escribir en la página |
 | `expired` | Fecha de vencimiento pasada | Quienes pueden escribir en la página |
 
-Sin MetaVox, o sin campos de fecha configurados, solo existen `draft` y `published`. La suite no instala MetaVox: un aviso vence cuando un editor lo devuelve a borrador.
+Sin MetaVox, o sin campos de fecha configurados, solo existen `draft` y `published`. La suite no instala MetaVox: en ella, una página está en `draft` o en `published`.
 
 **Bloqueo de edición.** `PageLockService` es un bloqueo pesimista por página en la tabla `intravox_page_locks`:
 
@@ -94,7 +96,7 @@ Sin MetaVox, o sin campos de fecha configurados, solo existen `draft` y `publish
 | Tomado | `acquireLock()` de la misma cuenta, o latido (`refreshLock()`) | Tomado, con el plazo renovado |
 | Tomado | `acquireLock()` de otra cuenta | Sin cambio; la respuesta devuelve quién lo tiene |
 | Tomado | `releaseLock()` de su dueño | Libre |
-| Tomado | `forceReleaseLock()` de la administración | Libre |
+| Tomado | `forceReleaseLock()` de una cuenta con lectura, modificación, creación y eliminación en la carpeta de grupo | Libre |
 | Tomado | 15 minutos sin latido | Vencido; se borra en la siguiente consulta del bloqueo o el siguiente intento de tomarlo |
 
 **Muro.** Una página pasa de normal a muro por el comando `intravox:protect` de la administración, o al crearse o importarse con `"protected": true`; retirarlo es el paso deliberado antes de eliminar o mover un muro. El cambio es idempotente: una página que ya está en el estado pedido no se reescribe; si cambia, primero se guarda una versión, de modo que el historial de la página lo revierte.
@@ -138,10 +140,9 @@ Un `PageNotFoundException` o un `ForbiddenException` nunca se convierte en 400: 
 
 - **Presupuesto de páginas.** El motor declara un límite gratuito de 50 páginas por idioma (`LicenseService.php`), que en el código actual solo se informa en las Configuraciones de administración: `checkPageLimit()` tiene un único llamador, `getStats()`.
 - **Telemetría.** La suite no escribe `telemetry_enabled`, que en el motor vale `true` por defecto (`lib/Service/TelemetryService.php`).
-- **Vencimiento editorial.** Sin MetaVox, ningún aviso se despublica solo. El disparador de adopción es que el piloto informe despublicaciones olvidadas o que el volumen de avisos supere lo que se cambia a mano.
 - **Idioma de fuentes y pie.** Las fuentes y el pie de página consultan el idioma propio del lector; las cuentas de la planilla sin `core/lang` reciben `en` en esas dos superficies hasta que el motor consolide su fuente de idioma.
 - **Evolución de la portada.** Una página que ya existe queda como la dejó el personal: un cambio en la portada que escribe gestion-aio llega solo a las instalaciones que aún no la tienen.
-- **Tamaño.** El tarball pesa 46 MB y trae 1546 archivos: la forma de envío del upstream, con traducciones automáticas, datos de demostración y vitrinas.
+- **Tamaño.** El tarball pesa 41 MB y trae 990 archivos: la forma de envío del upstream, con traducciones automáticas y datos de demostración.
 - **Traducción y nombre.** Las pestañas del panel «Estructura de páginas» (`Pages`, `On this page`) no tienen traducción en `l10n/es.json` y se muestran en inglés. La entrada de la barra de aplicaciones dice «IntraVox», mientras que el instalador y la portada la llaman «Inicio».
-- **Análisis estático.** La línea base de PHPStan (`phpstan-baseline.neon`) tiene 158 entradas; la regla del fork es que solo se reduce.
+- **Análisis estático.** La línea base de PHPStan (`phpstan-baseline.neon`) tiene 157 entradas; la regla del fork es que solo se reduce.
 - **Espejo.** El repositorio de GitHub es un espejo que recibe `main` y las etiquetas; las ramas de trabajo se desarrollan y se validan antes del espejo.
