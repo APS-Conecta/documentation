@@ -16,7 +16,7 @@ Decisiones de diseño:
 - **Una página es una carpeta.** La página `<pageId>/` contiene `<pageId>.json` (widgets y diseño) y `_media/`, dentro de una carpeta de grupo. La página hereda de la carpeta todo lo que Nextcloud da a una carpeta —compartir, ACL, versiones, papelera— e IntraVox no reimplementa nada de eso.
 - **La identidad es el `uniqueId`, nunca la carpeta.** El nombre de la carpeta se deriva del título y solo es único entre hermanas (una colisión recibe el sufijo `-2`, `-3`); renombrar o sufijar una carpeta no rompe enlaces, compartidos ni grupos de traducción.
 - **Doce widgets.** Texto, título, imagen, enlaces, separador, vídeo, noticias, personas, calendario, fuente, historia fotográfica e historia de archivos (`ALLOWED_WIDGET_TYPES` en `lib/Service/Sanitize/PageShapeSanitizer.php`); el saneador descarta cualquier otro tipo y admite como máximo cinco columnas.
-- **Comunicación de la organización, no productividad personal.** IntraVox publica para un público amplio; el Dashboard es la vista personal de cada cuenta.
+- **Comunicación de la organización, no productividad personal.** IntraVox publica para un público amplio. En la suite es la única portada: el paso «Página de bienvenida» desactiva el Dashboard.
 
 El repositorio se mantiene como fork con funciones locales ([ADR-0001](https://github.com/APS-Conecta/IntraVox/blob/main/docs/adr/0001-fork-with-local-features.md)): el upstream es el motor y se incorpora; las diferencias del fork son pocas y quedan registradas. Una incorporación desde el upstream que toca una de ellas vuelve a leer ese ADR antes de fusionarse.
 
@@ -101,32 +101,7 @@ Sin MetaVox, o sin campos de fecha configurados, solo existen `draft` y `publish
 
 ### Muro
 
-Un muro es estructura fija, no contenido congelado. Al declarar una sección `wall`, la siembra marca con `"protected": true` su estructura: el centro de la sección, cada página sembrada que tiene subpáginas —los «Avisos» de noticias, que la lista de avisos de la portada lee— y, en `equipos`, el centro más cada página de equipo. El motor rechaza eliminar o mover una página así: el menú de la página y el árbol no la ofrecen, y una petición directa responde `PAGE_PROTECTED`. Un muro sigue siendo editable, título incluido; lo que no se puede es sacarlo del sitio por accidente. La carpeta de un muro tampoco se puede renombrar —el enlace del sitio y los avisos de la portada encuentran una sección por su carpeta— y restaurar una versión anterior conserva el muro. Las publicaciones de ejemplo sembradas («Aviso de ejemplo», «Bienvenida», «Cómo publicar») no son muros: como toda publicación del personal, son páginas comunes que un editor puede borrar. La marca es por página, nunca una regla de carpeta: una regla de la carpeta de grupo heredaría sobre todas las publicaciones de `noticias`, y bajo las ACL sembradas solo la administración puede eliminar de todos modos. Retirar un muro son dos pasos deliberados de la administración: `occ intravox:protect <uniqueId> --off --user admin` (se guarda una versión primero) y después eliminar o mover la página; `--on` lo restablece y `--status` muestra el estado. Una instancia sembrada antes de que existieran los muros no lleva la marca en sus páginas —la siembra nunca reescribe una página existente— y se alza con `occ intravox:protect <uniqueId> --on --user admin`. La marca vive en el JSON de la página, así que las herramientas de administración que trabajan por debajo de la API de páginas la ignoran: la app Archivos (un administrador de la carpeta de grupo puede eliminar la carpeta —el procedimiento de recuperación se apoya justo en eso—), una importación ZIP con sobrescritura y el reinicio limpio.
-
-**Siembra por sección.** En cada siembra, la fase 41 compara la declaración `SITE_WELCOME` con la carpeta de grupo. El marcador de una sección es su página principal, `es/<sección>/<sección>.json`; el de una página de equipo, `es/equipos/<gid>/<gid>.json`; el de los archivos base, `es/navigation.json`.
-
-| Situación | Resultado |
-|---|---|
-| Declarada y ausente | Se renderiza, se importa y se registra `created` |
-| Declarada y presente | No se toca y se registra `exists`; lo que el personal borró dentro de ella sigue borrado |
-| Presente y no declarada | `scripts/divergence.sh` la informa; nunca se elimina |
-| Archivos base (`home.json`, `navigation.json`, `footer.json`) | Se renderizan solo en la primera siembra; después son datos del personal |
-
-### Declarar el árbol
-
-`sites/<slug>/site.sh` lleva una fila por sección, en el orden en que aparecen en el menú:
-
-```bash
-SITE_WELCOME=(
-  'noticias|wall'      # sección|bandera — wall = estructura fija, vacío = editable
-  'vida-cesfam|'
-  'documentos|wall'
-)
-```
-
-`scripts/deis.py` escribe este bloque por omisión para un sitio nuevo y nunca reescribe un archivo de sitio existente: un archivo anterior al bloque detiene la siembra con `FATAL: sites/<slug>/site.sh must set SITE_WELCOME` y el bloque se agrega a mano. Las secciones son carpetas de la biblioteca bajo `provisioning/intravox/es/sections/`; `equipos` es la única que se genera en vez de copiarse: declarada como `'equipos|wall'`, la siembra renderiza la página «Guía de equipos» más una página por fila de `SITE_TEAMS`, cada una enlazando la carpeta propia del equipo y legible por ese equipo y por las jefaturas. Una página restringida a un cargo (OIRS, Estadística REM) es una fila de equipo que se agrega a mano, por ejemplo `'role-oirs|OIRS'`: su página enlaza la única carpeta declarada que lleva su nombre (`Unidades/OIRS`), y un equipo cuya carpeta el sitio no declara detiene la siembra. La página de Documentos enlaza exactamente `SITE_SUBFOLDERS`; el menú y el pie listan las secciones declaradas y nada más, y la fila de accesos rápidos de la portada son tres fichas fijas —Recepción y admisión → la carpeta Transversal, Gestión y turnos, Teléfonos y anexos— seguidas de una ficha por sección declarada. Una fila que la biblioteca no conoce, una bandera desconocida o una página que enlazaría una carpeta que el sitio no tiene detienen la siembra con una línea `FATAL` antes de importar nada.
-
-**Agregar una sección después:** agregar la fila y sembrar. La siembra registra `welcome: section <nombre> created — add its menu entry and home tile by hand`: el menú y la portada ya son datos del personal para entonces, así que la siembra no los toca; agregar la entrada en el editor de menús de la administración. **Quitar una fila** no cambia nada en la instancia: `make divergence` lista la sección como viva pero no declarada, y una persona elimina la carpeta si eso es lo previsto.
+Un muro es estructura fija, no contenido congelado. El motor rechaza eliminar o mover una página con `"protected": true`: el menú de la página y el árbol no la ofrecen, y una petición directa responde `PAGE_PROTECTED`. Un muro sigue siendo editable, título incluido; lo que no se puede es sacarlo del sitio por accidente. La carpeta de un muro tampoco se puede renombrar, y restaurar una versión anterior conserva el muro. La marca es por página, nunca una regla de carpeta. Retirar un muro son dos pasos deliberados de la administración: `occ intravox:protect <uniqueId> --off --user admin` (se guarda una versión primero) y después eliminar o mover la página; `--on` lo restablece y `--status` muestra el estado. La portada que escribe el paso «Página de bienvenida» no lleva la marca; una página existente se alza como muro con `occ intravox:protect <uniqueId> --on --user admin`. La marca vive en el JSON de la página, así que las herramientas de administración que trabajan por debajo de la API de páginas la ignoran: la app Archivos (un administrador de la carpeta de grupo puede eliminar la carpeta), una importación ZIP con sobrescritura y el reinicio limpio.
 
 ## Taxonomía de errores
 
@@ -139,7 +114,7 @@ SITE_WELCOME=(
 | `PageConflictException` | 409 | Guardado obsoleto: el `baseVersion` enviado es anterior al mtime del archivo | Sí, después de recargar | Recargar la página y rehacer el cambio |
 | `CrossLanguageMoveException` | — | Mover una página a la carpeta de otro idioma | No | Ninguno: el rechazo es deliberado; en una operación masiva se informa por página y el resto continúa |
 | `InvalidImportException` | — | El ZIP de un editor no valida: `INVALID_ZIP`, `MISSING_EXPORT_JSON`, `INVALID_JSON`, `UNSUPPORTED_VERSION`, `INCOMPLETE_EXPORT` | No | Corregir el archivo; el código es estable y el mensaje en inglés es solo el respaldo |
-| `MOUNT_NAME_INVALID` | — | `groupfolder_name` vacío o con `/` | No | Corregir el valor; la fase 41 rechaza `IV_MOUNT` antes de escribirlo en el motor |
+| `MOUNT_NAME_INVALID` | — | `groupfolder_name` con `/`; un valor vacío vale `IntraVox` | No | Corregir el valor; el paso «Página de bienvenida» escribe «Intranet» |
 
 Un `PageNotFoundException` o un `ForbiddenException` nunca se convierte en 400: ambas excepciones extienden `\RuntimeException` para que los bloques que traducen `\InvalidArgumentException` a 400 no las absorban.
 
@@ -149,30 +124,16 @@ Un `PageNotFoundException` o un `ForbiddenException` nunca se convierte en 400: 
 - **La carrera por el bloqueo la resuelve la base de datos.** Un índice UNIQUE sobre `page_unique_id` impide dos bloqueos; quien pierde la inserción recibe el bloqueo existente.
 - **Los muros viven en el servidor.** Un guardado conserva la marca almacenada, nunca la del cliente, y ninguna refactorización retira la guarda del servidor.
 - **Una sola raíz configurada.** Ningún código nombra la carpeta de almacenamiento con un literal; todo pasa por `MountName`.
-- **La siembra nunca sobrescribe.** `--skip-existing` es obligatorio en la fase 41, y una sección existente no se vuelve a importar.
+- **La suite nunca sobrescribe una página.** El paso «Página de bienvenida» escribe en la carpeta Intranet `es/home.json`, la portada, y `es/navigation.json`, el menú con la sola entrada «Inicio», solo cuando la carpeta no los tiene: un archivo existente queda como lo dejó el personal.
 - **Los grupos propios de IntraVox no tienen permisos en la suite.** El paso «Página de bienvenida» de gestion-aio concede la carpeta Intranet a todo el personal y a los administradores de Nextcloud, y retira en ella los permisos de `IntraVox Admins`, `IntraVox Editors` e `IntraVox Users`, quienquiera que los haya dado.
 
 ## Dominios de fallo
 
-- **La carpeta de grupo.** Todo el contenido vive en una carpeta de grupo, y la app exige Team folders. Si `groupfolder_name` no coincide con la carpeta montada, cada página responde *IntraVox folder not found* hasta completar el cambio de nombre. La fase 41 se niega a sembrar mientras exista una carpeta con el nombre anterior: `occ intravox:setup` crearía una segunda carpeta, vacía, junto a la real.
-- **La app desactivada.** `defaultapp` cae al valor fijo `dashboard,files` y el inicio de sesión aterriza en el Dashboard. No se pierde contenido: las páginas son archivos.
+- **La carpeta de grupo.** Todo el contenido vive en una carpeta de grupo, y la app exige Team folders. Si `groupfolder_name` no coincide con la carpeta montada, cada página responde *IntraVox folder not found*.
+- **La app desactivada.** `defaultapp` cae al valor fijo `dashboard,files` y, con el Dashboard desactivado, el inicio de sesión aterriza en Archivos. No se pierde contenido: las páginas son archivos.
 - **Herramientas bajo la API de páginas.** La app Archivos (un administrador de la carpeta de grupo puede eliminar la carpeta), una importación ZIP con sobrescritura y el reinicio limpio de la administración ignoran la marca de muro.
 - **MetaVox ausente.** Las funciones que lo usan, como la importación y el filtrado de historias fotográficas, se degradan sin fallar.
-- **La siembra interrumpida.** El renderizador falla cerrado antes de importar nada. Una siembra que muere entre la importación y las reglas deja una página de equipo sin sus ACL, y la siguiente siembra no las reescribe: se reponen a mano con `occ groupfolders:permissions`, o se elimina la carpeta de esa página y se vuelve a sembrar.
-- **Contenido de demostración.** Si la marca `demo_data_imported` existe, la fase 41 se detiene: el contenido de demostración desplazaría a la portada sembrada.
 
-
-### Renombrar la carpeta de almacenamiento de una instalación existente
-
-Una instalación nueva recibe el nombre de la carpeta de `IV_MOUNT` (`scripts/env.sh`, por omisión «Intranet»): la fase 41 lo escribe en el motor antes de `intravox:setup`, cada «Abrir en Archivos» y el enlace de ubicación de la barra lateral abren la carpeta con ese nombre, y las páginas sembradas que dicen dónde vive el contenido lo nombran. Una instalación sembrada antes de que esto existiera lleva el valor por omisión del motor, `IntraVox`, y la siembra se niega a correr sobre ella (`FATAL`), porque crearía una segunda carpeta vacía; la misma negativa aplica cuando `IV_MOUNT` cambia y la carpeta ya lleva el nombre anterior, o ante un valor que el motor rechazaría (vacío o con `/`). Renombrar es manual, una sola vez y en este orden, sin `make seed` en medio; los comandos corren en el contenedor de Nextcloud como `www-data`:
-
-0. Antes de todo: `occ intravox:reindex --user admin --dry-run` y anotar la N de `Would index N of M page file(s)…`.
-1. `occ config:app:set intravox groupfolder_name --value Intranet`. Desde este momento el motor busca «Intranet», así que las páginas pueden responder *IntraVox folder not found* hasta el paso 2: hacerlo de inmediato.
-2. `occ groupfolders:list` para anotar el id de la carpeta montada como `IntraVox`; luego `occ groupfolders:rename <id> Intranet` (silencioso al triunfar). Por unos segundos el servidor web puede responder todavía con el nombre anterior —recargar; no hace falta reiniciar—.
-3. `occ intravox:reindex --user admin`. Debe indexar la misma N del paso 0: las filas del índice escritas bajo el nombre anterior se retiran. Corrido justo tras el paso 2 puede fallar una vez con *IntraVox folder not found* (el montaje renombrado aún no llega a la caché): esperar unos segundos y repetir; la corrida fallada no cambia nada.
-4. `make seed`: espera `welcome: section … exists` por cada fila, sin crear nada.
-
-La reversión es los mismos tres comandos con `IntraVox`, más `IV_MOUNT=IntraVox` en `.env` para que la siembra coincida. El personal ve el nombre nuevo en Archivos de inmediato; los enlaces de las páginas siguen el nombre configurado sin vaciar cachés. (Ensayado en el laboratorio Compose el 2026-09-29, IntraVox 3.1.7: 30 páginas, el árbol y los 97 archivos idénticos antes y después.)
 ## Deuda técnica y límites
 
 - **Presupuesto de páginas.** El motor declara un límite gratuito de 50 páginas por idioma (`LicenseService.php`), que en el código actual solo se informa en las Configuraciones de administración: `checkPageLimit()` tiene un único llamador, `getStats()`.
