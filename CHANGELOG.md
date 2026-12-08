@@ -130,6 +130,12 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
   code style with the `style` target before the PHP suite, and its command block runs `npm ci` before `make test`;
   «Calidad» says that the `test` target first runs `style`, whose ESLint step runs on the host after `npm ci`, and
   then the PHP suite inside `Dockerfile.test`. Both cite the `style` target at APS-Conecta/aps-common@38c4b1a.
+- Pages that named the deleted `gestion` and `instalador` repositories (#364) state what gestion-aio does at
+  APS-Conecta/gestion-aio@02cde2f, or drop the line where gestion-aio has no counterpart: the install folder
+  `/opt/aps-conecta/gestion`, the suite manifest `aps/provisionador/apps.json`, the Provisionador's steps, the static
+  gates and CI of gestion-aio on «AIO» and «Calidad», and the adaptations table of the legal notice. The «Entorno»
+  page, the development stack of «Arquitectura» and the organization drift gate leave the site. «Documentación»,
+  «Estadística», «IntraVox» and «files-fulltextsearch» drop the ADR numbers of the deleted `gestion` repository.
 - «IA» pages (#340): the developer page lists ia's decision records 0001–0006, each with its rule at
   APS-Conecta/ia@5a04470, and the «Escriba Virtual» admin page says that the Recording and Transcript files stay
   out of backups while parts of the Transcript pass through the database, which the nightly backup copies, until the
