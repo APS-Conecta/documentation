@@ -48,8 +48,6 @@ La postura de producción —HSTS, correo saliente, exigencia de dos factores—
 ## Requisitos
 
 - Un centro instalado con el instalador AIO y en marcha.
-- Una consola en el servidor, en la copia de gestion de `/opt/aps-conecta/gestion`, con permisos sobre Docker.
-- El `.env` de esa copia con `HTTP_PORT=443`, el puerto público que leen las pruebas.
 
 ## Pasos
 

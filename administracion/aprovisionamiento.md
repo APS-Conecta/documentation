@@ -13,13 +13,6 @@ Carga los archivos de fase numerados de `provisioning/phases/` en orden fijo y e
 Una fase que falla detiene la ejecución con `FATAL: phase <archivo> failed`, y ninguna fase traspasa variables de shell a la siguiente: el estado entre fases pasa por la instancia y las guardias lo vuelven a consultar.
 Una fase ejecutada fuera del ejecutor se niega a correr, porque sin el archivo del establecimiento recorrería arreglos vacíos y terminaría en verde sin escribir nada.
 
-El ejecutor tiene cuatro puertas de entrada:
-
-- La siembra explícita `bash provisioning/seed.sh`, en el repositorio instalador: la misma secuencia de fases, con toda su salida en pantalla.
-- El Provisionador del instalador de un centro, en el repositorio instalador, que ejecuta `bash provisioning/seed.sh` contra la instancia de {doc}`AIO </administracion/aio>` por `docker exec`.
-- El temporizador semanal `aps-conecta.timer`, que repite la provisión sin intervención los domingos a las 03:00 hora de Santiago (`aps-conecta provision --reponer`); en una instancia convergida no escribe nada, y una deriva aparece como unidad fallida.
-- El ensayo de instalación limpia de la integración continua, que instala la etiqueta publicada tal como la instala un establecimiento y siembra después; su segunda siembra, que no escribe nada, es una de sus pruebas.
-
 Antes de la primera fase, el ejecutor exige tres condiciones y se detiene si falta alguna:
 
 - `SITE`, en `.env`, nombra un archivo `sites/<slug>/site.sh` que existe.
