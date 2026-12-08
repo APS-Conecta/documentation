@@ -192,6 +192,6 @@ El candado de aplicaciones (`apps.lock.json`, en la carpeta del Provisionador, `
 
 Un temporizador del servidor, `aps-apps.timer`, ejecuta cada noche a las 06:15 UTC la actualización de las aplicaciones de la tienda con el comando de Nextcloud, `occ app:update --all`; las propias y los forks se quedan en la publicación que registra el candado. Para actualizar la suite, el administrador ejecuta de nuevo el comando de instalación ({doc}`AIO </administracion/aio>`): el paso «Aplicaciones» se ejecuta otra vez e instala solo las aplicaciones que faltan.
 
-Cuando una aplicación no se instala, el paso «Aplicaciones» la nombra con su motivo mientras las demás se instalan. Una publicación se rechaza cuando ninguna admite la versión de Nextcloud en marcha, cuando no está firmada con la clave de aplicaciones o cuando su paquete no coincide con su suma de verificación firmada o contiene algo más que la aplicación en esa versión. «Reintentar» instala las que fallaron.
+Cuando una aplicación no se instala, el paso «Aplicaciones» la nombra con su motivo mientras las demás se instalan. «Reintentar» instala las que fallaron.
 
 La instalación deshabilita además `nextcloud_announcements`, `firstrunwizard`, `survey_client` y `support` (paso «Tema y marca») y `dashboard` (paso «Página de bienvenida»); {doc}`/administracion/aprovisionamiento` describe cada paso.
