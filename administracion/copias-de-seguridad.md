@@ -60,7 +60,7 @@ La instalación monta cada disco elegido en «Almacenamiento» por su UUID, bajo
 3. Agregar la entrada de `/etc/fstab`, con el UUID, el punto de montaje y el formato leídos en el paso 1:
 
    ```console
-   echo 'UUID=<uuid> /mnt/aps-conecta/<uuid> ext4 defaults,nofail,x-systemd.device-timeout=10s,x-systemd.before=docker.service 0 2' | sudo tee -a /etc/fstab
+   echo 'UUID=<uuid> /mnt/aps-conecta/<uuid> <formato> defaults,nofail,x-systemd.device-timeout=10s,x-systemd.before=docker.service 0 2' | sudo tee -a /etc/fstab
    ```
 
    Las opciones hacen que el disco falte sin detener el arranque (`nofail`, con diez segundos de espera) y que se monte antes de Docker, para que los contenedores lo encuentren montado.
@@ -80,7 +80,7 @@ La instalación monta cada disco elegido en «Almacenamiento» por su UUID, bajo
 
 6. Usar la carpeta `/mnt/aps-conecta/<uuid>/aps-conecta/copias` como «Ubicación local de la copia de seguridad», como indica [Cambiar el destino](#copias-cambiar).
 
-Un disco ya montado en otro punto al arranque, por ejemplo `/srv`, se queda en su punto: el destino es su carpeta `aps-conecta/copias` en ese punto. La protección del punto vacío inmutable cubre solo los discos montados bajo `/mnt/aps-conecta/`: en un disco montado en otro punto, mientras falte, Docker puede crear carpetas en su punto de montaje vacío.
+Un disco ya montado en otro punto al arranque, por ejemplo `/srv`, se queda en su punto: el destino es su carpeta `aps-conecta/copias` en ese punto, como explica [«Almacenamiento»](#instalar-gestion-aio-almacenamiento).
 
 (copias-ssh)=
 ### Preparar el otro computador (SSH)
@@ -126,4 +126,4 @@ En «Almacenamiento» del servidor nuevo, elegir primero el disco del sistema pa
 | «Como la copia de seguridad inicial no fue exitosa, puede cambiar de nuevo la ruta de la copia.» | El destino no tomó la primera copia: leer el motivo en los «Registros» de la página, corregirlo — el disco montado, la carpeta, la clave autorizada — y enviar la ruta de nuevo. |
 | «¡La restauración falló inesperadamente! Ajuste la ruta y la contraseña de cifrado, pruébelas e intente restaurar de nuevo.» | La ruta o la contraseña de cifrado no abren la copia. Comprobar que la carpeta indicada contiene la subcarpeta `borg` y que la contraseña es la del archivo de contraseñas del servidor anterior, y probar de nuevo. |
 | La restauración no ofrece «Restaurar una instancia anterior de AIO desde una copia de seguridad» | El asistente ya entregó la dirección a AIO, y la página solo ofrece esa opción mientras no la tenga. Restaurar en un servidor nuevo, antes de avanzar el asistente más allá de «Centro». |
-| El disco montado no aparece en la lista de «Almacenamiento» | «Almacenamiento» lista los discos que puede leer: un disco cifrado sin desbloquear, y un volumen LVM o un RAID por software inactivo, no aparecen. Desbloquearlos o activarlos antes de abrir el asistente. |
+| El disco montado no aparece en la lista de «Almacenamiento» | Desbloquearlo o activarlo antes de abrir el asistente, como indica [«Almacenamiento»](#instalar-gestion-aio-almacenamiento). |
