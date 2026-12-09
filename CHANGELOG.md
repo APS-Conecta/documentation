@@ -9,6 +9,12 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- Custom Menu is a fork app of the suite manifest, installed from APS's signed release
+  (gestion-aio #199): the catalogue row, the side_menu developer page, the AIO page's app
+  channels, the apps administration page's channel table and the provisioning step row name
+  the fork, its v6.2.1 release (upstream 6.2.0 plus APS's `lib/` changes) and the SHA256SUMS
+  signature check, the news page records v6.2.1, and the components table carries the fork.
+
 - The IA pages and the catalogue describe what the suite runs (gestion-aio #166): the Context
   Agent page leaves the IA administration section with its table row, its sections of the apps
   each function needs and its link from the local model's limitations; the «Auditoría»

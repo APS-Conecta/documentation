@@ -54,7 +54,7 @@ components:
   # ---- Aplicaciones Nextcloud de terceros (las instala el manifiesto de la suite)
   - {name: Carpetas de grupo, kind: app, id: groupfolders, upstream: "https://github.com/nextcloud/groupfolders", licence: AGPL-3.0-or-later}
   - {name: Conector de Euro-Office, kind: app, id: eurooffice, container: eurooffice, upstream: "https://github.com/Euro-Office/eurooffice-nextcloud", licence: AGPL-3.0-only}
-  - {name: Menú lateral, kind: app, id: side_menu, upstream: "https://gitnet.fr/deblan/side_menu", licence: AGPL-3.0-or-later}
+  - {name: Menú lateral, kind: own-app, id: side_menu, repo: side_menu, upstream: "https://gitnet.fr/deblan/side_menu", fork: "https://github.com/APS-Conecta/side_menu", licence: AGPL-3.0-or-later, changes: "Publica upstream 6.2.0 con los cambios propios de lib/ (tipos estrictos y controladores con IUserSession inyectada); fork por preferencia del propietario, no para corregir un defecto de origen."}
   - {name: Talk, kind: app, id: spreed, container: talk, upstream: "https://github.com/nextcloud/spreed", licence: AGPL-3.0-or-later}
   - {name: Calendario, kind: app, id: calendar, upstream: "https://github.com/nextcloud/calendar", licence: AGPL-3.0-or-later}
   - {name: Contactos, kind: app, id: contacts, upstream: "https://github.com/nextcloud/contacts", licence: AGPL-3.0-or-later}
