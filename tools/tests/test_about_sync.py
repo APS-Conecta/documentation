@@ -167,7 +167,7 @@ class WriteTest(unittest.TestCase):
 
 class CatalogueRosterTest(unittest.TestCase):
     def test_only_catalogue_rows_are_read_never_an_out_of_scope_repo(self):
-        rows = load_catalogue(catalogue(out_of_scope="[context_agent]"))
+        rows = load_catalogue(catalogue(out_of_scope="[aps-conecta-web]"))
         github = totem_repo()
         run(rows, github, dry=True)
         self.assertEqual(github.reads, ["totem"])

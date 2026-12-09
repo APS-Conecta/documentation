@@ -22,7 +22,6 @@ Esta sección reúne, para quienes administran el servidor, las páginas sobre l
 - {nc-doc}`admin_manual/ai/app_text2image_stablediffusion2`
 - {nc-doc}`admin_manual/ai/app_recognize`
 - {nc-doc}`admin_manual/ai/app_context_chat`
-- {nc-doc}`admin_manual/ai/app_context_agent`
 - {nc-doc}`admin_manual/ai/app_summary_bot`
 - {nc-doc}`admin_manual/ai/app_text2speech_kokoro`
 - {nc-doc}`admin_manual/ai/app_live_transcription`

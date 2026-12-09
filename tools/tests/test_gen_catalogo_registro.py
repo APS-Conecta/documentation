@@ -24,7 +24,7 @@ class RegistroTest(unittest.TestCase):
         gc.selftest_registro()
 
 
-def catalogue(row_extra="", manuals="[desarrollo/totem.md, proyecto/novedades/totem.md]", out_of_scope="[context_agent]"):
+def catalogue(row_extra="", manuals="[desarrollo/totem.md, proyecto/novedades/totem.md]", out_of_scope="[aps-conecta-web]"):
     """A catalogo.yml with one totem row."""
     return (
         "org: APS-Conecta\n"
@@ -71,7 +71,7 @@ class CatalogueRowsTest(unittest.TestCase):
 
     def test_a_row_on_the_out_of_scope_list_fails(self):
         self.assertIn("rows also on out_of_scope: ['totem']",
-                      load_catalogue(catalogue(out_of_scope="[context_agent, totem]")))
+                      load_catalogue(catalogue(out_of_scope="[aps-conecta-web, totem]")))
 
     def test_the_developer_page_is_the_rows_first_desarrollo_manual(self):
         row = {"manuals": ["administracion/aio.md", "desarrollo/gestion-aio.md", "desarrollo/aio.md"]}

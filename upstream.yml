@@ -55,10 +55,12 @@ rename:
   # Páginas que nombran Nextcloud a propósito: el aviso explica el origen y las marcas.
   exempt_pages: [aviso]
 
-# Documentos sin prosa propia: solo un índice de árbol (toctree) del manual completo.
+# Documentos sin prosa propia: solo un índice de árbol (toctree) del manual completo; y los
+# documentos sin página en este sitio: el tejido no exige su bloque.
 exclude:
   - user_manual/contents
   - admin_manual/contents
+  - admin_manual/ai/app_context_agent
 
 # Reglas en orden; gana la primera que coincide. `from` es un docname o un prefijo con `/*`
 # (todo el subárbol). `to` admite {path}: la ruta bajo el prefijo, en minúsculas y con `_`

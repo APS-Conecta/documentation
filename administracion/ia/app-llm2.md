@@ -153,7 +153,7 @@ Si se quiere usar un modelo totalmente abierto que obtenga una puntuación verde
 
 - Actualmente OLMo solo funciona bien con entradas en inglés
 - En las pruebas de {vendor}`Nextcloud` produjo a veces resultados alucinados o ininteligibles; asegurarse de probar a fondo el modelo para el caso de uso
-- No puede usar herramientas, por lo que no puede usarse junto con {nc-ref}`Context Agent <ai-app-context_agent>`
+- No puede usar herramientas
 ````
 
 :::{note}
