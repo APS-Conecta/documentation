@@ -9,6 +9,12 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- The IA pages and the catalogue describe what the suite runs (gestion-aio #166): the Context
+  Agent page leaves the IA administration section with its table row, its sections of the apps
+  each function needs and its link from the local model's limitations; the «Auditoría»
+  developer and news pages leave with their catalogue row and the dropped path's two
+  `out_of_scope` names; and the weave map marks the Context Agent's upstream document without
+  a page.
 - The README is the site repository's landing (#354): the catalogue row's `role`, the CI and
   licence badges, and the sections of the README rule in `desarrollo/documentation.md`.
 - Office, Talk and Custom Menu use official packages; manuals, attribution and UI string sources follow their upstream repositories.
@@ -51,9 +57,8 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
   (`check-structure --readmes`, `term-check --readmes`) and `gen-inicio-rapido` report each
   catalogue README's findings per repo, and `upstreamlib.README_ENFORCED` (off) turns them into
   failures.
-- Catalogue rows for `auditoria`, `eurooffice` and `side_menu` (#352), with the `auditoria`
-  developer and news pages; `context_agent`, `nextcloud-mcp-connector` and `spreed` join
-  `out_of_scope`; each app with a screen carries `screen: true`. `gen-catalogo` requires every
+- Catalogue rows for `eurooffice` and `side_menu` (#352); `spreed` joins `out_of_scope`; each
+  app with a screen carries `screen: true`. `gen-catalogo` requires every
   row's developer page (its first `desarrollo/` manual), keeps rows off `out_of_scope` and takes
   `screen` only as `true`. `about-sync` writes and reads back each row's About box: description
   (`role`), website (the developer page) and topics; it skips archived repositories, and
@@ -212,9 +217,6 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 - «Epidemiología» (usuario) (#396): the `resumen` names the informe semanal de Circulación de Virus Respiratorios
   and the Tablero ETI e IRAG, and the steps of «Consultar el Tablero ETI e IRAG» name the pane by that name, as
   APS-Conecta/epidemiologia@aaa923c `CONTEXT.md:59-60` and `:71` and `src/panes.js:60` and `:65` set.
-- «Auditoría» (#370): the «Quién registra» row says that a call without a user receives HTTP 401, and that a call
-  from another ExApp or with the user's own password receives HTTP 403, as APS-Conecta/auditoria@d470b1a's
-  `tests/integration/AuditLogTest.php` expects.
 - totem's catalogue `role` (#367), which the catalogue page and totem's About description show, says what totem
   does in the terms of totem's glossary (APS-Conecta/totem@0f675f2 `CONTEXT.md`) and holds no word of its _Avoid_
   lists: the paciente saca su turno en el tótem, the ventanilla calls it and the pantalla de sala announces it.

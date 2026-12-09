@@ -71,7 +71,6 @@ Nextcloud usa la modularidad para separar la funcionalidad de IA en bruto de las
 | Context Chat | [Nextcloud Assistant Context Chat](https://apps.nextcloud.com/apps/context_chat) | Amarillo | Sí | Sí | No | Sí |
 | | [Nextcloud Assistant Context Chat (Backend)](https://apps.nextcloud.com/apps/context_chat_backend) | Amarillo | Sí | Sí | No | Sí |
 | Búsqueda de Context Chat | [Nextcloud Assistant Context Chat](https://apps.nextcloud.com/apps/context_chat) | Amarillo | Sí | Sí | No | Sí |
-| Context Agent | [Nextcloud Context Agent (ExApp)](https://apps.nextcloud.com/apps/context_agent) | Verde | Sí | Sí | Sí | Sí |
 | Texto a voz | [Open AI Text To Speech](https://apps.nextcloud.com/apps/integration_openai) | Rojo | No | No | No | No |
 | | [Local Text To Speech (ExApp)](https://apps.nextcloud.com/apps/text2speech_kokoro) | Amarillo | Sí | Sí | No | Sí |
 | Generación de documentos | [Nextcloud Office](https://apps.nextcloud.com/apps/richdocuments) | Verde | Sí | Sí | Sí | Sí |
@@ -203,7 +202,6 @@ La función Context Chat de {vendor}`Nextcloud` se introdujo en Nextcloud Hub 7 
 ##### Apps de frontend
 
 - [Assistant](https://apps.nextcloud.com/apps/assistant) para ofrecer una interfaz gráfica para las tareas de Context Chat
-- [Nextcloud Context Agent](https://apps.nextcloud.com/apps/context_agent) para ofrecer Context Chat como herramienta que el agente puede ejecutar en la función «Chat with AI»
 
 ##### Apps de backend
 
@@ -233,23 +231,6 @@ La función de búsqueda de Context Chat de {vendor}`Nextcloud` permite buscar e
 ##### Apps proveedoras
 
 Ver la sección *Context Chat* anterior.
-
-#### Context Agent
-
-La función Context Agent de {vendor}`Nextcloud` se introdujo en Nextcloud Hub 9 (v30). Permite pedir al asistente que ejecute tareas relacionadas con Nextcloud. Hay que instalar tanto la app context_agent como un proveedor de procesamiento de texto.
-
-##### Apps de frontend
-
-- [Assistant](https://apps.nextcloud.com/apps/assistant) para ofrecer una interfaz gráfica para la función «Chat with AI»
-
-##### Apps de backend
-
-- [Nextcloud Context Agent](https://apps.nextcloud.com/apps/context_agent) para capacidades de IA agéntica en la función «Chat with AI» (soporte al cliente disponible previa solicitud)
-
-##### Apps proveedoras
-
-- {nc-ref}`llm2 <ai-app-llm2>` - Ejecuta modelos LLM de IA de código abierto en el hardware del propio servidor (soporte al cliente disponible previa solicitud)
-- [OpenAI and LocalAI integration (mediante la API de OpenAI)](https://apps.nextcloud.com/apps/integration_openai) - Se integra con la API de OpenAI para aportar funcionalidad de IA desde los servidores de OpenAI (soporte al cliente disponible previa solicitud; ver {nc-ref}`IA como servicio <ai-ai_as_a_service>`)
 
 #### Generación de documentos
 

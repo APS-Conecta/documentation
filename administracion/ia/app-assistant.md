@@ -118,14 +118,6 @@ Para usar la función «Chat de audio», que permite interactuar con el chat del
     - {nc-ref}`stt_whisper2 <ai-app-stt_whisper2>` - Ejecuta modelos de IA de voz a texto de código abierto en el hardware del propio servidor (soporte al cliente disponible previa solicitud)
     - {nc-ref}`text2speech_kokoro <ai-app-text2speech_kokoro>` - Ejecuta modelos de IA de texto a voz de código abierto en el hardware del propio servidor (soporte al cliente disponible previa solicitud)
 
-#### Context Agent
-
-Para usar la función de agente de IA, que ejecuta acciones en nombre del usuario a partir del chat con IA, se necesitan las siguientes apps:
-
-- {nc-ref}`context_agent <ai-app-context_agent>` - (soporte al cliente disponible previa solicitud)
-
-También se necesita un proveedor de procesamiento de texto de los indicados arriba (es decir, *llm2* o *integration_openai*).
-
 #### Texto a voz
 
 Para usar la conversión de texto a voz se necesita una app que aporte un backend de texto a voz, que puede ser una de las siguientes:
