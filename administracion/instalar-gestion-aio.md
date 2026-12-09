@@ -241,6 +241,10 @@ Cada disco muestra su tamaño y su espacio libre. Un disco distinto del disco de
 | «disco USB: solo para copias» | Un disco USB guarda solo la copia de seguridad, para que un cable desconectado no detenga la suite. |
 | «sin espacio suficiente» | Falta espacio libre para esa parte. |
 
+«Almacenamiento» lista solo los discos que puede leer: un disco cifrado que no se ha desbloqueado, y un volumen LVM o un RAID por software inactivo, no aparecen. Desbloquearlos o activarlos antes de ejecutar el asistente.
+
+Un disco que ya está montado en otro punto al arranque, por ejemplo `/srv`, se queda en ese punto, sea para los archivos del personal o para las copias: la carpeta correspondiente va en ese punto. La instalación hace inmutable el punto de montaje vacío solo de los discos que monta ella bajo `/mnt/aps-conecta/`: mientras un disco montado en otro punto falte, Docker puede crear carpetas en su punto vacío.
+
 Antes de «Instalar», un disco puede guardar una parte solo con espacio libre para ella: 1 GB para los archivos que crea la instalación, 5 GB para la primera copia de seguridad, 6 GB si guarda ambas. El disco del sistema necesita además los 21 GB de la suite.
 
 Si la copia de seguridad queda en el mismo disco que los archivos del personal, «Almacenamiento» advierte «La copia de seguridad queda en el mismo disco que los archivos del personal: si ese disco falla, se pierden ambos. Para protegerlos, conecte otro disco al servidor.». La advertencia no impide continuar.
@@ -258,6 +262,8 @@ El otro computador recibe la copia de seguridad por SSH, en un repositorio de Bo
 2. Presionar «Probar la conexión».
 3. Si la prueba falla, leer el motivo que muestra el asistente y corregirlo. Cuando el otro computador no acepta la clave de AIO, agregar en él la clave pública que el asistente muestra bajo «Agregue esta clave pública de AIO a ~/.ssh/authorized_keys del usuario en el otro computador; un servicio de copias con Borg la pide al crear el repositorio:».
 4. Presionar «Probar de nuevo» y esperar «El otro computador responde: la copia de seguridad de cada noche irá allí.».
+
+La preparación completa del otro computador — Borg instalado, un usuario, la clave de AIO autorizada y la carpeta del repositorio; un servicio de hospedaje de repositorios Borg pide solo la clave — está en {doc}`/administracion/copias-de-seguridad`.
 
 ### 7. Revisar
 
@@ -390,7 +396,7 @@ La contraseña se escribe en la pregunta del comando y no se ve al escribirla: n
 
 La copia de seguridad de AIO corre cada noche a las 06:00 UTC (las 02:00 o las 03:00 en Chile continental) y se guarda en el destino elegido en [«Almacenamiento»](#instalar-gestion-aio-almacenamiento): la carpeta `/var/backups/aps-conecta` del servidor, la carpeta `aps-conecta/copias` de otro disco o un repositorio en otro computador por SSH. La instalación prueba el destino antes de «Listo». Durante la copia, los contenedores se detienen y se reinician al terminar. Las copias están cifradas: para restaurar una en otro servidor se necesita la contraseña de cifrado del archivo de contraseñas.
 
-Después de «Listo», para cambiar el destino de las copias o restaurar una copia, use la página de AIO en `https://<centro>.gestion.apsconecta.cl:8080`, con la frase de contraseña del archivo de contraseñas. El navegador advierte que la conexión no es privada: esa página usa un certificado interno de AIO. Mientras la suite está en marcha, esa página bloquea el inicio de sesión directo y explica cómo desbloquearlo.
+Después de «Listo», para cambiar el destino de las copias o restaurar una copia, use la página de AIO en `https://<centro>.gestion.apsconecta.cl:8080`, con la frase de contraseña del archivo de contraseñas. El navegador advierte que la conexión no es privada: esa página usa un certificado interno de AIO. Mientras la suite está en marcha, esa página bloquea el inicio de sesión directo y explica cómo desbloquearlo. El paso a paso — cambiar el destino, montar un disco nuevo, preparar el otro computador y restaurar una copia en un servidor nuevo — está en {doc}`/administracion/copias-de-seguridad`.
 
 ## Verificación
 
