@@ -14,5 +14,5 @@ Cambios de la integración de Custom Menu en APS Conecta. Las novedades del prod
 
 | Versión | Fecha | Cambio |
 |---|---|---|
-| Próxima versión |  | Instalación del paquete oficial desde la tienda de aplicaciones, con su firma e integridad verificadas. |
+| 6.2.1 | 2026-12-08 | Incorpora upstream 6.2.0 con los cambios propios de `lib/` y se publica por el canal firmado de APS Conecta, del que la suite instala el menú; una instalación que tenía la copia de la tienda pasa a esta publicación conservando su configuración. |
 | 6.0.1 | 2026-10-24 | Primera versión desde el repositorio propio: el tarball AGPL 6.0.1 de upstream, firmado con la clave de aplicaciones y publicado como release. |

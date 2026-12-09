@@ -181,8 +181,8 @@ En APS Conecta Gestión, el manifiesto de la suite (`aps/provisionador/apps.json
 
 | Canal | Aplicaciones | Cómo llegan |
 |---|---|---|
-| Publicación firmada (`own` y `fork`) | Inicio (IntraVox), Epidemiología, Territorio, Protección de cargas de archivos y Búsqueda en archivos | La publicación más reciente del repositorio de cada aplicación que admite la versión de Nextcloud en marcha, comprobada antes de desempacarla: la clave de aplicaciones de la suite firmó su `SHA256SUMS`, que lleva la suma del paquete, y el paquete contiene solo la carpeta de la aplicación, en la versión que nombra su etiqueta |
-| Tienda (`store`) | Carpetas de equipo, Calendario, Contactos y Menú personalizado | La tienda de aplicaciones de Nextcloud, de la que `occ app:enable` las descarga |
+| Publicación firmada (`own` y `fork`) | Inicio (IntraVox), Epidemiología, Territorio, Protección de cargas de archivos, Búsqueda en archivos y Menú personalizado (Custom Menu) | La publicación más reciente del repositorio de cada aplicación que admite la versión de Nextcloud en marcha, comprobada antes de desempacarla: la clave de aplicaciones de la suite firmó su `SHA256SUMS`, que lleva la suma del paquete, y el paquete contiene solo la carpeta de la aplicación, en la versión que nombra su etiqueta |
+| Tienda (`store`) | Carpetas de equipo, Calendario y Contactos | La tienda de aplicaciones de Nextcloud, de la que `occ app:enable` las descarga |
 | Componentes | Talk: `spreed`; Euro-Office: `eurooffice`; ClamAV (antivirus): `files_antivirus`; Búsqueda de texto completo: `fulltextsearch` y `fulltextsearch_elasticsearch` | AIO las instala desde la tienda con el interruptor de cada componente. El proveedor de archivos de la búsqueda, `files_fulltextsearch`, es la fila Búsqueda en archivos del manifiesto: el fork reemplaza la copia de la tienda que instala AIO |
 | Opcionales (`optional`) | Farmacia, Estadística, Tótem, Recursos Humanos e «IA» | Por la publicación firmada, cuando el operador las marca en la lista «Aplicaciones opcionales» de la pantalla «Revisar»; una aplicación no marcada no se instala, salvo «IA» cuando el operador marca «IA local» |
 

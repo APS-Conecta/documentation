@@ -164,7 +164,7 @@ repos:
       - desarrollo/side_menu.md
       - proyecto/novedades/side_menu.md
     depends_on: []
-    status: "Publicado en v6.0.2; la suite instala Custom Menu desde la tienda de aplicaciones"
+    status: "Publicado en v6.2.1; la suite instala Custom Menu desde el fork de APS Conecta"
     readme: .github/README.md
     screen: true
   - repo: aps-common
