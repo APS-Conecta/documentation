@@ -390,7 +390,53 @@ La contraseña se escribe en la pregunta del comando y no se ve al escribirla: n
 
 La copia de seguridad de AIO corre cada noche a las 06:00 UTC (las 02:00 o las 03:00 en Chile continental) y se guarda en el destino elegido en [«Almacenamiento»](#instalar-gestion-aio-almacenamiento): la carpeta `/var/backups/aps-conecta` del servidor, la carpeta `aps-conecta/copias` de otro disco o un repositorio en otro computador por SSH. La instalación prueba el destino antes de «Listo». Durante la copia, los contenedores se detienen y se reinician al terminar. Las copias están cifradas: para restaurar una en otro servidor se necesita la contraseña de cifrado del archivo de contraseñas.
 
-Después de «Listo», para cambiar el destino de las copias o restaurar una copia, use la página de AIO en `https://<centro>.gestion.apsconecta.cl:8080`, con la frase de contraseña del archivo de contraseñas. El navegador advierte que la conexión no es privada: esa página usa un certificado interno de AIO. Mientras la suite está en marcha, esa página bloquea el inicio de sesión directo y explica cómo desbloquearlo.
+Después de «Listo», el destino de las copias se cambia en la página de AIO ([Cambiar el destino después de «Listo»](#instalar-gestion-aio-cambiar-destino)) y una copia se restaura desde la misma página ([Restaurar una copia de seguridad](#instalar-gestion-aio-restaurar)); un disco que se agrega al servidor se monta a mano ([Montar un disco nuevo a mano](#instalar-gestion-aio-montar-disco)).
+
+(instalar-gestion-aio-cambiar-destino)=
+#### Cambiar el destino después de «Listo»
+
+1. Abrir la página de AIO en `https://<centro>.gestion.apsconecta.cl:8080` e iniciar sesión con la frase de contraseña del archivo de contraseñas. El navegador advierte que la conexión no es privada: esa página usa un certificado interno de AIO. Mientras la suite está en marcha, esa página bloquea el inicio de sesión directo y explica cómo desbloquearlo.
+2. En la sección «Copias de seguridad y restauración», presionar «Restablecer la ubicación de la copia de seguridad» y confirmar: la página vuelve a pedir la ubicación.
+3. Enviar la nueva ubicación con el botón «Enviar la ubicación de la copia de seguridad»:
+   - otro disco del servidor, montado a mano ([Montar un disco nuevo a mano](#instalar-gestion-aio-montar-disco)): en «Ubicación local de la copia de seguridad», la carpeta `aps-conecta/copias` de ese disco; la copia queda en su subcarpeta `borg`;
+   - un computador por SSH, preparado como indica [Copias en otro computador](#instalar-gestion-aio-ssh): en «Repositorio borg remoto», `ssh://usuario@computador:puerto/carpeta`.
+
+La copia de cada noche va al nuevo destino desde la noche siguiente; las copias anteriores quedan donde están. La contraseña de cifrado no cambia: sigue siendo la del archivo de contraseñas.
+
+(instalar-gestion-aio-montar-disco)=
+#### Montar un disco nuevo a mano
+
+«Almacenamiento» monta los discos que elige; un disco que se agrega después de «Listo» se monta a mano, con los mismos pasos que la instalación usa. En los comandos, reemplazar `<UUID>` por el UUID del disco y `ext4` por su formato (`xfs` o `btrfs`, si ese es):
+
+```console
+sudo lsblk -o NAME,FSTYPE,UUID,MOUNTPOINTS
+sudo mkdir -p /mnt/aps-conecta/<UUID>
+sudo chattr +i /mnt/aps-conecta/<UUID>
+echo 'UUID=<UUID> /mnt/aps-conecta/<UUID> ext4 defaults,nofail,x-systemd.device-timeout=10s,x-systemd.before=docker.service 0 2' | sudo tee -a /etc/fstab
+sudo systemctl daemon-reload
+sudo mount /mnt/aps-conecta/<UUID>
+sudo mkdir -p /mnt/aps-conecta/<UUID>/aps-conecta/copias
+```
+
+- `lsblk` muestra cada disco con su formato y su UUID; el disco nuevo aparece sin punto de montaje.
+- `nofail`: un disco que falte o se desconecte nunca detiene el arranque del servidor.
+- `x-systemd.before=docker.service`: el disco queda montado antes de que Docker arranque, para que los contenedores de la suite lo encuentren.
+- El punto de montaje se crea vacío e inmutable (`chattr +i`): nada puede escribir en él si el disco no está montado.
+- La carpeta `aps-conecta/copias` del disco es el destino de la copia; su subcarpeta `borg` guarda el repositorio. Para usarlo, apuntar la página de AIO a `/mnt/aps-conecta/<UUID>/aps-conecta/copias`, como indica [Cambiar el destino después de «Listo»](#instalar-gestion-aio-cambiar-destino).
+
+(instalar-gestion-aio-restaurar)=
+#### Restaurar una copia de seguridad
+
+Una restauración devuelve una instalación completa a la noche de una copia: personas, archivos y aplicaciones. Se hace desde la página de AIO, con el archivo de contraseñas del **servidor anterior** a mano: sus copias se abren con la contraseña de cifrado con la que se crearon, la de ese archivo.
+
+1. En el servidor nuevo, instalar la suite como cualquier instalación: el comando y el asistente. En [«Almacenamiento»](#instalar-gestion-aio-almacenamiento):
+   - en «Archivos del personal», elegir el disco que antes los guardaba: los archivos restaurados quedan allí;
+   - en «Copias de seguridad», elegir el destino donde están las copias que se van a restaurar: el mismo computador por SSH de antes, o el disco que guarda su carpeta `aps-conecta/copias` — montado a mano ([Montar un disco nuevo a mano](#instalar-gestion-aio-montar-disco)) si es un disco nuevo.
+2. Llegar a «Listo» y abrir la página de AIO como indica [Cambiar el destino después de «Listo»](#instalar-gestion-aio-cambiar-destino), paso 1, con la frase de contraseña del archivo de contraseñas de esta instalación.
+3. En la sección «Copias de seguridad y restauración»: si la página pide la ubicación y la contraseña de cifrado, enviar las del servidor anterior; con la ubicación ya elegida en «Almacenamiento», seguir directo.
+4. En «Restauración de la copia de seguridad», elegir la noche en la lista y presionar «Restaurar la copia de seguridad seleccionada», con su confirmación. Los contenedores se detienen, la copia se restaura (bastante rápida: usa rsync y solo transfiere lo modificado) y la suite vuelve a la marcha con lo que había en esa noche.
+
+Después de la restauración, las cuentas del personal y sus contraseñas son las de la noche restaurada; la frase de contraseña de AIO se conserva, la de esta instalación. La copia de cada noche sigue en el destino elegido.
 
 ## Verificación
 
