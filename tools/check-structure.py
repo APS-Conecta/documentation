@@ -187,7 +187,7 @@ README_SECTIONS = ["Qué hace", "Estructura", "Requisitos", "Instalación", "Ini
 FORK_LANDING = ".github/README.md"
 FORK_SECTIONS = README_SECTIONS[:-1] + ["Proyecto original"] + README_SECTIONS[-1:]
 # A published capture: a file of capturas/, which `make html` publishes under _images/ (the
-# hand-made ones and the per-app ones tools/fetch-captures.py writes).
+# frozen set, hand-renewed when a screen truly changes (#474)).
 CAPTURES_DIR = "capturas"
 CAPTURES = REPO_ROOT / CAPTURES_DIR
 CAPTURES_URL = "https://aps-conecta.github.io/documentation/_images/"
