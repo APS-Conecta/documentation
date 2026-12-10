@@ -96,7 +96,6 @@ El `aps-drift` de cada aplicación prueba que su copia coincide con el paquete; 
 El workflow `build` corre estos objetivos del Makefile del sitio:
 
 ```bash
-make captures
 make html
 make test
 make fidelity
@@ -109,7 +108,6 @@ make check-site
 
 | Objetivo | Qué prueba |
 |---|---|
-| `captures` | Que cada fila con `screen: true` tenga su captura en una versión publicada; descarga la de la versión más reciente que la lleva |
 | `html` | Que el sitio compila con `-W --keep-going` después de obtener la marca, el clon upstream y las páginas generadas; la tabla de componentes falla si gestion-aio distribuye algo que `componentes.yml` no declara, o al revés |
 | `test` | Las pruebas unitarias de `tools/` y las autopruebas de los generadores |
 | `fidelity` | Que cada bloque tejido dice lo que dice su fuente upstream, con cobertura completa |

@@ -77,10 +77,5 @@ readme-check:
 
 .PHONY: readme-check
 
-# Each screen-flagged app's capture, fetched into capturas/<slug>.png from the newest release that
-# carries it (tools/fetch-captures.py); html publishes every file of capturas/ under _images/, the
-# URL a README embeds. Run it before html; gh reads its own session or GH_TOKEN.
-captures:
-	python3 tools/fetch-captures.py
-
-.PHONY: captures
+# The capture set is frozen: committed files, hand-renewed when a screen truly changes (#474);
+# html publishes every file of capturas/ under _images/, the URL a README embeds.

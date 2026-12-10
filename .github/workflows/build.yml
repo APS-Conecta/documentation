@@ -64,10 +64,6 @@ jobs:
           actionlint --version
       - name: Lint workflows
         run: actionlint .github/workflows/*.yml
-      - name: Captures (each screen-flagged app's shot, from the newest release that carries it)
-        env:
-          GH_TOKEN: ${{ github.token }}   # the job's read-only token: gestion-aio and buscador-documental are public
-        run: make captures
       - name: "Site build (the make contract: -W --keep-going lives in the Makefile)"
         env:
           GH_TOKEN: ${{ steps.token.outputs.token }}   # gen-catalogo.py live visibility

@@ -11,7 +11,7 @@
 #   brand     HTTP 200 x6 under _static/ — the token file, 2 woff2 + 2 logo SVG + the favicon
 #             (delivery, via context.request; the page only fetches faces in use)
 #   captures  HTTP 200 for every file of capturas/ under _images/, the URL a README embeds: the
-#             hand-made captures and the per-app ones `make captures` fetched
+#             frozen set, hand-renewed when a screen truly changes (#474)
 #   fonts     after document.fonts.ready, fonts.check('400 1em "Nunito Sans"') and
 #             ('600 1em "Fraunces"') are both true, and both faces are loaded —
 #             use, not just delivery (check() alone is vacuously true with no

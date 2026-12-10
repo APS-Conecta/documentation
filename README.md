@@ -84,7 +84,7 @@ COPYING             licencia del texto y las capturas
 
    ```console
    actionlint
-   make captures html test fidelity term-check readme-check rebrand-check linkcheck check-site structure
+   make html test fidelity term-check readme-check rebrand-check linkcheck check-site structure
    ```
 
 ## Publicación de versiones
