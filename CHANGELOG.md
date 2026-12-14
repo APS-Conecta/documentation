@@ -9,6 +9,11 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- The repository carries the org's shared agent rules (#480): `AGENTS.md` opens with the block
+  rendered from APS-Conecta/.github and keeps only this repository's rules under "This repo"; the
+  one-line `CLAUDE.md` pointer and its build exclude leave; the developer page and the README name
+  the `aps-agent-rules` flow, and the developer page names `AGENTS.md` as the only rules file.
+
 - Custom Menu is a fork app of the suite manifest, installed from APS's signed release
   (gestion-aio #199): the catalogue row, the side_menu developer page, the AIO page's app
   channels, the apps administration page's channel table and the provisioning step row name
