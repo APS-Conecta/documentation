@@ -142,6 +142,11 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- The install guide's backup chapters follow APS-Conecta/gestion-aio v1.2.0 (gestion-aio #137): restoring onto a new
+  server uses AIO's first-run restore, before «Dirección», with the old server's encryption password, since AIO's
+  running page restores only with the server's own; the restored files land on the system disk; the SSH computer is
+  prepared with Borg, a user, AIO's key and a folder; AIO's page opens through Nextcloud's «Nextcloud All-in-One»
+  link; and «Almacenamiento» names the disks it cannot read and what the immutable mount point covers.
 - «Usuarios y grupos» (#437) names AIO as the source of the `admin` group, as APS-Conecta/gestion-aio@0e5b448 runs it:
   Nextcloud's first install, which AIO's Nextcloud container runs with the administrator `admin`, creates the group with
   that account in it; the person marked in «Primer administrador» joins it through the «Cuentas del personal» step. The
