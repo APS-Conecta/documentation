@@ -230,7 +230,7 @@ Una planilla corregida actualiza el nombre, el correo y el cargo de cada persona
 
 Si ningún otro disco puede guardar la copia de seguridad y el disco del sistema tiene espacio para ella, el asistente ya marca la carpeta de copias del servidor. Con los archivos del personal en el disco del sistema, AIO los guarda en su propio volumen; en otro disco, en su carpeta `aps-conecta/archivos`.
 
-La instalación monta cada disco elegido en `/mnt/aps-conecta/<UUID>`, con el punto de montaje vacío e inmutable: si el disco falta, nada, ni siquiera Docker, puede escribir en su lugar. Un disco que el servidor ya monta en cada arranque en otro lugar, por ejemplo `/srv`, conserva ese punto de montaje, y esa protección no lo cubre: mientras ese disco falta, Docker puede crear carpetas en su punto de montaje vacío.
+La instalación monta cada disco elegido en `/mnt/aps-conecta/<UUID>`, con el punto de montaje vacío e inmutable que explica [Montar un disco nuevo a mano](#instalar-gestion-aio-montar-disco). Un disco que el servidor ya monta en cada arranque en otro lugar, por ejemplo `/srv`, conserva ese punto de montaje, y esa protección no lo cubre: mientras ese disco falta, Docker puede crear carpetas en su punto de montaje vacío.
 
 Cada disco muestra su tamaño y su espacio libre. Un disco distinto del disco del sistema necesita el formato ext4, xfs o btrfs. El que no puede guardar una parte aparece como «No disponible», con su motivo:
 
@@ -409,21 +409,21 @@ La contraseña se escribe en la pregunta del comando y no se ve al escribirla: n
 
 La copia de seguridad de AIO corre cada noche a las 06:00 UTC (las 02:00 o las 03:00 en Chile continental) y se guarda en el destino elegido en [«Almacenamiento»](#instalar-gestion-aio-almacenamiento): la carpeta `/var/backups/aps-conecta` del servidor, la carpeta `aps-conecta/copias` de otro disco o un repositorio en otro computador por SSH. La instalación prueba el destino antes de «Listo». Durante la copia, los contenedores se detienen y se reinician al terminar. Las copias están cifradas: para restaurar una en otro servidor se necesita la contraseña de cifrado del archivo de contraseñas.
 
-Después de «Listo», el destino de las copias se cambia en la página de AIO ([Cambiar el destino después de «Listo»](#instalar-gestion-aio-cambiar-destino)) y una copia se restaura desde la misma página ([Restaurar una copia de seguridad](#instalar-gestion-aio-restaurar)); un disco que se agrega al servidor se monta a mano ([Montar un disco nuevo a mano](#instalar-gestion-aio-montar-disco)).
+Después de «Listo», el destino de las copias se cambia en la página de AIO ([Cambiar el destino después de «Listo»](#instalar-gestion-aio-cambiar-destino)), y un disco que se agrega al servidor se monta a mano ([Montar un disco nuevo a mano](#instalar-gestion-aio-montar-disco)). Una copia se restaura en un servidor nuevo, desde su página de AIO ([Restaurar una copia de seguridad](#instalar-gestion-aio-restaurar)).
 
 (instalar-gestion-aio-cambiar-destino)=
 #### Cambiar el destino después de «Listo»
 
 1. Abrir la página de AIO. Mientras la suite está en marcha, esa página bloquea el inicio de sesión directo con la frase de contraseña, y se abre de una de estas formas:
-   - en la suite, con la cuenta `admin`, abrir «Configuraciones de administración», «Vista general», y en la sección «Nextcloud All-in-One» presionar «Open Nextcloud AIO Interface ↗»: la página de AIO se abre con la sesión iniciada;
-   - si eso no es posible, ejecutar en el servidor `sudo docker stop nextcloud-aio-apache`, abrir `https://<centro>.gestion.apsconecta.cl:8080` e iniciar sesión con la frase de contraseña del archivo de contraseñas. Mientras tanto, el personal no abre la suite: al terminar, presionar «Iniciar contenedores» en la página de AIO.
+   - en la suite, con la cuenta `admin`, abrir «Configuraciones de administración → Vista general» y, en la sección «Nextcloud All-in-One» presionar «Open Nextcloud AIO Interface ↗»: la página de AIO se abre con la sesión iniciada;
+   - si eso no es posible, ejecutar en el servidor `sudo docker stop nextcloud-aio-apache`, abrir `https://<centro>.gestion.apsconecta.cl:8080` e iniciar sesión con la frase de contraseña del archivo de contraseñas. Mientras tanto, el personal no abre la suite: al terminar, en la página de AIO, presionar «Detener contenedores» y luego «Iniciar contenedores» («Iniciar y actualizar contenedores», si la página ofrece una actualización).
 
    El navegador advierte que la conexión no es privada: esa página usa un certificado interno de AIO.
 2. En la sección «Copias de seguridad y restauración», abrir «Haga clic aquí para mostrar todas las opciones de copia de seguridad (incluida una opción de actualizaciones automáticas)», presionar «Restablecer la ubicación de la copia de seguridad» y confirmar: la página vuelve a pedir la ubicación.
 3. Enviar la nueva ubicación con el botón «Enviar la ubicación de la copia de seguridad»:
    - otro disco del servidor, montado a mano ([Montar un disco nuevo a mano](#instalar-gestion-aio-montar-disco)): en «Ubicación local de la copia de seguridad», la carpeta `aps-conecta/copias` de ese disco; la copia queda en su subcarpeta `borg`;
    - un computador por SSH, preparado como indica [Copias en otro computador](#instalar-gestion-aio-ssh): en «Repositorio borg remoto», `ssh://usuario@computador:puerto/carpeta`.
-4. Para probar el nuevo destino de inmediato, presionar «Crear copia de seguridad» y confirmar: la suite se detiene mientras dura la copia. Si el otro computador no acepta la clave de AIO, la página la muestra bajo «Puede que aún deba autorizar esta clave pública en su repositorio borg remoto:»; agregarla como indica [Copias en otro computador](#instalar-gestion-aio-ssh) y crear la copia de nuevo.
+4. Para probar el nuevo destino de inmediato, presionar «Crear copia de seguridad» y confirmar: la copia detiene la suite, y al terminar se presiona «Iniciar contenedores». Si el otro computador no acepta la clave de AIO, la página la muestra bajo «Puede que aún deba autorizar esta clave pública en su repositorio borg remoto:»; agregarla como indica [Copias en otro computador](#instalar-gestion-aio-ssh) y crear la copia de nuevo.
 
 La copia de cada noche va al nuevo destino desde la noche siguiente; las copias anteriores quedan donde están. La contraseña de cifrado no cambia: sigue siendo la del archivo de contraseñas.
 
@@ -453,26 +453,26 @@ sudo mkdir -p /mnt/aps-conecta/<UUID>/aps-conecta/copias
 
 Una restauración devuelve una instalación completa a la noche de una copia: personas, archivos y aplicaciones. Se hace en un servidor nuevo, en la página de AIO, antes de que el asistente llegue a «Dirección»: solo hasta entonces la página ofrece restaurar con la contraseña de cifrado de otro servidor. Se necesita el archivo de contraseñas del **servidor anterior**: sus copias se abren con la contraseña de cifrado con la que se crearon, la de ese archivo.
 
-1. En el servidor nuevo, ejecutar el comando, sin avanzar el asistente: su pantalla «Dirección» entrega el nombre del centro a AIO, y desde entonces la página de AIO ya no ofrece restaurar.
+1. En el servidor nuevo, ejecutar el comando, sin avanzar el asistente.
 2. Dejar las copias al alcance del servidor nuevo:
    - un disco de copias: conectarlo y montarlo como indica [Montar un disco nuevo a mano](#instalar-gestion-aio-montar-disco); las copias están en su carpeta `aps-conecta/copias`;
    - la carpeta de copias del servidor anterior, `/var/backups/aps-conecta`: copiarla, con su subcarpeta `borg`, a una carpeta del servidor nuevo;
    - otro computador por SSH: nada que preparar en este paso.
-3. Abrir la página de AIO en `https://<dirección del servidor>:8080`. El navegador advierte que la conexión no es privada: esa página usa un certificado interno de AIO. La página muestra una frase de contraseña nueva con «⚠️ Anote la frase de contraseña para acceder a la interfaz de AIO y no la pierda.»: anotarla, presionar «Abrir el inicio de sesión de APS Conecta Gestión AIO ↗» e iniciar sesión con ella. Esa frase sigue siendo la de la página de AIO después de restaurar.
+3. Abrir la página de AIO en `https://<dirección del servidor>:8080`, con la advertencia del navegador que explica [Cambiar el destino después de «Listo»](#instalar-gestion-aio-cambiar-destino). La página muestra una frase de contraseña nueva con «⚠️ Anote la frase de contraseña para acceder a la interfaz de AIO y no la pierda.»: anotarla, presionar «Abrir el inicio de sesión de APS Conecta Gestión AIO ↗» e iniciar sesión con ella. Esa frase sigue siendo la de la página de AIO después de restaurar.
 4. En «Restaurar una instancia anterior de AIO desde una copia de seguridad», completar uno de los dos destinos y la contraseña, y presionar «Enviar la ubicación y la contraseña de cifrado»:
    - «Ubicación local de la copia de seguridad»: la carpeta que contiene la subcarpeta `borg`, por ejemplo `/mnt/aps-conecta/<UUID>/aps-conecta/copias`;
    - «Repositorio borg remoto»: `ssh://usuario@computador:puerto/carpeta`, el mismo del servidor anterior;
    - «Contraseña de cifrado»: la del archivo de contraseñas del servidor anterior.
 5. Presionar «Probar la ruta y la contraseña de cifrado» y esperar «¡La última prueba fue exitosa!». Con un repositorio por SSH, la primera prueba falla hasta que el otro computador acepta la clave nueva de AIO: la página la muestra bajo «Puede que aún deba autorizar esta clave pública en su repositorio borg remoto:». Agregarla como indica [Copias en otro computador](#instalar-gestion-aio-ssh), enviar la ubicación de nuevo y repetir la prueba.
 6. Elegir la noche en la lista, presionar «Restaurar la copia de seguridad seleccionada» y confirmar. Al terminar, restaurar la misma copia una segunda vez, como pide la página: las copias de la suite incluyen contenedores de la comunidad, como el proxy de la suite.
-7. Presionar «Iniciar contenedores».
+7. Presionar «Iniciar contenedores» («Iniciar y actualizar contenedores», si la página ofrece una actualización).
 
-La restauración deja los archivos del personal en el disco del sistema, en el volumen propio de AIO, aunque en el servidor anterior estuvieran en otro disco: el disco del sistema del servidor nuevo necesita espacio libre para ellos. Las cuentas del personal y sus contraseñas son las de la noche restaurada.
+La restauración deja los archivos del personal en el disco del sistema, en el volumen propio de AIO, aunque en el servidor anterior estuvieran en otro disco: el disco del sistema del servidor nuevo necesita espacio libre para ellos. En «Almacenamiento», elegir el «Disco del sistema» en «Archivos del personal»: otro disco detiene «Instalar» con «AIO ya guarda los archivos del personal en …, y la suite no los mueve a …». Las cuentas del personal y sus contraseñas son las de la noche restaurada.
 
 El nombre del centro sigue apuntando al servidor anterior hasta que el asistente del servidor nuevo lo obtiene en «Dirección». Abrir el enlace que imprimió el comando y continuar el asistente con el mismo centro:
 
-- el centro de un establecimiento: «Dirección» muestra «La dirección … ya está en uso por otra instalación. …», porque el nombre sigue siendo del servidor anterior; seguir [Pedir que se libere el nombre](#instalar-gestion-aio-liberar);
-- un establecimiento de prueba de una instalación de prueba: «Dirección» obtiene el nombre de nuevo, sin liberarlo antes.
+- un establecimiento del registro DEIS: «Dirección» muestra «La dirección … ya está en uso por otra instalación. …»; seguir [Pedir que se libere el nombre](#instalar-gestion-aio-liberar);
+- un establecimiento de prueba de APS Conecta, que «Centro» lista solo en una instalación de prueba: «Dirección» obtiene el nombre de nuevo, sin liberarlo antes.
 
 ## Verificación
 

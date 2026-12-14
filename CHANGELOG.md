@@ -47,6 +47,10 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- The install guide prepares the SSH backup computer (gestion-aio #137): Borg, the SSH server, a user without a
+  password, the repository folder and AIO's key; a Borg hosting service needs only the key. «Almacenamiento» names the
+  disks it cannot read (locked encrypted, inactive LVM or RAID) and what the immutable mount point covers.
+
 - «Territorio» pages (#376), checked against APS-Conecta/territorio@7699b22: the developer page states how the
   Boundary features are loaded with `tools/boundary-features.php` and `occ territorio:import … --boundary`, which keeps
   their Dataset off the ordinary reads of `FeatureMapper`, and refreshed by re-running both, and what the
@@ -142,11 +146,11 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
-- The install guide's backup chapters follow APS-Conecta/gestion-aio v1.2.0 (gestion-aio #137): restoring onto a new
-  server uses AIO's first-run restore, before «Dirección», with the old server's encryption password, since AIO's
-  running page restores only with the server's own; the restored files land on the system disk; the SSH computer is
-  prepared with Borg, a user, AIO's key and a folder; AIO's page opens through Nextcloud's «Nextcloud All-in-One»
-  link; and «Almacenamiento» names the disks it cannot read and what the immutable mount point covers.
+- The install guide's restore follows APS-Conecta/gestion-aio v1.2.0 (gestion-aio #137): a new server restores on
+  AIO's first-run page, before «Dirección», with the old server's encryption password, since AIO's running page
+  restores only with the server's own; the restored files stay on the system disk, which «Almacenamiento» then keeps;
+  and the wizard takes the centre's name back through «Pedir que se libere el nombre», or by itself for a test
+  establishment. AIO's page opens through Nextcloud's «Nextcloud All-in-One» link while the suite runs.
 - «Usuarios y grupos» (#437) names AIO as the source of the `admin` group, as APS-Conecta/gestion-aio@0e5b448 runs it:
   Nextcloud's first install, which AIO's Nextcloud container runs with the administrator `admin`, creates the group with
   that account in it; the person marked in «Primer administrador» joins it through the «Cuentas del personal» step. The
