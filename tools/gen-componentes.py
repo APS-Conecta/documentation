@@ -8,8 +8,9 @@ script adds what the code knows, at build time, from the suite checkout under AP
   version    app release version (the roster checkout of the app's own repo); "—" for store apps,
              whose version the installer resolves at install time; image tag (the FROM base of the
              suite image, or the server ENV for the Nextcloud row)
-  drift      every app of the suite manifest (aps/provisionador/apps.json) or of a shipped AIO
-             container's switch, every base image of the suite's shipped
+  drift      every app of the suite manifest (aps/provisionador/apps.json), of the «IA» step
+             (IA_APP in aps/provisionador/steps/local_ai.py, which installs it off the manifest)
+             or of a shipped AIO container's switch, every base image of the suite's shipped
              containers (php/containers.json → Containers/<name>/Dockerfile) and every
              distribution-fork catalog row has a row here, and every row here is still shipped —
              otherwise the build fails
@@ -21,6 +22,7 @@ Writes _generated/componentes.md, which aviso.md includes. Never committed.
 
 from __future__ import annotations
 
+import ast
 import json
 import os
 import re
@@ -77,6 +79,28 @@ def nc_server_version(nextcloud_dockerfile: str) -> str:
 def manifest_apps(apps_json: str) -> set[str]:
     """The app ids of the suite manifest (apps.json): the one list of the apps the suite adds."""
     return {r["id"] for r in json.loads(apps_json)}
+
+
+def step_apps(step_source: str) -> set[str]:
+    """The app id the «IA» step installs off the manifest: `IA_APP`'s `id` in its source
+    (aps/provisionador/steps/local_ai.py), a literal or a module constant, read with ast, never run.
+    Empty when the step names no such app."""
+    constants, app = {}, None
+    for node in ast.parse(step_source).body:
+        if isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name):
+            if isinstance(node.value, ast.Constant):
+                constants[node.targets[0].id] = node.value.value
+            elif node.targets[0].id == "IA_APP" and isinstance(node.value, ast.Dict):
+                app = node.value
+    if app is None:
+        return set()
+    for key, value in zip(app.keys, app.values):
+        if isinstance(key, ast.Constant) and key.value == "id":
+            if isinstance(value, ast.Constant):
+                return {value.value}
+            if isinstance(value, ast.Name) and value.id in constants:
+                return {constants[value.id]}
+    fail("IA_APP sin un id legible en el paso «IA» de gestion-aio")
 
 
 def aio_apps(rows: list[dict], shipped: set[str]) -> set[str]:
@@ -199,6 +223,9 @@ def gather():
         (suite / "Containers" / "nextcloud" / "Dockerfile").read_text(encoding="utf-8"))
     apps = manifest_apps((suite / "aps" / "provisionador" / "apps.json").read_text(encoding="utf-8"))
     apps |= aio_apps(rows, shipped)
+    step = suite / "aps" / "provisionador" / "steps" / "local_ai.py"
+    if step.is_file():
+        apps |= step_apps(step.read_text(encoding="utf-8"))
     catalog_rows = yaml.safe_load((ROOT / "catalogo.yml").read_text(encoding="utf-8"))[
         "repos"
     ]
@@ -302,6 +329,11 @@ def selftest() -> int:
     assert aio_apps(switched, {"redis"}) == set()
     assert base_images.__doc__ and nc_server_version("ENV NEXTCLOUD_VERSION=34.0.5\n") == "34.0.5"
     assert manifest_apps('[{"id": "intravox", "source": "fork"}, {"id": "calendar", "source": "store"}]') == {"intravox", "calendar"}
+    # «IA»'s app ships with its step, off the manifest: its id, a literal or a module constant
+    assert step_apps('IA = "ia"\nIA_APP = {\n    "id": IA,\n    "name": "IA",\n    "source": "own",\n}\n') == {"ia"}
+    assert step_apps('IA_APP = {"id": "ia", "source": "own"}\n') == {"ia"}
+    assert step_apps('APP = "integration_openai"\n') == set()  # a step that installs no app of its own
+    assert drift(rows, imgs, {"calendar"} | step_apps('IA_APP = {"id": "eurooffice"}\n'), set()) == []
     import tempfile
     from unittest.mock import patch
     with tempfile.TemporaryDirectory() as directory, patch.dict(os.environ, APS_ORG_ROOT=directory):

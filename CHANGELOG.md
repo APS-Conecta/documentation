@@ -142,6 +142,9 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- The components drift gate counts the app the «IA» step installs off the suite manifest (`IA_APP` in
+  gestion-aio's `aps/provisionador/steps/local_ai.py`), so the `ia` row stays shipped after it left `apps.json`
+  and the site build is green again.
 - «Usuarios y grupos» (#437) names AIO as the source of the `admin` group, as APS-Conecta/gestion-aio@0e5b448 runs it:
   Nextcloud's first install, which AIO's Nextcloud container runs with the administrator `admin`, creates the group with
   that account in it; the person marked in «Primer administrador» joins it through the «Cuentas del personal» step. The
