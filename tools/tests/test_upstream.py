@@ -457,9 +457,15 @@ class FidelityTest(unittest.TestCase):
                 self.assertFalse(any("not used verbatim" in f for f in found), found)
 
     def test_an_official_msgstr_in_tu_is_copied_verbatim(self):
-        cat = {k: "Puedes acceder a tus archivos en Nextcloud con la interfaz web de Nextcloud." for k in CATALOG}
-        found, _ = self.check(GOOD, catalog=cat)
-        self.assertTrue(any("not used verbatim" in f for f in found), found)
+        # a msgstr in «tú» is demanded verbatim, the noun «cierre» and words that only begin like a formal imperative
+        # («subapartado», «elijas») included
+        for tu in ("Puedes acceder a tus archivos en Nextcloud con la interfaz web de Nextcloud.",
+                   "Al cierre del día, tus archivos quedan en Nextcloud con la interfaz web de Nextcloud.",
+                   "Abre el subapartado de tus archivos en Nextcloud con la interfaz web de Nextcloud.",
+                   "Cuando elijas tus archivos, accedes a ellos en Nextcloud con la interfaz web de Nextcloud."):
+            with self.subTest(tu):
+                found, _ = self.check(GOOD, catalog={k: tu for k in CATALOG})
+                self.assertTrue(any("not used verbatim" in f for f in found), found)
 
     def test_english_paragraph(self):
         found, _ = self.check(
