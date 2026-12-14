@@ -1113,12 +1113,15 @@ def reads_english(paragraph: str) -> bool:
 # The site speaks «tú» (APS-Conecta/.github#30): «usted», its abbreviation «Ud.» and vosotros forms are off its
 # register.
 REGISTER = re.compile(r"\b(?:usted|ud\.|vosotr[oa]s|vuestr[oa]s?)(?!\w)", re.I)
-# The IMPERATIVES and NOUN_FORMS lists of the shared voice check (APS-Conecta/.github scripts/voice-check.sh@fb0d43e),
-# matched as word beginnings without accents, so a form with an attached pronoun («Ciérrelo») counts too.
+# The IMPERATIVES and NOUN_FORMS words of the shared voice check (header of APS-Conecta/.github
+# scripts/voice-check.sh@fb0d43e), anywhere in the msgstr, accents folded: an IMPERATIVES word alone or with
+# pronouns joined to it, «cierre» only with them.
 _FOLD = str.maketrans("áéíóúÁÉÍÓÚ", "aeiouAEIOU")
-USTED_IMPERATIVE = re.compile(r"\b(?:" + "|".join("""escriba elija revise ingrese seleccione intente recargue avise
-    vuelva agregue cambie descargue suba guarde confirme pida haga pulse presione espere verifique asegurese indique
-    contacte introduzca intentelo declare quite reclasifique restaure corrija ponga deje cargue cierre""".split()) + r")\w*", re.I)
+_PRONOUNS = r"(?:me|nos|se|les?|los?|las?)"
+USTED_IMPERATIVE = re.compile(r"\b(?:(?:" + "|".join("""escriba elija revise ingrese seleccione intente recargue
+    avise vuelva agregue cambie descargue suba guarde confirme pida haga pulse presione espere verifique asegurese
+    indique contacte introduzca intentelo declare quite reclasifique restaure corrija ponga deje cargue""".split())
+    + r")" + _PRONOUNS + r"*|cierre" + _PRONOUNS + r"+)\b", re.I)
 _GLOSSARY: dict | None = None
 
 
