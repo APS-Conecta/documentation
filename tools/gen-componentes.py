@@ -27,7 +27,9 @@ import json
 import os
 import re
 import sys
+import tempfile
 from pathlib import Path
+from typing import NoReturn
 
 import yaml
 
@@ -41,7 +43,7 @@ def org() -> Path:
     return Path(os.environ.get("APS_ORG_ROOT", "/opt/aps-conecta-org"))
 
 
-def fail(msg: str) -> None:
+def fail(msg: str) -> NoReturn:
     sys.exit(f"[gen-componentes] ERROR: {msg}")
 
 
@@ -77,30 +79,43 @@ def nc_server_version(nextcloud_dockerfile: str) -> str:
 
 
 def manifest_apps(apps_json: str) -> set[str]:
-    """The app ids of the suite manifest (apps.json): the one list of the apps the suite adds."""
+    """The app ids of the suite manifest (apps.json): the apps the suite adds, but for the one the «IA»
+    step installs off it (ia_step_apps)."""
     return {r["id"] for r in json.loads(apps_json)}
 
 
-def step_apps(step_source: str) -> set[str]:
-    """The app id the «IA» step installs off the manifest: `IA_APP`'s `id` in its source
-    (aps/provisionador/steps/local_ai.py), a literal or a module constant, read with ast, never run.
-    Empty when the step names no such app."""
+def ia_step_apps(step_source: str) -> set[str]:
+    """The app the «IA» step installs off the manifest: the `id` of `IA_APP` in the step's source
+    (aps/provisionador/steps/local_ai.py), a string literal or a module constant, read with ast, never run.
+    Empty when the step has no IA_APP; an IA_APP whose id can't be read fails the build."""
+    tree = ast.parse(step_source)
+    if not any(isinstance(n, ast.Name) and n.id == "IA_APP" and isinstance(n.ctx, ast.Store) for n in ast.walk(tree)):
+        return set()
     constants, app = {}, None
-    for node in ast.parse(step_source).body:
+    for node in tree.body:
         if isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name):
             if isinstance(node.value, ast.Constant):
                 constants[node.targets[0].id] = node.value.value
             elif node.targets[0].id == "IA_APP" and isinstance(node.value, ast.Dict):
                 app = node.value
-    if app is None:
-        return set()
-    for key, value in zip(app.keys, app.values):
+    for key, value in zip(app.keys, app.values) if app else ():
         if isinstance(key, ast.Constant) and key.value == "id":
-            if isinstance(value, ast.Constant):
-                return {value.value}
-            if isinstance(value, ast.Name) and value.id in constants:
-                return {constants[value.id]}
-    fail("IA_APP sin un id legible en el paso «IA» de gestion-aio")
+            found = (value.value if isinstance(value, ast.Constant)
+                     else constants.get(value.id) if isinstance(value, ast.Name) else None)
+            if isinstance(found, str):
+                return {found}
+    fail("IA_APP in gestion-aio's «IA» step (aps/provisionador/steps/local_ai.py) has no readable string id")
+
+
+def suite_apps(suite: Path, rows: list[dict], shipped: set[str]) -> set[str]:
+    """The app ids the suite checkout ships: its manifest's, those of a shipped AIO container's switch and the
+    «IA» step's, when the checkout has that step."""
+    apps = manifest_apps((suite / "aps" / "provisionador" / "apps.json").read_text(encoding="utf-8"))
+    apps |= aio_apps(rows, shipped)
+    step = suite / "aps" / "provisionador" / "steps" / "local_ai.py"
+    if step.is_file():
+        apps |= ia_step_apps(step.read_text(encoding="utf-8"))
+    return apps
 
 
 def aio_apps(rows: list[dict], shipped: set[str]) -> set[str]:
@@ -221,11 +236,7 @@ def gather():
     imgs = base_images(suite / "Containers", shipped)
     nc_version = nc_server_version(
         (suite / "Containers" / "nextcloud" / "Dockerfile").read_text(encoding="utf-8"))
-    apps = manifest_apps((suite / "aps" / "provisionador" / "apps.json").read_text(encoding="utf-8"))
-    apps |= aio_apps(rows, shipped)
-    step = suite / "aps" / "provisionador" / "steps" / "local_ai.py"
-    if step.is_file():
-        apps |= step_apps(step.read_text(encoding="utf-8"))
+    apps = suite_apps(suite, rows, shipped)
     catalog_rows = yaml.safe_load((ROOT / "catalogo.yml").read_text(encoding="utf-8"))[
         "repos"
     ]
@@ -330,11 +341,23 @@ def selftest() -> int:
     assert base_images.__doc__ and nc_server_version("ENV NEXTCLOUD_VERSION=34.0.5\n") == "34.0.5"
     assert manifest_apps('[{"id": "intravox", "source": "fork"}, {"id": "calendar", "source": "store"}]') == {"intravox", "calendar"}
     # «IA»'s app ships with its step, off the manifest: its id, a literal or a module constant
-    assert step_apps('IA = "ia"\nIA_APP = {\n    "id": IA,\n    "name": "IA",\n    "source": "own",\n}\n') == {"ia"}
-    assert step_apps('IA_APP = {"id": "ia", "source": "own"}\n') == {"ia"}
-    assert step_apps('APP = "integration_openai"\n') == set()  # a step that installs no app of its own
-    assert drift(rows, imgs, {"calendar"} | step_apps('IA_APP = {"id": "eurooffice"}\n'), set()) == []
-    import tempfile
+    assert ia_step_apps('IA = "ia"\nIA_APP = {\n    "id": IA,\n    "name": "IA",\n    "source": "own",\n}\n') == {"ia"}
+    assert ia_step_apps('IA_APP = {"id": "ia", "source": "own"}\n') == {"ia"}
+    assert ia_step_apps('APP = "integration_openai"\n') == set()  # a step that installs no app of its own
+    for unreadable in ('IA_APP = dict(id=IA)\n', 'IA_APP: dict = {"id": "ia"}\n', 'IA_APP = {"id": OTHER}\n',
+                       'IA_APP = {"id": 5}\n', 'IA_APP = {"name": "IA"}\n'):
+        try:
+            ia_step_apps(unreadable)
+        except SystemExit:
+            continue
+        raise AssertionError(f"an IA_APP whose id can't be read must fail the build: {unreadable!r}")
+    with tempfile.TemporaryDirectory() as directory:
+        suite = Path(directory)
+        (suite / "aps" / "provisionador" / "steps").mkdir(parents=True)
+        (suite / "aps" / "provisionador" / "apps.json").write_text('[{"id": "calendar"}]', encoding="utf-8")
+        assert suite_apps(suite, rows, set()) == {"calendar"}  # a release whose step names no app
+        (suite / "aps" / "provisionador" / "steps" / "local_ai.py").write_text('IA_APP = {"id": "eurooffice"}\n', encoding="utf-8")
+        assert drift(rows, imgs, suite_apps(suite, rows, set()), set()) == []
     from unittest.mock import patch
     with tempfile.TemporaryDirectory() as directory, patch.dict(os.environ, APS_ORG_ROOT=directory):
         info = Path(directory) / "server-repo" / "appinfo" / "info.xml"
