@@ -12,9 +12,9 @@ resumen: "Cómo se guardan y caducan las versiones de los archivos, cómo restau
 Esta página explica cuándo se crean versiones de un archivo, con qué patrón caducan y cuánto espacio pueden ocupar, cómo restaurar o descargar una versión, y que una versión se puede nombrar, para excluirla de la caducidad automática, o eliminar manualmente. Está dirigida a usuarios que necesitan recuperar estados anteriores de sus archivos.
 
 ````{upstream} user_manual/files/version_control.rst@3ad91587229242efe4502ce61aed9c0f1154bd5e
-Nextcloud admite un sistema sencillo de control de versiones para archivos. El versionado crea copias de seguridad de los archivos, accesibles mediante la pestaña Versiones de la barra lateral Detalles. Esta pestaña contiene el historial del archivo, desde donde puede revertir un archivo a cualquier versión anterior. Solo se guarda una nueva versión si han pasado al menos dos minutos desde que se creó la última. Las versiones se almacenan en `data/[user]/files_versions`.
+Nextcloud admite un sistema sencillo de control de versiones para archivos. El versionado crea copias de seguridad de los archivos, accesibles mediante la pestaña Versiones de la barra lateral Detalles. Esta pestaña contiene el historial del archivo, desde donde puedes revertir un archivo a cualquier versión anterior. Solo se guarda una nueva versión si han pasado al menos dos minutos desde que se creó la última. Las versiones se almacenan en `data/[user]/files_versions`.
 
-Para restaurar una versión específica de un archivo, haga clic en la flecha circular a la derecha. Haga clic en la fecha específica para descargarlo.
+Para restaurar una versión específica de un archivo, haz clic en la flecha circular a la derecha. Haz clic en la fecha específica para descargarlo.
 
 La app de versiones hace caducar automáticamente las versiones antiguas para asegurarse de que no se quede sin espacio. Para eliminar las versiones antiguas se usa este patrón:
 

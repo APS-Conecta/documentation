@@ -33,9 +33,9 @@ Los clientes de escritorio y móviles se descargan desde [nextcloud.com/install]
 
 En la próxima versión, Talk se incluye en el conjunto fijo de la suite y la instalación prepara la conexión de llamadas durante el aprovisionamiento. La administración confirma la disponibilidad en la versión instalada.
 
-Si una llamada presenta un problema, indique a la administración la hora, si afectó al audio o al video y si ocurrió dentro o fuera de la red del establecimiento. Esa información permite revisar la conexión correspondiente.
+Si una llamada presenta un problema, indica a la administración la hora, si afectó al audio o al video y si ocurrió dentro o fuera de la red del establecimiento. Esa información permite revisar la conexión correspondiente.
 
-Ante un error al enviar un mensaje, revise el historial antes de repetirlo. Informe a la administración la hora y el nombre de la conversación si el problema continúa.
+Ante un error al enviar un mensaje, revisa el historial antes de repetirlo. Informa a la administración la hora y el nombre de la conversación si el problema continúa.
 
 La grabación permanece desactivada en APS Conecta Gestión.
 

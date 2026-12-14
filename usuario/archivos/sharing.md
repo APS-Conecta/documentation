@@ -24,7 +24,7 @@ Los usuarios de Nextcloud pueden compartir archivos y carpetas. Los destinatario
 - usuarios o grupos de servidores Nextcloud federados
 
 :::{note}
-Algunas opciones pueden no estar disponibles debido a la configuración administrativa. Consulte la [documentación de administración](https://docs.nextcloud.com/server/latest/admin_manual/configuration_files/file_sharing_configuration.html) para más detalles.
+Algunas opciones pueden no estar disponibles debido a la configuración administrativa. Consulta la [documentación de administración](https://docs.nextcloud.com/server/latest/admin_manual/configuration_files/file_sharing_configuration.html) para más detalles.
 :::
 
 ### Compartir mediante enlace público
@@ -55,7 +55,7 @@ La protección con contraseña y la caducidad de los archivos también se propag
 
 Al compartir archivos y carpetas con usuarios, grupos, círculos o miembros de una conversación de Talk, se pueden ajustar los permisos de cada uno.
 
-Al recibir un archivo compartido, puede configurar si quiere aceptar automáticamente los siguientes archivos que se compartan con usted, o si prefiere decidir cada vez entre aceptar o rechazar el archivo compartido.
+Al recibir un archivo compartido, puedes configurar si quieres aceptar automáticamente los siguientes archivos que se compartan contigo, o si prefieres decidir cada vez entre aceptar o rechazar el archivo compartido.
 
 Para ajustar este ajuste, puede dirigirse a **Configuración** > **Personal** > **Compartir**.
 
@@ -65,14 +65,14 @@ Si el propietario cambia el nombre de un archivo o carpeta compartidos, el nuevo
 
 ### Otros con acceso
 
-Para descubrir si alguien tiene acceso a un archivo o carpeta porque se ha compartido una carpeta que lo contiene, haga clic en **Otros con acceso** en la pestaña Compartir.
+Para descubrir si alguien tiene acceso a un archivo o carpeta porque se ha compartido una carpeta que lo contiene, haz clic en **Otros con acceso** en la pestaña Compartir.
 
 La lista muestra a todos los usuarios, grupos, chats, etc. que tienen acceso a ese archivo cuando se ha compartido una carpeta que lo contiene en la jerarquía de carpetas.
 
-Haga clic en los tres puntos para:
+Haz clic en los tres puntos para:
 
 - ver quién inició el recurso compartido
-- ver dónde se inició el recurso compartido (haga clic para ir a la carpeta, en la medida en que tenga acceso a ella)
+- ver dónde se inició el recurso compartido (haz clic para ir a la carpeta, en la medida en que tengas acceso a ella)
 - dejar de compartir el recurso compartido inicial (solo disponible para el propietario del recurso compartido)
 
 :::{note}
@@ -81,13 +81,13 @@ Esta información solo es visible para el propietario de un archivo o carpeta o 
 
 ## Recursos compartidos en federación
 
-La compartición de archivos en federación le permite montar archivos compartidos de otros servidores Nextcloud remotos, en efecto creando su propia nube de Nextclouds. Usted puede crear compartir archivos con usuarios en otros servidores Nextcloud.
+La compartición de archivos en federación te permite montar archivos compartidos de otros servidores Nextcloud remotos, en efecto creando tu propia nube de Nextclouds. Puedes crear compartir archivos con usuarios en otros servidores Nextcloud.
 
 ### Crear una nueva compartición en federación
 
 La compartición de archivos en federación está activada en las instalaciones de Nextcloud por defecto. Siga los siguientes pasos para crear una nueva compartición con otros servidores Nextcloud u ownCloud:
 
-Vaya a su página `Archivos` y haga clic en el icono Compartir del archivo o carpeta que quiere compartir. En la barra lateral, introduzca el usuario y la URL del usuario remoto en este formato: `<username>@<nc-server-url>`. En este ejemplo, resultaría en `bob@cloud.example.com`.
+Ve a tu página `Archivos` y haz clic en el icono Compartir del archivo o carpeta que quieres compartir. En la barra lateral, introduce el usuario y la URL del usuario remoto en este formato: `<username>@<nc-server-url>`. En este ejemplo, resultaría en `bob@cloud.example.com`.
 
 La pantalla muestra cómo se introduce la dirección de un recurso compartido en federación.
 
@@ -95,5 +95,5 @@ El usuario destinatario recibirá una notificación en su Nextcloud, que les dar
 
 ### Añadir un recurso compartido por enlace público a su Nextcloud
 
-Las páginas de enlaces públicos compartidos de Nextcloud ofrecen la opción de añadir ese archivo o carpeta como recurso compartido en federación a su propia instancia de Nextcloud. Introduzca su `<username>@<nc-server-url>` como se mostró arriba para los recursos compartidos salientes.
+Las páginas de enlaces públicos compartidos de Nextcloud ofrecen la opción de añadir ese archivo o carpeta como recurso compartido en federación a tu propia instancia de Nextcloud. Introduce tu `<username>@<nc-server-url>` como se mostró arriba para los recursos compartidos salientes.
 ````

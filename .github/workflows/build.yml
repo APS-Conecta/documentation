@@ -78,7 +78,7 @@ jobs:
         env:
           APS_ORG_ROOT: ${{ runner.temp }}/org         # the suite's Nextcloud major comes from gestion-aio
         run: make fidelity
-      - name: Term check (one Spanish - glosario.yml forms, usted/impersonal register)
+      - name: Term check (one Spanish - glosario.yml forms, no usted, Ud. or vosotros)
         env:
           APS_ORG_ROOT: ${{ runner.temp }}/org
         run: make term-check

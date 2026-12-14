@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: 2026 APS Conecta
+# SPDX-License-Identifier: AGPL-3.0-or-later
+name: APS voice check
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions: {}
+jobs:
+  voice:
+    uses: APS-Conecta/.github/.github/workflows/voice-check.yml@fb0d43e4cf782e0a3e159f519efe03cc2ca9e792 # 2026-12-14
+    permissions:
+      contents: read
+    with:
+      paths: index.md aviso.md README.md usuario administracion desarrollo proyecto _templates _ext locales conf.py catalogo.yml componentes.yml glosario.yml ia.yml tools/gen-catalogo.py tools/gen-componentes.py tools/gen-contribuir.py tools/gen-glosario.py tools/gen-ia.py tools/gen-inicio-rapido.py tools/gen-mapa.py tools/gen-marca.py tools/gen-referencia.py

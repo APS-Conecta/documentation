@@ -5,9 +5,9 @@ Fails on:
 - a variant glosario.yml lists under `evitar` (terms and tecnicos), anywhere in prose;
 - an {upstream} block whose upstream section uses a `tecnicos` term the block does not carry in
   its approved form `es` (`re`, when given, is how the English term is matched);
-- tuteo or vosotros: the register is formal, direct and affirmative, «usted» or impersonal, on
-  every paragraph, an official Transifex msgstr included (owner, 2026-10-10; upstream-fidelity
-  then stops demanding that msgstr verbatim);
+- «usted», «Ud.» or vosotros (upstreamlib.REGISTER): the site speaks «tú» (APS-Conecta/.github#30), on
+  every paragraph, an official Transifex msgstr included (upstream-fidelity then stops demanding that
+  msgstr verbatim: upstreamlib.off_register);
 - a page paragraph that reads as English (upstreamlib.reads_english): the site is Spanish, so a
   paragraph of usuario/, administracion/, desarrollo/, proyecto/, aviso.md or README.md that an
   English paragraph displaced fails the build — dated history (proyecto/novedades) is excluded.
@@ -65,7 +65,7 @@ def check_english(text: str) -> list[str]:
 
 def check_readme(text: str, gl: dict) -> list[str]:
     """A catalogue README in the site's Spanish (APS-Conecta/.github#22): no `evitar` variant, no
-    tuteo or vosotros, no paragraph that reads as English; code excluded. A README weaves no
+    «usted», «Ud.» or vosotros, no paragraph that reads as English; code excluded. A README weaves no
     upstream text, so a block it quotes is read without a source."""
     return check_page(text, gl, lambda block: ("", {})) + check_english(text)
 

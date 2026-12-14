@@ -30,7 +30,7 @@ Después, el mismo comando instala Docker Engine desde los paquetes oficiales de
 
 Antes de cambiar nada, el comando revisa el servidor: el procesador x86_64, la memoria, los núcleos de CPU, el espacio libre en `/var/lib/docker` (o en `/var/lib`, si esa carpeta no existe) y, si falta Docker, un sistema basado en Ubuntu o Debian, los únicos donde el comando lo instala. Un servidor que no cumple se rechaza con una línea por cada requisito que falta, sin modificar nada; {doc}`/administracion/instalar-gestion-aio` explica cada línea.
 
-Otra instalación de Nextcloud All-in-One, o el volumen `nextcloud_aio_mastercontainer` que dejó, detiene la instalación sin modificar nada: elimínela o use otro servidor. Un servidor con una versión de la suite más nueva que la del comando tampoco se modifica. Si falta la carpeta `/opt/aps-conecta/gestion` de una instalación de la misma versión, ejecutar de nuevo el comando la repone.
+Otra instalación de Nextcloud All-in-One, o el volumen `nextcloud_aio_mastercontainer` que dejó, detiene la instalación sin modificar nada: elimínala o usa otro servidor. Un servidor con una versión de la suite más nueva que la del comando tampoco se modifica. Si falta la carpeta `/opt/aps-conecta/gestion` de una instalación de la misma versión, ejecutar de nuevo el comando la repone.
 
 ### El contenedor maestro
 
@@ -92,7 +92,7 @@ El paso «Copias de seguridad» del Provisionador programa la copia nocturna de 
 
 La copia detiene los contenedores en ejecución mientras se crea: la suite queda sin servicio durante esa ventana. El botón «Crear copia de seguridad» lo advierte con «Esto detendrá todos los contenedores en ejecución y creará la copia de seguridad.».
 
-La restauración de la base de datos se detiene ante el primer error SQL y conserva la marca `import.failed`. El siguiente inicio exige recuperar un respaldo válido. Revise `sudo docker logs --tail 80 nextcloud-aio-database` y restaure una copia desde la página de AIO.
+La restauración de la base de datos se detiene ante el primer error SQL y conserva la marca `import.failed`. El siguiente inicio exige recuperar un respaldo válido. Revisa `sudo docker logs --tail 80 nextcloud-aio-database` y restaura una copia desde la página de AIO.
 
 En la carpeta `/var/backups/aps-conecta`, la copia queda en el disco del sistema, junto con la instancia: cópiela fuera del servidor. Durante la instalación, «Almacenamiento» ofrece en su lugar un disco de copias u otro computador. El mapa base no se respalda porque no está en el servidor: el navegador carga las teselas de OpenStreetMap.
 
@@ -112,7 +112,7 @@ El contenedor maestro termina donde empieza el Provisionador. Al presionar «Ins
 
 ### Datos y registro de Nextcloud
 
-Dentro del contenedor `nextcloud-aio-nextcloud`, la suite utiliza `/mnt/ncdata` para los datos y `/var/www/html/data/nextcloud.log` para el registro de Nextcloud. En el servidor, esa carpeta de datos es el volumen `nextcloud_aio_nextcloud_data` de AIO o, si «Almacenamiento» llevó los archivos del personal a otro disco, la carpeta de ese disco. Consulte los valores configurados en su instalación:
+Dentro del contenedor `nextcloud-aio-nextcloud`, la suite utiliza `/mnt/ncdata` para los datos y `/var/www/html/data/nextcloud.log` para el registro de Nextcloud. En el servidor, esa carpeta de datos es el volumen `nextcloud_aio_nextcloud_data` de AIO o, si «Almacenamiento» llevó los archivos del personal a otro disco, la carpeta de ese disco. Consulta los valores configurados en tu instalación:
 
 ```console
 sudo docker exec --user www-data nextcloud-aio-nextcloud php /var/www/html/occ config:system:get datadirectory
@@ -133,9 +133,9 @@ El comando de instalación desempaca el paquete de la versión en `/opt/aps-cone
 
 AIO instala la aplicación del antivirus con el interruptor del componente ClamAV, y el paso «Antivirus» del Provisionador la configura. Cada carga se analiza antes de aceptarse; ClamAV analiza como máximo 2000 MiB de cada archivo, como lo configura AIO. La suite conserva el límite de AIO para las cargas sin fragmentar, `NEXTCLOUD_UPLOAD_LIMIT`, en su valor predeterminado, `1G` (1 GiB): rige para las cargas públicas, y una sesión iniciada carga archivos mayores por fragmentos desde el navegador y los clientes.
 
-El analizador rechaza los archivos infectados; ante un rechazo de contenido, revise el archivo. Si ClamAV no responde dentro de 90 segundos cuando se inicia Nextcloud, AIO desactiva la aplicación del antivirus y lo notifica a la administración con «¡ClamAV no se inició a tiempo!». Revise los registros en el servidor con `sudo docker logs --tail 100 nextcloud-aio-clamav`; con ClamAV en marcha, el siguiente inicio de Nextcloud vuelve a activar la aplicación.
+El analizador rechaza los archivos infectados; ante un rechazo de contenido, revisa el archivo. Si ClamAV no responde dentro de 90 segundos cuando se inicia Nextcloud, AIO desactiva la aplicación del antivirus y lo notifica a la administración con «¡ClamAV no se inició a tiempo!». Revisa los registros en el servidor con `sudo docker logs --tail 100 nextcloud-aio-clamav`; con ClamAV en marcha, el siguiente inicio de Nextcloud vuelve a activar la aplicación.
 
-La protección de cargas se instala desde una publicación firmada y conserva el archivo anterior cuando una sustitución se rechaza. La carga requiere una ubicación temporal con permiso de creación; revise ese permiso si una carpeta compartida permite actualizar archivos y rechaza la operación. Ante un error HTTP 500, compruebe el resultado en Archivos antes de repetir la carga.
+La protección de cargas se instala desde una publicación firmada y conserva el archivo anterior cuando una sustitución se rechaza. La carga requiere una ubicación temporal con permiso de creación; revisa ese permiso si una carpeta compartida permite actualizar archivos y rechaza la operación. Ante un error HTTP 500, comprueba el resultado en Archivos antes de repetir la carga.
 
 ### Búsqueda en documentos
 
@@ -154,7 +154,7 @@ La aceptación de cada versión une a dos cuentas del personal, cada una en su n
 Con el Grabador de Talk encendido, el inicio de Nextcloud espera, sin plazo, a que responda el servidor de grabación de AIO, y después lo registra en Talk.
 
 - **Mensajes en inglés.** La página de AIO muestra en inglés los textos que el fork no traduce; `aps/keep-list.txt` declara cada archivo cuyos textos traduce al español.
-- **Red al instalar o actualizar.** El paso «Aplicaciones» nombra con su causa cada aplicación que no logra instalar, mientras instala las demás, y «Reintentar» instala las que fallaron. Revise la conexión antes de presionar «Reintentar».
+- **Red al instalar o actualizar.** El paso «Aplicaciones» nombra con su causa cada aplicación que no logra instalar, mientras instala las demás, y «Reintentar» instala las que fallaron. Revisa la conexión antes de presionar «Reintentar».
 - **Montajes fijados.** Un directorio del host montado en un contenedor cambia solo al recrear ese contenedor.
 - **Copias.** La copia nocturna detiene la suite mientras corre y, en la carpeta `/var/backups/aps-conecta`, comparte disco con la instancia. Su hora en Chile se desplaza una hora con cada cambio de horario.
 - **Panel de registros.** Tras una actualización, un navegador con la hoja de estilos anterior en caché muestra el panel de registros de la página de AIO con la paleta previa hasta revalidarla, y un refresco forzado lo corrige: la página de AIO pide su hoja de estilos en la misma URL que upstream, `style.css?v14`.

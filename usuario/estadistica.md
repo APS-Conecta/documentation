@@ -35,7 +35,7 @@ Quien administra Estadística además carga y mantiene las cifras, la carpeta de
 2. Elegir otra de sus cinco vistas en la navegación de la izquierda si hace falta: **Metas Sanitarias**, **Consultar**, **Preguntas** o **Tableros**.
    En un teléfono la navegación se pliega; se abre con el botón **Abrir navegación**, en la esquina superior.
 
-Si la instalación no tiene su establecimiento configurado, un aviso lo dice arriba: «Esta instalación todavía no tiene su establecimiento configurado: verá las cifras nacionales y de pares, pero no las propias».
+Si la instalación no tiene su establecimiento configurado, un aviso lo dice arriba: «Esta instalación todavía no tiene su establecimiento configurado: verás las cifras nacionales y de pares, pero no las propias».
 
 ### Resumen
 
@@ -93,7 +93,7 @@ Para leer las tarjetas:
   - **Origen** dice de dónde sale la cifra: el origen de su mes y su fecha, como «Origen: datos públicos DEIS, con cifras hasta noviembre de 2026», o «Origen: planilla del establecimiento, guardada el 9 de noviembre de 2026» en un mes que cubre una planilla; para el numerador y el denominador, el nombre de su fuente, como «REM Serie A», y el periodo del año de las metas, y los códigos que se suman y los que se restan, cada uno con su hoja, su sección y sus columnas, con los nombres del diccionario de ese año; para un denominador que no sale del REM, «Población inscrita validada (FONASA)» o «Lo comprometió el establecimiento», y la referencia de las metas: la resolución y las Orientaciones Técnicas que las fijan. Una meta manual dice «Lo informa quien administra Estadística: no se cuenta en el REM.», y una que espera su ruta oficial, «La ruta REM de esta meta se mostrará aquí cuando MINSAL la confirme. Estadística no la deduce.».
 
   La barra lateral se cierra con Escape o con su botón de cerrar, y el teclado vuelve al título o a la cifra que la abrió.
-- El Resumen se calcula en segundo plano después de cada carga de cifras REM, de metas o de la población de FONASA, de cada planilla que se lee o se quita de la carpeta y de cada cambio en los compromisos o en la **Población de su establecimiento**, y todos ven las mismas cifras hasta el cálculo siguiente.
+- El Resumen se calcula en segundo plano después de cada carga de cifras REM, de metas o de la población de FONASA, de cada planilla que se lee o se quita de la carpeta y de cada cambio en los compromisos o en la **Población de tu establecimiento**, y todos ven las mismas cifras hasta el cálculo siguiente.
 
 ### Cifras REM
 
@@ -121,25 +121,25 @@ Una hoja con una sola sección la deja elegida.
 En lugar de los pasos 5 a 7, **Buscar una prestación** encuentra una prestación por su código o por parte de su nombre, sin importar tildes ni mayúsculas, y lista hasta 50.
 Al elegir una, quedan elegidas su hoja y su sección, y la prestación se agrega a **Prestaciones (vacío: todas las de la sección)**.
 Las dimensiones de **Agrupar por (hasta 2)** son **Año**, **Mes**, **Prestación**, **Columna** y los rasgos del establecimiento: **Tipo de establecimiento**, **Dependencia**, **Nivel de atención**, **Servicio de salud**, **Región** y **Comuna**.
-Mientras falte algo, el botón **Consultar** queda inactivo y a su lado se lee qué falta, por ejemplo, «Elija una hoja del REM».
+Mientras falte algo, el botón **Consultar** queda inactivo y a su lado se lee qué falta, por ejemplo, «Elige una hoja del REM».
 
 Cuando un año no trae un diccionario que se pueda leer, sus hojas y columnas son las del diccionario del año posterior más cercano, y la pantalla lo avisa.
 Una prestación que ningún diccionario nombra aparece como «sin descripción».
 
 ### Comparación nacional y de pares
 
-La comparación pone las cifras en las mismas filas, en tres series: **Su establecimiento**, **Nacional** y **Pares**.
+La comparación pone las cifras en las mismas filas, en tres series: **Tu establecimiento**, **Nacional** y **Pares**.
 **Nacional** reúne a todos los establecimientos que informaron.
 **Pares** reúne a los establecimientos que comparten los rasgos elegidos: el valor elegido de la lista, o el mismo valor del propio establecimiento.
 
 Antes de presionar **Consultar**:
 
 1. En **3. Resumir**, bajo **Comparar con**, marcar **Todo el país**.
-2. En un rasgo que deben compartir los pares, elegir un valor de la lista, o **Igual que su establecimiento**.
+2. En un rasgo que deben compartir los pares, elegir un valor de la lista, o **Igual que tu establecimiento**.
 3. Dejar en **Sin usar** los rasgos que no cuentan.
 
 Cada valor de un rasgo muestra entre paréntesis cuántos establecimientos lo tienen.
-La **Comuna** se elige solo como **Igual que su establecimiento**.
+La **Comuna** se elige solo como **Igual que tu establecimiento**.
 Al comparar dos o más series, la métrica es siempre **Promedio por establecimiento**: la suma de todo el país no se puede poner al lado de la de un solo establecimiento.
 El promedio por establecimiento es la suma dividida por los informantes, y un informante es un establecimiento que informó al menos una de las celdas elegidas en el periodo.
 
@@ -147,7 +147,7 @@ Para leer el resultado:
 
 - La línea «Fuente: …» dice de qué fuente vienen las cifras y hasta qué mes llegan.
 - Todo gráfico trae debajo su tabla, con las mismas cifras.
-- En el gráfico, **Su establecimiento** va en el color principal del tema, y **Nacional** y **Pares** en gris, con trazos distintos: en barras, una en barras llenas y la otra en barras con solo su borde. La leyenda nombra siempre cada serie.
+- En el gráfico, **Tu establecimiento** va en el color principal del tema, y **Nacional** y **Pares** en gris, con trazos distintos: en barras, una en barras llenas y la otra en barras con solo su borde. La leyenda nombra siempre cada serie.
 - Al pasar el cursor por un gráfico de líneas, o al elegirlo con el teclado y moverse con las flechas, arriba del gráfico se leen las cifras de cada serie en ese punto, y un lector de pantalla las anuncia. En un gráfico de barras, el tabulador recorre las barras y cada una dice su cifra.
 - En las series **Nacional** y **Pares**, el número entre paréntesis es la cantidad de establecimientos que informaron.
 - Una celda sin cifra muestra una raya.
@@ -215,7 +215,7 @@ El motivo dice qué falla y, cuando corresponde, la columna y la fila, y termina
 | El motivo dice | Qué corregir en el archivo |
 |---|---|
 | «El archivo no tiene una columna «mes», «periodo» ni «fecha» en su primera fila.» | Agregar la columna de mes, con su nombre en la primera fila |
-| «El archivo tiene más de una columna de mes: «<columnas>». Deje una sola.» | Dejar una sola columna llamada «mes», «periodo» o «fecha» |
+| «El archivo tiene más de una columna de mes: «<columnas>». Deja una sola.» | Dejar una sola columna llamada «mes», «periodo» o «fecha» |
 | «Fila <número>, columna «<columna>»: «<celda>» no es un mes como 2096-03, una fecha como 15-03-2096 ni una fecha de Excel.» | Escribir un mes o una fecha en esa celda. Los años van de 1900 a 2099 |
 | «Fila <número>, columna «<columna>»: «<celda>» es texto en una columna de números, que lleva solo números o celdas en blanco.» | En una columna con números en más de la mitad de sus celdas escritas, cambiar ese texto por un número o dejar la celda en blanco. Una columna con tantas celdas de texto como de números, o más, es una columna de texto |
 | «Fila <número>, columna «<columna>»: «<celda>» tiene más de 14 dígitos enteros: el máximo es 14.» | Revisar la cifra: una columna de números lleva hasta 14 dígitos enteros |
@@ -270,7 +270,7 @@ Se guarda la consulta del resultado a la vista, con el título escrito y la form
 
 Una pregunta que los cuatro pasos no pueden mostrar no se reabre, y dice «Esta pregunta pide algo que Consultar no puede mostrar.»:
 
-- En **Preguntas**, bajo su título y con **Editar consulta** inactivo, cuando su consulta tiene una parte que ningún control de los pasos muestra, como una pregunta creada por la API, o cuando compara con pares por **Igual que su establecimiento** en una instalación sin su establecimiento configurado, o por una **Comuna** elegida por su nombre.
+- En **Preguntas**, bajo su título y con **Editar consulta** inactivo, cuando su consulta tiene una parte que ningún control de los pasos muestra, como una pregunta creada por la API, o cuando compara con pares por **Igual que tu establecimiento** en una instalación sin su establecimiento configurado, o por una **Comuna** elegida por su nombre.
 - En **Consultar**, al reabrirla, cuando nombra un mes, un valor de un rasgo, una hoja, una sección, una prestación o una columna que **Consultar** no ofrece con las cifras cargadas.
 
 Una pregunta que no se reabre se sigue viendo con **Ver**.
@@ -319,7 +319,7 @@ Presionar una fila la abre y cierra la que estaba abierta. La fila abierta dice:
 | Indicador | Lo que mide la meta |
 | Metas y peso | La meta nacional, la meta comprometida por el establecimiento («Sin meta comprometida» si no hay) y el peso de la meta, con una raya si la resolución de metas no lo fija, como en 2027 |
 | Denominador | La población inscrita validada por FONASA a una fecha de corte, o la cifra que el establecimiento comprometió |
-| Tabla | Una fila por mes, con **Numerador**, **Denominador**, **Su establecimiento**, **Frente a la meta comprometida**, **Frente a la meta nacional**, **Nacional** y **Pares** |
+| Tabla | Una fila por mes, con **Numerador**, **Denominador**, **Tu establecimiento**, **Frente a la meta comprometida**, **Frente a la meta nacional**, **Nacional** y **Pares** |
 
 Para leer la tabla:
 
@@ -352,7 +352,7 @@ Cada vista tiene su dirección, que se agrega a la de Estadística, como `…/ap
 - Cambiar el **Año** en **Metas Sanitarias** cambia la dirección sin agregar un paso: Atrás sale de **Metas Sanitarias** en vez de recorrer los años.
 - El botón **Ver las Metas Sanitarias 2026** del Resumen abre `#/metas/2026`.
 - Una dirección a un año sin Metas Sanitarias abre el año más reciente que las tiene, con el aviso «No hay Metas Sanitarias de <año>.», con el año pedido.
-- Una dirección a un tablero eliminado, o a un número que no existe, muestra «Este tablero ya no existe» y «Elija otro tablero de la lista.» sobre la lista de tableros, y la dirección pasa a `#/tableros`.
+- Una dirección a un tablero eliminado, o a un número que no existe, muestra «Este tablero ya no existe» y «Elige otro tablero de la lista.» sobre la lista de tableros, y la dirección pasa a `#/tableros`.
 - Recargar una pregunta reabierta vuelve a abrir la consulta que tiene guardada: los cambios sin guardar no quedan en la dirección.
 - Una dirección que la aplicación no conoce abre el **Resumen**, y la dirección pasa a `#/resumen`.
 
@@ -466,7 +466,7 @@ FONASA no publica su población inscrita en un archivo que se pueda descargar so
 Hay dos caminos:
 
 - Cargar el CSV «Inscritos APS» que exporta el reporte de FONASA, con **Cargar un archivo a mano**.
-- Escribir en **Población de su establecimiento** las cifras del establecimiento por tramo de edad y sexo, para el corte al 31 de diciembre del año elegido, cuando FONASA todavía no las entrega o para corregirlas.
+- Escribir en **Población de tu establecimiento** las cifras del establecimiento por tramo de edad y sexo, para el corte al 31 de diciembre del año elegido, cuando FONASA todavía no las entrega o para corregirlas.
 
 Una casilla en blanco usa la cifra de FONASA, que se ve en gris.
 Lo escrito vale solo para el establecimiento propio: el país y los pares siguen con las cifras de FONASA.
@@ -536,4 +536,4 @@ Cada octubre, cuando el Ministerio publica las Orientaciones Técnicas del año 
 | «La fuente ya no existe.» | Quien administra Estadística quitó el Archivo de la unidad que la pregunta consulta | Quitar la tarjeta del tablero, o armar la consulta sobre otra fuente y guardarla como pregunta nueva |
 | «No se encuentra la carpeta de planillas elegida» | La carpeta se borró, o quien la eligió ya no tiene acceso a ella | Elegir otra carpeta en «Planillas del establecimiento» |
 | Un mensaje de error rojo | Dice qué falló | Si pide recargar la página y el problema sigue, avisar a quien administra Estadística |
-| «Si este mensaje no desaparece, la aplicación no pudo cargar: avise al administrador» | La aplicación no llegó a abrirse en el navegador | Avisar a quien administra la instalación |
+| «Si este mensaje no desaparece, la aplicación no pudo cargar: avisa al administrador» | La aplicación no llegó a abrirse en el navegador | Avisar a quien administra la instalación |

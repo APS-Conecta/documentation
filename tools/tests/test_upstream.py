@@ -445,10 +445,27 @@ class FidelityTest(unittest.TestCase):
             self.assertTrue(any("official Spanish not used verbatim" in f for f in found), (rewrite, found))
 
     def test_an_official_msgstr_off_register_is_adapted_not_copied(self):
-        # owner 2026-10-10: formal, direct, affirmative; a tuteo msgstr is no longer copied verbatim
-        cat = {k: "Puedes acceder a tus archivos en Nextcloud con la interfaz web de Nextcloud." for k in CATALOG}
-        found, _ = self.check(GOOD, catalog=cat)
-        self.assertFalse(any("not used verbatim" in f for f in found), found)
+        # the site speaks «tú» (APS-Conecta/.github#30): a msgstr in «usted» is adapted to it, not copied
+        for usted in ("Usted puede acceder a sus archivos en Nextcloud con la interfaz web de Nextcloud.",
+                      "Nadie salvo Ud. accede a sus archivos en Nextcloud con la interfaz web de Nextcloud.",
+                      "Haga clic para acceder a sus archivos en Nextcloud con la interfaz web de Nextcloud.",
+                      "Abra Nextcloud y seleccione sus archivos en la interfaz web de Nextcloud.",
+                      "Asegúrese de acceder a sus archivos en Nextcloud con la interfaz web de Nextcloud.",
+                      "Ciérrelo tras acceder a sus archivos en Nextcloud con la interfaz web de Nextcloud."):
+            with self.subTest(usted):
+                found, _ = self.check(GOOD, catalog={k: usted for k in CATALOG})
+                self.assertFalse(any("not used verbatim" in f for f in found), found)
+
+    def test_an_official_msgstr_in_tu_is_copied_verbatim(self):
+        # a msgstr in «tú» is demanded verbatim, the noun «cierre» and words that only begin like a formal imperative
+        # («subapartado», «elijas») included
+        for tu in ("Puedes acceder a tus archivos en Nextcloud con la interfaz web de Nextcloud.",
+                   "Al cierre del día, tus archivos quedan en Nextcloud con la interfaz web de Nextcloud.",
+                   "Abre el subapartado de tus archivos en Nextcloud con la interfaz web de Nextcloud.",
+                   "Cuando elijas tus archivos, accedes a ellos en Nextcloud con la interfaz web de Nextcloud."):
+            with self.subTest(tu):
+                found, _ = self.check(GOOD, catalog={k: tu for k in CATALOG})
+                self.assertTrue(any("not used verbatim" in f for f in found), found)
 
     def test_english_paragraph(self):
         found, _ = self.check(

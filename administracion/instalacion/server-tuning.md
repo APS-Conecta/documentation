@@ -197,7 +197,7 @@ Aumentar el tiempo entre revalidaciones (o desactivarla por completo) significa 
 :::
 
 :::{warning}
-Si se ajustan estos parámetros, es más probable que haya que reiniciar o recargar el servidor web (`mod_php`) o PHP-FPM después de hacer cambios de configuración o de realizar actualizaciones. Si se olvida hacerlo, puede producirse un comportamiento inusual por un desajuste entre lo que hay en disco y lo que hay en memoria. Puede parecer que son errores, pero desaparecerán en cuanto se reinicie o recargue `mod_php` / fpm.
+Si se ajustan estos parámetros, es más probable que haya que reiniciar o recargar el servidor web (`mod_php`) o PHP-FPM después de hacer cambios de configuración o de realizar actualizaciones. Si se olvida hacerlo, puede producirse un comportamiento inusual por un desajuste entre lo que hay en disco y lo que hay en memoria. Puede parecer que son errores, pero desaparecerán en cuanto se reinicie o se recargue `mod_php` / fpm.
 :::
 
 Para cambiar el valor predeterminado de `2` y comprobar los cambios en disco como máximo cada `60` segundos, añadir el siguiente ajuste al archivo `php.ini`:

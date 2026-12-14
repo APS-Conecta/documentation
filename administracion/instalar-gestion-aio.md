@@ -73,14 +73,14 @@ El navegador advertirá que la conexión no es privada: el Provisionador usa un 
 y temporal. Continúe solo si la huella SHA-256 del certificado es:
 
     AA:BB:…
-
-El enlace sirve una sola vez. Para obtener uno nuevo, vuelva a ejecutar el comando de instalación.
 ```
+
+El enlace sirve una sola vez: para obtener uno nuevo, vuelve a ejecutar el comando de instalación.
 
 1. Abrir el enlace, o leer el código QR, en un computador o teléfono conectado a la red del establecimiento.
 2. Comparar la huella del certificado que muestra el navegador con la que imprimió el comando. Continuar solo si coinciden. El asistente muestra la misma huella bajo sus pantallas, en «Huella SHA-256 del certificado».
 
-El navegador que abre el enlace conserva su sesión hasta «Listo». El asistente guarda su avance en el servidor: si se cierra el navegador o se reinicia el servidor, vuelva a ejecutar el comando y abra el enlace nuevo para seguir donde quedó. Lo mismo vale si el asistente muestra «Este enlace ya se usó o fue reemplazado».
+El navegador que abre el enlace conserva su sesión hasta «Listo». El asistente guarda su avance en el servidor: si se cierra el navegador o se reinicia el servidor, vuelve a ejecutar el comando y abre el enlace nuevo para seguir donde quedó. Lo mismo vale si el asistente muestra «Este enlace ya se usó o fue reemplazado».
 
 ### 3. Centro
 
@@ -137,7 +137,7 @@ Cuando la suite ya responde, «Listo» comprueba si el computador abre la direcc
 2. Volver a conectar el computador a la red.
 3. Esperar: la página repite la comprobación cada 15 segundos.
 
-Si el mensaje sigue después de la excepción en el router, compruebe que el computador llega al servidor por el puerto 443. Un cortafuegos, una VLAN distinta o un proxy entre el computador y el servidor pueden impedirlo.
+Si el mensaje sigue después de la excepción en el router, comprueba que el computador llega al servidor por el puerto 443. Un cortafuegos, una VLAN distinta o un proxy entre el computador y el servidor pueden impedirlo.
 
 ### 5. Equipos
 
@@ -202,7 +202,7 @@ Si el establecimiento elige «Recursos Humanos» en «Revisar», la instalación
 2. Presionar «Retirar». El asistente pregunta «¿Retirar a …? …»: la cuenta se desactiva y sale de todos los grupos que asigna la instalación, y sus archivos y lo que compartió se conservan.
 3. Presionar «Confirmar el retiro».
 
-La persona marcada como primer administrador no se retira: marque a otra con «sí» en «Primer administrador» y suba la planilla de nuevo. Una persona retirada sigue retirada aunque se suba otra planilla.
+La persona marcada como primer administrador no se retira: marca a otra con «sí» en «Primer administrador» y sube la planilla de nuevo. Una persona retirada sigue retirada aunque se suba otra planilla.
 
 #### Corregir el personal durante la instalación
 
@@ -249,7 +249,7 @@ Antes de «Instalar», un disco puede guardar una parte solo con espacio libre p
 
 Si la copia de seguridad queda en el mismo disco que los archivos del personal, «Almacenamiento» advierte «La copia de seguridad queda en el mismo disco que los archivos del personal: si ese disco falla, se pierden ambos. Para protegerlos, conecte otro disco al servidor.». La advertencia no impide continuar.
 
-Hasta «Listo», salvo en una actualización, el destino de la copia de seguridad puede cambiar en «Almacenamiento». Un cambio después de «Instalar» repite los pasos «Almacenamiento» y «Copias de seguridad», y luego la comparación del final de la instalación. Mientras la instalación está en curso, el asistente responde «Espere a que termine la instalación en curso para cambiar el destino de la copia de seguridad.».
+Hasta «Listo», salvo en una actualización, el destino de la copia de seguridad puede cambiar en «Almacenamiento». Un cambio después de «Instalar» repite los pasos «Almacenamiento» y «Copias de seguridad», y luego la comparación del final de la instalación. Mientras la instalación está en curso, el asistente rechaza el cambio y pide esperar a que termine.
 
 En una actualización, el disco de los archivos del personal es el que ya usa la suite, y «Almacenamiento» muestra «La actualización mantiene la copia de seguridad de cada noche en …, donde AIO la guarda; su destino se cambia en la página de AIO, como explica el manual.».
 
@@ -270,7 +270,7 @@ Un servicio de copias con Borg ya tiene Borg y el usuario: pide solo la clave p�
 
 1. Elegir «Otro computador (SSH)» y completar «Nombre o dirección», «Puerto», «Usuario» y «Carpeta», la del repositorio en el otro computador.
 2. Presionar «Probar la conexión».
-3. Si la prueba falla, leer el motivo que muestra el asistente y corregirlo. Cuando el otro computador no acepta la clave de AIO, el asistente muestra la clave pública bajo «Agregue esta clave pública de AIO a ~/.ssh/authorized_keys del usuario en el otro computador; un servicio de copias con Borg la pide al crear el repositorio:». En el otro computador, agregarla al usuario de las copias, reemplazando `<clave pública de AIO>` por esa línea completa:
+3. Si la prueba falla, leer el motivo que muestra el asistente y corregirlo. Cuando el otro computador no acepta la clave de AIO, el asistente muestra la clave pública bajo la indicación de agregarla a `~/.ssh/authorized_keys` del usuario en el otro computador. En el otro computador, agregarla al usuario de las copias, reemplazando `<clave pública de AIO>` por esa línea completa:
 
    ```console
    echo '<clave pública de AIO>' | sudo -u copias tee -a /home/copias/.ssh/authorized_keys
@@ -319,7 +319,7 @@ Un paso que falla no detiene a los que no dependen de él. Sus dependientes qued
 1. Leer el motivo en rojo de cada paso y corregir lo que indique.
 2. Presionar «Reintentar». Se repiten solo los pasos que no se completaron o quedaron en espera.
 
-Con todos los pasos completados, la instalación compara la suite en marcha con lo que cada paso debía dejar. Una diferencia vuelve a poner en rojo su paso. «Listo» aparece solo cuando todo está completo y la comparación no encuentra diferencias. Si un motivo se repite, contacte a APS Conecta; el registro del asistente se lee en el servidor con `journalctl -u aps-provisionador`.
+Con todos los pasos completados, la instalación compara la suite en marcha con lo que cada paso debía dejar. Una diferencia vuelve a poner en rojo su paso. «Listo» aparece solo cuando todo está completo y la comparación no encuentra diferencias. Si un motivo se repite, contacta a APS Conecta; el registro del asistente se lee en el servidor con `journalctl -u aps-provisionador`.
 
 ### 8. Listo
 
@@ -419,7 +419,7 @@ Después de «Listo», el destino de las copias se cambia en la página de AIO (
    - si eso no es posible, ejecutar en el servidor `sudo docker stop nextcloud-aio-apache`, abrir `https://<centro>.gestion.apsconecta.cl:8080` e iniciar sesión con la frase de contraseña del archivo de contraseñas. Mientras tanto, el personal no abre la suite: al terminar, en la página de AIO, presionar «Detener contenedores» y luego «Iniciar contenedores» («Iniciar y actualizar contenedores», si la página ofrece una actualización).
 
    El navegador advierte que la conexión no es privada: esa página usa un certificado interno de AIO.
-2. En la sección «Copias de seguridad y restauración», abrir «Haga clic aquí para mostrar todas las opciones de copia de seguridad (incluida una opción de actualizaciones automáticas)», presionar «Restablecer la ubicación de la copia de seguridad» y confirmar: la página vuelve a pedir la ubicación.
+2. En la sección «Copias de seguridad y restauración», abrir «… para mostrar todas las opciones de copia de seguridad (incluida una opción de actualizaciones automáticas)», presionar «Restablecer la ubicación de la copia de seguridad» y confirmar: la página vuelve a pedir la ubicación.
 3. Enviar la nueva ubicación con el botón «Enviar la ubicación de la copia de seguridad»:
    - otro disco del servidor, montado a mano ([Montar un disco nuevo a mano](#instalar-gestion-aio-montar-disco)): en «Ubicación local de la copia de seguridad», la carpeta `aps-conecta/copias` de ese disco; la copia queda en su subcarpeta `borg`;
    - un computador por SSH, preparado como indica [Copias en otro computador](#instalar-gestion-aio-ssh): en «Repositorio borg remoto», `ssh://usuario@computador:puerto/carpeta`.
@@ -487,12 +487,12 @@ El nombre del centro sigue apuntando al servidor anterior hasta que el asistente
 | Mensaje | Qué hacer |
 |---|---|
 | «Error: el paquete descargado no coincide con su suma de verificación. …» | La descarga llegó incompleta o alterada y no se instaló nada. Volver a ejecutar el comando. |
-| «Error: no se pudo iniciar el contenedor maestro. Revise que los puertos 80, 8080 y 8443 estén libres …» | Otro servicio usa uno de esos puertos. Liberarlo y volver a ejecutar el comando. |
+| «Error: no se pudo iniciar el contenedor maestro. …» | Otro servicio usa uno de esos puertos. Liberarlo y volver a ejecutar el comando. |
 | «Este enlace ya se usó o fue reemplazado. …» | Volver a ejecutar el comando en el servidor y abrir el enlace nuevo. |
 | «No se pudo conectar con el servicio de nombres de APS Conecta. …» | Revisar la conexión a internet del servidor y presionar «Reintentar». |
 | «El servicio de nombres de APS Conecta limita las direcciones que se obtienen desde una misma red cada día y cada semana. …» | Presionar «Reintentar» más tarde. |
 | «La dirección … ya está en uso por otra instalación. …» | Seguir [Pedir que se libere el nombre](#instalar-gestion-aio-liberar). |
-| «La planilla tiene errores: corríjalos y súbala de nuevo.» | Corregir cada línea que indica el asistente y subir la planilla otra vez. |
+| «La planilla tiene errores: …» | Corregir cada línea que indica el asistente y subir la planilla otra vez. |
 | «Ningún disco del servidor tiene espacio suficiente para los archivos del personal. …» | Liberar espacio o conectar otro disco y volver a abrir [«Almacenamiento»](#instalar-gestion-aio-almacenamiento). |
 | «Ningún disco del servidor tiene espacio suficiente para la copia de seguridad. …» | Liberar espacio o conectar otro disco y volver a abrir [«Almacenamiento»](#instalar-gestion-aio-almacenamiento). |
 | «No se pudo confirmar el cierre del asistente. …» | Volver a ejecutar el comando: imprime un enlace nuevo para descargar el archivo de contraseñas o, si el asistente ya se cerró, la ruta del archivo en el servidor. |

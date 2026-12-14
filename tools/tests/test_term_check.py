@@ -52,19 +52,19 @@ class TermCheckTest(unittest.TestCase):
         self.assertEqual(self.check(page("Hacer clic en «Open backend»."), "Click **Open backend**."), [])
 
     def test_an_official_msgstr_meets_the_register_too(self):
-        # owner 2026-10-10: «must be formal, direct, affirmative language», official strings included
-        text = page("Desde su ordenador, puedes subir archivos.", "user_manual/x")
-        self.assertEqual(len(self.check(text, cat=[("From your computer you can upload files.", "Desde su ordenador, puedes subir archivos.")])), 2)
+        # the site speaks «tú» (APS-Conecta/.github#30), official strings included
+        text = page("Desde su ordenador, usted puede subir archivos.", "user_manual/x")
+        self.assertEqual(len(self.check(text, cat=[("From your computer you can upload files.", "Desde su ordenador, usted puede subir archivos.")])), 2)
         # its upstream paragraph still demands no approved form: the meaning is the translators'
         self.assertEqual(self.check(page("Desde su computador puede subir archivos.", "user_manual/x"), "Use the server backend.",
                                     cat=[("Use the server backend.", "Desde su computador puede subir archivos.")]), [])
 
-    def test_tuteo_and_vosotros_fail_impersonal_and_usted_pass(self):
-        for bad in ("Haz clic en Guardar.", "Ahora puedes subir tus archivos.", "Si tienes dudas, escribe.",
+    def test_usted_and_vosotros_fail_tu_and_impersonal_pass(self):
+        for bad in ("Usted puede subir sus archivos.", "Si usted tiene dudas, escribe.", "Nadie salvo Ud. lo ve.",
                     "Vosotros lo veréis."):
             self.assertTrue(self.check(bad + "\n"), bad)
-        for ok in ("Hacer clic en Guardar.", "Puede subir sus archivos.", "Se pulsa el botón.",
-                   "Ejemplo: «¿Puedes resumir tu correo?»", "El sistema elige un servidor y recuerda la elección."):
+        for ok in ("Haz clic en Guardar.", "Ahora puedes subir tus archivos.", "Hacer clic en Guardar.",
+                   "Se pulsa el botón.", "Ustedes pueden subir archivos.", "Ejemplo: «¿Usted puede resumir su correo?»"):
             self.assertEqual(self.check(ok + "\n"), [], ok)
 
     def test_an_english_paragraph_is_reported_and_a_spanish_one_is_not(self):
@@ -78,10 +78,10 @@ class ReadmeTest(unittest.TestCase):
 
     ROW = {"repo": "totem"}
 
-    def test_tuteo_vosotros_evitar_and_english_are_reported(self):
+    def test_usted_vosotros_evitar_and_english_are_reported(self):
         for bad, finding in (
-            ("Haz clic en Guardar.", "«Haz»: register is «usted» or impersonal (weave-contract §3)"),
-            ("Vosotros lo veréis.", "«Vosotros»: register is «usted» or impersonal (weave-contract §3)"),
+            ("Usted puede subir archivos.", "«Usted»: register is «tú» (weave-contract §3)"),
+            ("Vosotros lo veréis.", "«Vosotros»: register is «tú» (weave-contract §3)"),
             ("Abrir los ajustes de administración.",
              "«ajustes de administración» → «Configuraciones de administración» (glosario.yml)"),
             ("Run the tests before you open a pull request.",

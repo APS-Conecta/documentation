@@ -31,7 +31,7 @@ El campo {guilabel}`Nombre de archivo` trae un nombre de partida, como «Nuevo d
 
 El nombre de partida no sigue la convención de nombres de la suite, `AAAA-MM-DD_area_tema_vN.ext`. Reemplazarlo por un nombre como `2026-07-19_protocolos_triage-urgencias_v2.docx`. La sección «Nombres de archivo» de {doc}`/usuario/archivos/index` explica cada parte del patrón. **Archivos** no comprueba la convención: el nombre se ajusta a mano.
 
-Si hay plantillas disponibles, antes de crear el archivo aparece la ventana «Elija una plantilla para …». En ella, hacer clic en {guilabel}`Vacío` o en una plantilla y después en {guilabel}`Crear`. La suite no instala plantillas, así que, mientras nadie las agregue, el archivo se crea vacío sin pasar por esa ventana.
+Si hay plantillas disponibles, antes de crear el archivo aparece la ventana para elegir una plantilla. En ella, hacer clic en {guilabel}`Vacío` o en una plantilla y después en {guilabel}`Crear`. La suite no instala plantillas, así que, mientras nadie las agregue, el archivo se crea vacío sin pasar por esa ventana.
 
 ## Verificación
 
