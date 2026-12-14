@@ -55,7 +55,7 @@ Las razones de cada valor:
 
 ### Recuperación del servicio
 
-Si el servidor de documentos no responde dentro de 90 segundos, el arranque del contenedor de Nextcloud de AIO desactiva el conector `eurooffice` sin configurarlo; un arranque posterior, con el servidor disponible, lo vuelve a activar y lo configura. Durante la instalación, el paso «Office con Euro-Office» activa el conector, escribe sus claves y espera hasta 5 minutos a que Euro-Office responda a Nextcloud; si no responde, el paso falla con el motivo «Euro-Office no responde a Nextcloud. Presione «Reintentar» en unos minutos; si vuelve a ocurrir, contacte a APS Conecta.»
+Si el servidor de documentos no responde dentro de 90 segundos, el arranque del contenedor de Nextcloud de AIO desactiva el conector `eurooffice` sin configurarlo; un arranque posterior, con el servidor disponible, lo vuelve a activar y lo configura. Durante la instalación, el paso «Office con Euro-Office» activa el conector, escribe sus claves y espera hasta 5 minutos a que Euro-Office responda a Nextcloud; si no responde, el paso falla con el motivo «Euro-Office no responde a Nextcloud. …», que pide presionar «Reintentar» en unos minutos y, si vuelve a ocurrir, contactar a APS Conecta.
 
 ### Verificación
 

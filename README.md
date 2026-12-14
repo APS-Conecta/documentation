@@ -11,12 +11,12 @@ Documentación de APS Conecta: manuales de usuario, administración y desarrollo
 - Reúne en español los manuales de cuatro audiencias: el personal del centro de salud, la administración de una instalación, el desarrollo y el seguimiento público del proyecto.
 - Genera en cada compilación el catálogo de repositorios, la referencia de cada aplicación, los mapas de módulos y el glosario, a partir de `catalogo.yml`, `glosario.yml` y los repositorios del catálogo.
 - Teje en sus páginas los manuales oficiales de la plataforma base y cita la fuente de cada bloque.
-- Comprueba cada pull request con las compuertas de los flujos `build`, `docs` y `aps-agent-rules`, definidas en `.github/workflows/`.
+- Comprueba cada pull request con las compuertas de los flujos `build`, `docs`, `aps-agent-rules` y `aps-voice-check`, definidas en `.github/workflows/`.
 
 ## Estructura
 
 ```text
-.github/            flujos de CI: build, docs, aps-agent-rules, about-sync e ia-check
+.github/            flujos de CI: build, docs, aps-agent-rules, aps-voice-check, about-sync e ia-check
 .githooks/          hook de commit que rechaza los archivos con secretos
 _ext/               extensiones de Sphinx: tejido, nombre del producto y filtros de búsqueda
 _static/            hoja de estilos de la marca sobre Furo y Pagefind

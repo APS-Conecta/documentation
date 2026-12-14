@@ -67,7 +67,7 @@ Una vez inicializada la colección, el uso normal de esta API implica que el scr
 
 - haga una solicitud OCS para obtener una lista de documentos que se han creado, modificado y compartido,
 - haga solicitudes OCS para obtener el contenido de los documentos de la lista,
-- indexe el contenido en el motor de búsqueda y haga una solicitud OCS para confirmarlo,
+- indexe el contenido en el motor de búsqueda y lo confirme con una solicitud OCS,
 - vuelva al primer paso hasta que la lista de documentos esté vacía,
 
 #### Obtener la lista de documentos que deben (re)indexarse

@@ -24,8 +24,9 @@ These shared rules are written once in APS-Conecta/.github. The rules of this re
 ## This repo
 
 Gate: what `.github/workflows/build.yml` runs — actionlint, then `make html test fidelity
-term-check readme-check rebrand-check linkcheck check-site` — plus `make structure` (the `docs` workflow)
-and the org's agent rules check at the commit `.github/workflows/aps-agent-rules.yml` pins.
+term-check readme-check rebrand-check linkcheck check-site` — plus `make structure` (the `docs` workflow),
+the org's agent rules check at the commit `.github/workflows/aps-agent-rules.yml` pins, and the org's voice check
+at the commit and over the paths `.github/workflows/aps-voice-check.yml` names.
 `APS_ORG_ROOT=<dir> tools/roster.sh` clones the roster (every `catalogo.yml` repository) there;
 run the gate with that `APS_ORG_ROOT`, `SUITE_SRC=$APS_ORG_ROOT/gestion-aio` and `gh`
 authenticated.

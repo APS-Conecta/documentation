@@ -14,9 +14,9 @@ Esta página explica de dónde viene el límite de tamaño de las subidas desde 
 ````{upstream} user_manual/files/large_file_upload.rst@3ad91587229242efe4502ce61aed9c0f1154bd5e
 Cuando se suben archivos a través del cliente web, Nextcloud está limitado por la configuración de PHP y Apache. Por defecto, PHP está configurado para aceptar subidas de hasta 2 MB. Como este límite de subida no es útil, le recomendamos que su administrador de Nextcloud aumente las variables de Nextcloud a tamaños apropiados para los usuarios.
 
-Modificar algunas variables de Nextcloud requiere acceso administrativo. Si usted requiere límites de subida mayores que los que le ha ofrecido la configuración por defecto (o configurado por su administrador):
+Modificar algunas variables de Nextcloud requiere acceso administrativo. Si requieres límites de subida mayores que los que te ha ofrecido la configuración por defecto (o configurado por tu administrador):
 
-- Contacte con su administrador para solicitar un aumento a estas variables.
+- Contacta con tu administrador para solicitar un aumento a estas variables.
 
-- Consulte la [documentación de administración](https://docs.nextcloud.com/server/latest/admin_manual/configuration_files/big_file_upload_configuration.html) para orientarse sobre la gestión de los límites de tamaño de subida de archivos.
+- Consulta la [documentación de administración](https://docs.nextcloud.com/server/latest/admin_manual/configuration_files/big_file_upload_configuration.html) para orientarse sobre la gestión de los límites de tamaño de subida de archivos.
 ````

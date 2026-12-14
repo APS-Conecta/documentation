@@ -47,7 +47,7 @@ Decir qué ocurrió, no que ocurrió sin errores.
 
 | Evitar | Preferir |
 |---|---|
-| Se ha producido un error | No se pudieron guardar los ajustes. Compruebe su conexión e inténtelo de nuevo. |
+| Se ha producido un error | No se pudieron guardar los ajustes. Comprueba tu conexión e inténtalo de nuevo. |
 | Entrada no válida | La contraseña debe tener al menos 8 caracteres |
 
 **Evitar la jerga técnica**, salvo que el público sea expresamente técnico (p. ej., un panel de administración orientado a desarrolladores).

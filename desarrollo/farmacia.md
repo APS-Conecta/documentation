@@ -107,7 +107,7 @@ POST /import · occ farmacia:import
 | `duplicate` | La planilla repite el código; la primera fila es la dueña y la nota nombra su línea. |
 | `unsupported` | La fila no se puede leer como medicamento; su `status` es `invalid` y la nota nombra la celda. |
 
-**Medicamento.** Tiene dos estados, activo y retirado. `retire()` rechaza un registro ya retirado, `restore()` rechaza uno activo y `update()` rechaza uno retirado con «El registro está retirado. Restáurelo antes de editarlo.».
+**Medicamento.** Tiene dos estados, activo y retirado. `retire()` rechaza un registro ya retirado, `restore()` rechaza uno activo y `update()` rechaza uno retirado con «El registro está retirado. …», que pide restaurarlo antes de editarlo.
 
 ## Taxonomía de errores
 
@@ -121,7 +121,7 @@ POST /import · occ farmacia:import
 - **Rechazo al aplicar.** Nombra la línea de la planilla («La línea N no se pudo aplicar: …»); la transacción se revierte entera y el lote sigue `staged`.
 - **Código desaparecido.** Si el código de una fila `update` dejó de existir entre la revisión y la aplicación, la aplicación se rechaza con la instrucción de importar la planilla de nuevo.
 - **Reversión parcial.** La reversión no aborta por un registro que no puede restaurar (por ejemplo, una categoría quitada después de aplicar): lo deja como está y lo cuenta.
-- **Frases en la interfaz.** Cuando el servidor responde con `message`, la interfaz muestra esa frase; sin respuesta, muestra una frase propia que termina en «Revise la conexión e inténtelo de nuevo.». La consola registra una etiqueta estable, el mensaje y el estado HTTP, nunca el cuerpo de la solicitud.
+- **Frases en la interfaz.** Cuando el servidor responde con `message`, la interfaz muestra esa frase; sin respuesta, muestra una frase propia que termina en «Revisa la conexión e inténtalo de nuevo.». La consola registra una etiqueta estable, el mensaje y el estado HTTP, nunca el cuerpo de la solicitud.
 
 ## Concurrencia e invariantes
 

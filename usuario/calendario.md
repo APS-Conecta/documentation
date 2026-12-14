@@ -14,12 +14,12 @@ La aplicación **Calendario** organiza calendarios, eventos, invitaciones y cita
 
 ````{upstream} user_manual/groupware/calendar.rst@3ad91587229242efe4502ce61aed9c0f1154bd5e
 :::{note}
-La aplicación Calendario viene instalada de forma predeterminada con Nextcloud Hub, pero se puede deshabilitar. Consulte a su administrador.
+La aplicación Calendario viene instalada de forma predeterminada con Nextcloud Hub, pero se puede deshabilitar. Consulta a tu administrador.
 :::
 
 La aplicación Calendario de Nextcloud funciona con otras aplicaciones de calendarios con la que puede sincronizar sus calendarios y eventos de Nextcloud.
 
-Cuando acceda por primera vez a la aplicación Calendario, un calendario inicial por defecto será creado para usted.
+Cuando accedas por primera vez a la aplicación Calendario, un calendario inicial por defecto será creado para ti.
 
 ### Administrar sus calendarios
 
@@ -27,9 +27,9 @@ Cuando acceda por primera vez a la aplicación Calendario, un calendario inicial
 
 Si planea crear un nuevo calendario sin transferir previamente datos de su antiguo calendario, debería crear un nuevo calendario.
 
-1. Pulse `+ Nuevo calendario` en la barra lateral izquierda.
+1. Pulsa `+ Nuevo calendario` en la barra lateral izquierda.
 
-2. Escriba el nombre para su nuevo calendario, por ejemplo "Trabajo", "Casa" o "Planificación de marketing".
+2. Escribe el nombre para tu nuevo calendario, por ejemplo "Trabajo", "Casa" o "Planificación de marketing".
 
 3. Tras de pulsar el botón, su nuevo calendario se crea y se puede sincronizar entre sus dispositivos, añadir nuevos eventos y compartir con sus amigos y colegas.
 
@@ -37,13 +37,13 @@ Si planea crear un nuevo calendario sin transferir previamente datos de su antig
 
 Si quiere transferir su calendario y sus respectivos eventos a su instancia de Nextcloud, importarlo es la mejor manera de hacerlo.
 
-1. Haga clic en el icono de **Configuración del calendario**.
+1. Haz clic en el icono de **Configuración del calendario**.
 
-2. Después de hacer clic en `Import Calendar`, que se encuentra en la sección `General`, puede seleccionar uno o más archivos de calendario de su dispositivo local para subirlos.
+2. Después de hacer clic en `Import Calendar`, que se encuentra en la sección `General`, puedes seleccionar uno o más archivos de calendario de tu dispositivo local para subirlos.
 
-3. Seleccione un {guilabel}`Calendario en el cual importar`.
+3. Selecciona un {guilabel}`Calendario en el cual importar`.
 
-4. La subida puede tardar un tiempo y depende del tamaño del calendario que importe. Aparecerá una barra de progreso azul debajo de "Configuración del calendario".
+4. La subida puede tardar un tiempo y depende del tamaño del calendario que importes. Aparecerá una barra de progreso azul debajo de "Configuración del calendario".
 
 :::{note}
 La aplicación Calendario de Nextcloud solo admite archivos `.ics` compatibles con iCalendar, definidos en el RFC 5545.
@@ -51,15 +51,15 @@ La aplicación Calendario de Nextcloud solo admite archivos `.ics` compatibles c
 
 #### Importar un evento/añadir un evento .ics
 
-Los eventos individuales suelen distribuirse como archivos `.ics` (a veces mediante un botón con la etiqueta "iCal", "Apple Calendar" u "Outlook"). Puede importarlos en el Calendario de Nextcloud con el mismo flujo de importación que un calendario completo.
+Los eventos individuales suelen distribuirse como archivos `.ics` (a veces mediante un botón con la etiqueta "iCal", "Apple Calendar" u "Outlook"). Puedes importarlos en el Calendario de Nextcloud con el mismo flujo de importación que un calendario completo.
 
-1. Haga clic en el icono de **Configuración del calendario**.
+1. Haz clic en el icono de **Configuración del calendario**.
 
-2. Después de hacer clic en `Import calendar`, puede seleccionar uno o más archivos `.ics` de su dispositivo local para subirlos. Los archivos de un solo evento se añaden al calendario que seleccione.
+2. Después de hacer clic en `Import calendar`, puedes seleccionar uno o más archivos `.ics` de tu dispositivo local para subirlos. Los archivos de un solo evento se añaden al calendario que selecciones.
 
-3. Seleccione un {guilabel}`Calendario en el cual importar`.
+3. Selecciona un {guilabel}`Calendario en el cual importar`.
 
-4. La subida puede tardar un tiempo y depende del tamaño del calendario o evento que importe. Aparecerá una barra de progreso azul debajo de "Configuración del calendario".
+4. La subida puede tardar un tiempo y depende del tamaño del calendario o evento que importes. Aparecerá una barra de progreso azul debajo de "Configuración del calendario".
 
 :::{note}
 La aplicación Calendario de Nextcloud solo admite archivos `.ics` compatibles con iCalendar, definidos en el RFC 5545.
@@ -70,28 +70,28 @@ La aplicación Calendario de Nextcloud solo admite archivos `.ics` compatibles c
 En ocasiones puede que quiera cambiar el color o el nombre de un calendario importado o creado previamente. También puede que quiera exportarlo a su disco duro local o borrarlo para siempre.
 
 :::{note}
-Tenga en cuenta que eliminar un calendario es una acción irreversible. Después de eliminarlo, no hay forma de restaurar el calendario a menos que tenga una copia de seguridad local.
+Ten en cuenta que eliminar un calendario es una acción irreversible. Después de eliminarlo, no hay forma de restaurar el calendario a menos que tengas una copia de seguridad local.
 :::
 
-Haga clic en el icono del "lápiz" del calendario correspondiente. Verá una nueva ventana emergente que le permitirá cambiar el nombre y el color del calendario, y botones para eliminar o exportar el calendario.
+Haz clic en el icono del "lápiz" del calendario correspondiente. Verás una nueva ventana emergente que te permitirá cambiar el nombre y el color del calendario, y botones para eliminar o exportar el calendario.
 
 #### Transparencia del calendario
 
-Puede marcar o desmarcar la casilla "Nunca mostrarme como ocupado (establecer este calendario como transparente)" para determinar si los eventos de este calendario se tienen en cuenta en los cálculos de disponibilidad libre/ocupado. Si está marcada, no se tendrá en cuenta ningún evento de este calendario: su agenda aparecerá siempre libre, independientemente de la configuración de los eventos.
+Puedes marcar o desmarcar la casilla "Nunca mostrarme como ocupado (establecer este calendario como transparente)" para determinar si los eventos de este calendario se tienen en cuenta en los cálculos de disponibilidad libre/ocupado. Si está marcada, no se tendrá en cuenta ningún evento de este calendario: su agenda aparecerá siempre libre, independientemente de la configuración de los eventos.
 
 #### Compartir calendarios
 
-Puede compartir su calendario con usuarios locales, grupos o usuarios remotos de servidores federados.
+Puedes compartir tu calendario con usuarios locales, grupos o usuarios remotos de servidores federados.
 
 Los calendarios se pueden compartir con acceso de escritura o de solo lectura. Al compartir un calendario con acceso de escritura, los usuarios con quienes se comparte podrán crear eventos nuevos en el calendario, así como editar y eliminar los existentes.
 
 :::{note}
-Actualmente, los calendarios compartidos no se pueden aceptar ni rechazar. Si ya no quiere tener un calendario que alguien compartió con usted, puede hacer clic en el menú de tres puntos junto al calendario en la lista de calendarios y pulsar "Dejar de compartir conmigo". Para restaurar un recurso compartido, el calendario puede volver a compartirse, ya sea con todo el grupo, lo que restablece todas las acciones de dejar de compartir, o con un solo usuario.
+Actualmente, los calendarios compartidos no se pueden aceptar ni rechazar. Si ya no quieres tener un calendario que alguien compartió contigo, puedes hacer clic en el menú de tres puntos junto al calendario en la lista de calendarios y pulsar "Dejar de compartir conmigo". Para restaurar un recurso compartido, el calendario puede volver a compartirse, ya sea con todo el grupo, lo que restablece todas las acciones de dejar de compartir, o con un solo usuario.
 :::
 
 #### Delegación de calendarios
 
-En los ajustes de la aplicación, puede delegar sus calendarios en otros usuarios para que los gestionen por usted. Puede conceder acceso de lectura si solo deben ver el calendario, o acceso de escritura si deben crear, editar y eliminar eventos.
+En los ajustes de la aplicación, puedes delegar tus calendarios en otros usuarios para que los gestionen por ti. Puedes conceder acceso de lectura si solo deben ver el calendario, o acceso de escritura si deben crear, editar y eliminar eventos.
 
 La delegación de calendarios también funciona con otros clientes que admiten la delegación de calendarios.
 
@@ -103,7 +103,7 @@ La delegación de calendarios también funciona con otros clientes que admiten l
 :::{versionchanged} 33.0.0 Los calendarios compartidos federados admiten acceso de lectura y escritura.
 :::
 
-Compartir un calendario con un usuario de otra instancia de Nextcloud funciona igual que compartirlo con un usuario local. La diferencia es que debe usar como destinatario el identificador de usuario federado, que tiene el formato `<username>@<instance>` (p. ej., `alice@cloud.example.com`).
+Compartir un calendario con un usuario de otra instancia de Nextcloud funciona igual que compartirlo con un usuario local. La diferencia es que debes usar como destinatario el identificador de usuario federado, que tiene el formato `<username>@<instance>` (p. ej., `alice@cloud.example.com`).
 
 A partir de Nextcloud 33, los calendarios compartidos federados admiten acceso completo de lectura y escritura, lo que permite a los usuarios remotos crear, editar y eliminar eventos en el calendario compartido. En Nextcloud 32, los calendarios compartidos federados eran de solo lectura.
 
@@ -115,7 +115,7 @@ También hay un « código de inserción » que genera un iframe HTML para inser
 
 Se pueden compartir múltiples calendarios juntos, añadiendo su identificador único al final de un enlace de incrustación. Los identificadores individuales se pueden encontrar al final de cada enlace público a un calendario. La dirección completa se parecerá a `https://cloud.example.com/index.php/apps/calendar/embed/<token1>-<token2>-<token3>`
 
-Para cambiar la vista o la fecha predeterminadas de un calendario insertado, debe proporcionar una URL con el formato `https://cloud.example.com/index.php/apps/calendar/embed/<token>/<view>/<date>`. En esta URL debe reemplazar las siguientes variables:
+Para cambiar la vista o la fecha predeterminadas de un calendario insertado, debes proporcionar una URL con el formato `https://cloud.example.com/index.php/apps/calendar/embed/<token>/<view>/<date>`. En esta URL debes reemplazar las siguientes variables:
 
 - `<token>` por el token del calendario,
 - `<view>` por una de `dayGridMonth`, `timeGridWeek`, `timeGridDay`, `listMonth`, `listWeek`, `listDay`. La vista predeterminada es `dayGridMonth` y la lista que se usa normalmente es `listMonth`,
@@ -125,20 +125,20 @@ En la página pública, los usuarios pueden obtener el enlace para subscribirse 
 
 #### Widget de calendario
 
-Puede insertar sus calendarios en aplicaciones compatibles como `Talk`, {guilabel}`Notas`, etc., ya sea compartiendo el enlace público para que el contenido insertado sea visible (en solo lectura) para todos los usuarios, o usando el enlace interno para que sea privado.
+Puedes insertar tus calendarios en aplicaciones compatibles como `Talk`, {guilabel}`Notas`, etc., ya sea compartiendo el enlace público para que el contenido insertado sea visible (en solo lectura) para todos los usuarios, o usando el enlace interno para que sea privado.
 
 #### Suscribirse a un calendario
 
-Usted puede suscribirse a calendarios iCal directamente desde su Nextcloud. Al soportar el estándar interoperable (RFC 5545) hemos hecho el calendario de Nextcloud compatible con Google Calendar, Apple iCloud y muchos otros servidores de calendario con los que puede intercambiar calendarios, incluyendo enlaces de suscripción a calendarios publicados en otras instancias Nextcloud, como se describe anteriormente.
+Puedes suscribirte a calendarios iCal directamente desde tu Nextcloud. Al soportar el estándar interoperable (RFC 5545) hemos hecho el calendario de Nextcloud compatible con Google Calendar, Apple iCloud y muchos otros servidores de calendario con los que puedes intercambiar calendarios, incluyendo enlaces de suscripción a calendarios publicados en otras instancias Nextcloud, como se describe anteriormente.
 
-1. Pulse {guilabel}`Nuevo calendario` en la barra lateral izquierda
-2. Pulse {guilabel}`Nueva suscripción desde enlace (sólo lectura)`
-3. Escriba o pegue el enlace del calendario compartido al que desea suscribirse.
+1. Pulsa {guilabel}`Nuevo calendario` en la barra lateral izquierda
+2. Pulsa {guilabel}`Nueva suscripción desde enlace (sólo lectura)`
+3. Escribe o pega el enlace del calendario compartido al que deseas suscribirte.
 
 Completado. Los calendarios a los que se suscriba se actualizarán regularmente.
 
 :::{note}
-De forma predeterminada, las suscripciones se actualizan cada semana. Es posible que su administrador haya cambiado este ajuste.
+De forma predeterminada, las suscripciones se actualizan cada semana. Es posible que tu administrador haya cambiado este ajuste.
 :::
 
 #### Suscribirse a un calendario de días feriados
@@ -148,9 +148,9 @@ De forma predeterminada, las suscripciones se actualizan cada semana. Es posible
 
 Puede suscribirse a un calendario de días feriados de sólo lectura provisto por [Thunderbird](https://www.thunderbird.net/calendar/holidays/).
 
-1. Pulse {guilabel}`Nuevo calendario` en la barra lateral izquierda
-2. Pulse `+ Add holiday calendar`
-3. Busque su país o región y pulse {guilabel}`Suscribirse`
+1. Pulsa {guilabel}`Nuevo calendario` en la barra lateral izquierda
+2. Pulsa `+ Add holiday calendar`
+3. Busca tu país o región y pulsa {guilabel}`Suscribirse`
 
 ### Administrar eventos
 
@@ -158,20 +158,20 @@ Puede suscribirse a un calendario de días feriados de sólo lectura provisto po
 
 Los eventos pueden ser creados con un clic en el área donde está programado. En la vista de día y semana del calendario puede clicar y arrastrar sobre el área temporal en la que se realizará el evento.
 
-Al pulsar el botón del globo terráqueo se abre el selector de zona horaria. Puede elegir zonas horarias distintas para el inicio y el fin de su evento. Esto es útil cuando viaja.
+Al pulsar el botón del globo terráqueo se abre el selector de zona horaria. Puedes elegir zonas horarias distintas para el inicio y el fin de tu evento. Esto es útil cuando viajas.
 
 La vista mensual requiere solo un clic en el área del día correspondiente.
 
-Después de eso, puede escribir el nombre del evento (p. ej., **Reunión con Linus**), elegir el calendario en el que desea guardar el evento (p. ej., **Personal**, **Eventos de la comunidad**), revisar y concretar el intervalo de tiempo o marcar el evento como evento de todo el día. Opcionalmente, puede especificar una ubicación y una descripción.
+Después de eso, puedes escribir el nombre del evento (p. ej., **Reunión con Linus**), elegir el calendario en el que deseas guardar el evento (p. ej., **Personal**, **Eventos de la comunidad**), revisar y concretar el intervalo de tiempo o marcar el evento como evento de todo el día. Opcionalmente, puedes especificar una ubicación y una descripción.
 
-Si desea editar detalles avanzados como los **Asistentes** o los **Recordatorios**, o si desea marcar el evento como evento recurrente, pulse el botón {guilabel}`Más` para abrir el editor avanzado.
+Si deseas editar detalles avanzados como los **Asistentes** o los **Recordatorios**, o si deseas marcar el evento como evento recurrente, pulsa el botón {guilabel}`Más` para abrir el editor avanzado.
 
 #### Añadir una conversación de Talk
 
-Puede incluir una conversación de Talk existente en su evento pulsando "Añadir una conversación de Talk". Para ver la lista de conversaciones de Talk existentes, asegúrese de que la aplicación Talk esté habilitada. Si desea crear una nueva conversación de Talk, puede hacerlo directamente desde la misma ventana modal.
+Puedes incluir una conversación de Talk existente en tu evento pulsando "Añadir una conversación de Talk". Para ver la lista de conversaciones de Talk existentes, asegúrate de que la aplicación Talk esté habilitada. Si deseas crear una nueva conversación de Talk, puedes hacerlo directamente desde la misma ventana modal.
 
 :::{note}
-Si siempre quiere abrir el editor avanzado en lugar de la ventana emergente del editor de eventos simple, desmarque la opción `Enable simplified editor` en la sección {guilabel}`Ajustes` de la aplicación.
+Si siempre quieres abrir el editor avanzado en lugar de la ventana emergente del editor de eventos simple, desmarca la opción `Enable simplified editor` en la sección {guilabel}`Ajustes` de la aplicación.
 :::
 
 Al hacer clic en el botón azul de `Guardar`, se creará el evento.
@@ -180,14 +180,14 @@ Al hacer clic en el botón azul de `Guardar`, se creará el evento.
 
 Si quiere editar, duplicar o eliminar un evento específico, primero debe hacer clic en el evento.
 
-Después de eso, podrá volver a establecer todos los detalles del evento y abrir el editor avanzado pulsando {guilabel}`Más`.
+Después de eso, podrás volver a establecer todos los detalles del evento y abrir el editor avanzado pulsando {guilabel}`Más`.
 
-Al pulsar el botón {guilabel}`Actualizar` se actualizará el evento. Para cancelar los cambios, pulse el botón **Cerrar** de la ventana emergente o del editor avanzado.
+Al pulsar el botón {guilabel}`Actualizar` se actualizará el evento. Para cancelar los cambios, pulsa el botón **Cerrar** de la ventana emergente o del editor avanzado.
 
-Si abre la vista avanzada y pulsa el menú de tres puntos junto al nombre del evento, tiene la opción de exportar el evento como archivo `.ics` o de eliminarlo de su calendario.
+Si abres la vista avanzada y pulsas el menú de tres puntos junto al nombre del evento, tienes la opción de exportar el evento como archivo `.ics` o de eliminarlo de tu calendario.
 
 :::{tip}
-Si elimina eventos, irán a su {nc-ref}`papelera <calendar-trash-bin>`. Allí puede restaurar los eventos eliminados por accidente.
+Si eliminas eventos, irán a tu {nc-ref}`papelera <calendar-trash-bin>`. Allí puedes restaurar los eventos eliminados por accidente.
 :::
 
 Puede también exportar, duplicar o eliminar un evento desde el editor básico.
@@ -202,7 +202,7 @@ Los enlaces de respuesta de correo electrónico de los asistentes ya no ofrecen 
 :::
 
 :::{tip}
-Al añadir a otros usuarios de Nextcloud como asistentes a un evento, puede acceder a su información de libre/ocupado, si está disponible, lo que le ayuda a determinar cuál es el mejor intervalo de tiempo para su evento. Configure su {nc-ref}`horario laboral <calendar-working-hours>` para que otras personas sepan cuándo está disponible. La información de libre/ocupado solo está disponible para otros usuarios de la misma instancia de Nextcloud.
+Al añadir a otros usuarios de Nextcloud como asistentes a un evento, puedes acceder a su información de libre/ocupado, si está disponible, lo que te ayuda a determinar cuál es el mejor intervalo de tiempo para tu evento. Configura tu {nc-ref}`horario laboral <calendar-working-hours>` para que otras personas sepan cuándo estás disponible. La información de libre/ocupado solo está disponible para otros usuarios de la misma instancia de Nextcloud.
 :::
 
 :::{attention}
@@ -216,22 +216,22 @@ Leyenda del estado de la invitación (como asistente):
 - **Rayas**: tentativo
 - **Evento vacío**: aún no ha respondido
 
-Si usted es el organizador y todos sus asistentes rechazaron la invitación, el evento aparecerá vacío con un símbolo de advertencia.
+Si eres el organizador y todos tus asistentes rechazaron la invitación, el evento aparecerá vacío con un símbolo de advertencia.
 
 #### Comprobar los horarios ocupados de los asistentes
 
-Después de añadir asistentes a un evento, puede pulsar {guilabel}`Buscar una hora` para abrir la ventana modal "Libre / Ocupado". Esta le permite ver cuándo tiene otros eventos cada asistente y puede ayudarle a decidir una hora en la que todos estén libres.
+Después de añadir asistentes a un evento, puedes pulsar {guilabel}`Buscar una hora` para abrir la ventana modal "Libre / Ocupado". Esta te permite ver cuándo tiene otros eventos cada asistente y puede ayudarte a decidir una hora en la que todos estén libres.
 
-Sus propios bloques ocupados se mostrarán del mismo color que su calendario personal, sus periodos de ausencia se mostrarán en gris y los horarios ocupados de los demás asistentes tendrán el mismo color que su avatar mostrado en el editor avanzado.
+Tus propios bloques ocupados se mostrarán del mismo color que tu calendario personal, tus periodos de ausencia se mostrarán en gris y los horarios ocupados de los demás asistentes tendrán el mismo color que su avatar mostrado en el editor avanzado.
 
-Puede seleccionar un intervalo de tiempo para el evento directamente en el calendario.
+Puedes seleccionar un intervalo de tiempo para el evento directamente en el calendario.
 
 #### Asignar salas y recursos a un evento
 
-De forma similar a los asistentes, usted puede añadir salas y recursos a sus eventos. El sistema se encargará de que cada sala y recurso quede reservada sin conflicto. La primera vez que un usuario añada una sala o recurso a un evento, se mostrará como aceptada. Cualquier otro evento que se solape mostrará la sala o el evento como rechazado.
+De forma similar a los asistentes, puedes añadir salas y recursos a tus eventos. El sistema se encargará de que cada sala y recurso quede reservada sin conflicto. La primera vez que un usuario añada una sala o recurso a un evento, se mostrará como aceptada. Cualquier otro evento que se solape mostrará la sala o el evento como rechazado.
 
 :::{note}
-Las salas y los recursos no los gestiona Nextcloud en sí, y la aplicación Calendario no le permitirá añadir ni cambiar un recurso. Su administrador debe instalar y, posiblemente, configurar los backends de recursos antes de que pueda usarlos como usuario.
+Las salas y los recursos no los gestiona Nextcloud en sí, y la aplicación Calendario no te permitirá añadir ni cambiar un recurso. Tu administrador debe instalar y, posiblemente, configurar los backends de recursos antes de que puedas usarlos como usuario.
 :::
 
 #### Disponibilidad de salas
@@ -239,7 +239,7 @@ Las salas y los recursos no los gestiona Nextcloud en sí, y la aplicación Cale
 :::{versionadded} 5.0 Nextcloud 30 o posterior
 :::
 
-Si la aplicación "Calendar Rooms and Resources" está instalada en su instancia, ahora puede encontrar `Room availability` en la sección {guilabel}`Recursos`. Allí se listan todas las salas existentes. Puede comprobar la disponibilidad de cada sala de forma similar a como comprueba el estado libre/ocupado de los asistentes a un evento.
+Si la aplicación "Calendar Rooms and Resources" está instalada en tu instancia, ahora puedes encontrar `Room availability` en la sección {guilabel}`Recursos`. Allí se listan todas las salas existentes. Puedes comprobar la disponibilidad de cada sala de forma similar a como compruebas el estado libre/ocupado de los asistentes a un evento.
 
 #### Añadir adjuntos a los eventos
 
@@ -249,7 +249,7 @@ Puede importar adjuntos a sus eventos bien sea cargándolos o añadiéndolos des
 Los adjuntos se pueden añadir al crear eventos nuevos o al editar eventos existentes. De forma predeterminada, los archivos recién subidos se guardarán en Archivos, en la carpeta del calendario del directorio raíz.
 :::
 
-Puede cambiar la carpeta de adjuntos en **Configuración del calendario**, cambiando `default attachments location`.
+Puedes cambiar la carpeta de adjuntos en **Configuración del calendario**, cambiando `default attachments location`.
 
 #### Configurar recordatorios
 
@@ -258,14 +258,14 @@ Puede configurar recordatorios para recibir una notificación antes de que empie
 - Notificaciones por correo electrónico
 - Notificaciones de Nextcloud
 
-Puede establecer recordatorios en un momento relativo al evento o en una fecha concreta. Si desea que todos los eventos de un calendario tengan un recordatorio predeterminado, puede configurarlo en los ajustes de ese calendario.
+Puedes establecer recordatorios en un momento relativo al evento o en una fecha concreta. Si deseas que todos los eventos de un calendario tengan un recordatorio predeterminado, puedes configurarlo en los ajustes de ese calendario.
 
 :::{note}
-Solo el propietario del calendario y las personas o grupos con quienes se comparte el calendario con acceso de escritura recibirán notificaciones. Si no recibe ninguna notificación pero cree que debería recibirlas, es posible que su administrador también las haya deshabilitado en su servidor.
+Solo el propietario del calendario y las personas o grupos con quienes se comparte el calendario con acceso de escritura recibirán notificaciones. Si no recibes ninguna notificación pero crees que deberías recibirlas, es posible que tu administrador también las haya deshabilitado en tu servidor.
 :::
 
 :::{note}
-Si sincroniza su calendario con dispositivos móviles u otros clientes de terceros, es posible que las notificaciones también aparezcan allí.
+Si sincronizas tu calendario con dispositivos móviles u otros clientes de terceros, es posible que las notificaciones también aparezcan allí.
 :::
 
 #### Añadir eventos recurrentes
@@ -288,26 +288,26 @@ Solo se puede acceder a la papelera desde la aplicación Calendario. Ninguna apl
 (nc-calendar-working-hours)=
 #### Estado de usuario automático
 
-Cuando tenga programado un evento de calendario con el estado "BUSY", su estado de usuario se establecerá automáticamente en "En una reunión", a menos que se haya establecido como "No molestar" o "Invisible". Puede sobrescribir el estado con un mensaje personalizado en cualquier momento, o establecer sus eventos de calendario como "FREE". Los calendarios transparentes se ignorarán.
+Cuando tengas programado un evento de calendario con el estado "BUSY", tu estado de usuario se establecerá automáticamente en "En una reunión", a menos que se haya establecido como "No molestar" o "Invisible". Puedes sobrescribir el estado con un mensaje personalizado en cualquier momento, o establecer tus eventos de calendario como "FREE". Los calendarios transparentes se ignorarán.
 
 ### Responder a invitaciones
 
-Puede responder directamente a invitaciones desde la aplicación. Pulse en un evento y seleccione su estado de participación. Puede responder a una invitación aceptándola, rechazándola o aceptándola tentativamente.
+Puedes responder directamente a invitaciones desde la aplicación. Pulsa en un evento y selecciona tu estado de participación. Puedes responder a una invitación aceptándola, rechazándola o aceptándola tentativamente.
 
-También puede responder a una invitación desde el editor avanzado.
+También puedes responder a una invitación desde el editor avanzado.
 
 ### Disponibilidad (Horario Laboral)
 
 Su disponibilidad general, independientemente de los eventos que tenga programados, puede ser configurada en los ajustes de groupware de Nextcloud. Estos ajustes se verán reflejados en la vista disponible-ocupado cuando {nc-ref}`programe una reunión con otras personas <calendar-attendees>` en Calendario. Algunos clientes conectados como Thunderbird también mostrarán estos datos.
 
-Puede configurar ausencias puntuales, además de su disponibilidad habitual, en la {nc-ref}`sección de ajustes de Ausencia <groupware-absence>`.
+Puedes configurar ausencias puntuales, además de tu disponibilidad habitual, en la {nc-ref}`sección de ajustes de Ausencia <groupware-absence>`.
 
 ### Calendario de cumpleaños
 
 El calendario de cumpleaños es un calendario generado automáticamente, que compila los cumpleaños de los contactos en su agenda. La única manera de editar este calendario es indicar la fecha de cumpleaños de sus contactos. No es posible realizar cambios a este calendario desde la aplicación calendario.
 
 :::{note}
-Si no ve el calendario de cumpleaños, es posible que su administrador lo haya deshabilitado en su servidor.
+Si no ves el calendario de cumpleaños, es posible que tu administrador lo haya deshabilitado en su servidor.
 :::
 
 ### Citas
@@ -322,7 +322,7 @@ Como organizador de citas, acceda a través de la interfaz web de Calendario. En
 
 Una de las informaciones básicas de cualquier cita es un título describiendo de que se trata la misma (p.ej. "Llamada personal con...", cuando un organizador quiere ofrecer a sus colegas una llamada personal), dónde tendrá lugar la cita y una descripción más detallada de lo que se tratará la misma.
 
-La duración de una cita puede escojerse de una lista predefinida. A continuación, puede seleccionar el incremento deseado. El incremento es la tasa a la que diferentes espacios estarán disponibles. Por ejemplo, puede tener espacios de una hora, pero ud. las facilita en incrementos de 30 minutos para que un asistente pueda agendar a las 9:00am pero también a las 9:30am. La información opcional sobre ubicación y descripción le dan a los asistentes un poco más de contexto. Cada cita agendada será escrita en uno de sus calendarios, así que puede escoger a cual de ellos debería ser. Las citas pueden ser "públicas" o "privadas". Las citas públicas pueden ser descubiertas mediante la página del perfil público de un usuario de Nextcloud. Las citas privadas solo serán accesibles por las personas que reciban el URL secreto de la misma.
+La duración de una cita puede escojerse de una lista predefinida. A continuación, puedes seleccionar el incremento deseado. El incremento es la tasa a la que diferentes espacios estarán disponibles. Por ejemplo, puedes tener espacios de una hora, pero los facilitas en incrementos de 30 minutos para que un asistente pueda agendar a las 9:00am pero también a las 9:30am. La información opcional sobre ubicación y descripción le dan a los asistentes un poco más de contexto. Cada cita agendada será escrita en uno de tus calendarios, así que puedes escoger a cual de ellos debería ser. Las citas pueden ser "públicas" o "privadas". Las citas públicas pueden ser descubiertas mediante la página del perfil público de un usuario de Nextcloud. Las citas privadas solo serán accesibles por las personas que reciban el URL secreto de la misma.
 
 :::{note}
 Solo se mostrarán a los asistentes los huecos que no entren en conflicto con eventos existentes en sus calendarios.
@@ -330,7 +330,7 @@ Solo se mostrarán a los asistentes los huecos que no entren en conflicto con ev
 
 El organizador de una cita puede especificar los días y horas de la semana en los que es posible reservar un hueco. Se puede marcar como disponible las horas de trabajo, pero también cualquier otro horario personalizado.
 
-Algunas citas requieren tiempo para su preparación. p. ej. cuando debe encontrarse en un evento y necesita hacer el tiempo para manejar hasta el mismo. El organizador puede decidir si seleccionar una duración de tiempo que debe estar libre. Solo estarán disponibles los espacios que no hagan conflicto con otros eventos durante el tiempo de preparación. Asimismo, existe la opción de seleccionar un tiempo después de cada cita que debe estar libre. Para evitar que un asistente agende en una ventana de tiempo muy corta antes de la cita es posible configurar que tan pronto la próxima cita puede ser agendada. Configurar un número máximo de espacios por día puede limitar cuantas citas les es posible agendar a los asistentes.
+Algunas citas requieren tiempo para su preparación. p. ej. cuando debes encontrarte en un evento y necesitas hacer el tiempo para manejar hasta el mismo. El organizador puede decidir si seleccionar una duración de tiempo que debe estar libre. Solo estarán disponibles los espacios que no hagan conflicto con otros eventos durante el tiempo de preparación. Asimismo, existe la opción de seleccionar un tiempo después de cada cita que debe estar libre. Para evitar que un asistente agende en una ventana de tiempo muy corta antes de la cita es posible configurar que tan pronto la próxima cita puede ser agendada. Configurar un número máximo de espacios por día puede limitar cuantas citas les es posible agendar a los asistentes.
 
 La cita configurada será entonces listada en la barra lateral izquierda. Usando el menú de tres puntos, puede ver una vista previa de la cita. Puede copiar el enlace a la cita y compartirlo con sus asistentes objetivo, o permitirles que descubran su cita pública navegando a la página del perfil. Puede también editar o eliminar la configuración de la cita.
 

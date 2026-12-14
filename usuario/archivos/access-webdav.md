@@ -12,15 +12,15 @@ resumen: "Conectar Linux, macOS, Windows y dispositivos móviles a los archivos 
 Esta página explica cómo conectar equipos Linux, macOS y Windows y dispositivos móviles a los archivos del servidor mediante WebDAV, con los clientes oficiales, con clientes de terceros, desde la línea de comandos y con cURL o WinSCP, además de los problemas conocidos y sus soluciones. Está dirigida a usuarios que quieren acceder a sus archivos fuera del navegador.
 
 ````{upstream} user_manual/files/access_webdav.rst@3ad91587229242efe4502ce61aed9c0f1154bd5e
-Nextcloud es totalmente compatible con el protocolo WebDAV, y puede conectarse a Nextcloud Files y sincronizarse con él mediante WebDAV. Este capítulo explica cómo conectar dispositivos Linux, macOS, Windows y móviles a su servidor Nextcloud.
+Nextcloud es totalmente compatible con el protocolo WebDAV, y puedes conectarte a Nextcloud Files y sincronizarse con él mediante WebDAV. Este capítulo explica cómo conectar dispositivos Linux, macOS, Windows y móviles a tu servidor Nextcloud.
 
-WebDAV significa Distributed Authoring and Versioning. Es una extensión de HTTP que facilita crear, leer y editar archivos alojados en servidores web remotos. Con un cliente WebDAV, puede acceder a Nextcloud Files (incluidos los recursos compartidos) en Linux, macOS y Windows de forma similar a cualquier recurso compartido de red remoto, y mantenerse sincronizado.
+WebDAV significa Distributed Authoring and Versioning. Es una extensión de HTTP que facilita crear, leer y editar archivos alojados en servidores web remotos. Con un cliente WebDAV, puedes acceder a Nextcloud Files (incluidos los recursos compartidos) en Linux, macOS y Windows de forma similar a cualquier recurso compartido de red remoto, y mantenerse sincronizado.
 
-Antes de configurar WebDAV, revise la forma recomendada de conectar dispositivos cliente a Nextcloud.
+Antes de configurar WebDAV, revisa la forma recomendada de conectar dispositivos cliente a Nextcloud.
 
 ### Clientes oficiales Nextcloud para escritorio y móviles
 
-El modo recomendado de sincronizar un PC de escritorio con un servidor Nextcloud es usando [clientes oficiales de sincronización de Nextcloud](https://nextcloud.com/install/#install-clients). Puede configurar los clientes para guardar archivos en cualquier directorio local y puede elegir qué directorios sincronizar del servidor Nextcloud. El cliente muestra el estado de la conexión actual y registra toda la actividad, de modo que usted siempre pueda verificar que los archivos creados y actualizados en su computador estén adecuadamente sincronizados con el servidor.
+El modo recomendado de sincronizar un PC de escritorio con un servidor Nextcloud es usando [clientes oficiales de sincronización de Nextcloud](https://nextcloud.com/install/#install-clients). Puedes configurar los clientes para guardar archivos en cualquier directorio local y puedes elegir qué directorios sincronizar del servidor Nextcloud. El cliente muestra el estado de la conexión actual y registra toda la actividad, de modo que siempre puedas verificar que los archivos creados y actualizados en tu computador estén adecuadamente sincronizados con el servidor.
 
 El modo recomendado de sincronizar dispositivos Android o Apple iOS es utilizando las [aplicaciones oficiales móviles Nextcloud](https://nextcloud.com/install/).
 
@@ -42,7 +42,7 @@ Si lo prefiere, puede conectar su computador a su servidor Nextcloud utilizando 
 
 Puede utilizar clientes compatibles con WebDAV de terceros para conectar su dispositivo móvil a Nextcloud.
 
-Cuando utilice clientes de terceros, tenga en cuenta que podrían no estar optimizados para su uso con Nextcloud o implementar funcionalidades que Ud. considere importantes para su caso de uso.
+Cuando utilices clientes de terceros, ten en cuenta que podrían no estar optimizados para su uso con Nextcloud o implementar funcionalidades que consideres importantes para tu caso de uso.
 
 Los clientes móviles que los miembros de la comunidad de Nextcloud han reportado estar usando incluyen:
 
@@ -62,22 +62,22 @@ https://example.com/nextcloud/remote.php/dav/files/USERNAME/
 ```
 
 :::{note}
-Cuando use un cliente WebDAV de terceros (incluido el cliente integrado de su sistema operativo), debe iniciar sesión con una contraseña de aplicación en lugar de su contraseña habitual. Además de mejorar la seguridad, esto [aumenta el rendimiento de forma significativa](https://github.com/nextcloud/server/issues/32729#issuecomment-1556667151). Para configurar una contraseña de aplicación, inicie sesión en la interfaz web de Nextcloud, haga clic en su avatar y elija *Ajustes personales*. Luego elija *Seguridad* en la barra lateral izquierda y desplácese hasta el final. Ahí puede crear una contraseña de aplicación (que también se puede revocar en el futuro sin cambiar la contraseña principal de su usuario).
+Cuando uses un cliente WebDAV de terceros (incluido el cliente integrado de tu sistema operativo), debes iniciar sesión con una contraseña de aplicación en lugar de tu contraseña habitual. Además de mejorar la seguridad, esto [aumenta el rendimiento de forma significativa](https://github.com/nextcloud/server/issues/32729#issuecomment-1556667151). Para configurar una contraseña de aplicación, inicia sesión en la interfaz web de Nextcloud, haz clic en tu avatar y elige *Ajustes personales*. Luego elige *Seguridad* en la barra lateral izquierda y desplázate hasta el final. Ahí puedes crear una contraseña de aplicación (que también se puede revocar en el futuro sin cambiar la contraseña principal de tu usuario).
 :::
 
 :::{note}
-En los siguientes ejemplos, debe sustituir **example.com/nextcloud** por la URL de su servidor Nextcloud (omita la parte del directorio si la instalación está en la raíz de su dominio) y **USERNAME** por el nombre de usuario del usuario que se conecta.
+En los siguientes ejemplos, debes sustituir **example.com/nextcloud** por la URL de tu servidor Nextcloud (omite la parte del directorio si la instalación está en la raíz de tu dominio) y **USERNAME** por el nombre de usuario del usuario que se conecta.
 
-Puede encontrar la URL de WebDAV en **Configuración de archivos**, en **WebDAV**, en su cuenta de Nextcloud.
+Puedes encontrar la URL de WebDAV en **Configuración de archivos**, en **WebDAV**, en tu cuenta de Nextcloud.
 :::
 
 ### Acceder a archivos desde Linux
 
-Usted puede acceder a sus archivos desde sistemas operativos Linux utilizando los siguientes métodos.
+Puedes acceder a tus archivos desde sistemas operativos Linux utilizando los siguientes métodos.
 
 #### Gestor de archivos Nautilus
 
-**Cuando configure su cuenta de Nextcloud en el** {nc-doc}`Centro de control de GNOME <user_manual/groupware/sync_gnome>`**, Nautilus montará automáticamente sus archivos como recurso compartido WebDAV, a menos que desmarque el acceso a archivos**.
+**Cuando configures tu cuenta de Nextcloud en el** {nc-doc}`Centro de control de GNOME <user_manual/groupware/sync_gnome>`**, Nautilus montará automáticamente tus archivos como recurso compartido WebDAV, a menos que desmarques el acceso a archivos**.
 
 También puede montar sus archivos de Nextcloud manualmente. Utilice el protocolo `davs://` para conectar el gestor de archivos Nautilus a su carpeta compartida en Nextcloud:
 
@@ -86,7 +86,7 @@ davs://example.com/nextcloud/remote.php/dav/files/USERNAME/
 ```
 
 :::{note}
-Si la conexión con su servidor no está protegida con HTTPS, use `dav://` en lugar de `davs://`.
+Si la conexión con tu servidor no está protegida con HTTPS, usa `dav://` en lugar de `davs://`.
 :::
 
 :::{note}
@@ -95,19 +95,19 @@ El mismo método funciona con otros gestores de archivos que usan GVFS, como Caj
 
 #### Acceder a archivos con KDE y Dolphin
 
-1. Vaya a System Settings -> Networking -> Online Accounts
-2. Haga clic en «Add Account...»
-3. Haga clic en Nextcloud
-4. Introduzca la dirección de su servidor
-5. Siga las instrucciones en pantalla para iniciar sesión
-6. Después de iniciar sesión, asegúrese de habilitar «Storage» en la sección «Use This Account For»
-7. Ahora puede acceder a sus archivos en Dolphin, en «Network», en la barra lateral
-8. (Opcional) Para añadir esta ubicación como acceso directo en la barra lateral, haga clic con el botón derecho en «Nextcloud Storage» y luego haga clic en «Add to Places»
-9. (Opcional) Para personalizar el acceso directo, haga clic con el botón derecho en él en la barra lateral, luego haga clic en «Edit...» y personalice el icono y la etiqueta
+1. Ve a System Settings -> Networking -> Online Accounts
+2. Haz clic en «Add Account...»
+3. Haz clic en Nextcloud
+4. Introduce la dirección de tu servidor
+5. Sigue las instrucciones en pantalla para iniciar sesión
+6. Después de iniciar sesión, asegúrate de habilitar «Storage» en la sección «Use This Account For»
+7. Ahora puedes acceder a tus archivos en Dolphin, en «Network», en la barra lateral
+8. (Opcional) Para añadir esta ubicación como acceso directo en la barra lateral, haz clic con el botón derecho en «Nextcloud Storage» y luego haz clic en «Add to Places»
+9. (Opcional) Para personalizar el acceso directo, haz clic con el botón derecho en él en la barra lateral, luego haz clic en «Edit...» y personaliza el icono y la etiqueta
 
 ### Crear una unidad WebDAV en la consola de Linux
 
-Usted puede crear una unidad WebDAV desde la consola de Linux. Esto es útil si prefiere acceder a Nextcloud del mismo modo que cualquier otra unidad del sistema de archivos. El siguiente ejemplo muestra cómo crear una unidad personal y configurarla para que se monte automáticamente cada vez que inicie sesión en su computador Linux.
+Puedes crear una unidad WebDAV desde la consola de Linux. Esto es útil si prefieres acceder a Nextcloud del mismo modo que cualquier otra unidad del sistema de archivos. El siguiente ejemplo muestra cómo crear una unidad personal y configurarla para que se monte automáticamente cada vez que inicies sesión en tu computador Linux.
 
 1. Instale el driver `davfs2` para el sistema de archivos WebDAV, que le permite montar unidades WebDAV como cualquier otro sistema de archivos remoto. Utilice este comando para instalarlo en Debian/Ubuntu:
 
@@ -128,7 +128,7 @@ Usted puede crear una unidad WebDAV desde la consola de Linux. Esto es útil si 
    ```
 
 :::{note}
-Si el grupo davfs2 no existe después de instalar el paquete, es posible que tenga que crearlo usted mismo y, posiblemente, ajustar el archivo de configuración de davfs para que use el grupo después de haberlo creado.
+Si el grupo davfs2 no existe después de instalar el paquete, es posible que tengas que crearlo tú mismo y, posiblemente, ajustar el archivo de configuración de davfs para que use el grupo después de haberlo creado.
 :::
 
 4. A continuación, cree un directorio `nextcloud` en su directorio de usuario para el punto de montaje y `.davfs2/` para su archivo de configuración personal:
@@ -144,7 +144,7 @@ Si el grupo davfs2 no existe después de instalar el paquete, es posible que ten
    cp  /etc/davfs2/secrets ~/.davfs2/secrets
    ```
 
-6. Establézcase como el propietario y seleccione permisos de lectura y escritura para el propietario exclusivamente:
+6. Establécete como el propietario y selecciona permisos de lectura y escritura para el propietario exclusivamente:
 
    ```
    chown <linux_username>:<linux_username> ~/.davfs2/secrets
@@ -179,7 +179,7 @@ Si el grupo davfs2 no existe después de instalar el paquete, es posible que ten
     umount ~/nextcloud
     ```
 
-Ahora cada vez que inicie sesión en su sistema Linux, su unidad Nextcloud debería montarse automáticamente vía WebDAV en su directorio `~/nextcloud`. Si prefiere montarlo manualmente, cambie `auto` por `noauto` en `/etc/fstab`.
+Ahora cada vez que inicies sesión en tu sistema Linux, tu unidad Nextcloud debería montarse automáticamente vía WebDAV en tu directorio `~/nextcloud`. Si prefieres montarlo manualmente, cambia `auto` por `noauto` en `/etc/fstab`.
 
 ### Problemas conocidos
 
@@ -211,15 +211,15 @@ servercert /etc/davfs2/certs/mycertificate.pem
 
 Para acceder archivos a través de Finder en macOS:
 
-1. Desde la barra de menú de Finder, elija **Ir > Conectarse a un servidor...**.
+1. Desde la barra de menú de Finder, elige **Ir > Conectarse a un servidor...**.
 
-2. Cuando la ventana **Conectarse a un servidor...** se abra, introduzca la dirección WebDAV del servidor Nextcloud en el campo **Dirección del servidor**, p. ej.:
+2. Cuando la ventana **Conectarse a un servidor...** se abra, introduce la dirección WebDAV del servidor Nextcloud en el campo **Dirección del servidor**, p. ej.:
 
    ```
    https://cloud.YOURDOMAIN.com/remote.php/dav/files/USERNAME/
    ```
 
-3. Haga clic en **Conectar**. Su servidor WebDAV debería aparecer en el Escritorio como una unidad de disco compartido.
+3. Haz clic en **Conectar**. Tu servidor WebDAV debería aparecer en el Escritorio como una unidad de disco compartido.
 
 ### Acceder a archivos desde Microsoft Windows
 
@@ -232,17 +232,17 @@ En Windows 10, la autenticación básica está permitida de forma predeterminada
 
 En versiones más antiguas de Windows, debe permitir el uso de la Autenticación Básica en el registro de Windows:
 
-- Inicie `regedit` y vaya a `HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\WebClient\Parameters`.
-- Cree o edite el valor `DWORD` `BasicAuthLevel` (Windows Vista, 7 y 8) o `UseBasicAuth` (Windows XP y Windows Server 2003) y establezca sus datos del valor en `1` para las conexiones SSL. Un valor de `0` significa que la autenticación básica está deshabilitada, y un valor de `2` permite conexiones SSL y no SSL (no recomendado).
-- Después, salga del Editor del Registro y reinicie el equipo.
+- Inicia `regedit` y ve a `HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\WebClient\Parameters`.
+- Crea o edita el valor `DWORD` `BasicAuthLevel` (Windows Vista, 7 y 8) o `UseBasicAuth` (Windows XP y Windows Server 2003) y establece sus datos del valor en `1` para las conexiones SSL. Un valor de `0` significa que la autenticación básica está deshabilitada, y un valor de `2` permite conexiones SSL y no SSL (no recomendado).
+- Después, sal del Editor del Registro y reinicia el equipo.
 :::
 
 #### Asignar unidades desde la línea de comandos
 
 El siguiente ejemplo muestra cómo asignar una unidad utilizando la línea de comandos. Para asignar la unidad:
 
-1. Abra un símbolo del sistema en Windows.
-2. Introduzca la siguiente línea en el símbolo del sistema para asignar la unidad Z del equipo:
+1. Abre un símbolo del sistema en Windows.
+2. Introduce la siguiente línea en el símbolo del sistema para asignar la unidad Z del equipo:
 
    ```
    net use Z: https://<drive_path>/remote.php/dav/files/USERNAME/ /user:youruser yourpassword
@@ -254,14 +254,14 @@ El siguiente ejemplo muestra cómo asignar una unidad utilizando la línea de co
    net use Z: https://example.com/nextcloud/remote.php/dav/files/USERNAME/ /user:youruser yourpassword
    ```
 
-   El computador asigna a la unidad Z los archivos de su cuenta de Nextcloud.
+   El computador asigna a la unidad Z los archivos de tu cuenta de Nextcloud.
 
 :::{error}
-Si recibe el siguiente error, `System error 67 has occurred. The network name cannot be found.`, o desconexiones frecuentes, abra la aplicación **Services** y asegúrese de que el servicio `WebClient` esté en ejecución y se inicie automáticamente al arrancar.
+Si recibes el siguiente error, `System error 67 has occurred. The network name cannot be found.`, o desconexiones frecuentes, abre la aplicación **Services** y asegúrate de que el servicio `WebClient` esté en ejecución y se inicie automáticamente al arrancar.
 :::
 
 :::{note}
-Aunque no se recomienda, también puede montar el servidor Nextcloud mediante HTTP, dejando la conexión sin cifrar.
+Aunque no se recomienda, también puedes montar el servidor Nextcloud mediante HTTP, dejando la conexión sin cifrar.
 
 Si planea utilizar conexiones HTTP en cualquier dispositivo mientras está en un lugar público, le recomendamos con ahínco que utilice un túnel VPN para que este le provea la seguridad necesaria.
 
@@ -277,10 +277,10 @@ yourpassword
 
 Para asignar una unidad usando el Explorador de Archivos de Microsoft Windows:
 
-1. Abra el Explorador de Windows en su equipo con MS Windows.
-2. Haga clic con el botón derecho en la entrada **Computer** y seleccione **Map network drive…** en el menú desplegable.
-3. Elija una unidad de red local a la que quiera asignar Nextcloud.
-4. Especifique la dirección de su instancia de Nextcloud, seguida de **/remote.php/dav/files/USERNAME/**.
+1. Abre el Explorador de Windows en tu equipo con MS Windows.
+2. Haz clic con el botón derecho en la entrada **Computer** y selecciona **Map network drive…** en el menú desplegable.
+3. Elige una unidad de red local a la que quieras asignar Nextcloud.
+4. Especifica la dirección de tu instancia de Nextcloud, seguida de **/remote.php/dav/files/USERNAME/**.
 
    Por ejemplo:
 
@@ -289,10 +289,10 @@ Para asignar una unidad usando el Explorador de Archivos de Microsoft Windows:
    ```
 
    :::{note}
-   En los servidores protegidos con SSL, marque **Reconnect at sign-in** para que la asignación se mantenga en los reinicios posteriores. Si quiere conectarse al servidor Nextcloud como un usuario distinto, marque **Connect using different credentials**.
+   En los servidores protegidos con SSL, marca **Reconnect at sign-in** para que la asignación se mantenga en los reinicios posteriores. Si quieres conectarte al servidor Nextcloud como un usuario distinto, marca **Connect using different credentials**.
    :::
 
-5. Haga clic en el botón `Finalizar`.
+5. Haz clic en el botón `Finalizar`.
 
 El Explorador de archivos de Windows asigna la unidad de red, dándole acceso a su instancia de Nextcloud.
 
@@ -312,7 +312,7 @@ Para utilizar Cyberduck:
 
 2. Especifique el puerto apropiado.
 
-   El puerto a elegir depende de si su servidor Nextcloud soporta SSL o no. Cyberduck requiere que seleccione un tipo de conexión distinto si planea utilizar SSL.
+   El puerto a elegir depende de si tu servidor Nextcloud soporta SSL o no. Cyberduck requiere que selecciones un tipo de conexión distinto si planeas utilizar SSL.
 
    Por ejemplo:
 
@@ -323,7 +323,7 @@ Para utilizar Cyberduck:
 
    Por ejemplo: `remote.php/dav/files/USUARIO/`
 
-Ahora Cyberduck le permite el acceso a archivos de su servidor Nextcloud.
+Ahora Cyberduck te permite el acceso a archivos de tu servidor Nextcloud.
 
 ### Acceder a archivos compartidos públicamente a través de WebDAV
 
@@ -349,7 +349,7 @@ Windows no se conecta usando HTTPS.
 
 #### Solución 1
 
-Puede que el cliente WebDAV de Windows no soporte la indicación del nombre de servidor (Server Name Indication o SNI) en conexiones encriptadas. Si se encuentra con un error al asignar a una instancia encriptada por SSL de Nextcloud, contacte con su proveedor para que le asigne una dirección IP dedicada para su servidor con SSL.
+Puede que el cliente WebDAV de Windows no soporte la indicación del nombre de servidor (Server Name Indication o SNI) en conexiones encriptadas. Si te encuentras con un error al asignar a una instancia encriptada por SSL de Nextcloud, contacta con tu proveedor para que te asigne una dirección IP dedicada para tu servidor con SSL.
 
 #### Solución 2
 
@@ -361,9 +361,9 @@ Recibe el siguiente mensaje: **Error 0x800700DF: El tamaño del archivo excede e
 
 #### Solución
 
-Windows limita el tamaño máximo que puede tener un archivo transferido desde o hacia un recurso compartido WebDAV. Puede aumentar el valor `FileSizeLimitInBytes` en `HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\WebClient\\Parameters` haciendo clic en **Modify**.
+Windows limita el tamaño máximo que puede tener un archivo transferido desde o hacia un recurso compartido WebDAV. Puedes aumentar el valor `FileSizeLimitInBytes` en `HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\WebClient\\Parameters` haciendo clic en **Modify**.
 
-Para aumentar el límite al valor máximo de 4GB, seleccione **Decimal**, introduzca el valor `4294967295` y reinicie Windows o reinicie el servicio **WebClient**.
+Para aumentar el límite al valor máximo de 4GB, selecciona **Decimal**, introduce el valor `4294967295` y reinicia Windows o reinicia el servicio **WebClient**.
 
 #### Problema
 
@@ -387,34 +387,34 @@ No se puede asignar Nextcloud a una unidad WebDAV en Windows utilizando un certi
 
 #### Solución
 
-1. Acceda a su instancia de Nextcloud en su navegador web preferido.
-2. Haga clic hasta llegar al error de certificado en la línea de estado del navegador.
-3. Vea el certificado y, luego, en la pestaña «Details», seleccione «Copy to File».
-4. Guarde el archivo en su escritorio con un nombre arbitrario, por ejemplo `myNextcloud.pem`.
-5. Vaya a «Start menu» > «Run», escriba MMC y haga clic en «OK» para abrir Microsoft Management Console.
-6. Vaya a «File» > «Add/Remove Snap-In».
-7. Seleccione «Certificates», haga clic en {guilabel}`Add`, elija «My User Account», luego «Finish» y, por último, «OK».
+1. Accede a tu instancia de Nextcloud en tu navegador web preferido.
+2. Haz clic hasta llegar al error de certificado en la línea de estado del navegador.
+3. Mira el certificado y, luego, en la pestaña «Details», selecciona «Copy to File».
+4. Guarda el archivo en tu escritorio con un nombre arbitrario, por ejemplo `myNextcloud.pem`.
+5. Ve a «Start menu» > «Run», escribe MMC y haz clic en «OK» para abrir Microsoft Management Console.
+6. Ve a «File» > «Add/Remove Snap-In».
+7. Selecciona «Certificates», haz clic en {guilabel}`Add`, elige «My User Account», luego «Finish» y, por último, «OK».
 8. Profundice hasta «Trust Root Certification Authorities», «Certificates».
-9. Haga clic con el botón derecho en «Certificate» y seleccione «All Tasks» e «Import».
-10. Seleccione el certificado guardado en el escritorio.
-11. Seleccione «Place all Certificates in the following Store» y haga clic en «Browse».
-12. Marque la casilla «Show Physical Stores», despliegue «Trusted Root Certification Authorities», seleccione allí «Local Computer», haga clic en «OK» y complete la importación.
-13. Revise la lista para asegurarse de que aparece el certificado. Probablemente tendrá que usar «Refresh» antes de verlo.
-14. Salga de MMC.
+9. Haz clic con el botón derecho en «Certificate» y selecciona «All Tasks» e «Import».
+10. Selecciona el certificado guardado en el escritorio.
+11. Selecciona «Place all Certificates in the following Store» y haz clic en «Browse».
+12. Marca la casilla «Show Physical Stores», despliega «Trusted Root Certification Authorities», selecciona allí «Local Computer», haz clic en «OK» y completa la importación.
+13. Revisa la lista para asegurarte de que aparece el certificado. Probablemente tendrás que usar «Refresh» antes de verlo.
+14. Sal de MMC.
 
 Para usuarios de Firefox:
 
-1. Abra su navegador y vaya a Application menu > History > Clear recent history...
-2. Seleccione «Everything» en el menú desplegable «Time range to clear»
-3. Marque la casilla «Active Logins»
-4. Haga clic en el botón «Clear now»
-5. Cierre el navegador, vuelva a abrirlo y pruebe.
+1. Abre tu navegador y ve a Application menu > History > Clear recent history...
+2. Selecciona «Everything» en el menú desplegable «Time range to clear»
+3. Marca la casilla «Active Logins»
+4. Haz clic en el botón «Clear now»
+5. Cierra el navegador, vuelve a abrirlo y prueba.
 
 Para los usuarios que usan navegadores basados en Chrome (Chrome, Chromium, Microsoft Edge):
 
-1. Abra el Panel de control de Windows y baje hasta Internet Options
-2. En la pestaña Content, haga clic en el botón Clear SSL State.
-3. Cierre el navegador, vuelva a abrirlo y pruebe.
+1. Abre el Panel de control de Windows y baja hasta Internet Options
+2. En la pestaña Content, haz clic en el botón Clear SSL State.
+3. Cierra el navegador, vuelve a abrirlo y prueba.
 
 ### Acceder a archivos desde cURL.
 
@@ -485,28 +485,28 @@ $ curl -X PROPFIND -H "Depth: 1" -u user:pass https://example.com/nextcloud/remo
 
 Puede [descargar](https://winscp.net/eng/downloads.php/) la versión portatil de WinSCP y ejecutarla en Linux usando [Wine](https://wiki.winehq.org/Main_Page/).
 
-Para ejecutar WinSCP en Linux, instale Wine con el gestor de paquetes de su distribución y luego ejecute: `wine WinSCP.exe`.
+Para ejecutar WinSCP en Linux, instala Wine con el gestor de paquetes de tu distribución y luego ejecuta: `wine WinSCP.exe`.
 
 Para conectarse a Nextcloud:
 
-- Inicie WinSCP
-- Pulse «Session» en el menú
-- Pulse la opción de menú «New Session»
-- Establezca el desplegable «File protocol» en WebDAV
-- Establezca el desplegable «Encryption» en TLS/SSL Implicit encryption
+- Inicia WinSCP
+- Pulsa «Session» en el menú
+- Pulsa la opción de menú «New Session»
+- Establece el desplegable «File protocol» en WebDAV
+- Establece el desplegable «Encryption» en TLS/SSL Implicit encryption
 - Rellene el campo del nombre de host: `example.com`
 - Rellene el campo del nombre de usuario: `NEXTCLOUDUSERNAME`
 - Rellene el campo de la contraseña: `NEXTCLOUDPASSWORD`
-- Pulse el botón «Advanced...»
-- Vaya a «Environment», «Directories» en el lado izquierdo
+- Pulsa el botón «Advanced...»
+- Ve a «Environment», «Directories» en el lado izquierdo
 - Rellene el campo «Remote directory» con lo siguiente: `/nextcloud/remote.php/dav/files/NEXTCLOUDUSERNAME/`
-- Pulse el botón «OK»
-- Pulse el botón {guilabel}`Save`
-- Seleccione las opciones deseadas y pulse el botón «OK»
-- Pulse el botón {guilabel}`Login` para conectarse a Nextcloud
+- Pulsa el botón «OK»
+- Pulsa el botón {guilabel}`Save`
+- Selecciona las opciones deseadas y pulsa el botón «OK»
+- Pulsa el botón {guilabel}`Login` para conectarse a Nextcloud
 
 :::{note}
-Si usa TOTP, use una contraseña de aplicación. En el momento de escribir esto (2022-11-07), WinSCP no admite TOTP con Nextcloud.
+Si usas TOTP, usa una contraseña de aplicación. En el momento de escribir esto (2022-11-07), WinSCP no admite TOTP con Nextcloud.
 :::
 
 [WinHTTP]: https://msdn.microsoft.com/en-us/library/windows/desktop/aa382925.aspx#WinHTTP_5.1_Features

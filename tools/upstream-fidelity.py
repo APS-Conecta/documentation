@@ -147,7 +147,7 @@ def check_block(
     ai, missing, up_paras = 0, [], u.rst_paragraphs(section)
     for para in up_paras:
         official = catalog.get(para, "")
-        if official and not u.style_problems(official):  # an off-register msgstr is adapted, not copied
+        if official and not u.off_register(official):  # an off-register msgstr is adapted, not copied
             if u.plain(official).rstrip(":.") not in mine:
                 missing.append(official)
         else:

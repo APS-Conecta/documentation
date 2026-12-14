@@ -23,19 +23,19 @@ La aplicación **Archivos** guarda los documentos del establecimiento. Esta secc
 
 ### Su carpeta personal
 
-Una cuenta nueva comienza con su carpeta personal sin documentos de ejemplo. Guarde los documentos del establecimiento en las carpetas de equipo que corresponden a sus funciones.
+Una cuenta nueva comienza con su carpeta personal sin documentos de ejemplo. Guarda los documentos del establecimiento en las carpetas de equipo que corresponden a tus funciones.
 
 ### Cargar archivos
 
-Puede cargar documentos en su sector o unidad desde el primer acceso. Los permisos de sus grupos determinan las carpetas donde puede guardar archivos.
+Puedes cargar documentos en tu sector o unidad desde el primer acceso. Los permisos de tus grupos determinan las carpetas donde puedes guardar archivos.
 
-El antivirus analiza cada archivo que se carga y elimina el que está infectado. El análisis en segundo plano también elimina un archivo que resulte infectado más tarde. Si el antivirus no responde, la carga se rechaza: espere y repítala; si el problema continúa, contacte a la administración.
+El antivirus analiza cada archivo que se carga y elimina el que está infectado. El análisis en segundo plano también elimina un archivo que resulte infectado más tarde. Si el antivirus no responde, la carga se rechaza: espera y repítela; si el problema continúa, contacta a la administración.
 
-Si se rechaza una sustitución, el archivo anterior se conserva. Ante un error de carga, revise Archivos antes de repetirla.
+Si se rechaza una sustitución, el archivo anterior se conserva. Ante un error de carga, revisa Archivos antes de repetirla.
 
 ### Buscar en el contenido
 
-La búsqueda de la plataforma encuentra palabras dentro de los documentos indexados. Abra la búsqueda, escriba una palabra del contenido y seleccione el documento entre los resultados. La indexación puede tardar después de una carga. Si un documento reciente todavía no aparece, espere y repita la búsqueda.
+La búsqueda de la plataforma encuentra palabras dentro de los documentos indexados. Abre la búsqueda, escribe una palabra del contenido y selecciona el documento entre los resultados. La indexación puede tardar después de una carga. Si un documento reciente todavía no aparece, espera y repite la búsqueda.
 
 ### Las cuatro áreas
 

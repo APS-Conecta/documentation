@@ -44,7 +44,7 @@ fidelity: upstream
 structure:
 	python3 tools/check-structure.py
 
-# Un solo español: formas aprobadas de glosario.yml, registro «usted»/impersonal, sin formas de España.
+# Un solo español: formas aprobadas de glosario.yml, sin «usted», «Ud.» ni vosotros, sin formas de España.
 term-check: upstream
 	python3 tools/term-check.py
 

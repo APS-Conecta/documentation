@@ -16,33 +16,33 @@ Esta página explica cómo añadir, desde Cuentas de Internet, una cuenta CalDAV
 
 En los siguientes pasos añadirá **CalDAV** (Calendario) y **CardDAV** (Contactos) a las aplicaciones Calendario y Contactos integradas en macOS. En el momento de escribir esta guía, macOS está en la versión 26.3.1.
 
-1. Haga clic en el menú **Apple** y seleccione **Ajustes del Sistema...** en el menú desplegable.
+1. Haz clic en el menú **Apple** y selecciona **Ajustes del Sistema...** en el menú desplegable.
 
 2. Navegue a **Cuentas de Internet**.
 
-3. Haga clic en la pequeña opción azul **seleccionar de una lista.**
+3. Haz clic en la pequeña opción azul **seleccionar de una lista.**
 
-4. Haga clic en **Añadir otra cuenta...**
+4. Haz clic en **Añadir otra cuenta...**
 
-5. Seleccione **Cuenta CalDAV** para el calendario y **Cuenta CardDAV** para los contactos.
+5. Selecciona **Cuenta CalDAV** para el calendario y **Cuenta CardDAV** para los contactos.
 
 :::{note}
-No es posible configurar Calendario y Contactos a la vez. Debe configurarlos **por separado**.
+No es posible configurar Calendario y Contactos a la vez. Debes configurarlos **por separado**.
 :::
 
-6. Seleccione **Manual** como tipo de cuenta e introduzca sus credenciales correspondientes:
+6. Selecciona **Manual** como tipo de cuenta e introduce tus credenciales correspondientes:
 
    **Nombre de usuario**: Su nombre de usuario de Nextcloud o correo electrónico
 
-   **Contraseña**: su contraseña o, si usa 2FA, la contraseña/token de aplicación que haya generado ({nc-ref}`Más información <managing_devices>`).
+   **Contraseña**: tu contraseña o, si usas 2FA, la contraseña/token de aplicación que hayas generado ({nc-ref}`Más información <managing_devices>`).
 
-   **Dirección del servidor**: URL de su servidor Nextcloud (p. ej., `https://nextcloud.yourdomain.com`)
+   **Dirección del servidor**: URL de tu servidor Nextcloud (p. ej., `https://nextcloud.yourdomain.com`)
 
-7. Pulse **Iniciar sesión**.
+7. Pulsa **Iniciar sesión**.
 
 ### Resolución de problemas
 
-- macOS **no** soporta la sincronización de CalDAV/CardDAV con conexiones `http://` no cifradas. Asegúrese de que tiene `https://` activado y configurado tanto en el cliente como en el servidor.
+- macOS **no** soporta la sincronización de CalDAV/CardDAV con conexiones `http://` no cifradas. Asegúrate de que tienes `https://` activado y configurado tanto en el cliente como en el servidor.
 
 - Los **certificados auto-firmados** deben ser añadidos al llavero de macOS.
 ````

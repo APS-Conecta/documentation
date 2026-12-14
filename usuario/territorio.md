@@ -186,7 +186,7 @@ La cola de {guilabel}`Posibles duplicados` no se filtra: lista lo que espera una
 
 | Formato | Contenido |
 |---|---|
-| ODS | Planilla editable de lugares, incluidos los que aún no tienen ubicación: conserva los ID para actualizar los activos al volver a importarla. La exportación se rechaza si la selección incluye zonas, rutas o divisiones territoriales: en {guilabel}`Análisis`, elija {guilabel}`Lugar` en {guilabel}`Tipo de activo` y pulse {guilabel}`Exportar resultados`, o use GeoJSON. |
+| ODS | Planilla editable de lugares, incluidos los que aún no tienen ubicación: conserva los ID para actualizar los activos al volver a importarla. La exportación se rechaza si la selección incluye zonas, rutas o divisiones territoriales: en {guilabel}`Análisis`, elige {guilabel}`Lugar` en {guilabel}`Tipo de activo` y pulsa {guilabel}`Exportar resultados`, o usa GeoJSON. |
 | GeoJSON | Completo: se puede volver a importar. |
 | CSV | Para planilla de cálculo: sirve para leer, ordenar e imprimir, y no vuelve a importarse. |
 | KML | Solo nombre y ubicación, para Google Earth. |
@@ -200,7 +200,7 @@ La administración consulta ese registro en la sección {guilabel}`Territorio` d
 
 ## Verificación
 
-- Las unidades vecinales y los establecimientos de salud de la comuna aparecen en el registro después de la carga inicial. Si faltan, solicite revisar la carga según {doc}`/administracion/aio`.
+- Las unidades vecinales y los establecimientos de salud de la comuna aparecen en el registro después de la carga inicial. Si faltan, solicita revisar la carga según {doc}`/administracion/aio`.
 - El mapa se despliega en pantalla completa y el panel lateral de 408 px se abre o cierra al accionar el botón de pestaña {guilabel}`◀` / {guilabel}`▶`.
 - El cuadro de búsqueda superior localiza tanto activos comunitarios como calles del catastro comunal.
 - Al seleccionar un activo, el panel muestra la ficha de inspección con sus datos, los botones {guilabel}`Editar` y {guilabel}`Centrar`, y los enlaces de teléfono y correo si los tiene.
@@ -214,9 +214,9 @@ La administración consulta ese registro en la sección {guilabel}`Territorio` d
 
 - **«No se pudo cargar el fondo de mapa. El mapa sigue disponible…»**: el navegador no llegó a las teselas de OpenStreetMap, por falta de internet o por un filtro de la red. Los registros, sectores y activos comunitarios continúan operativos sobre un fondo liso; {guilabel}`Ocultar` cierra el aviso, y la administración puede revisar la conexión según {doc}`/administracion/mapas-base`.
 - **El mapa muestra una imagen de «acceso bloqueado» y ningún aviso**: OpenStreetMap bloqueó el servicio y la aplicación no puede detectarlo. Informar a la administración: lo corrige una versión nueva de Territorio, y {doc}`/administracion/mapas-base` explica el caso.
-- **«No hay calles cargadas en este mapa.»**: las vías de la comuna no han sido importadas en el catastro; trace el sector a mano utilizando {guilabel}`Dibujar Sector`.
-- **«Las calles elegidas no cierran alrededor de ese punto…»**: seleccione tramos adicionales que completen un circuito cerrado, haga clic en otro punto dentro del sector o dibuje el sector directamente en el mapa.
-- **«Todavía no se conoce el trazado de todas las calles del límite…»**: acerque el mapa a esas calles para cargarlas, o dibuje el sector a mano.
-- **«⚠️ Posible duplicado detectado…»**: verifique si el establecimiento ya cuenta con dicho activo registrado. Si se trata de una sede distinta, puede guardar normalmente ignorando la advertencia.
-- **«No tenemos permiso para usar su ubicación…»**: conceda el permiso de geolocalización en el navegador y vuelva a presionar {guilabel}`¿Dónde estoy?`.
+- **«No hay calles cargadas en este mapa.»**: las vías de la comuna no han sido importadas en el catastro; traza el sector a mano utilizando {guilabel}`Dibujar Sector`.
+- **«Las calles elegidas no cierran alrededor de ese punto…»**: selecciona tramos adicionales que completen un circuito cerrado, haz clic en otro punto dentro del sector o dibuja el sector directamente en el mapa.
+- **«Todavía no se conoce el trazado de todas las calles del límite…»**: acerca el mapa a esas calles para cargarlas, o dibuja el sector a mano.
+- **«⚠️ Posible duplicado detectado…»**: verifica si el establecimiento ya cuenta con dicho activo registrado. Si se trata de una sede distinta, puedes guardar normalmente ignorando la advertencia.
+- **«No tenemos permiso para usar su ubicación…»**: concede el permiso de geolocalización en el navegador y vuelve a presionar {guilabel}`¿Dónde estoy?`.
 - **Una categoría o subcategoría no se puede quitar**: la aplicación rechaza quitarla mientras tenga registros activos; primero se reclasifican esos registros. La división territorial no se puede quitar nunca, porque todo sector y toda unidad vecinal se guarda en ella.

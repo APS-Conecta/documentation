@@ -151,6 +151,12 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- The site speaks «tú» (#481, spec APS-Conecta/.github#30): the pages drop every «usted» form the shared voice
+  check reports, a quote of an app text still in «usted» is shortened or described, and «Idioma y registro» and
+  the gate tables name «tú»; `term-check` reports «usted», «Ud.» and vosotros instead of tuteo; `upstream-fidelity`
+  adapts an official msgstr with one of those or with a formal imperative of the voice check and copies a «tú»
+  msgstr verbatim; the `aps-voice-check` workflow runs the voice check over the site's text paths.
+
 - The install guide's restore follows APS-Conecta/gestion-aio v1.2.0 (gestion-aio #137): a new server restores on
   AIO's first-run page, before «Dirección», with the old server's encryption password, since AIO's running page
   restores only with the server's own; the restored files stay on the system disk, which «Almacenamiento» then keeps;

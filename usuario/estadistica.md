@@ -121,7 +121,7 @@ Una hoja con una sola sección la deja elegida.
 En lugar de los pasos 5 a 7, **Buscar una prestación** encuentra una prestación por su código o por parte de su nombre, sin importar tildes ni mayúsculas, y lista hasta 50.
 Al elegir una, quedan elegidas su hoja y su sección, y la prestación se agrega a **Prestaciones (vacío: todas las de la sección)**.
 Las dimensiones de **Agrupar por (hasta 2)** son **Año**, **Mes**, **Prestación**, **Columna** y los rasgos del establecimiento: **Tipo de establecimiento**, **Dependencia**, **Nivel de atención**, **Servicio de salud**, **Región** y **Comuna**.
-Mientras falte algo, el botón **Consultar** queda inactivo y a su lado se lee qué falta, por ejemplo, «Elija una hoja del REM».
+Mientras falte algo, el botón **Consultar** queda inactivo y a su lado se lee qué falta, por ejemplo, «Elige una hoja del REM».
 
 Cuando un año no trae un diccionario que se pueda leer, sus hojas y columnas son las del diccionario del año posterior más cercano, y la pantalla lo avisa.
 Una prestación que ningún diccionario nombra aparece como «sin descripción».
@@ -215,7 +215,7 @@ El motivo dice qué falla y, cuando corresponde, la columna y la fila, y termina
 | El motivo dice | Qué corregir en el archivo |
 |---|---|
 | «El archivo no tiene una columna «mes», «periodo» ni «fecha» en su primera fila.» | Agregar la columna de mes, con su nombre en la primera fila |
-| «El archivo tiene más de una columna de mes: «<columnas>». Deje una sola.» | Dejar una sola columna llamada «mes», «periodo» o «fecha» |
+| «El archivo tiene más de una columna de mes: «<columnas>». …» | Dejar una sola columna llamada «mes», «periodo» o «fecha» |
 | «Fila <número>, columna «<columna>»: «<celda>» no es un mes como 2096-03, una fecha como 15-03-2096 ni una fecha de Excel.» | Escribir un mes o una fecha en esa celda. Los años van de 1900 a 2099 |
 | «Fila <número>, columna «<columna>»: «<celda>» es texto en una columna de números, que lleva solo números o celdas en blanco.» | En una columna con números en más de la mitad de sus celdas escritas, cambiar ese texto por un número o dejar la celda en blanco. Una columna con tantas celdas de texto como de números, o más, es una columna de texto |
 | «Fila <número>, columna «<columna>»: «<celda>» tiene más de 14 dígitos enteros: el máximo es 14.» | Revisar la cifra: una columna de números lleva hasta 14 dígitos enteros |
@@ -352,7 +352,7 @@ Cada vista tiene su dirección, que se agrega a la de Estadística, como `…/ap
 - Cambiar el **Año** en **Metas Sanitarias** cambia la dirección sin agregar un paso: Atrás sale de **Metas Sanitarias** en vez de recorrer los años.
 - El botón **Ver las Metas Sanitarias 2026** del Resumen abre `#/metas/2026`.
 - Una dirección a un año sin Metas Sanitarias abre el año más reciente que las tiene, con el aviso «No hay Metas Sanitarias de <año>.», con el año pedido.
-- Una dirección a un tablero eliminado, o a un número que no existe, muestra «Este tablero ya no existe» y «Elija otro tablero de la lista.» sobre la lista de tableros, y la dirección pasa a `#/tableros`.
+- Una dirección a un tablero eliminado, o a un número que no existe, muestra «Este tablero ya no existe» y «Elige otro tablero de la lista.» sobre la lista de tableros, y la dirección pasa a `#/tableros`.
 - Recargar una pregunta reabierta vuelve a abrir la consulta que tiene guardada: los cambios sin guardar no quedan en la dirección.
 - Una dirección que la aplicación no conoce abre el **Resumen**, y la dirección pasa a `#/resumen`.
 
@@ -536,4 +536,4 @@ Cada octubre, cuando el Ministerio publica las Orientaciones Técnicas del año 
 | «La fuente ya no existe.» | Quien administra Estadística quitó el Archivo de la unidad que la pregunta consulta | Quitar la tarjeta del tablero, o armar la consulta sobre otra fuente y guardarla como pregunta nueva |
 | «No se encuentra la carpeta de planillas elegida» | La carpeta se borró, o quien la eligió ya no tiene acceso a ella | Elegir otra carpeta en «Planillas del establecimiento» |
 | Un mensaje de error rojo | Dice qué falló | Si pide recargar la página y el problema sigue, avisar a quien administra Estadística |
-| «Si este mensaje no desaparece, la aplicación no pudo cargar: avise al administrador» | La aplicación no llegó a abrirse en el navegador | Avisar a quien administra la instalación |
+| «Si este mensaje no desaparece, la aplicación no pudo cargar: …» | La aplicación no llegó a abrirse en el navegador | Avisar a quien administra la instalación |

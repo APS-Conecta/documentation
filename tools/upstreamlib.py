@@ -1110,10 +1110,15 @@ def reads_english(paragraph: str) -> bool:
     return False
 
 
-# unambiguous tú/vosotros forms; «pulsa», «elige», «recuerda» are also usted/él indicatives
-REGISTER = re.compile(
-    r"\b(?:puedes|tienes|debes|quieres|necesitas|sabes|haces|deberías|podrás|tendrás|asegúrate|"
-    r"haz|tú|tu|tus|ti|contigo|vosotr[oa]s|vuestr[oa]s?)\b", re.I)
+# The site speaks «tú» (APS-Conecta/.github#30): «usted», its abbreviation «Ud.» and vosotros forms are off its
+# register.
+REGISTER = re.compile(r"\b(?:usted|ud\.|vosotr[oa]s|vuestr[oa]s?)(?!\w)", re.I)
+# The IMPERATIVES and NOUN_FORMS lists of the shared voice check (APS-Conecta/.github scripts/voice-check.sh@fb0d43e),
+# matched as word beginnings without accents, so a form with an attached pronoun («Ciérrelo») counts too.
+_FOLD = str.maketrans("áéíóúÁÉÍÓÚ", "aeiouAEIOU")
+USTED_IMPERATIVE = re.compile(r"\b(?:" + "|".join("""escriba elija revise ingrese seleccione intente recargue avise
+    vuelva agregue cambie descargue suba guarde confirme pida haga pulse presione espere verifique asegurese indique
+    contacte introduzca intentelo declare quite reclasifique restaure corrija ponga deje cargue cierre""".split()) + r")\w*", re.I)
 _GLOSSARY: dict | None = None
 
 
@@ -1133,15 +1138,21 @@ def prose(paragraph: str) -> str:
 
 
 def style_problems(paragraph: str, gl: dict | None = None) -> list[str]:
-    """One Spanish (scribe S5): no glosario.yml `evitar` variant, and the register is formal,
-    direct and affirmative — «usted» or impersonal, never tuteo or vosotros (owner, 2026-10-10)."""
+    """One Spanish (scribe S5): no glosario.yml `evitar` variant, and nothing off the «tú» register
+    (REGISTER: «usted», «Ud.» or vosotros)."""
     text, gl = prose(paragraph), glossary() if gl is None else gl
     out = []
     for t in gl.get("terms", []) + gl.get("tecnicos", []):
         out += [f"«{m.group(0)}» → «{t['es']}» (glosario.yml)" for v in t.get("evitar", [])
                 for m in re.finditer(r"(?<!\w)" + re.escape(v) + r"(?!\w)", text, re.I)]
-    out += [f"«{m.group(0)}»: register is «usted» or impersonal (weave-contract §3)" for m in REGISTER.finditer(text)]
+    out += [f"«{m.group(0)}»: register is «tú» (weave-contract §3)" for m in REGISTER.finditer(text)]
     return out
+
+
+def off_register(msgstr: str) -> bool:
+    """An official msgstr the site adapts instead of copying (weave-contract §3): it has a style problem
+    or a formal imperative (USTED_IMPERATIVE, read on the whole msgstr, quotes and literals included)."""
+    return bool(style_problems(msgstr) or USTED_IMPERATIVE.search(msgstr.translate(_FOLD)))
 
 
 def make_id(title: str) -> str:
