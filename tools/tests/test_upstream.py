@@ -451,7 +451,10 @@ class FidelityTest(unittest.TestCase):
                       "Haga clic para acceder a sus archivos en Nextcloud con la interfaz web de Nextcloud.",
                       "Abra Nextcloud y seleccione sus archivos en la interfaz web de Nextcloud.",
                       "Asegúrese de acceder a sus archivos en Nextcloud con la interfaz web de Nextcloud.",
-                      "Ciérrelo tras acceder a sus archivos en Nextcloud con la interfaz web de Nextcloud."):
+                      "Ciérrelo tras acceder a sus archivos en Nextcloud con la interfaz web de Nextcloud.",
+                      # forms only the shared voice check holds: an IMPERATIVES and an ENGLISH_FORMS word
+                      "Actualice sus archivos en Nextcloud con la interfaz web de Nextcloud.",
+                      "Complete sus archivos en Nextcloud con la interfaz web de Nextcloud."):
             with self.subTest(usted):
                 found, _ = self.check(GOOD, catalog={k: usted for k in CATALOG})
                 self.assertFalse(any("not used verbatim" in f for f in found), found)
