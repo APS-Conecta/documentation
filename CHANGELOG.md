@@ -151,6 +151,9 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- A map build leaves each checkout under `APS_ORG_ROOT` byte-identical (#493): `tools/gen-mapa.py` writes its
+  `.graphifyignore` into a detached worktree of the checkout and runs graphify there, with the same ignore set.
+
 - The quotes of app texts that the apps' «tú» PRs rewrote match each app's main (#494): the AIO install page
   quotes gestion-aio@9ce8528 and the Territorio page quotes territorio@9871ba0; the design foundations' wording
   guideline gives its example message and its «tu» rule in «tú».
