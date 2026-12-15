@@ -140,7 +140,6 @@ def ensure_graphifyignore(scan_root: Path) -> bool:
 
 def run_graphify(repo: str, scan_root: Path, out_dir: Path) -> str:
     """Ejecuta graphify update sobre un repo. Devuelve "ok" | "empty" | "fail"."""
-    ensure_graphifyignore(scan_root)
     # Arranque en frío obligatorio: el update de graphifyy 0.8.33, sobre un
     # graph.json preexistente, re-anexa TODAS las aristas preservadas junto a
     # la extracción fresca y su comparación canónica no deduplica — cada
@@ -153,11 +152,21 @@ def run_graphify(repo: str, scan_root: Path, out_dir: Path) -> str:
     scratch = out_dir / ".mrun"
     shutil.rmtree(scratch, ignore_errors=True)
     scratch.mkdir(parents=True, exist_ok=True)
-    cmd = [sys.executable, "-m", "graphify", "update", str(scan_root.resolve()), "--no-cluster"]
+    # `graphify update` has no exclude option and takes its ignore set from a .graphifyignore
+    # in the scan root: it scans a detached worktree of the checkout in the scratch, which gets
+    # that file, so the checkout stays byte-identical.
+    worktree = (scratch / repo).resolve()
+    git = ["git", "-C", str(scan_root), "worktree"]
+    subprocess.run([*git, "add", "--quiet", "--detach", str(worktree)], check=True)
+    cmd = [sys.executable, "-m", "graphify", "update", str(worktree), "--no-cluster"]
     env = os.environ.copy()
     env["GRAPHIFY_OUT"] = str(out_dir.resolve())
     env["GRAPHIFY_FORCE"] = "1"
-    proc = subprocess.run(cmd, cwd=scratch, env=env, capture_output=True, text=True)
+    try:
+        ensure_graphifyignore(worktree)
+        proc = subprocess.run(cmd, cwd=scratch, env=env, capture_output=True, text=True)
+    finally:
+        subprocess.run([*git, "remove", "--force", str(worktree)], check=True)
     # manifest.json se escribe relativo al CWD (graphify-out/manifest.json):
     # reubicar al out dir y limpiar el scratch.
     manifest = scratch / "graphify-out" / "manifest.json"
