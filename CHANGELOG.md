@@ -151,6 +151,10 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- The quotes of app texts that the apps' «tú» PRs rewrote match each app's main (#494): the AIO install page
+  quotes gestion-aio@9ce8528 and the Territorio page quotes territorio@9871ba0; the design foundations' wording
+  guideline gives its example message and its «tu» rule in «tú».
+
 - `upstream-fidelity` reads the formal imperatives of the shared voice check from APS-Conecta/.github
   `scripts/voice-check.sh` at the commit the `aps-voice-check` workflow pins, which moves to a4fa8bb, instead of a
   copy of its list (#491); a build that cannot fetch the script stops. The lines of «AIO», «Acceder a los archivos

@@ -152,8 +152,8 @@ La redacción y el lenguaje de la app marcan su tono y lo cercana que resulta.
 - Usar un lenguaje comprensible, no jerga técnica. Por ejemplo, «enlace» es mucho mejor que «URL», y explicar los errores es mejor que mostrar códigos de error.
 - No escribir TODO EN MAYÚSCULAS, ya que no es tan legible y da la impresión de estar gritando, lo que resulta agresivo. Usar también mayúscula de oración y no Mayúscula En Cada Palabra, con la excepción de los nombres de productos como Nextcloud Talk, Nextcloud Hub, etc.
 - Somos una comunidad, así que es mejor escribir «Nos complace anunciar» en lugar de «Me complace anunciar».
-- Si el contenido de la app está vacío, puede ser útil añadir un mensaje atractivo. «¡Añada o importe su primer marcador!» es mucho más agradable que «Aún no hay marcadores».
-- Intentar evitar usar «mis» o «sus», como en «Mis archivos» o «Sus archivos», y usar en su lugar «Todos los archivos». En las frases más largas en que no se pueda evitar, usar «su», nunca «mi».
+- Si el contenido de la app está vacío, puede ser útil añadir un mensaje atractivo. «¡Añade o importa tu primer marcador!» es mucho más agradable que «Aún no hay marcadores».
+- Intentar evitar usar «mis» o «tus», como en «Mis archivos» o «Tus archivos», y usar en su lugar «Todos los archivos». En las frases más largas en que no se pueda evitar, usar «tu», nunca «mi».
 - Usar lenguaje neutro en cuanto al género. Esta [guía internacional de escritura inclusiva en cuanto al género](https://uxcontent.com/the-international-guide-to-gender-inclusive-writing/) contiene información y ejemplos sobre la redacción neutra en cuanto al género en distintos idiomas.
 - Usar el nombre completo en lugar de solo el nombre de pila al dirigirse a la persona que usa la app.
 - En cualquier acción «Eliminar», dar contexto sobre lo que eliminará, como «Borrar conversación» o «Eliminar usuario», para que quede claro específicamente en esta acción destructiva.

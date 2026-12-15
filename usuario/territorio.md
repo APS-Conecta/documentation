@@ -218,5 +218,5 @@ La administración consulta ese registro en la sección {guilabel}`Territorio` d
 - **«Las calles elegidas no cierran alrededor de ese punto…»**: selecciona tramos adicionales que completen un circuito cerrado, haz clic en otro punto dentro del sector o dibuja el sector directamente en el mapa.
 - **«Todavía no se conoce el trazado de todas las calles del límite…»**: acerca el mapa a esas calles para cargarlas, o dibuja el sector a mano.
 - **«⚠️ Posible duplicado detectado…»**: verifica si el establecimiento ya cuenta con dicho activo registrado. Si se trata de una sede distinta, puedes guardar normalmente ignorando la advertencia.
-- **«No tenemos permiso para usar su ubicación…»**: concede el permiso de geolocalización en el navegador y vuelve a presionar {guilabel}`¿Dónde estoy?`.
+- **«No tenemos permiso para usar tu ubicación…»**: concede el permiso de geolocalización en el navegador y vuelve a presionar {guilabel}`¿Dónde estoy?`.
 - **Una categoría o subcategoría no se puede quitar**: la aplicación rechaza quitarla mientras tenga registros activos; primero se reclasifican esos registros. La división territorial no se puede quitar nunca, porque todo sector y toda unidad vecinal se guarda en ella.
