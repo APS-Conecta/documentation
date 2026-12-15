@@ -119,7 +119,7 @@ sudo docker exec --user www-data nextcloud-aio-nextcloud php /var/www/html/occ c
 sudo docker exec --user www-data nextcloud-aio-nextcloud php /var/www/html/occ config:system:get logfile
 ```
 
-Después de una transferencia administrativa directa de archivos, actualice su registro. Sustituya `USER` y `FOLDER` por la cuenta y la carpeta correspondientes:
+Después de una transferencia administrativa directa de archivos, actualiza su registro. Sustituye `USER` y `FOLDER` por la cuenta y la carpeta correspondientes:
 
 ```console
 sudo docker exec --user www-data nextcloud-aio-nextcloud php /var/www/html/occ files:scan --path='USER/files/FOLDER'

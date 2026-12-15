@@ -364,7 +364,7 @@ Si los asistentes desean cancelar la cita, tienen que ponerse en contacto con el
 
 #### Crear sala de Talk para las citas agendadas
 
-Puede crear una sala de Talk directamente desde la app de Calendario para una cita agendada. La opción puede ubicarse en el modal de 'Crear cita'. Un enlace único se generará para cada cita agendada y se enviará a través del correo de confirmación cuando marque esta opción.
+Puedes crear una sala de Talk directamente desde la app de Calendario para una cita agendada. La opción puede ubicarse en el modal de 'Crear cita'. Un enlace único se generará para cada cita agendada y se enviará a través del correo de confirmación cuando marques esta opción.
 
 ### Propuestas
 
