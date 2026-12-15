@@ -20,6 +20,7 @@ import string
 import subprocess
 import sys
 import textwrap
+import urllib.request
 from functools import lru_cache
 from pathlib import Path
 
@@ -1113,15 +1114,28 @@ def reads_english(paragraph: str) -> bool:
 # The site speaks «tú» (APS-Conecta/.github#30): «usted», its abbreviation «Ud.» and vosotros forms are off its
 # register.
 REGISTER = re.compile(r"\b(?:usted|ud\.|vosotr[oa]s|vuestr[oa]s?)(?!\w)", re.I)
-# The IMPERATIVES and NOUN_FORMS words of the shared voice check (header of APS-Conecta/.github
-# scripts/voice-check.sh@fb0d43e), anywhere in the msgstr, accents folded: an IMPERATIVES word alone or with
-# pronouns joined to it, «cierre» only with them.
 _FOLD = str.maketrans("áéíóúÁÉÍÓÚ", "aeiouAEIOU")
 _PRONOUNS = r"(?:me|nos|se|les?|los?|las?)"
-USTED_IMPERATIVE = re.compile(r"\b(?:(?:" + "|".join("""escriba elija revise ingrese seleccione intente recargue
-    avise vuelva agregue cambie descargue suba guarde confirme pida haga pulse presione espere verifique asegurese
-    indique contacte introduzca intentelo declare quite reclasifique restaure corrija ponga deje cargue""".split())
-    + r")" + _PRONOUNS + r"*|cierre" + _PRONOUNS + r"+)\b", re.I)
+VOICE_CHECK_CALLER = ROOT / ".github" / "workflows" / "aps-voice-check.yml"
+
+
+@lru_cache(maxsize=1)
+def usted_imperative() -> re.Pattern:
+    """The formal imperatives of the shared voice check, accents folded: an IMPERATIVES or ENGLISH_FORMS word alone or
+    with pronouns joined, a NOUN_FORMS word only with them, read from APS-Conecta/.github scripts/voice-check.sh at
+    the commit VOICE_CHECK_CALLER pins. A build that cannot fetch that script stops: no copy stands in for it."""
+    sha = yaml.safe_load(VOICE_CHECK_CALLER.read_text(encoding="utf-8"))["jobs"]["voice"]["uses"].rsplit("@", 1)[1]
+    url = f"https://raw.githubusercontent.com/APS-Conecta/.github/{sha}/scripts/voice-check.sh"
+    try:
+        with urllib.request.urlopen(url, timeout=60) as response:
+            script = response.read().decode("utf-8")
+    except OSError as error:
+        raise SystemExit(f"upstreamlib: cannot read the shared voice check at {url}: {error}")
+    forms = {k: v.translate(_FOLD).lower().split() for k, v in re.findall(r'^([A-Z_]+)="([^"]*)"', script, re.M)}
+    verbs, nouns = "|".join(forms["IMPERATIVES"] + forms["ENGLISH_FORMS"]), "|".join(forms["NOUN_FORMS"])
+    return re.compile(rf"\b(?:(?:{verbs}){_PRONOUNS}*|(?:{nouns}){_PRONOUNS}+)\b", re.I)
+
+
 _GLOSSARY: dict | None = None
 
 
@@ -1154,8 +1168,8 @@ def style_problems(paragraph: str, gl: dict | None = None) -> list[str]:
 
 def off_register(msgstr: str) -> bool:
     """An official msgstr the site adapts instead of copying (weave-contract §3): it has a style problem
-    or a formal imperative (USTED_IMPERATIVE, read on the whole msgstr, quotes and literals included)."""
-    return bool(style_problems(msgstr) or USTED_IMPERATIVE.search(msgstr.translate(_FOLD)))
+    or a formal imperative (usted_imperative, read on the whole msgstr, quotes and literals included)."""
+    return bool(style_problems(msgstr) or usted_imperative().search(msgstr.translate(_FOLD)))
 
 
 def make_id(title: str) -> str:

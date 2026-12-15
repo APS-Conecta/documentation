@@ -167,7 +167,7 @@ Si el grupo davfs2 no existe después de instalar el paquete, es posible que ten
    https://example.com/nextcloud/remote.php/dav/files/USERNAME/ /home/<linux_username>/nextcloud davfs user,rw,auto 0 0
    ```
 
-9. Y entonces compruebe que se monta y autentica, ejecutando el siguiente comando. Si lo ha configurado correctamente, no necesitará permisos de administrador:
+9. Y entonces comprueba que se monta y autentica, ejecutando el siguiente comando. Si lo has configurado correctamente, no necesitarás permisos de administrador:
 
    ```
    mount ~/nextcloud
