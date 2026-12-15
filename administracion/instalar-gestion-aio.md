@@ -465,14 +465,11 @@ Una restauración devuelve una instalación completa a la noche de una copia: pe
    - «Contraseña de cifrado»: la del archivo de contraseñas del servidor anterior.
 5. Presionar «Probar la ruta y la contraseña de cifrado» y esperar «¡La última prueba fue exitosa!». Con un repositorio por SSH, la primera prueba falla hasta que el otro computador acepta la clave nueva de AIO: la página la muestra bajo «Puede que aún deba autorizar esta clave pública en su repositorio borg remoto:». Agregarla como indica [Copias en otro computador](#instalar-gestion-aio-ssh), enviar la ubicación de nuevo y repetir la prueba.
 6. Elegir la noche en la lista, presionar «Restaurar la copia de seguridad seleccionada» y confirmar. Al terminar, restaurar la misma copia una segunda vez, como pide la página: las copias de la suite incluyen contenedores de la comunidad, como el proxy de la suite.
-7. Presionar «Iniciar contenedores» («Iniciar y actualizar contenedores», si la página ofrece una actualización).
+7. No presionar «Iniciar y actualizar contenedores» («Iniciar contenedores», si la página no ofrece una actualización), aunque la página lo pida: el asistente inicia la suite restaurada en «Instalar». Mientras la suite está en marcha, AIO no acepta el inicio de sesión que usa el asistente.
 
-La restauración deja los archivos del personal en el disco del sistema, en el volumen propio de AIO, aunque en el servidor anterior estuvieran en otro disco: el disco del sistema del servidor nuevo necesita espacio libre para ellos. En «Almacenamiento», elegir el «Disco del sistema» en «Archivos del personal»: otro disco detiene «Instalar» con «AIO ya guarda los archivos del personal en …, y la suite no los mueve a …». Las cuentas del personal y sus contraseñas son las de la noche restaurada.
+La restauración deja los archivos del personal en el disco del sistema, en el volumen propio de AIO, aunque en el servidor anterior estuvieran en otro disco: el disco del sistema del servidor nuevo necesita espacio libre para ellos. En «Almacenamiento», elegir el «Disco del sistema» en «Archivos del personal», aunque el asistente marque otro disco con «Se usará»: con otro disco, la suite no encuentra los archivos restaurados. Las cuentas del personal y sus contraseñas son las de la noche restaurada: en «Equipos», la planilla del personal no cambia la contraseña de una cuenta que ya existe, y el archivo de contraseñas no la incluye.
 
-El nombre del centro sigue apuntando al servidor anterior hasta que el asistente del servidor nuevo lo obtiene en «Dirección». Abrir el enlace que imprimió el comando y continuar el asistente con el mismo centro:
-
-- un establecimiento del registro DEIS: «Dirección» muestra «La dirección … ya está en uso por otra instalación. …»; seguir [Pedir que se libere el nombre](#instalar-gestion-aio-liberar);
-- un establecimiento de prueba de APS Conecta, que «Centro» lista solo en una instalación de prueba: «Dirección» obtiene el nombre de nuevo, sin liberarlo antes.
+El nombre del centro sigue apuntando al servidor anterior hasta que el asistente del servidor nuevo lo obtiene en «Dirección». Abrir el enlace que imprimió el comando y continuar el asistente con el mismo centro: «Dirección» libera el nombre con la credencial que trajo la copia y lo obtiene de nuevo, sin pedir a APS Conecta que lo libere, y el servidor anterior lo pierde. Otro centro no se acepta: «Dirección» muestra «En este servidor se restauró la instalación de … desde una copia de seguridad. …»; volver a «Centro» y elegir el centro de la copia.
 
 ## Verificación
 
@@ -492,6 +489,7 @@ El nombre del centro sigue apuntando al servidor anterior hasta que el asistente
 | «No se pudo conectar con el servicio de nombres de APS Conecta. …» | Revisar la conexión a internet del servidor y presionar «Reintentar». |
 | «El servicio de nombres de APS Conecta limita las direcciones que se obtienen desde una misma red cada día y cada semana. …» | Presionar «Reintentar» más tarde. |
 | «La dirección … ya está en uso por otra instalación. …» | Seguir [Pedir que se libere el nombre](#instalar-gestion-aio-liberar). |
+| «En este servidor se restauró la instalación de … desde una copia de seguridad. …» | Volver a «Centro» y elegir el centro de la copia ([Restaurar una copia de seguridad](#instalar-gestion-aio-restaurar)). |
 | «La planilla tiene errores: …» | Corregir cada línea que indica el asistente y subir la planilla otra vez. |
 | «Ningún disco del servidor tiene espacio suficiente para los archivos del personal. …» | Liberar espacio o conectar otro disco y volver a abrir [«Almacenamiento»](#instalar-gestion-aio-almacenamiento). |
 | «Ningún disco del servidor tiene espacio suficiente para la copia de seguridad. …» | Liberar espacio o conectar otro disco y volver a abrir [«Almacenamiento»](#instalar-gestion-aio-almacenamiento). |
