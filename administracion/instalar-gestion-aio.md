@@ -215,7 +215,7 @@ Una planilla corregida actualiza el nombre, el correo y el cargo de cada persona
 
 «Almacenamiento» lista los discos del servidor y lo que puede guardar cada uno: los archivos del personal y la copia de seguridad de cada noche. La instalación deja montado cada disco elegido en cada arranque del servidor, y no formatea ni borra ningún disco.
 
-1. En «Archivos del personal», revisar el disco marcado «Se usará»: el asistente marca el disco con más espacio libre que puede guardarlos. Para usar otro, elegir uno marcado «Disponible». El disco de los archivos no cambia una vez presionado «Instalar».
+1. En «Archivos del personal», revisar el disco marcado «Se usará»: el asistente marca el disco con más espacio libre que puede guardarlos, o el disco del sistema en un servidor restaurado ([Restaurar una copia de seguridad](#instalar-gestion-aio-restaurar)). Para usar otro, elegir uno marcado «Disponible». El disco de los archivos no cambia una vez presionado «Instalar».
 2. En «Copias de seguridad», elegir dónde se guarda la copia de seguridad de cada noche:
    - «Carpeta de copias de este servidor, /var/backups/aps-conecta», en el disco del sistema;
    - otro disco del servidor, también un disco USB: la copia queda en su carpeta `aps-conecta/copias`;
@@ -242,6 +242,7 @@ Cada disco muestra su tamaño y su espacio libre. Un disco distinto del disco de
 | «no se pudo leer su espacio libre» | El asistente no pudo leer el espacio libre del disco. |
 | «disco USB: solo para copias» | Un disco USB guarda solo la copia de seguridad, para que un cable desconectado no detenga la suite. |
 | «sin espacio suficiente» | Falta espacio libre para esa parte. |
+| «los archivos restaurados están en el volumen propio de AIO» | En un servidor restaurado desde una copia de seguridad ([Restaurar una copia de seguridad](#instalar-gestion-aio-restaurar)), los archivos del personal quedan en el disco del sistema, donde los dejó la restauración. |
 
 «Almacenamiento» lista solo los sistemas de archivos que puede leer: un disco cifrado que no se ha desbloqueado, y un volumen LVM o un RAID por software que no está activo, no aparecen. Desbloquearlo o activarlo y volver a abrir «Almacenamiento».
 
@@ -467,7 +468,7 @@ Una restauración devuelve una instalación completa a la noche de una copia: pe
 6. Elegir la noche en la lista, presionar «Restaurar la copia de seguridad seleccionada» y confirmar. Al terminar, restaurar la misma copia una segunda vez, como pide la página: las copias de la suite incluyen contenedores de la comunidad, como el proxy de la suite.
 7. No presionar «Iniciar y actualizar contenedores» («Iniciar contenedores», si la página no ofrece una actualización), aunque la página lo pida: el asistente inicia la suite restaurada en «Instalar». Mientras la suite está en marcha, AIO no acepta el inicio de sesión que usa el asistente.
 
-La restauración deja los archivos del personal en el disco del sistema, en el volumen propio de AIO, aunque en el servidor anterior estuvieran en otro disco: el disco del sistema del servidor nuevo necesita espacio libre para ellos. En «Almacenamiento», elegir el «Disco del sistema» en «Archivos del personal», aunque el asistente marque otro disco con «Se usará»: con otro disco, la suite no encuentra los archivos restaurados. Las cuentas del personal y sus contraseñas son las de la noche restaurada: en «Equipos», la planilla del personal no cambia la contraseña de una cuenta que ya existe, y el archivo de contraseñas no la incluye.
+La restauración deja los archivos del personal en el disco del sistema, en el volumen propio de AIO, aunque en el servidor anterior estuvieran en otro disco: el disco del sistema del servidor nuevo necesita espacio libre para ellos. En «Almacenamiento», «Archivos del personal» ya marca el disco del sistema con «Se usará», y los demás discos aparecen como «No disponible». Las cuentas del personal y sus contraseñas son las de la noche restaurada: en «Equipos», la planilla del personal no cambia la contraseña de una cuenta que ya existe, y el archivo de contraseñas no la incluye.
 
 El nombre del centro sigue apuntando al servidor anterior hasta que el asistente del servidor nuevo lo obtiene en «Dirección». Abrir el enlace que imprimió el comando y continuar el asistente con el mismo centro: «Dirección» libera el nombre con la credencial que trajo la copia y lo obtiene de nuevo, sin pedir a APS Conecta que lo libere, y el servidor anterior lo pierde. Otro centro no se acepta: «Dirección» muestra «En este servidor se restauró la instalación de … desde una copia de seguridad. …»; volver a «Centro» y elegir el centro de la copia.
 
