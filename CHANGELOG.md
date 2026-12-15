@@ -151,6 +151,11 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- `upstream-fidelity` reads the formal imperatives of the shared voice check from APS-Conecta/.github
+  `scripts/voice-check.sh` at the commit the `aps-voice-check` workflow pins, which moves to a4fa8bb, instead of a
+  copy of its list (#491); a build that cannot fetch the script stops. The lines of «AIO», «Acceder a los archivos
+  de Nextcloud mediante WebDAV» and «Calendario» with a form the copy lacked speak «tú».
+
 - The site speaks «tú» (#481, spec APS-Conecta/.github#30): the pages drop every «usted» form the shared voice
   check reports, a quote of an app text still in «usted» is shortened or described, and «Idioma y registro» and
   the gate tables name «tú»; `term-check` reports «usted», «Ud.» and vosotros instead of tuteo; `upstream-fidelity`

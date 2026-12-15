@@ -11,6 +11,7 @@ import os
 import sys
 import tempfile
 import unittest
+import urllib.error
 from pathlib import Path
 from unittest import mock
 
@@ -458,6 +459,15 @@ class FidelityTest(unittest.TestCase):
             with self.subTest(usted):
                 found, _ = self.check(GOOD, catalog={k: usted for k in CATALOG})
                 self.assertFalse(any("not used verbatim" in f for f in found), found)
+
+    def test_an_unreachable_voice_check_stops_the_check(self):
+        # off_register reads the shared voice check's forms and nothing else: offline, the check stops
+        u.usted_imperative.cache_clear()
+        self.addCleanup(u.usted_imperative.cache_clear)
+        with mock.patch("urllib.request.urlopen", side_effect=urllib.error.URLError("offline")):
+            with self.assertRaises(SystemExit) as stop:
+                u.off_register("Escriba su nombre.")
+        self.assertIn("cannot read the shared voice check", str(stop.exception))
 
     def test_an_official_msgstr_in_tu_is_copied_verbatim(self):
         # a msgstr in «tú» is demanded verbatim, the noun «cierre» and words that only begin like a formal imperative
