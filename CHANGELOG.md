@@ -151,6 +151,11 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- The Territorio gates line states territorio's own gate (#485): the browser gate is `make build` and
+  `make test-browser` on the throwaway instance, without the version bump and the two-axis review, and the
+  steps point at the «This repo» section of APS-Conecta/territorio@ae67e88's `AGENTS.md`, where
+  APS-Conecta/territorio#298 moved them.
+
 - A map build leaves each checkout under `APS_ORG_ROOT` byte-identical (#493): `tools/gen-mapa.py` writes its
   `.graphifyignore` into a detached worktree of the checkout and runs graphify there, with the same ignore set.
 
