@@ -145,4 +145,3 @@ Un `PageNotFoundException` o un `ForbiddenException` nunca se convierte en 400: 
 - **Tamaño.** El tarball pesa 41 MB y trae 990 archivos: la forma de envío del upstream, con traducciones automáticas y datos de demostración.
 - **Traducción y nombre.** Las pestañas del panel «Estructura de páginas» (`Pages`, `On this page`) no tienen traducción en `l10n/es.json` y se muestran en inglés. La entrada de la barra de aplicaciones dice «IntraVox», mientras que el instalador y la portada la llaman «Inicio».
 - **Análisis estático.** La línea base de PHPStan (`phpstan-baseline.neon`) tiene 157 entradas; la regla del fork es que solo se reduce.
-- **Espejo.** El repositorio de GitHub es un espejo que recibe `main` y las etiquetas; las ramas de trabajo se desarrollan y se validan antes del espejo.
