@@ -60,6 +60,8 @@ Los integrantes de un grupo con vista general ven **Personal** completo, con los
 
 Al registrar una solicitud, la aplicación genera su comprobante en PDF ({ref}`recursos-humanos-comprobante`). Su primera línea es el nombre del establecimiento, que la aplicación lee de la clave `establishment` de su configuración. Sin esa clave, el comprobante empieza en su título, «Comprobante de permiso».
 
+En una instalación con el {doc}`asistente </administracion/instalar-gestion-aio>`, el paso «Establecimiento en las aplicaciones» del {doc}`aprovisionamiento </administracion/aprovisionamiento>` escribe en esa clave el nombre corto del establecimiento, esté o no habilitada la aplicación, y la vuelve a escribir en cada actualización. En un servidor instalado de otra forma, se fija con esta orden:
+
 ```
 sudo -E -u www-data php occ config:app:set recursos_humanos establishment --value="<nombre del establecimiento>"
 ```
