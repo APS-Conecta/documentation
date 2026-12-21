@@ -15,7 +15,6 @@ Euro-Office crea los archivos nuevos en formato OOXML: `.docx` para un documento
 ## Requisitos
 
 - Una cuenta con permiso de gestión sobre la carpeta donde va el archivo: en una carpeta de solo lectura, el botón **+** no aparece. La página {doc}`/usuario/archivos/index` muestra quién gestiona cada carpeta.
-- Ventanas emergentes permitidas para la dirección de la plataforma: Euro-Office abre el archivo nuevo en una pestaña nueva del navegador.
 
 ## Pasos
 
@@ -25,7 +24,7 @@ Euro-Office crea los archivos nuevos en formato OOXML: `.docx` para un documento
 4. Hacer clic en {guilabel}`Nuevo documento`, {guilabel}`Nueva hoja de cálculo` o {guilabel}`Nueva presentación`.
 5. Escribir el nombre del archivo en el campo {guilabel}`Nombre de archivo`.
 6. Hacer clic en {guilabel}`Crear`.
-7. Editar el archivo en la pestaña nueva que abre Euro-Office.
+7. Editar el archivo en Euro-Office, que se abre en la misma pestaña, bajo la barra superior de la suite; en un teléfono o una tableta, en una pestaña nueva.
 
 El campo {guilabel}`Nombre de archivo` trae un nombre de partida, como «Nuevo documento.docx», con la parte anterior a la extensión ya seleccionada: lo que se escribe reemplaza esa parte y conserva la extensión. Si el nombre queda sin extensión, **Archivos** agrega la que corresponde.
 
@@ -35,7 +34,7 @@ Si hay plantillas disponibles, antes de crear el archivo aparece la ventana para
 
 ## Verificación
 
-1. Volver a la pestaña de **Archivos**.
+1. Abrir **Archivos** en la barra superior.
 2. Comprobar que el archivo aparece en la carpeta con el nombre elegido y la extensión `.docx`, `.xlsx` o `.pptx`.
 
 ## Problemas frecuentes
@@ -43,7 +42,5 @@ Si hay plantillas disponibles, antes de crear el archivo aparece la ventana para
 **No aparece el botón + o el menú no ofrece «Nuevo documento».** Si falta el botón **+**, la cuenta tiene solo lectura en la carpeta: abrir una carpeta que la cuenta gestiona o pedir el cambio de permisos a la administración del centro. Si el botón **+** aparece pero el menú no ofrece las opciones de Euro-Office, Euro-Office no tiene una conexión válida con su servidor de documentos: avisar a la administración del centro.
 
 **Aparece «Este nombre ya está en uso.»** La carpeta ya tiene un archivo con ese nombre y el botón {guilabel}`Crear` queda desactivado. Escribir otro nombre.
-
-**El archivo se creó, pero el editor no se abrió.** El navegador bloqueó la ventana emergente del editor. Permitir las ventanas emergentes para la dirección de la plataforma y hacer clic en el archivo en **Archivos**.
 
 **Aparece «No se ha podido crear un nuevo archivo desde la plantilla».** **Archivos** no pudo crear el archivo. Avisar a la administración del centro.

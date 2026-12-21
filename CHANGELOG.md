@@ -9,6 +9,13 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- Euro-Office's connector is a fork app of the suite manifest, installed from APS's signed
+  release (APS-Conecta/gestion-aio#286), and opens documents in the same tab under the suite's
+  top bar (APS-Conecta/gestion-aio#291): the catalogue row, the eurooffice developer and news
+  pages (v11.0.11: upstream 11.0.7 and main up to c36d8fa, without the Assistant entry), the
+  AIO, apps, architecture and provisioning pages, the office administration page (the `sameTab`
+  and `enableSharing` keys), the two office user guides and the components table follow.
+
 - The repository carries the org's shared agent rules (#480): `AGENTS.md` opens with the block
   rendered from APS-Conecta/.github and keeps only this repository's rules under "This repo"; the
   one-line `CLAUDE.md` pointer and its build exclude leave; the developer page and the README name
