@@ -194,7 +194,7 @@ Todo lo compartido es de todo el personal. Cada persona lee, escribe, elimina y 
 
 Las carpetas `Unidades/Dirección` y `Unidades/Subdirección` son solo del equipo directivo. Las ven y las usan las personas con cargo Director/a, Subdirector/a Médico o Jefe Técnico o Secretario/a de Dirección, y las cuentas de cargo `director` y `subdirector`. El resto del personal no las ve.
 
-Si el establecimiento elige «Recursos Humanos» en «Revisar», la instalación crea además la carpeta `Unidades/Recursos Humanos` y se la da solo a las personas con cargo Recursos Humanos, Director/a, Subdirector/a Médico o Jefe Técnico o Secretario/a de Dirección, y a las cuentas de cargo `director` y `subdirector`. Desde entonces, la aplicación fija los grupos de esa carpeta: el grupo de cargo Recursos Humanos y los grupos con vista general, y ningún otro grupo ({doc}`/administracion/recursos-humanos`).
+Si el establecimiento elige «Recursos Humanos» en «Revisar», la instalación crea además la carpeta `Unidades/Recursos Humanos` y se la da solo a las personas con cargo Recursos Humanos, Director/a, Subdirector/a Médico o Jefe Técnico o Secretario/a de Dirección, y a las cuentas de cargo `director` y `subdirector`. Desde entonces, la aplicación da la carpeta al grupo de cargo `role-recursos-humanos`, con todos los permisos, y a los grupos con vista general, solo para leer; se la quita a un grupo que un administrador saca de los grupos con vista general y deja como están las demás concesiones, entre ellas las de la dirección que esta instalación da ({doc}`/administracion/recursos-humanos`).
 
 #### Retirar a una persona
 
