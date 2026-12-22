@@ -204,7 +204,7 @@ APS Conecta Gestión instala la aplicación **Contactos** en todas sus instalaci
 
 Cada instalación sirve a un solo establecimiento, así que la libreta de direcciones del sistema reúne a su personal. La suite crea cada cuenta solo con su nombre mostrado: los demás datos de una tarjeta vienen del perfil de cada persona y de los alcances que esta eligió, como describe {doc}`/usuario/perfil-y-seguridad`.
 
-Las jefaturas permanentes tienen una cuenta por cargo, con el nombre del cargo: «Director/a de CESFAM», «Subdirector/a Médico o Jefe Técnico», «Jefe/a de Farmacia (Químico/a Farmacéutico/a)», «Jefe/a de SOME» y una por sector, como «Jefe/a de Sector Norte». La jefatura de una unidad propia del establecimiento, como un SAR, también tiene su cuenta por cargo.
+Las jefaturas permanentes tienen una cuenta por cargo, con el nombre del cargo: «Director/a de CESFAM», «Subdirector/a Médico o Jefe Técnico», «Jefe/a de Farmacia (Director/a Técnico/a)», «Jefe/a de SOME» y una por sector, como «Jefe/a de Sector Norte». La jefatura de una unidad propia del establecimiento, como un SAR, también tiene su cuenta por cargo.
 
 Para buscar a una persona o un cargo del establecimiento:
 
