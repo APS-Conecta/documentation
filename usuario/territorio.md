@@ -64,7 +64,7 @@ El registro, el formulario y la tarjeta de un lugar se abren como hojas desde ab
 En un teléfono, {guilabel}`Agregar` ofrece además {guilabel}`Lugar aquí`: pone el pin en la posición del dispositivo y abre el formulario indicando la precisión y la exactitud que obtuvo, {guilabel}`Exacta` hasta 30 m y {guilabel}`Aproximada` sobre ese margen.
 Si el navegador niega la ubicación, lo dice y no crea nada.
 
-Un registro sin coordenadas es válido: aparece en la lista y no en el mapa.
+Un registro sin coordenadas es válido: no aparece en el mapa ni en {guilabel}`En esta vista`; se encuentra en el cuadro de búsqueda, en {guilabel}`Tabla` y, si es un activo comunitario, en {guilabel}`Análisis`, bajo {guilabel}`Sin ubicación`.
 El sector y la unidad vecinal de un lugar se deducen de su ubicación y no se escriben: para corregirlos, se corrige la ubicación o el límite dibujado.
 Un lugar de ubicación aproximada se dibuja con un anillo discontinuo.
 
@@ -80,7 +80,7 @@ En {guilabel}`Editar`, arrastrar un punto medio suma un punto y pulsar un punto 
 
 ### Medir
 
-{guilabel}`Medir` mide sin crear ningún registro: cada pulsación en el mapa suma un punto e indica la distancia, y al cerrar la figura se ve también su área.
+{guilabel}`Medir` mide sin crear ningún registro: se pulsa el mapa en cada punto y se indica la distancia recorrida; al cerrar la figura se ve también su área.
 {guilabel}`Cancelar` o {kbd}`Esc` terminan la medición, que no se envía al servidor.
 
 ### Consultar, editar, mover y retirar
@@ -193,7 +193,7 @@ La administración consulta ese registro en la sección {guilabel}`Territorio` d
 ## Verificación
 
 - Las unidades vecinales y los establecimientos de salud de la comuna aparecen en el registro después de la carga inicial. Si faltan, solicitar la revisión de la carga según {doc}`/administracion/aio`.
-- El registro guardado aparece en la lista y, si tiene coordenadas, en el mapa; {guilabel}`Deshacer` lo retira.
+- El registro guardado aparece en el mapa y en la lista cuando tiene coordenadas dentro de la vista; {guilabel}`Deshacer` lo retira.
 - El {guilabel}`Historial` de un registro muestra quién hizo cada cambio y cuándo.
 - Un sector dibujado con {guilabel}`Área` se guarda con su color, y los lugares que contiene muestran ese sector.
 - {guilabel}`Imprimir` produce una hoja con la leyenda, la escala, el norte y la fecha.
@@ -205,4 +205,4 @@ La administración consulta ese registro en la sección {guilabel}`Territorio` d
 - **El mapa muestra una imagen de «acceso bloqueado» y ningún aviso**: OpenStreetMap bloqueó el servicio y la aplicación no puede detectarlo. Informar a la administración: lo corrige una versión nueva de Territorio, y {doc}`/administracion/mapas-base` explica el caso.
 - **«No hay calles cargadas en este mapa.»**: las vías de la comuna no han sido importadas; la búsqueda de calles y el ajuste del dibujo a ellas esperan esa carga.
 - **«No tenemos permiso para usar tu ubicación…»**: conceder el permiso de ubicación en el navegador y volver a pulsar {guilabel}`¿Dónde estoy?`.
-- **«No se puede quitar «…»»**: la aplicación rechaza quitar una categoría o subcategoría mientras tenga registros; primero se reclasifican, dejándola como única capa visible en {guilabel}`Capas`. La división territorial no se puede quitar nunca.
+- **«No se puede quitar «…»»**: la aplicación rechaza quitar una categoría o subcategoría mientras tenga registros, y cuenta también los que se retiraron. Primero se reclasifican: los de una categoría se ven dejándola como única capa visible en {guilabel}`Capas`; los de una subcategoría, dejando visible su categoría y ordenando {guilabel}`Tabla` por {guilabel}`Subcategoría`. La división territorial no se puede quitar nunca.

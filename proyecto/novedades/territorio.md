@@ -15,7 +15,7 @@ Esta página registra los cambios de territorio que ve una persona usuaria o adm
 | Versión | Fecha | Cambio |
 |---|---|---|
 | 0.84.0 | 2026-12-22 | «Agregar» dibuja líneas y áreas punto por punto, con la longitud o la superficie a la vista, «Deshacer último punto», «Terminar» y «Cancelar»; un área puede ser un sector o un área personalizada. |
-| 0.84.0 | 2026-12-22 | Un sector registra su población inscrita y la fecha del conteo, que aparecen en su ficha, en «Análisis» y en las exportaciones ODS, GeoJSON y CSV; el límite del sector se escribe como un texto. |
+| 0.84.0 | 2026-12-22 | Un sector registra su población inscrita y la fecha del conteo, que aparecen en su ficha, en «Análisis» y en las exportaciones ODS, GeoJSON y CSV. |
 | 0.83.0 | 2026-12-19 | La aplicación usa la disposición de Nextcloud: navegación con «Mapa», «Tabla» y «Análisis», lista «En esta vista» por categoría y un cuadro de búsqueda flotante que filtra la tabla. |
 | 0.83.0 | 2026-12-19 | «Agregar» ubica un lugar con un clic en el mapa; en un teléfono, «Lugar aquí» usa la posición del dispositivo. Al guardar aparece «Guardado» con «Deshacer». |
 | 0.83.0 | 2026-12-19 | Pulsar un registro abre su tarjeta, con «Editar», «Mover» y «Retirar»; los detalles y el historial están en el panel lateral derecho, y «Retirar» y «Mover» ofrecen «Deshacer». |
@@ -25,5 +25,6 @@ Esta página registra los cambios de territorio que ve una persona usuaria o adm
 | 0.83.0 | 2026-12-19 | En un teléfono el mapa se muestra primero y las fichas se abren como hojas desde abajo. |
 | 0.83.0 | 2026-12-19 | El mapa vuelve a abrir donde cada persona lo dejó en su navegador. |
 | 0.83.0 | 2026-12-19 | Los textos de la aplicación tratan de «tú». |
+| 0.83.0 | 2026-12-19 | El «Límite» de un sector se escribe como un texto. |
 | 0.80.0 | 2026-10-24 | Ficha de un registro con modo de lectura, con «Editar», «Centrar» y enlaces de teléfono y correo, y modo de edición. |
 | 0.80.0 | 2026-10-24 | Al crear una categoría en Capas, el botón para elegir su pictograma anuncia a los lectores de pantalla el nombre escrito. |
