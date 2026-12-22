@@ -71,11 +71,12 @@ Quien no lee ningún boletín ve «Todavía no recibes ningún boletín».
 
 1. Presionar **Revisar un documento**.
 2. En el selector de archivos, elegir un documento y presionar **Revisar**. El selector muestra solo las carpetas y los formatos que «IA» lee.
-3. Se abre la revisión, y un aviso dice cuándo estará lista:
+3. En el cuadro «Revisar con IA», escribir en «Qué más revisar (opcional)» lo que la revisión debe comprobar además, como «comprueba que tenga fecha de vigencia y responsables», en hasta 1000 caracteres, y presionar **Revisar**. Con **Cancelar** no se pide nada. Dejarlo vacío pide la revisión de siempre.
+4. Se abre la revisión, y un aviso dice cuándo estará lista:
    - «Revisión pedida. Te avisaremos cuando esté lista.»: un documento de hasta 10 páginas se revisa de inmediato, en unos minutos.
    - «Es un documento largo: se revisará fuera de horario, de 22:00 a 06:00. Te avisaremos cuando esté lista.»: un documento de más de 10 páginas espera al horario nocturno que fija la administración.
    - «Tu revisión está lista.»: el documento no cambió desde su última revisión pedida.
-4. Cuando la revisión termina, llega la notificación «Revisión lista:», seguida del nombre del documento.
+5. Cuando la revisión termina, llega la notificación «Revisión lista:», seguida del nombre del documento.
 
 :::{figure} ../capturas/ia-revisar-un-documento.png
 :alt: El selector de archivos «Revisar un documento» abierto en la carpeta Borradores, con un PDF elegido y el botón «Revisar».
@@ -87,7 +88,8 @@ El selector de archivos de **Revisar un documento**.
 
 1. En **Archivos**, abrir el menú ⋯ de un documento.
 2. Elegir **Revisar con IA**. La acción aparece en un solo archivo a la vez, de un formato que «IA» lee, y no en **Archivos eliminados**.
-3. El aviso dice cuándo estará lista, como en «IA», con el enlace **Ver en «IA»**, que abre la revisión.
+3. Se abre el mismo cuadro «Revisar con IA», con «Qué más revisar (opcional)»; **Revisar** pide la revisión y **Cancelar** no pide nada.
+4. El aviso dice cuándo estará lista, como en «IA», con el enlace **Ver en «IA»**, que abre la revisión.
 
 :::{figure} ../capturas/ia-archivos-revisar-con-ia.png
 :alt: El menú ⋯ de un PDF en Archivos, con la acción «Revisar con IA».
@@ -105,7 +107,7 @@ El selector de archivos de **Revisar un documento**.
 El informe de una revisión pedida.
 :::
 
-El informe dice arriba si la revisión se pidió a mano o es automática, y su fecha. Una revisión automática con instrucciones las muestra, como «El grupo editor pidió revisar además: …».
+El informe dice arriba si la revisión se pidió a mano o es automática, y su fecha. En una revisión pedida a mano con instrucciones, las muestra, como «Tus instrucciones: …». Una revisión automática con instrucciones las muestra, como «El grupo editor pidió revisar además: …».
 Bajo la marca «Escrito por IA», cada hallazgo dice:
 
 | Parte | Contenido |
