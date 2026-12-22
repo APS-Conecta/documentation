@@ -76,7 +76,7 @@ Las aplicaciones propias y los forks llegan de la publicación firmada de cada r
 - **De tienda** — Carpetas de equipo, Calendario y Contactos llegan de la tienda de aplicaciones abierta de Nextcloud, como en Nextcloud sin modificar. Las aplicaciones de los componentes (Talk, Euro-Office, el antivirus y la búsqueda de texto completo) las instala AIO con el interruptor de cada componente, salvo el proveedor de archivos de la búsqueda, que el fork del manifiesto reemplaza.
 - **Opcionales** — La lista «Aplicaciones opcionales» de la pantalla «Revisar» ofrece, del manifiesto, Farmacia, Estadística, Tótem, Recursos Humanos e «IA», todas desmarcadas. Una aplicación no marcada no se instala.
 
-El **candado de aplicaciones** (`apps.lock.json`, en la carpeta del Provisionador, `/var/lib/aps-conecta/provisionador`) registra la etiqueta de cada aplicación propia o fork instalada. Una aplicación que el candado nombra se instala de nuevo en esa etiqueta; solo una actualización de la suite mueve una aplicación propia o un fork instalado, a su publicación más reciente que admite el servidor en marcha, cuando esa etiqueta es más nueva que la del candado, y el candado la registra.
+El **candado de aplicaciones** (`apps.lock.json`, en la carpeta del Provisionador, `/var/lib/aps-conecta/provisionador`) registra la etiqueta de cada aplicación propia o fork instalada. Una aplicación que el candado nombra se instala de nuevo en esa etiqueta; solo una actualización de la suite mueve una aplicación propia o un fork instalado a su publicación más reciente que admite el servidor en marcha, cuando la etiqueta de esa publicación es más nueva que la del candado, y el candado la registra.
 
 ### Credenciales y cuentas
 
