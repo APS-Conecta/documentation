@@ -153,7 +153,7 @@ Si el mensaje sigue después de la excepción en el router, comprueba que el com
 «Equipos» con los sectores, los programas y el personal de la planilla.
 :::
 
-Cada sector y cada programa tiene además su cuenta de jefatura: `jefe.<sector>` y `jefe.<programa>`, o `jefe.programa-<programa>` cuando un sector o una unidad ya tiene ese nombre de usuario. Los sectores y los programas quedan fijos al presionar «Instalar».
+Cada sector, cada unidad y cada programa tiene además su cuenta de jefatura: `jefe.<sector>`, `jefe.<unidad>` (Cargo «Jefe/a de Unidad»; para SOME y Farmacia, `jefe.some` y `jefe.farmacia`) y `jefe.<programa>`, o `jefe.programa-<programa>` cuando un sector o una unidad ya tiene ese nombre de usuario. Los sectores y los programas quedan fijos al presionar «Instalar».
 
 #### La planilla del personal
 
@@ -190,7 +190,7 @@ Los dos formatos cargan las mismas personas y dan los mismos errores. Los encabe
 
 #### Las carpetas del establecimiento
 
-Todo lo compartido es de todo el personal. Cada persona lee, escribe, elimina y comparte en la carpeta de cada sector y de cada programa, en las de las unidades que declaró «Equipos», y en `Intranet`, que guarda las páginas de bienvenida: todo el personal las edita.
+Todo lo compartido es de todo el personal. Cada persona lee, escribe, elimina y comparte en la carpeta de cada sector y de cada programa, en las de las unidades que declaró «Equipos», en `Protocolos y normativa` y en `Intranet`, que guarda las páginas de bienvenida: todo el personal las edita.
 
 Las carpetas `Unidades/Dirección` y `Unidades/Subdirección` son solo del equipo directivo. Las ven y las usan las personas con cargo Director/a, Subdirector/a Médico o Jefe Técnico o Secretario/a de Dirección, y las cuentas de cargo `director` y `subdirector`. El resto del personal no las ve.
 

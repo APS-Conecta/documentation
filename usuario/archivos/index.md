@@ -41,6 +41,7 @@ La búsqueda de la plataforma encuentra palabras dentro de los documentos indexa
 
 Los documentos del establecimiento viven en carpetas de equipo, no en la carpeta personal de cada cuenta. La suite crea esas carpetas en cuatro áreas:
 
+- **Protocolos y normativa**: la carpeta de los protocolos y la normativa del establecimiento, que todo el personal puede editar.
 - **Intranet**: la carpeta de las páginas de «Inicio», que todo el personal puede editar.
 - **Programas**: una carpeta por programa de salud, con el nombre que le da el establecimiento.
 - **Unidades**: una carpeta por unidad funcional, las que el establecimiento declaró (por ejemplo SOME, Farmacia o Dental), más Dirección y Subdirección.
