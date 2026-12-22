@@ -16,6 +16,7 @@ jobs:
   docs:
     name: docs
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     # job level: a step's own `env:` is not visible to that step's `if`, so the
     # range the scan guards on lives here, where every step can read it
     env:
