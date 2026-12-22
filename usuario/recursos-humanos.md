@@ -238,7 +238,7 @@ La planilla pesa a lo más 5 MB y trae a lo más 2000 filas completadas.
 
 ### Revisar la planilla de respaldo (Recursos Humanos)
 
-Después de cada cambio, la aplicación reescribe «Planilla de respaldo.xlsx» en la carpeta Unidades/Recursos Humanos, con las hojas Saldos, Solicitudes, Movimientos y Totales. Sirve para revisar, imprimir y tener los datos cuando la aplicación no está disponible. Solo Recursos Humanos, con todos los permisos, y los grupos con vista general, solo para leer, abren esa carpeta. En la hoja Solicitudes, la licencia médica figura como «Ausente», solo con sus fechas.
+Después de cada cambio, la aplicación reescribe «Planilla de respaldo.xlsx» en la carpeta Unidades/Recursos Humanos, con las hojas Saldos, Solicitudes, Movimientos y Totales. Sirve para revisar, imprimir y tener los datos cuando la aplicación no está disponible. Abren esa carpeta Recursos Humanos, con todos los permisos; los grupos con vista general, solo para leer; y los cargos de la dirección (Director/a, Subdirector/a Médico o Jefe Técnico y Secretario/a de Dirección), a quienes la instalación de la suite se la da. En la hoja Solicitudes, la licencia médica figura como «Ausente», solo con sus fechas.
 
 La planilla es una copia: los cambios se hacen en la aplicación. Para corregir saldos desde una copia corregida:
 
