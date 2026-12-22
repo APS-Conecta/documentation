@@ -41,7 +41,7 @@ Todo texto que escribe el modelo lleva la marca «Escrito por IA»: el informe d
 ### Abrir «IA»
 
 1. Abrir **IA** en la barra superior. Se abre en «Para ti».
-2. Elegir otra vista en la navegación de la izquierda: **Boletines**, con cada boletín debajo, o **Revisiones**. Quien pertenece a un grupo editor ve además, bajo «Para editores», **Documentos** y **Acciones automáticas**. Quien ve «Escriba Virtual» la encuentra después de **Revisiones**, con **Destinos** debajo (vea {doc}`escriba-virtual`).
+2. Elegir otra vista en la navegación de la izquierda: **Boletines**, con cada boletín debajo, o **Revisiones**. Quien pertenece a un grupo editor ve además, bajo «Para editores», **Documentos** y **Acciones automáticas**. Quien ve «Escriba Virtual» la encuentra después de **Revisiones**, con **Configuración** debajo (vea {doc}`escriba-virtual`).
 
 Arriba de la navegación está el botón **Revisar un documento**. Quien administra «IA» ve además **Estado** al pie de la navegación.
 

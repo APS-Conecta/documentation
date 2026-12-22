@@ -82,7 +82,7 @@ Los destinos de las actas (vea {doc}`/usuario/escriba-virtual`) los crea y los a
 | `escriba_managers` | Los grupos de cargo cuyos miembros administran todos los destinos: el de la dirección y el de la subdirección |
 
 - Administran todos los destinos quienes administran «IA» y los miembros de los grupos de `escriba_managers`.
-- La jefatura de un equipo (la cuenta `jefe.<equipo>`, y `jefe.programa-<programa>` en un programa cuyo nombre choca con el de otro equipo) administra los destinos de su equipo y agrega destinos dentro de la carpeta de su equipo.
+- La jefatura de un equipo (el usuario que `escriba_teams` le da como jefatura; vea «Cuentas de cargo» en {doc}`/administracion/aprovisionamiento`) administra los destinos de su equipo y agrega destinos dentro de la carpeta de su equipo.
 - «IA» lee las dos claves en cada pedido: un cambio de jefatura vale de inmediato. A mano, se fijan con `occ`, como `cargos`.
 
 ### Delegar la página de «IA»

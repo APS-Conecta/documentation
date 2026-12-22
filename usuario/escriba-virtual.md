@@ -148,7 +148,7 @@ Un día después de escrita, si nadie finaliza, la grabación y la transcripció
 La lista de destinos, con el menú ⋯ de cada uno.
 :::
 
-Los destinos son las carpetas donde se guardan las actas, compartidas por quienes pueden abrirlas. Ves los que puedes abrir, agrupados por tipo: Dirección y Subdirección, Programas, Sectores, Unidades e Instancias. No hay destinos personales ni uno predeterminado.
+Los destinos son las carpetas donde se guardan las actas, compartidas por quienes pueden abrirlas. Ves los que puedes abrir, agrupados por tipo: Dirección y Subdirección, Programas, Sectores, Unidades e Instancias.
 
 - «IA» crea el destino de cada equipo (sector, programa, unidad, Dirección y Subdirección) con lo que declaró la instalación, la primera vez que ve el equipo. Un destino que se quitó no vuelve a crearse.
 - Quienes administran «IA», la dirección y la subdirección administran todos los destinos; la jefatura de cada equipo administra los de su equipo. Los demás ven la lista sin cambiarla, y si no hay ninguno que puedan abrir, el aviso dice que quien administra «IA» los agrega.
