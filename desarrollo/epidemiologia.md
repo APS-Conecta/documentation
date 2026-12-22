@@ -208,7 +208,7 @@ Un trabajo `TIME_INSENSITIVE` corre solo dentro de la ventana de mantenimiento, 
 | `Unreadable` | el host respondió (una negativa, una página de WAF, un documento reestructurado) y la fuente no se lee | cuenta como falla; las demás fuentes del host se consultan igual |
 | `Unreachable` | no hubo respuesta: tiempo agotado, conexión rechazada, DNS o TLS | cuenta como falla; las demás fuentes de ese host se registran como fallidas sin consultarlas |
 
-`ProbeRecord` guarda en la configuración de la aplicación los días consecutivos de falla (`probe_failures_<id>`) y la fecha de la primera (`probe_failing_since_<id>`). Una lectura sana borra la racha. `ProbeJob` notifica en los días 2, 7 y 30 de falla consecutiva, con una sola notificación por host y pase, que nombra las demás fuentes caídas del mismo host. La reciben los usuarios de los grupos de `notify_groups` (por omisión, `["admin"]`). La comprobación de configuración «Epidemiología: conexión con las fuentes» lee los mismos contadores en Administración → Visión general: informa mientras el sondeo no ha corrido, marca éxito sin fallas y advierte con cada fuente caída y su fecha de inicio.
+`ProbeRecord` guarda en la configuración de la aplicación los días consecutivos de falla (`probe_failures_<id>`) y la fecha de la primera (`probe_failing_since_<id>`). Una lectura sana borra la racha. `ProbeJob` notifica en los días 2, 7 y 30 de falla consecutiva, con una sola notificación por host y pase, que nombra las demás fuentes caídas del mismo host. La reciben los usuarios de los grupos de `notify_groups` (por omisión, `["admin"]`). La comprobación de configuración «Epidemiología: conexión con las fuentes» lee los mismos contadores en Administración → Visión general: informa mientras el sondeo no ha corrido, marca éxito sin fallas y advierte con cada fuente caída y su fecha de inicio. Si la causa es que el certificado del ISP no se pudo verificar ni renovar, también lo dice.
 
 ### Relleno histórico
 
@@ -262,8 +262,8 @@ Al leer una fuente, en el servidor:
 ## Dominios de fallo
 
 - **El host es el dominio de falla.** Una negativa o un tiempo agotado de www.ispch.gob.cl detiene a la vez el informe y las tres fuentes de alertas del ISP; degreyd.minsal.cl, epi.minsal.cl y www.paho.org fallan cada uno por su cuenta.
-- **El punto de vista importa.** Desde un centro de datos, epi.minsal.cl responde con el 403 de Cloudflare y el ISP no responde (medido el 27 de septiembre de 2026): cuatro sectores muestran solo su aviso, y la notificación los nombra, junto con el informe, en los días 2, 7 y 30. Una instalación con conexión residencial lee los seis.
-- **El certificado del ISP.** www.ispch.gob.cl envía solo su certificado hoja. La aplicación trae el intermedio que falta (`certs/gsgccr6alphasslca2025.crt`) y `CertificateBundle` lo une a las anclas de la instancia solo para las solicitudes al ISP, sin desactivar la verificación. Si la instancia no tiene un directorio temporal con escritura, la unión se omite y las cuatro fuentes del ISP se degradan.
+- **El punto de vista importa.** Desde un centro de datos, epi.minsal.cl responde con el 403 de Cloudflare y su sector muestra solo su aviso. El ISP no respondía el 27 de septiembre de 2026, y sí el 22 de diciembre. Una instalación con conexión residencial lee los seis sectores.
+- **El certificado del ISP.** www.ispch.gob.cl envía solo su certificado hoja. La aplicación trae el intermedio que falta (en `certs/`) y `CertificateBundle` lo une a las anclas de la instancia solo para las solicitudes al ISP, sin desactivar la verificación. Si el ISP cambia de emisor, la aplicación renueva el intermedio por su cuenta (ADR-0018). Si la instancia no tiene un directorio temporal con escritura, la unión se omite y las cuatro fuentes del ISP se degradan.
 - **El WAF del ISP responde vacío a un User-Agent literal `curl/*`**, igual que una falla de TLS; la aplicación se identifica en cada solicitud, así que una reproducción con `curl` sin User-Agent no prueba que el host esté caído.
 - **Una lectura fría ocurre durante la carga de la página.** La primera lectura de una fuente sin nada guardado se hace en línea, acotada a 15 s por fuente; las siguientes se encolan.
 - **En la interfaz, un panel que falla no arrastra a los demás**: cada panel tiene su propio límite de errores.
@@ -271,14 +271,16 @@ Al leer una fuente, en el servidor:
 
 ### Rotar el certificado del ISP
 
-Si el ISP deja de responder, leer la cadena antes de suponer una caída. Esto muestra con qué firma hoy y dónde vive su intermedio:
+La aplicación lo hace sola. Cuando una solicitud a www.ispch.gob.cl falla la verificación (`cURL error 60`), `CertificateBundle::get()` lee en el certificado hoja la dirección de su emisor, descarga ese intermedio y repite la solicitud una vez. Solo acepta un certificado de autoridad que encadene con una raíz en la que la instancia ya confía. Lo guarda en la configuración de la aplicación (`isp_intermediate`), donde sobrevive a reinicios y actualizaciones. La verificación de los datos nunca se desactiva.
+
+Si la renovación falla, la comprobación «Epidemiología: conexión con las fuentes» lo dice después del siguiente sondeo diario. Una instalación que sale a Internet solo por un proxy no puede renovarlo, porque el certificado hoja se lee con una conexión directa. En ese caso, esto muestra quién firma hoy y dónde vive su intermedio:
 
 ```text
 openssl s_client -connect www.ispch.gob.cl:443 -servername www.ispch.gob.cl </dev/null 2>/dev/null \
   | openssl x509 -noout -issuer -ext authorityInfoAccess
 ```
 
-Si cambió, hay dos arreglos. El de una instancia es importar el certificado de «CA Issuers» que muestra esa salida, con `occ security:certificates:import`. El durable es reemplazar `certs/gsgccr6alphasslca2025.crt` del repositorio por ese mismo certificado, conversión de DER incluida, como detalla `certs/README.md`. El 15 de septiembre de 2026 la hoja del ISP se reemitió bajo `GlobalSign GCC R6 AlphaSSL CA 2025` mientras el almacén de confianza seguía con el de `GlobalSign RSA OV SSL CA 2018`: toda solicitud falló con `cURL error 60` y la fuente quedó muerta sin que nada dijera por qué. Se midió en un host sin importación, el 16 de septiembre: `cURL error 60` con solo las anclas del sistema y `200` con esas mismas anclas más ese único archivo. La verificación sigue activa en todo momento, porque un certificado en un CAfile es un ancla adicional, no una forma de evitar la verificación: nunca se usa `verify=False`.
+Con esa dirección, importar el certificado de «CA Issuers» con `occ security:certificates:import`. Para que una instalación nueva parta con él, reemplazar además el archivo de `certs/`, como detalla `certs/README.md`.
 
 Nada oculta la falla: la advertencia lleva el error de transporte, así que el código de cURL queda en `nextcloud.log` sin bajar el nivel de registro a `debug`.
 
@@ -287,7 +289,6 @@ Nada oculta la falla: la advertencia lleva el error de transporte, así que el c
 - **Los establecimientos reciben la versión que resuelve el instalador.** La suite instala epidemiologia desde la release más nueva compatible con su Nextcloud, publicada y firmada en el repositorio propio de la aplicación (ADR-0017 de la suite); la versión queda registrada en el archivo de bloqueo del servidor. Esta página describe la versión de `main`.
 - **Una actualización de `<version>` deja la instancia en «requiere actualización»** hasta que corre `occ upgrade`; `occ app:enable` sobre una aplicación ya activa no registra los trabajos.
 - **La migración de la versión 0.11.0 reescribe la clave primaria** de `epidemiologia_alert` a `(fuente, url)`, y Nextcloud no tiene migraciones de retroceso: el único retroceso es restaurar un respaldo de la base de datos tomado antes y reinstalar la versión 0.10.0.
-- **El certificado del ISP fija un emisor.** El certificado hoja vence el 23 de noviembre de 2026 y nada detecta un cambio de emisor; si cambia, las cuatro fuentes del ISP fallan con `cURL error 60` hasta reemplazar el archivo de `certs/`.
 - **Superficie de SSRF.** La dirección del PDF de cada informe sale del feed y puede apuntar a cualquier host https; la protegen el cliente HTTP de la plataforma, que rechaza direcciones locales, el tiempo máximo, el tope de 8 MiB y la firma `%PDF`. El modelo de amenazas no registra riesgos aceptados.
 - **Sin `#[CORS]`** en la ruta OCS, a la espera de un origen concreto.
 - **Nada propaga el establecimiento a la aplicación**: lee `notify_groups` y sus propios contadores, y nada más.
