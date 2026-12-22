@@ -376,7 +376,7 @@ La suite no obliga a cambiar la contraseña temporal: la página de ayuda y la j
 (instalar-gestion-aio-jefatura)=
 #### La jefatura
 
-Solo las cuentas de la dirección, `director` y `subdirector`, administran el grupo «Todo el personal»; las demás cuentas de cargo de jefatura (`jefe.farmacia`, `jefe.some` y la jefatura de cada sector, unidad o programa, por ejemplo `jefe.norte`) administran solo el grupo de recuperación de contraseñas del personal. La facultad es del cargo y pasa a quien lo ocupe después. Cada cuenta entra con la primera contraseña que lista el archivo de contraseñas.
+Solo las cuentas del equipo directivo, `director` y `subdirector`, administran el grupo «Todo el personal»; las demás cuentas de cargo de jefatura (`jefe.farmacia`, `jefe.some` y la jefatura de cada sector, unidad o programa, por ejemplo `jefe.norte`) administran solo el grupo «Personal fuera del equipo directivo». La facultad es del cargo y pasa a quien lo ocupe después. Cada cuenta entra con la primera contraseña que lista el archivo de contraseñas.
 
 1. Iniciar sesión con la cuenta de cargo y abrir «Cuentas» en el menú de la cuenta.
 2. En la fila de la persona, presionar «Editar».
@@ -384,7 +384,7 @@ Solo las cuentas de la dirección, `director` y `subdirector`, administran el gr
 4. Cuando la suite lo pida, escribir la contraseña de la propia cuenta de cargo.
 5. Entregar la contraseña temporal a la persona, en persona.
 
-En «Cuentas», la jefatura también crea una cuenta en «Todo el personal» con «Cuenta nueva», cambia el nombre y el correo de una cuenta, y la deshabilita o la elimina. Cada acción pide la contraseña de la cuenta de cargo. Las cuentas de administración, `admin` y la del primer administrador, quedan fuera de su alcance: ninguna jefatura las cambia, las deshabilita ni las elimina.
+En «Cuentas», la jefatura también crea una cuenta con «Cuenta nueva» (`director` y `subdirector` en «Todo el personal»; las demás jefaturas en «Personal fuera del equipo directivo»), cambia el nombre y el correo de una cuenta, y la deshabilita o la elimina. Cada acción pide la contraseña de la cuenta de cargo. Las cuentas de administración, `admin` y la del primer administrador, quedan fuera de su alcance: ninguna jefatura las cambia, las deshabilita ni las elimina.
 
 El registro de auditoría anota cada cambio de contraseña como `Password of user "<usuario>" has been changed`, con la cuenta que lo hizo en su campo `user`. Para leerlo en el servidor:
 
