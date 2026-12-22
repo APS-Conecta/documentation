@@ -153,7 +153,7 @@ Si el mensaje sigue después de la excepción en el router, comprueba que el com
 «Equipos» con los sectores, los programas y el personal de la planilla.
 :::
 
-Cada sector tiene además su cuenta de jefatura. Los sectores y los programas quedan fijos al presionar «Instalar».
+Cada sector y cada programa tiene además su cuenta de jefatura: `jefe.<sector>` y `jefe.<programa>`, o `jefe.programa-<programa>` cuando un sector o una unidad ya tiene ese nombre de usuario. Los sectores y los programas quedan fijos al presionar «Instalar».
 
 #### La planilla del personal
 
