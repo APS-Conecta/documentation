@@ -22,7 +22,7 @@ APS Conecta Gestión no usa almacenamiento externo, y su instalación deja la ap
 
 - **La copia diaria no cubre montajes externos.** La copia de borg de AIO respalda la base de datos, los archivos y la configuración del contenedor maestro, pero no lo que se monta con almacenamiento externo. Un montaje externo quedaría fuera de la copia y de su restauración.
 - **Nada vigila la app.** Ningún paso del Provisionador la comprueba: el paso «Aplicaciones» comprueba solo que las aplicaciones del manifiesto de la suite estén activadas. Si una cuenta del grupo `admin` activa el almacenamiento externo, la suite no lo desactiva ni lo informa.
-- **Un directorio con el mismo nombre.** El volumen de datos contiene `files_external/rootcerts.crt` aunque la app esté desactivada: es el paquete de certificados de confianza de la plataforma, al que el paso «Certificado del ISP» del Provisionador agrega el certificado intermedio de `www.ispch.gob.cl`, el servidor nacional del ISP que entrega solo su certificado final. El archivo sobrevive a un reinicio pero no a un volumen borrado.
+- **Un directorio con el mismo nombre.** El volumen de datos contiene `files_external/rootcerts.crt` aunque la app esté desactivada: es el paquete de certificados de confianza de la plataforma. El archivo sobrevive a un reinicio pero no a un volumen borrado.
 
 ```{toctree}
 :maxdepth: 1
