@@ -9,6 +9,9 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- «Epidemiología» (#528) describes v0.13.0: the guide and the developer page follow its three screens, the
+  release notes gain 0.12.3, 0.12.4 and 0.13.0, and the screenshot is taken again.
+
 - The repository carries the org's shared agent rules (#480): `AGENTS.md` opens with the block
   rendered from APS-Conecta/.github and keeps only this repository's rules under "This repo"; the
   one-line `CLAUDE.md` pointer and its build exclude leave; the developer page and the README name
