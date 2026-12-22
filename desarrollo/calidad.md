@@ -70,7 +70,7 @@ En CI, `aps-drift` corre antes que `test`: el `composer install` del contenedor 
 
 Las demás aplicaciones varían sobre la plantilla:
 
-- **territorio** agrega el objetivo `notices`, que exige que cada paquete distribuido figure en `THIRD-PARTY-NOTICES.md`, y un job que regenera la especificación OpenAPI contra una instancia y exige que coincida con la confirmada.
+- **territorio** agrega el objetivo `notices`, que exige que cada paquete distribuido figure en `THIRD-PARTY-NOTICES.md`, y un job con la comprobación `Instance suites (integration, browser)`, que corre la suite de integración y la puerta del navegador contra una instancia desechable.
 - **epidemiologia** corre sus pruebas unitarias contra el código del servidor que trae la imagen y el chequeo del paquete. Su humo necesita una instancia aprovisionada con un usuario administrador y una contraseña de aplicación, y sigue siendo manual.
 - **IntraVox** corre pruebas unitarias de PHP, análisis estático con PHPStan, un guardián del empaquetado y guardianes del frontend, entre ellos la tabla de rutas al día y la cobertura de OpenAPI.
 
