@@ -54,7 +54,8 @@ El paso «Carpetas de equipo y permisos» del Provisionador crea las carpetas co
 
 | Carpeta | Grupos con permisos | Paso que la crea |
 |---|---|---|
-| `Unidades/SOME`, `Unidades/Farmacia`, `Unidades/Dental`, `Unidades/OIRS`, `Unidades/Estadística-REM` | `all-staff` | «Carpetas de equipo y permisos» |
+| `Unidades/<nombre>`, una por cada unidad que «Equipos» declara (una instalación nueva parte con SOME, Farmacia, Dental, OIRS y Estadística-REM) | `all-staff` | «Carpetas de equipo y permisos» |
+| `Protocolos y normativa` | `all-staff` | «Carpetas de equipo y permisos» |
 | `Unidades/Dirección`, `Unidades/Subdirección` | `role-director-cesfam`, `role-subdirector-jefe-tecnico`, `role-secretario-direccion` | «Carpetas de equipo y permisos» |
 | `Sectores/Sector <nombre>`, una por sector de «Equipos» | `all-staff` | «Carpetas de equipo y permisos» |
 | `Programas/<nombre>`, una por programa de «Equipos» | `all-staff` | «Carpetas de equipo y permisos» |
@@ -67,7 +68,7 @@ La gestión incluye eliminar: con solo leer y escribir, una carpeta admite agreg
 
 Las cuentas son locales de la plataforma: los pasos «Cuentas de cargo» y «Cuentas del personal» del Provisionador las crean con `occ user:add`. Las páginas de LDAP y de OpenID Connect de esta sección describen integraciones que la instalación no configura.
 
-- **Cuentas de cargo.** El paso «Cuentas de cargo» crea una cuenta por puesto: `director`, `subdirector`, `jefe.farmacia`, `jefe.some` y una jefatura por sector (`jefe.<sector>`, como `jefe.norte`). Cada una entra a su cargo, a `cat-jefaturas` y a `all-staff`, y la que queda fuera del equipo directivo también a `staff-recovery`.
+- **Cuentas de cargo.** El paso «Cuentas de cargo» crea una cuenta por puesto: `director`, `subdirector`, una jefatura por cada unidad que «Equipos» declara (`jefe.some`, `jefe.farmacia` y `jefe.<unidad>`, como `jefe.dental`, para el resto), una por sector (`jefe.<sector>`, como `jefe.norte`) y una por programa (`jefe.<programa>`). Cada una entra a su cargo, a `cat-jefaturas` y a `all-staff`, y la que queda fuera del equipo directivo también a `staff-recovery`.
 - **Personas.** La planilla del personal tiene seis columnas: «Usuario», «Nombre», «Apellidos», «Correo», «Cargo» y «Primer administrador». No lleva contraseñas. «Cargo» queda vacío o nombra uno de los cargos compartidos; el paso «Cuentas del personal» pone la cuenta en `all-staff`, fuera del equipo directivo también en `staff-recovery`, y en el cargo y su categoría. Exactamente una persona lleva «sí» en «Primer administrador», y esa persona entra al grupo `admin`. Los sectores y los programas no van en la planilla: un equipo es una carpeta compartida sin lista de miembros.
 - **Credenciales.** La instalación genera la primera contraseña de cada cuenta que crea y el archivo de contraseñas la guarda en `/var/lib/aps-conecta/provisionador/contrasenas.txt`, que solo `root` lee; el asistente lo entrega en «Listo». Una cuenta conserva su primera contraseña: una nueva ejecución o un nombre nuevo no la cambian. Una persona cuya cuenta ya existía conserva su contraseña y no aparece en el archivo.
 
