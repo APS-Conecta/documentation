@@ -43,7 +43,7 @@ Los documentos del establecimiento viven en carpetas de equipo, no en la carpeta
 
 - **Intranet**: la carpeta de las páginas de «Inicio», que todo el personal puede editar.
 - **Programas**: una carpeta por programa de salud, con el nombre que le da el establecimiento.
-- **Unidades**: una carpeta por unidad funcional: SOME, Farmacia, Dental, OIRS, Estadística-REM, Dirección y Subdirección.
+- **Unidades**: una carpeta por unidad funcional, las que el establecimiento declaró (por ejemplo SOME, Farmacia o Dental), más Dirección y Subdirección.
 - **Sectores**: una carpeta por sector territorial, con el nombre propio de cada sector.
 
 Para abrir un documento del área:

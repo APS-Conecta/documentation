@@ -54,7 +54,7 @@ El paso «Carpetas de equipo y permisos» del Provisionador crea las carpetas co
 
 | Carpeta | Grupos con permisos | Paso que la crea |
 |---|---|---|
-| `Unidades/SOME`, `Unidades/Farmacia`, `Unidades/Dental`, `Unidades/OIRS`, `Unidades/Estadística-REM` | `all-staff` | «Carpetas de equipo y permisos» |
+| `Unidades/<nombre>`, una por cada unidad que «Equipos» declara (una instalación nueva parte con SOME, Farmacia, Dental, OIRS y Estadística-REM) | `all-staff` | «Carpetas de equipo y permisos» |
 | `Unidades/Dirección`, `Unidades/Subdirección` | `role-director-cesfam`, `role-subdirector-jefe-tecnico`, `role-secretario-direccion` | «Carpetas de equipo y permisos» |
 | `Sectores/Sector <nombre>`, una por sector de «Equipos» | `all-staff` | «Carpetas de equipo y permisos» |
 | `Programas/<nombre>`, una por programa de «Equipos» | `all-staff` | «Carpetas de equipo y permisos» |

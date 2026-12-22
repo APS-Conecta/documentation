@@ -141,7 +141,7 @@ Si el mensaje sigue después de la excepción en el router, comprueba que el com
 
 ### 5. Equipos
 
-1. Escribir los sectores en «Sectores» y los programas en «Programas», uno por línea. Cada uno es un equipo, con su carpeta compartida; el asistente los muestra mientras escribe. Por ejemplo, «Norte» es el equipo «Sector Norte», con la carpeta `Sectores/Sector Norte`, y «Cardiovascular» es «Programa Cardiovascular», con la carpeta `Programas/Cardiovascular`.
+1. Escribir los sectores en «Sectores», los programas en «Programas» y las unidades en «Unidades», uno por línea. «Unidades» parte con SOME, Farmacia, Dental, OIRS y Estadística-REM: quitar las que el establecimiento no tenga y agregar las que falten, por ejemplo «Vacunatorio». Cada sector, programa y unidad es un equipo, con su carpeta compartida; el asistente los muestra mientras escribe. Por ejemplo, «Norte» es el equipo «Sector Norte», con la carpeta `Sectores/Sector Norte`, y «Cardiovascular» es «Programa Cardiovascular», con la carpeta `Programas/Cardiovascular`; «Vacunatorio» es la unidad «Vacunatorio», con la carpeta `Unidades/Vacunatorio`. Una unidad no puede repetir el nombre de otra unidad, de un sector, de «Dirección», «Subdirección» o «Recursos Humanos» (se comparan sin distinguir mayúsculas ni tildes), y tiene hasta 40 caracteres; «Dirección» y «Subdirección» son unidades fijas y privadas que no se escriben aquí.
 2. Presionar «Descargar la planilla» y completar su hoja «Personal» como indica su hoja «Instrucciones», una persona por fila.
 3. Subir la planilla, como libro de Excel o como CSV, en «Subir la planilla completa». El asistente lista a las personas que creará, cada una con su cargo. Si la planilla tiene errores, muestra cada uno con su número de línea y no carga a nadie: corregirla y subirla de nuevo.
 4. Revisar la lista. Para quitar a alguien que dejó el establecimiento, usar «Retirar».
@@ -174,8 +174,8 @@ Cada sector y cada programa tiene además su cuenta de jefatura: `jefe.<sector>`
 
 | Categoría | Cargos |
 |---|---|
-| Jefaturas | Director/a de CESFAM (con el tipo del establecimiento), Subdirector/a Médico o Jefe Técnico, Jefe/a de Sector (Gestión MAIS), Jefe/a de SOME, Jefe/a de Programa, Médico/a Gestor/a, Jefe/a de Apoyo Clínico, Jefe/a de Servicios Generales |
-| Clínicos | Médico General / de Familia, Cirujano Dentista, Químico Farmacéutico (Dir. Técnico Farmacia), Enfermera/o, Matrona/Matrón, Kinesiólogo/a, Psicólogo/a, Trabajador/a Social, Nutricionista, Terapeuta Ocupacional, Fonoaudiólogo/a, Tecnólogo/a Médico/a, Educador/a de Párvulos, Profesor/a de Educación Física, Gestor/a Comunitario/a, Médico/a Oftalmólogo/a |
+| Jefaturas | Director/a de CESFAM (con el tipo del establecimiento), Subdirector/a Médico o Jefe Técnico, Jefe/a de Sector (Gestión MAIS), Jefe/a de SOME, Jefe/a de Farmacia (Director/a Técnico/a), Jefe/a de Unidad, Jefe/a de Programa, Médico/a Gestor/a, Jefe/a de Apoyo Clínico, Jefe/a de Servicios Generales |
+| Clínicos | Médico General / de Familia, Cirujano Dentista, Químico/a Farmacéutico/a, Enfermera/o, Matrona/Matrón, Kinesiólogo/a, Psicólogo/a, Trabajador/a Social, Nutricionista, Terapeuta Ocupacional, Fonoaudiólogo/a, Tecnólogo/a Médico/a, Educador/a de Párvulos, Profesor/a de Educación Física, Gestor/a Comunitario/a, Médico/a Oftalmólogo/a |
 | Técnicos | TENS – Procedimientos / Vacunatorio, TENS – Farmacia / PNAC, TONS (Técnico en Odontología), Podólogo/a, Técnico/a en Rehabilitación, Facilitador/a Intercultural, Técnico/a de Salud |
 | Administrativos | Administrativo SOME, Encargado/a OIRS, Encargado/a de Estadística (REM), Conductor (Ambulancia / Traslado), Auxiliar de Servicio, Informático/a (Soporte TI), Recursos Humanos, Abastecimiento y Finanzas, Secretario/a de Dirección, Guardia de Seguridad |
 
@@ -190,7 +190,7 @@ Los dos formatos cargan las mismas personas y dan los mismos errores. Los encabe
 
 #### Las carpetas del establecimiento
 
-Todo lo compartido es de todo el personal. Cada persona lee, escribe, elimina y comparte en la carpeta de cada sector y de cada programa, en las de las unidades SOME, Farmacia, Dental, OIRS y Estadística-REM, y en `Intranet`, que guarda las páginas de bienvenida: todo el personal las edita.
+Todo lo compartido es de todo el personal. Cada persona lee, escribe, elimina y comparte en la carpeta de cada sector y de cada programa, en las de las unidades que declaró «Equipos», y en `Intranet`, que guarda las páginas de bienvenida: todo el personal las edita.
 
 Las carpetas `Unidades/Dirección` y `Unidades/Subdirección` son solo del equipo directivo. Las ven y las usan las personas con cargo Director/a, Subdirector/a Médico o Jefe Técnico o Secretario/a de Dirección, y las cuentas de cargo `director` y `subdirector`. El resto del personal no las ve.
 
