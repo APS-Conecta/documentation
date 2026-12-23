@@ -14,6 +14,14 @@ Esta página registra los cambios de farmacia que ve una persona usuaria o admin
 
 | Versión | Fecha | Cambio |
 |---|---|---|
+| 0.16.0 | 2026-12-23 | **Antes de actualizar:** la actualización (`occ upgrade`) cambia la base de datos: agrega los niveles de lactancia («Evitar», «Precaución» y «Compatible») y las columnas de las notas. Cada medicamento existente muestra «Lactancia» como «Sin dato» hasta que farmacia lo complete. |
+| 0.16.0 | 2026-12-23 | **Antes de actualizar:** aplicar un lote ya no espera que se resuelvan todos los problemas: las filas con problemas quedan fuera y las demás entran, en la pantalla y con `occ farmacia:import --apply`. |
+| 0.16.0 | 2026-12-23 | Cada medicamento admite un nivel de lactancia y una nota, y una nota de embarazo; la lista gana la columna y el filtro «Lactancia», y farmacia mantiene los niveles en «Niveles de lactancia». |
+| 0.16.0 | 2026-12-23 | Importar es una página: muestra lo que cambia, permite corregir una fila en el momento y marcar qué retirar o restaurar, y «Deshacer» también revierte esas marcas. La revisión avisa de un medicamento repetido. |
+| 0.16.0 | 2026-12-23 | La planilla se importa y se exporta en Excel o CSV, con una plantilla vacía para descargar y las columnas «Embarazo nota», «Lactancia» y «Lactancia nota». |
+| 0.16.0 | 2026-12-23 | «Imprimir», para cualquier cuenta, muestra las hojas e imprime lo filtrado como tabla completa, tarjetas o fichas completas, en Carta u Oficio. |
+| 0.16.0 | 2026-12-23 | El menú izquierdo ya no tapa el aviso de retiro: se puede presionar «Deshacer» y «Cerrar». |
+| 0.16.0 | 2026-12-23 | Límites de un Excel: se lee solo la primera hoja, una celda con error (#VALUE!, #REF!…) cuenta como vacía y un valor de «Mg» como «3.125» queda por confirmar. |
 | 0.15.0 | 2026-12-23 | **Antes de actualizar:** solo los grupos `role-jefe-farmacia` y `role-quimico-farmaceutico` y los administradores pueden editar y exportar. Conviene agregar a uno de esos grupos a quienes mantienen la lista; las demás cuentas, TENS de Farmacia incluidos, leen. |
 | 0.15.0 | 2026-12-23 | **Antes de actualizar:** los medicamentos existentes muestran «falta la unidad» hasta que farmacia la complete en «Falta la unidad»; no se supone ni se convierte ningún valor. |
 | 0.15.0 | 2026-12-23 | La lista de medicamentos se lee en una tabla o en tarjetas, con filtros desplegables en una franja superior, y una ficha de solo lectura con la seguridad primero. |
