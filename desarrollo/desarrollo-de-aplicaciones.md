@@ -48,7 +48,7 @@ La instancia fija el idioma: el paso «Idioma y formato regional» del Provision
 
 ### 3. aps-common, el paquete compartido
 
-aps-common reúne las reglas de texto que dos o más aplicaciones deben cumplir igual: el dialecto CSV, el plegado de texto y los slugs, la postura de rechazo y la forma única del error del cliente. Es una biblioteca de Composer, no una aplicación: no tiene `appinfo`, rutas ni base de datos, y no depende de ninguna clase OCP salvo un trait de rechazo acoplado a propósito.
+aps-common reúne las reglas de texto que dos o más aplicaciones deben cumplir igual: el dialecto CSV, el plegado de texto y los slugs, la postura de rechazo y la forma única del error del cliente. Es una biblioteca de Composer, no una aplicación: no tiene `appinfo`, rutas ni base de datos, y no depende de ninguna clase OCP salvo dos traits de rechazo acoplados a propósito.
 
 El paquete se distribuye como un subárbol confirmado dentro de cada aplicación —`vendor/aps/common/src` para PHP y `src/aps/` para JS— porque la publicación empaqueta el directorio de la aplicación tal como lo deja su paso de compilación ([`pack-app.sh:108`](https://github.com/APS-Conecta/.github/blob/064711df8c14749c1de0be7f4975cf737103eed9/scripts/pack-app.sh#L108)), que de forma predeterminada corre `npm ci && npm run build` y no `composer install` ([`app-release.yml:52-54`](https://github.com/APS-Conecta/.github/blob/064711df8c14749c1de0be7f4975cf737103eed9/.github/workflows/app-release.yml#L52-L54)). `vendor/autoload.php` no se confirma, así que `Application.php` registra un cargador PSR-4 para `APS\Common\`.
 

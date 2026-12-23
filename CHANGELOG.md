@@ -9,6 +9,11 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- «aps-common» (#552): the page describes the Workbook classes (`XlsxReader`, `XlsxWriter`,
+  `InvalidXlsxException`), their limits, the PHP extensions the package requires and the second OCP-bound
+  trait, `RefusesOcs`, at APS-Conecta/aps-common@55231cc; «Desarrollo de aplicaciones» counts the two traits; the
+  «Plegado» row says both halves remove the combining marks (`\p{Mn}`).
+
 - «Epidemiología» (#528) describes v0.13.0: the guide and the developer page follow its three screens, the
   release notes gain 0.12.3, 0.12.4 and 0.13.0, and the screenshot is taken again.
 
