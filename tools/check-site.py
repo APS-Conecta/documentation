@@ -19,6 +19,9 @@
 #   theme     the Furo sidebar computes rgb(83, 21, 168), the token file's violet-dark; aps-brand.css declares
 #             color-scheme: light; with the browser asking for dark mode the page
 #             still renders light (body[data-theme="light"], white background)
+#   typography the type scale (TYPE_SCALE) at 1440 and 390 px wide, and no sideways scroll at either
+#   print     in print media the menu, search and page index are hidden, and a list item, image,
+#             code block and table are not cut between sheets
 #   responsive at 360x800 no page scrolls sideways (index, legal notice, catalog) and
 #             the navigation drawer opens
 #   search    Pagefind answers a Spanish query with the expected page, and the
@@ -56,7 +59,28 @@ SIDEBAR_RGB = "rgb(83, 21, 168)"  # #5315a8, --aps-violet-dark — Furo's --colo
 NARROW_PAGES = ("", "aviso.html", "_generated/catalogo.html")
 SEARCH_QUERY, SEARCH_EXPECT, SEARCH_FILTER = "vademécum", "usuario/farmacia", "usuario"
 BRAND_CSS = "css/aps-brand.css"
+COLOUR_LITERAL_RE = re.compile(r"#[0-9a-fA-F]{3,8}\b|\b(?:rgb|hsl)a?\(")  # colours come from the token file
+# The type scale: (selector, px at 1440 wide, px at 390 wide), read on SIZED_PAGE.
+TYPE_SCALE = (
+    ("article p", 18, 18),
+    (".sidebar-tree .reference", 16, 16),
+    (".toc-tree a", 14, 14),
+    ("article h1", 36, 28),
+    ("article h2", 28, 24),
+    ("article h3", 22, 20),
+)
+SIZED_PAGE = "usuario/farmacia.html"  # has a page index and titles of three levels
+PRINT_PAGE = "administracion/ia/ia.html"  # has a list, an image and a code block in its article
+PRINT_HIDDEN = (".sidebar-drawer", ".aps-buscar", ".toc-drawer")
+PRINT_UNBROKEN = ("article li", "article img", "article pre", "article table")
 CAPTURES = importlib.import_module("check-structure").CAPTURES  # the site's capturas/
+
+
+def computed(page, selector, prop):
+    """The computed style `prop` of the first element `selector` matches on `page`, or None."""
+    return page.evaluate(
+        """([sel, prop]) => { const el = document.querySelector(sel);
+            return el ? getComputedStyle(el)[prop] : null; }""", [selector, prop])
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -205,12 +229,7 @@ def main():
 
             # theme: brand sidebar, light declared, and light even when the browser asks for dark.
             errs = []
-            sidebar = page.evaluate(
-                """() => {
-                    const el = document.querySelector('.sidebar-drawer');
-                    return el ? getComputedStyle(el).backgroundColor : null;
-                }"""
-            )
+            sidebar = computed(page, ".sidebar-drawer", "backgroundColor")
             if sidebar is None:
                 errs.append("no .sidebar-drawer element — the Furo theme did not render")
             elif sidebar != SIDEBAR_RGB:
@@ -221,6 +240,11 @@ def main():
                 errs.append(f"{brand_css_url} -> HTTP {resp.status}")
             elif not re.search(r"color-scheme:\s*light", resp.text()):
                 errs.append(f"{BRAND_CSS} does not declare color-scheme: light")
+            elif COLOUR_LITERAL_RE.search(resp.text()):
+                errs.append(f"{BRAND_CSS} writes a colour of its own; colours come from the token file")
+            box = computed(page, ".aps-buscar", "backgroundColor")
+            if box != "rgba(0, 0, 0, 0)":
+                errs.append(f".aps-buscar background is {box}, expected none (no block around the search box)")
             dark = browser.new_context(color_scheme="dark")
             dpage = dark.new_page()
             dpage.goto(base_url, wait_until="networkidle")
@@ -255,6 +279,43 @@ def main():
                 errs.append(f"the navigation drawer did not open at 360px (left edge at {left}px)")
             narrow.close()
             check_family("responsive", errs)
+
+            # typography: the type scale at desktop and phone width, with no sideways scroll.
+            errs = []
+            for width, height, col in ((1440, 900, 1), (390, 844, 2)):
+                ctx = browser.new_context(viewport={"width": width, "height": height})
+                tpage = ctx.new_page()
+                tpage.on("request", lambda r: requests_seen.append(r.url))
+                for rel in (SIZED_PAGE, *NARROW_PAGES):
+                    tpage.goto(urljoin(base_url, rel), wait_until="networkidle")
+                    over = tpage.evaluate("() => document.documentElement.scrollWidth - window.innerWidth")
+                    if over > 0:
+                        errs.append(f"/{rel} scrolls sideways by {over}px at {width}px wide")
+                    if rel != SIZED_PAGE:
+                        continue
+                    for row in TYPE_SCALE:
+                        size = computed(tpage, row[0], "fontSize")
+                        if size != f"{row[col]}px":
+                            errs.append(f"{row[0]} is {size} at {width}px wide, expected {row[col]}px")
+                ctx.close()
+            check_family("typography", errs)
+
+            # print: no menu, search or page index; no step or image cut between sheets.
+            errs = []
+            pctx = browser.new_context()
+            ppage = pctx.new_page()
+            ppage.goto(urljoin(base_url, PRINT_PAGE), wait_until="networkidle")
+            ppage.emulate_media(media="print")
+            for sel in PRINT_HIDDEN + PRINT_UNBROKEN:
+                shown = computed(ppage, sel, "display")
+                if shown is None:
+                    errs.append(f"{sel} matches nothing on /{PRINT_PAGE}")
+                elif sel in PRINT_HIDDEN and shown != "none":
+                    errs.append(f"{sel} prints (display: {shown})")
+                elif sel in PRINT_UNBROKEN and (cut := computed(ppage, sel, "breakInside")) != "avoid":
+                    errs.append(f"{sel} can be cut between sheets (break-inside: {cut})")
+            pctx.close()
+            check_family("print", errs)
 
             # search: Pagefind answers a Spanish query, and the audiencia filter narrows it.
             errs = []

@@ -33,7 +33,25 @@
   --pagefind-ui-font: var(--aps-font-body);
   --pagefind-ui-scale: 0.8;
   padding: 0.5rem 1rem;
-  background: var(--aps-paper);
+}
+
+/* ---- Type scale: text 18, menu 16, page index 14, titles 36/28/22 (24/20 below on phones) ---- */
+article { font-size: 18px; line-height: 1.55; }
+.sidebar-tree, .sidebar-tree .reference { font-size: 16px; }
+.toc-tree, .toc-tree a { font-size: 14px; }
+article h1 { font-size: 36px; }
+article h2 { font-size: 28px; }
+article h3 { font-size: 22px; }
+@media (max-width: 600px) {
+  article h1 { font-size: 28px; }
+  article h2 { font-size: 24px; }
+  article h3 { font-size: 20px; }
+}
+
+/* ---- Print: the page alone, with no step or image cut between sheets ---- */
+@media print {
+  .sidebar-drawer, .toc-drawer, .aps-buscar, .mobile-header { display: none; }
+  article li, article img, article pre, article table { break-inside: avoid; }
 }
 
 /* ---- Footer: the product's origin on every page ---- */
