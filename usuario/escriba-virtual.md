@@ -62,9 +62,9 @@ La fecha y la hora de inicio y de término las toma «Escriba Virtual» solo: na
 El acta lleva, después del Secretario/a de actas, la fila del encabezado con el tipo y el nombre del destino, como «Programa: Cardiovascular».
 
 :::{figure} ../capturas/ia-escriba-nueva.png
-:alt: «Nueva acta» con el encabezado completo: el título «Consejo técnico», el Lugar, quien Preside, los Asistentes, quienes Se excusan, la Tabla, el Destino, el aviso marcado y «Listo para grabar.».
+:alt: La parte baja de «Nueva acta»: el Lugar, quien Preside, los Asistentes, quienes Se excusan, la Tabla, el Destino con el aviso de su encabezado, el Micrófono con su volumen y «Probar», el aviso marcado y «Listo para grabar.».
 
-«Nueva acta» completa, lista para grabar.
+La parte baja de «Nueva acta», lista para grabar.
 :::
 
 ### Arrastrar el acta anterior
