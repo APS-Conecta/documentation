@@ -120,8 +120,9 @@ class DriftReportTest(unittest.TestCase):
         github = FakeGitHub({"aps-common": {**APS_COMMON_ABOUT, "archived": False}})
         self.assertIn("aps-common: in sync", run([APS_COMMON], github, dry=True))
 
-    def test_a_live_nextcloud_app_row_wants_the_nextcloud_topics_too(self):
-        row = next(r for r in load_catalogue(CATALOGO.read_text(encoding="utf-8")) if r["repo"] == "ia")
+    def test_an_app_in_design_row_wants_the_nextcloud_topics_too(self):
+        ia = next(r for r in load_catalogue(CATALOGO.read_text(encoding="utf-8")) if r["repo"] == "ia")
+        row = {**ia, "kind": "app-in-design"}
         github = FakeGitHub({"ia": {
             "description": row["role"],
             "homepage": "https://aps-conecta.github.io/documentation/desarrollo/ia.html",
