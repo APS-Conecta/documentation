@@ -62,3 +62,4 @@ tecnicos:
   - {en: cache, es: caché}
   - {es: computador, evitar: [ordenador, ordenadores]}
   - {es: archivo, evitar: [fichero, ficheros]}
+  - {es: lista de medicamentos, evitar: [arsenal, arsenales]}  # el nombre en Farmacia (CONTEXT.md de farmacia)
