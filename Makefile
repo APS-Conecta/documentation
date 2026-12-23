@@ -7,7 +7,7 @@
 # `generate` es el gancho que las fases de generadores van poblando
 # (catálogo, referencia, mapas, inicio rápido); hoy es un no-op.
 
-.PHONY: html linkcheck brand upstream generate fidelity rebrand-check test clean structure term-check
+.PHONY: html linkcheck brand upstream generate fidelity rebrand-check test clean structure term-check capture-check
 
 html: brand upstream generate
 	sphinx-build -W --keep-going -b html . _build/html
@@ -51,6 +51,12 @@ term-check: upstream
 # El sitio compilado nombra el producto «APS Conecta Gestión» (lee _build/html; correr tras html).
 rebrand-check:
 	python3 tools/rebrand-check.py
+
+# No RUT and no listed phrase in a capture added or changed since BASE (needs tesseract with spa).
+BASE ?= origin/main
+capture-check:
+	python3 -m unittest discover -s tools/tests -p 'ocr_*.py'
+	python3 tools/check-structure.py --captures $(BASE)
 
 test:
 	python3 -m unittest discover -s tools/tests

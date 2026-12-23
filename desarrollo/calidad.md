@@ -110,6 +110,7 @@ make check-site
 |---|---|
 | `html` | Que el sitio compila con `-W --keep-going` después de obtener la marca, el clon upstream y las páginas generadas; la tabla de componentes falla si gestion-aio distribuye algo que `componentes.yml` no declara, o al revés |
 | `test` | Las pruebas unitarias de `tools/` y las autopruebas de los generadores |
+| `capture-check` | Que las capturas añadidas o cambiadas no muestren un RUT ni una frase de `tools/capture-phrases.txt`; requiere `tesseract` con los datos en español |
 | `fidelity` | Que cada bloque tejido dice lo que dice su fuente upstream, con cobertura completa |
 | `term-check` | Las formas aprobadas de `glosario.yml` y ningún «usted», «Ud.» ni vosotros |
 | `readme-check` | El `README` de cada fila del catálogo salvo la de tipo `org-defaults`: la forma, la imagen, el registro y el idioma |

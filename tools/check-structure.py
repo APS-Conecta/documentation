@@ -18,8 +18,12 @@ in SITE_STRUCTURE (the profile constant); the craft that reads them lives here.
 APS-Conecta/.github#22, its capture and its images) and reports per repo through
 upstreamlib.readme_pass, failing on any finding.
 
+`--captures <base>` reads with tesseract the text of each capturas/*.png added or changed since the
+merge base with <base>, and fails on a RUT or on a phrase of tools/capture-phrases.txt.
+
     python3 tools/check-structure.py [page.md …]
     python3 tools/check-structure.py --readmes
+    python3 tools/check-structure.py --captures origin/main
 """
 from __future__ import annotations
 
@@ -231,6 +235,39 @@ def readme_problems(row: dict, text: str, captures: set) -> list:
     return out
 
 
+PHRASES_FILE = Path(__file__).resolve().parent / "capture-phrases.txt"
+# 12.345.678-9 or 12345678-K, the dots optional and the dash free to break a line
+RUT = re.compile(r"(?<!\d)(?<!\d\.)\d{1,2}\.?\d{3}\.?\d{3} ?[-–—] ?[\dk](?![\da-z])")
+
+
+def capture_phrases() -> list:
+    return [ln.strip() for ln in PHRASES_FILE.read_text(encoding="utf-8").splitlines()
+            if ln.strip() and not ln.startswith("#")]
+
+
+def capture_findings(text: str, phrases: list) -> list:
+    """What a picture's text may not show; the RUT's value is personal data and is never repeated."""
+    flat = " ".join(_fold(text).split())
+    return (["un RUT"] if RUT.search(flat) else []) + [f"«{p}»" for p in phrases if _fold(p) in flat]
+
+
+def check_captures(base: str) -> int:
+    """Reads only the captures added or changed since the merge base, so no capture means no tesseract."""
+    def run(*cmd):
+        return subprocess.run(cmd, cwd=REPO_ROOT, capture_output=True, text=True, check=True).stdout
+
+    files = run("git", "diff", "-z", "--name-only", "--diff-filter=d", f"{base}...HEAD", "--",
+                f"{CAPTURES_DIR}/*.png").split("\0")[:-1]
+    phrases = capture_phrases()
+    n = 0
+    for rel in files:
+        for found in capture_findings(run("tesseract", rel, "stdout", "-l", "spa"), phrases):
+            print(f"ERROR {rel}: muestra {found}")
+            n += 1
+    print(f"[check-structure] {len(files)} captura(s); {n} problema(s)")
+    return 1 if n else 0
+
+
 def tracked_pages() -> list:
     """The tracked .md files under the site dirs (git ls-files): never a straggler."""
     dirs = tuple(SITE_STRUCTURE["dirs"])
@@ -246,6 +283,8 @@ def main(argv: list[str]) -> int:
         import upstreamlib as u
         captures = {p.name for p in CAPTURES.iterdir()}
         return 1 if u.readme_pass("check-structure", lambda row, text: readme_problems(row, text, captures)) else 0
+    if argv[:1] == ["--captures"]:
+        return check_captures(argv[1])
     files = argv or tracked_pages()
     catalog = catalog_repos()
     n = 0

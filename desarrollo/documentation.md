@@ -115,6 +115,7 @@ El flujo `build` corre en cada pull request, en cada push a `main` y a diario, p
 | Compuerta | Qué prueba |
 | --- | --- |
 | `make html` | Obtiene la marca y el texto original, corre los generadores, compila con advertencias como errores, publica cada archivo de `capturas/` — el conjunto congelado (#474) — bajo `_images/` y construye el índice de Pagefind. |
+| `make capture-check` | Que ninguna captura añadida o cambiada desde `BASE` (por omisión, `origin/main`) muestre un RUT o una frase de `tools/capture-phrases.txt`. Requiere `tesseract` con los datos en español. El flujo `build` lo corre en los pull requests que cambian una captura o la propia comprobación. |
 | `make test` | Las pruebas unitarias de `tools/tests` y las autopruebas de `gen-componentes` e `ia-check`. |
 | `make fidelity` | La fidelidad de cada bloque tejido y la cobertura de todos los documentos mapeados. |
 | `make term-check` | Las formas aprobadas de `glosario.yml`, ningún «usted», «Ud.» ni vosotros, y ningún párrafo del sitio que se lea como inglés. |
@@ -133,7 +134,7 @@ Dos flujos más completan el repositorio. `about-sync` corre cuando cambian `cat
 
 Las capturas de pantalla del manual (el inicio de sesión, «Inicio» y los pasos del asistente de instalación) se guardan en `capturas/` y vienen del artefacto `acceptance-screenshots` de la ejecución que publica cada versión de APS Conecta Gestión. La actualización del manual de cada versión las renueva a mano; nada lo automatiza. Las capturas de «IA» (`capturas/ia-*.png`) vienen de la instancia desechable de desarrollo del repositorio ia, con su `main` y datos de ejemplo. Las de «Recursos Humanos» (`capturas/recursos-humanos-*.png`) vienen de la instancia desechable de desarrollo del repositorio recursos-humanos, con su `main` y datos de ejemplo.
 
-La captura de cada aplicación con pantalla, una fila de `catalogo.yml` con `screen: true`, no se guarda en el repositorio: `make captures` (`tools/fetch-captures.py`) descarga en `capturas/<slug>.png`, con `<slug>` el nombre del repositorio en minúsculas, el archivo `<repositorio>.png` de la versión publicada más reciente de gestion-aio que lo lleva, prepublicaciones de prueba incluidas. La ejecución que publica cada versión de gestion-aio adjunta una captura por aplicación de la suite con pantalla. El flujo `build` la descarga en cada compilación y publica el sitio con cada push a `main` y a diario, así que `https://aps-conecta.github.io/documentation/_images/<slug>.png` es una URL estable que muestra la captura de la versión más reciente que la lleva desde la publicación siguiente a esa versión.
+La captura de cada aplicación con pantalla, una fila de `catalogo.yml` con `screen: true`, es un archivo `capturas/<slug>.png`, con `<slug>` el nombre del repositorio en minúsculas: se guarda en el repositorio y se renueva a mano cuando una pantalla cambia de verdad. `make html` la publica, así que `https://aps-conecta.github.io/documentation/_images/<slug>.png` es una URL estable, la que incrusta su `README`.
 
 ## Compromisos y límites
 
