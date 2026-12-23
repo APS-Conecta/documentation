@@ -41,7 +41,7 @@ resumen: "Grabar una reunión con «Escriba Virtual», seguir su transcripción 
 La página reúne el botón **Nueva acta** y las reuniones propias por estado: «Ahora», «En curso», «Listas para revisar» y «Finalizadas». Solo cada persona ve su lista. Arriba de ella, el filtro **Equipo** muestra «Todos los equipos» y una opción por cada equipo de los destinos de tus reuniones; un destino que no es de un equipo (una Instancia) tiene su propia opción.
 
 :::{figure} ../capturas/ia-escriba-inicio.png
-:alt: La página de «Escriba Virtual» con el botón «Nueva acta», «Reunión de sector» bajo «Ahora» con «Grabando», y «Consejo técnico» bajo «Listas para revisar» con «Acta lista».
+:alt: La página de «Escriba Virtual» con el botón «Nueva acta», el filtro «Equipo» con «Todos los equipos», «Reunión de sector» bajo «Ahora» con «Grabando», y «Consejo técnico» bajo «Listas para revisar» con «Acta lista».
 
 Las reuniones propias por estado, con una grabándose.
 :::
@@ -62,9 +62,9 @@ La fecha y la hora de inicio y de término las toma «Escriba Virtual» solo: na
 El acta lleva, después del Secretario/a de actas, la fila del encabezado con el tipo y el nombre del destino, como «Programa: Cardiovascular».
 
 :::{figure} ../capturas/ia-escriba-nueva.png
-:alt: «Nueva acta» con el encabezado completo: el título «Consejo técnico», el Lugar, quien Preside, los Asistentes, quienes Se excusan, la Tabla, el Destino, el aviso marcado y «Listo para grabar.».
+:alt: La parte baja de «Nueva acta»: el Lugar, quien Preside, los Asistentes, quienes Se excusan, la Tabla, el Destino con el aviso de su encabezado, el Micrófono con su volumen y «Probar», el aviso marcado y «Listo para grabar.».
 
-«Nueva acta» completa, lista para grabar.
+La parte baja de «Nueva acta», lista para grabar.
 :::
 
 ### Arrastrar el acta anterior
@@ -82,7 +82,7 @@ Así ningún tema que quedó pendiente se olvida, y las correcciones hechas al a
 Mientras corre la reunión, la página muestra el tiempo grabado, el nivel de sonido que oye el micrófono con una palabra que lo resume («Muy bajo», «Bien» o «Muy alto: se satura»), el **Volumen del micrófono**, que se puede cambiar sin parar la grabación, y la transcripción en vivo: cada parte aparece con su hora, unos segundos después de cada pausa, y la última se ve como «procesando…» hasta que llega su texto.
 
 :::{figure} ../capturas/ia-escriba-grabando.png
-:alt: Una grabación en curso: el tiempo grabado, el nivel de sonido, «Pausar» y «Terminar reunión», y la «Transcripción en vivo» con sus partes y su hora.
+:alt: Una grabación en curso: el tiempo grabado, el «Volumen del micrófono», el nivel de sonido con «Bien», «Pausar», «Silenciar» y «Terminar reunión», y la «Transcripción en vivo» con sus partes y su hora.
 
 La grabación de una reunión con su transcripción en vivo.
 :::
@@ -143,7 +143,7 @@ Un día después de escrita, si nadie finaliza, la grabación y la transcripció
 **Configuración** reúne los destinos del establecimiento y los ajustes de **Este equipo**.
 
 :::{figure} ../capturas/ia-escriba-destinos.png
-:alt: La lista de destinos, cada uno con su menú ⋯.
+:alt: La página «Configuración» con «Agregar destino» y los destinos agrupados bajo sus encabezados por tipo (Dirección y Subdirección, Programas, Sectores, Unidades e Instancias), cada uno con su menú ⋯.
 
 La lista de destinos, con el menú ⋯ de cada uno.
 :::

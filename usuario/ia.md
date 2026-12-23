@@ -79,9 +79,9 @@ Quien no lee ningún boletín ve «Todavía no recibes ningún boletín».
 5. Cuando la revisión termina, llega la notificación «Revisión lista:», seguida del nombre del documento.
 
 :::{figure} ../capturas/ia-revisar-un-documento.png
-:alt: El selector de archivos «Revisar un documento» abierto en la carpeta Borradores, con un PDF elegido y el botón «Revisar».
+:alt: El cuadro «Revisar con IA» sobre «Revisiones», con el campo «Qué más revisar (opcional)» escrito y los botones «Cancelar» y «Revisar».
 
-El selector de archivos de **Revisar un documento**.
+El cuadro «Revisar con IA», después de elegir el archivo en **Revisar un documento**.
 :::
 
 ### Revisar un documento desde Archivos
@@ -92,9 +92,9 @@ El selector de archivos de **Revisar un documento**.
 4. El aviso dice cuándo estará lista, como en «IA», con el enlace **Ver en «IA»**, que abre la revisión.
 
 :::{figure} ../capturas/ia-archivos-revisar-con-ia.png
-:alt: El menú ⋯ de un PDF en Archivos, con la acción «Revisar con IA».
+:alt: El cuadro «Revisar con IA» sobre la carpeta Borradores de Archivos, con el campo «Qué más revisar (opcional)» vacío y los botones «Cancelar» y «Revisar».
 
-**Revisar con IA** en el menú de un archivo.
+El cuadro «Revisar con IA», después de elegir la acción en un archivo.
 :::
 
 ### Leer una revisión
