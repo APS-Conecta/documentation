@@ -207,5 +207,30 @@ class ReadmeReportTest(unittest.TestCase):
                          ((0, "[check-structure] 0 README(s); 0 hallazgo(s)\n"), APP_KIND_REPORT))
 
 
+class CaptureTextTest(unittest.TestCase):
+    PHRASES = ["Nadie puede decidir tus solicitudes", "todavía no completa tu ficha", "Completar ficha"]
+
+    def test_each_rut_form_is_found(self):
+        for text in ("RUT 12.345.678-9", "12345678-K", "1.234.567-k", "12.345.678-\n9", "Rut: 7654321 - 0."):
+            self.assertEqual(cs.capture_findings(text, []), ["un RUT"], text)
+
+    def test_dates_versions_and_longer_numbers_are_no_rut(self):
+        for text in ("2026-12-23", "v0.16.0", "123456-7", "123456789-0", "12.345.678-90", "8 personas - 1"):
+            self.assertEqual(cs.capture_findings(text, []), [], text)
+
+    def test_a_phrase_is_found_across_case_accents_and_line_breaks(self):
+        text = "NADIE PUEDE\nDECIDIR  TUS SOLICITUDES. Todavia no completa\n\ntu ficha. completar\nFicha"
+        self.assertEqual(cs.capture_findings(text, self.PHRASES), [f"«{p}»" for p in self.PHRASES])
+
+    def test_the_falta_completar_badge_passes(self):
+        self.assertEqual(cs.capture_findings("1 con «Falta completar»", cs.capture_phrases()), [])
+
+    def test_the_phrase_file_holds_the_three_refusals(self):
+        self.assertEqual(cs.capture_phrases(), self.PHRASES)
+
+    def test_a_change_with_no_capture_reads_nothing(self):
+        self.assertEqual(run_main(cs.main, ["--captures", "HEAD"]), (0, "[check-structure] 0 captura(s); 0 problema(s)\n"))
+
+
 if __name__ == "__main__":
     unittest.main()
