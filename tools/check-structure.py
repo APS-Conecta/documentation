@@ -42,10 +42,11 @@ SITE_STRUCTURE = {
     "keys": ["tipo", "audiencia", "apps", "resumen"],
     "tipos": ["tutorial", "guia", "referencia", "explicacion"],
     "resumen_max": 160,
+    "perfil_requires": "version",
     "catalog": "catalogo.yml",
     "skeleton_exempt": ["index.md"],
     "skeletons": {
-        "guia": ["Objetivo", "Requisitos", "Pasos", "Verificación", "?Problemas frecuentes"],
+        "guia": ["?Objetivo", "Requisitos", "Pasos", "?Qué datos guarda", "?Verificación", "?Problemas frecuentes"],
         "tutorial": ["Objetivo", "Requisitos", "Recorrido", "Resultado"],
         "referencia": ["Resumen", "Tabla", "?Notas"],
         "explicacion": ["Contexto", "Diseño", "Compromisos y límites"],
@@ -61,9 +62,17 @@ SITE_STRUCTURE = {
             "?Concurrencia e invariantes",
             "?Dominios de fallo",
             "Deuda técnica y límites",
+            "?Preparar el entorno",
+            "?Cambiar",
+            "?Probar",
+            "?Publicar",
+            "?Corregir una falla",
         ],
     },
 }
+
+# «The guide rules» of desarrollo/documentation.md: about 2,000 words of our own text per page.
+WORDS_MAX = 2000
 
 # Front matter is the LEADING `---` block only: `\A` anchors at byte zero and the pattern is
 # only ever matched, never searched, so a `tipo: guia` block quoted mid-page as an example types
@@ -147,6 +156,8 @@ def problems(rel: str, text: str, catalog: list) -> list:
     elif catalog:
         apps = [a.strip() for a in fm["apps"][1:-1].split(",") if a.strip()]
         out += [f"apps nombra '{a}', que no está en el catálogo" for a in apps if a not in catalog]
+    if fm.get(cfg["perfil_requires"]) and not fm.get("perfil"):
+        out.append(f"{cfg['perfil_requires']} exige perfil")
     if len(fm["resumen"]) > cfg["resumen_max"]:
         out.append(f"resumen de {len(fm['resumen'])} caracteres (máximo {cfg['resumen_max']})")
     if rel.rsplit("/", 1)[-1] in cfg["skeleton_exempt"]:
@@ -166,6 +177,15 @@ def problems(rel: str, text: str, catalog: list) -> list:
     out += [f"esqueleto H2 de {name}: falta '{n}'"
             for n, raw in zip(names, shape) if not raw.startswith("?") and _fold(n) not in have]
     return out
+
+
+def word_warnings(rel: str, text: str) -> list:
+    """The page's own words above WORDS_MAX, as one warning: front matter and the text of a
+    `{upstream}` block (Nextcloud's, not ours) are not counted."""
+    m = FRONT_MATTER.match(text)
+    body = text[m.end():] if m else text
+    n = sum(len(ln.lstrip("#").split()) for ln, _, _, quoted in _fence_walk(body.split("\n")) if not quoted)
+    return [f"{n} palabras propias (máximo {WORDS_MAX})"] if n > WORDS_MAX else []
 
 
 def _order_problems(got: list, names: list, name: str) -> list:
@@ -287,13 +307,16 @@ def main(argv: list[str]) -> int:
         return check_captures(argv[1])
     files = argv or tracked_pages()
     catalog = catalog_repos()
-    n = 0
+    n = w = 0
     for rel in files:
         text = (REPO_ROOT / rel).read_text(errors="replace")
         for msg in problems(rel, text, catalog):
             print(f"ERROR {rel}: {msg}")
             n += 1
-    print(f"[check-structure] {len(files)} página(s); {n} problema(s)")
+        for msg in word_warnings(rel, text):
+            print(f"WARN {rel}: {msg}")
+            w += 1
+    print(f"[check-structure] {len(files)} página(s); {n} problema(s); {w} aviso(s)")
     return 1 if n else 0
 
 
