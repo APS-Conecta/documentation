@@ -10,7 +10,7 @@ resumen: "Consultar la lista de medicamentos del CESFAM en Farmacia y, para farm
 
 Farmacia es el vademécum digital del CESFAM: la lista de medicamentos que el centro receta y despacha, con su cobertura (GES, canales de abastece) y su seguridad clínica (categoría FDA en embarazo, ajuste renal, riesgo colinérgico en adulto mayor). No contiene información de pacientes y no gestiona stock ni vencimientos.
 
-APS Conecta Gestión instala Farmacia en cada establecimiento y la habilita para todas las cuentas: todo el equipo consulta la misma lista. Editan y exportan solo los integrantes de los grupos `role-jefe-farmacia` (Jefe/a de Farmacia) y `role-quimico-farmaceutico` (Químico/a Farmacéutico/a) y los administradores de la plataforma. Los demás, TENS de Farmacia incluidos, leen. Los grupos de cargo los crea la suite. La aplicación llega con 16 categorías terapéuticas y sin canales de abastece: cada CESFAM declara los suyos.
+APS Conecta Gestión ofrece Farmacia como aplicación opcional: se instala solo cuando el operador la marca en «Aplicaciones opcionales» y queda habilitada para todas las cuentas, de modo que todo el equipo consulta la misma lista. Editan y exportan solo los integrantes de los grupos `role-jefe-farmacia` (Jefe/a de Farmacia) y `role-quimico-farmaceutico` (Químico/a Farmacéutico/a) y los administradores de la plataforma. Los demás, TENS de Farmacia incluidos, leen. Los grupos de cargo los crea la suite. La aplicación llega con 16 categorías terapéuticas y sin canales de abastece: cada CESFAM declara los suyos.
 
 ## Requisitos
 
@@ -198,6 +198,6 @@ Sin `--apply`, el archivo queda en revisión y las decisiones se toman en la apl
 | {guilabel}`Aplicar` no se habilita | Hay filas que esperan una decisión de vocabulario. Marcar {guilabel}`Solo filas que esperan una decisión` y resolverlas. |
 | «El archivo supera los 8 MB.» | Elegir un archivo más pequeño. |
 | «La primera fila debe ser el encabezado y no tiene una columna «Código». …» | Agregar la columna Código a la fila de encabezado. |
-| «No se puede quitar «…»: hay … incluidos los retirados. …» | Reclasificar los medicamentos que usan esa palabra, o quitarles el canal. |
+| {guilabel}`Quitar` no se habilita en una categoría o un canal («Está en uso») | Reclasificar los medicamentos que usan esa palabra, o quitarles el canal. Los retirados también cuentan. |
 | La lista no muestra el cambio de un colega | Al volver a la ventana de Farmacia después de usar otra, la página se recarga sola, salvo que haya una ficha, una página de configuración o un diálogo abierto. |
 | Un mensaje de error rojo | El mensaje dice qué falló. Corregir lo que nombra y repetir la acción; si se repite, avisar a la administración de la plataforma. |
