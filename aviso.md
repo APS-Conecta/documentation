@@ -39,7 +39,7 @@ La tabla de componentes, al final de esta sección, lista cada componente de ter
 | Una sola copia viva: edición simultánea en Euro-Office e historial de versiones | «No hay una versión confiable»: copias `_final2` | `aps/provisionador/steps/office.py` de gestion-aio |
 | Portada de intranet (Inicio) como página de entrada, con una bienvenida que nombra el establecimiento | El personal entra a una lista de archivos en vez de la información institucional | `aps/provisionador/steps/welcome.py` de gestion-aio |
 | Idioma español con el formato regional es_CL y nombre del producto en toda la interfaz | Una plataforma genérica, pensada primero en inglés | `aps/provisionador/steps/locale.py` y `aps/provisionador/steps/theme.py` de gestion-aio |
-| Aplicaciones del sector: farmacia (vademécum y arsenal), estadística (REM), epidemiología (alertas por sector) y territorio (sectores en el mapa) | Trabajo que hoy vive en planillas fuera de la intranet | Un repositorio por aplicación; ver el catálogo |
+| Aplicaciones del sector: farmacia (vademécum y lista de medicamentos), estadística (REM), epidemiología (alertas por sector) y territorio (sectores en el mapa) | Trabajo que hoy vive en planillas fuera de la intranet | Un repositorio por aplicación; ver el catálogo |
 
 ### Código propio
 

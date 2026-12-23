@@ -3,25 +3,26 @@ tipo: referencia
 esqueleto: contratos
 audiencia: desarrollo
 apps: [farmacia]
-resumen: "Contratos de farmacia: diseño del vademécum, superficie OCS, estados de la importación CSV por etapas, errores, invariantes, fallos y deuda técnica."
+resumen: "Contratos de farmacia: diseño del vademécum, permisos, superficie OCS, estados de la importación CSV por etapas, errores, invariantes, fallos y deuda técnica."
 ---
 # farmacia
 
 ## Propósito y diseño
 
-Farmacia es la aplicación del vademécum del CESFAM: el arsenal farmacológico con su cobertura y su información de seguridad clínica, sin datos de pacientes y sin stock. Es una app de Nextcloud 34 para PHP 8.2 a 8.5, con licencia AGPL-3.0-or-later. El uso diario está en {doc}`/usuario/farmacia`.
+Farmacia es la aplicación del vademécum del CESFAM: la lista de medicamentos con su cobertura y su información de seguridad clínica, sin datos de pacientes y sin stock. Es una app de Nextcloud 34 para PHP 8.2 a 8.5, con licencia AGPL-3.0-or-later. El uso diario está en {doc}`/usuario/farmacia`.
 
 APS Conecta Gestión la ofrece como aplicación opcional del asistente, desactivada por omisión: quien la elige recibe la release más nueva compatible con su Nextcloud, publicada y firmada en el repositorio propio de la aplicación, sin contactar la tienda de aplicaciones (ADR-0017 de la suite); `main` sigue siendo el tronco de desarrollo (ADR-0005). La fase de aplicaciones la habilita sin restricción de grupos: toda cuenta del establecimiento la ve. La aplicación no lee configuración; sus únicos datos de instancia son los dos vocabularios, que se editan en la propia aplicación.
 
 | Decisión | Registro en el repositorio | Consecuencia de diseño |
 |---|---|---|
-| La planilla es una proyección, no el dato | `docs/adr/0001-the-planilla-is-a-projection-not-the-data.md` | La base de datos es la fuente de verdad. La exportación es el arsenal vivo completo y la importación etapa y juzga cada fila antes de escribir. |
-| Una lente cambia el filtro inicial, no el conjunto | `docs/adr/0002-a-lens-changes-the-initial-filter-not-the-dataset.md` | Las tres lentes son predicados puros sobre un solo arsenal, evaluados en el navegador; la API OCS recalcula los mismos predicados en el servidor. |
+| La planilla es una proyección, no el dato | `docs/adr/0001-the-planilla-is-a-projection-not-the-data.md` | La base de datos es la fuente de verdad. La exportación es la lista activa completa y la importación etapa y juzga cada fila antes de escribir. |
+| Desplegables sobre un solo conjunto | `docs/adr/0007-dropdown-filters-over-one-dataset-replace-the-lentes.md` | Los filtros son funciones puras en el navegador sobre una sola lista, uno por desplegable y combinables; vacío significa «sin dato». La API OCS filtra por su cuenta en el servidor. |
+| Farmacia edita, todos leen | `docs/adr/0006-pharmacy-edits-everyone-reads.md` | Un solo middleware, `EditorsOnly`, protege cada escritura, la importación completa y la exportación: integrantes de `role-jefe-farmacia` y `role-quimico-farmaceutico` y administradores. |
 | Retirar y restaurar son lógicos | `docs/adr/0003-retirar-and-restaurar-are-logical-nothing-is-deleted.md` | `DELETE /medications/{id}` marca `retired`; nada se borra, y una importación no revive un registro retirado. |
-| El arsenal es un vademécum, no un stock | `docs/adr/0004-the-arsenal-is-a-vademecum-not-a-stock.md` | `farmacia_medication` no tiene columnas de cantidad, vencimiento ni lote; convertirla en un sistema de stock exige una migración con su propio ADR. |
-| Una acción auditada deja una línea en `nextcloud.log` | `docs/adr/0005-an-audited-action-leaves-one-line-in-nextcloud-log.md` | Alta, edición, retiro y restauración desde la ficha; alta, edición y lectura de un medicamento por OCS; y aplicación y reversión de un lote: cada una escribe una línea `HIPAA_AUDIT` por el logger de la aplicación, en nivel `warning`, el más bajo que conserva una instancia con el `loglevel` 2 predeterminado. |
+| La lista es un vademécum, no un stock | `docs/adr/0004-the-arsenal-is-a-vademecum-not-a-stock.md` | `farmacia_medication` no tiene columnas de cantidad ni vencimiento; «Sin disponibilidad» es una marca con su fecha. Convertirla en un sistema de stock exige una migración con su propio ADR. |
+| Una acción auditada deja una línea en `nextcloud.log` | `docs/adr/0005-an-audited-action-leaves-one-line-in-nextcloud-log.md` | Alta, edición, retiro, restauración y marca de disponibilidad desde la aplicación; alta, edición y lectura de un medicamento por OCS; y aplicación y reversión de un lote: cada una escribe una línea `HIPAA_AUDIT` por el logger de la aplicación, en nivel `warning`, el más bajo que conserva una instancia con el `loglevel` 2 predeterminado. |
 
-Hay una sola vía de escritura: el formulario, la API OCS y un lote aplicado escriben a través de `MedicationService`, de modo que ninguna puerta puede discrepar sobre qué es un registro. La carga desde el navegador y el comando occ `farmacia:import` terminan en el mismo `ImportService`. La planilla lleva etiquetas que se pliegan a slugs con `Text` de aps-common, y el contrato OCS lleva ids. Los vocabularios se direccionan por slug, porque el slug sobrevive a un cambio de nombre.
+Hay una sola vía de escritura: el formulario, la API OCS y un lote aplicado escriben a través de `MedicationService`, de modo que ninguna puerta puede discrepar sobre qué es un registro. La carga desde el navegador y el comando occ `farmacia:import` terminan en el mismo `ImportService`. La planilla lleva etiquetas que se pliegan a slugs con `Text` de aps-common, y el contrato OCS lleva ids. El servidor, en `Access`, decide quién edita, y la página recibe ese dato para no ofrecer lo que rechazaría; a quien solo lee no le llegan registros retirados. Los vocabularios se direccionan por slug, porque el slug sobrevive a un cambio de nombre.
 
 Las 16 categorías terapéuticas se siembran en el paso de reparación `EnsureSeedData`, registrado para la instalación y para después de cada migración: el `postSchemaChange` de una migración no corre en la primera habilitación. El paso solo escribe en una tabla vacía, así que una categoría renombrada o quitada no reaparece. `farmacia_abastece` empieza vacía, porque los canales de abastece son configuración de cada establecimiento (ADR-0009).
 
@@ -40,7 +41,7 @@ Las rutas internas de `appinfo/routes.php`, el comando occ, los ajustes y los tr
 Mapa de módulos <../_generated/mapa/farmacia>
 ```
 
-**Rutas internas.** Responden JSON. Una solicitud entendida y rechazada responde 422 con `{"message": "<frase en español>"}`, y un registro inexistente responde 404 con `{"message": "no existe"}`. Las escrituras llevan protección CSRF; `GET /export` la omite, porque una descarga por navegación no envía el token. Cada escritura de vocabulario responde con la lista completa, no con la fila cambiada. `POST /import` recibe el archivo en el campo `file` y rechaza más de 8 MiB antes de leerlo.
+**Rutas internas.** Responden JSON. Toda ruta salvo `GET /` es para editores: a otra cuenta responden 403 con `{"message": "<frase en español>"}`. Una solicitud entendida y rechazada responde 422 con `{"message": …}`, y un registro inexistente, 404 con `{"message": "no existe"}`. Las escrituras llevan protección CSRF; `GET /export` la omite, porque una descarga por navegación no envía el token. Cada escritura de vocabulario responde con la lista completa, no con la fila cambiada. `POST /import` recibe el archivo en el campo `file` y rechaza más de 8 MiB antes de leerlo.
 
 **Superficie OCS.** Se registra por atributo en `ApiController`, no en `appinfo/routes.php`. Su contrato es el archivo `openapi.json` del repositorio, que `scripts/openapi.sh` genera desde el controlador; no se edita a mano.
 
@@ -48,27 +49,28 @@ Mapa de módulos <../_generated/mapa/farmacia>
 |---|---|---|---|---|
 | `GET` | `/api/v1/medicamentos` | `search`, `categoria` (slug), `gestacion` (`A`–`X`), `renal_ajuste` (`1` o `0`) | 200, 400, 404 | 120 por minuto |
 | `GET` | `/api/v1/medicamentos/{id}` | — | 200, 404 | 120 por minuto |
-| `POST` | `/api/v1/medicamentos` | payload completo | 201, 422 | 20 por minuto |
-| `PUT` | `/api/v1/medicamentos/{id}` | payload parcial | 200, 404, 422 | 20 por minuto |
+| `POST` | `/api/v1/medicamentos` | payload completo | 201, 403, 422 | 20 por minuto |
+| `PUT` | `/api/v1/medicamentos/{id}` | payload parcial | 200, 403, 404, 422 | 20 por minuto |
 
 - **Encabezado.** `OCS-APIRequest: true` es obligatorio: sin él, Nextcloud responde 412 antes de que corra el controlador. El encabezado es la protección CSRF de la API, así que `POST` y `PUT` no llevan `#[NoCSRFRequired]`.
-- **Filtros.** Un parámetro omitido y uno vacío significan lo mismo: no se preguntó. `search` compara el texto plegado contra producto, fármaco (DCI) y la etiqueta de la categoría, igual que la búsqueda de la interfaz; no compara el código. Un slug de `categoria` desconocido responde 404.
+- **Filtros.** Un parámetro omitido y uno vacío significan lo mismo: no se preguntó. `search` compara el texto plegado contra producto, fármaco (DCI), código, la etiqueta de la categoría, indicación y programa, igual que la búsqueda de la interfaz. Un slug de `categoria` desconocido responde 404.
 - **Lectura de un retirado.** `GET /api/v1/medicamentos/{id}` responde un registro retirado con `retired: true`, no con 404.
 - **Codificación de escrituras.** Los parámetros viajan como formulario o en la cadena de consulta; las listas viajan como claves repetidas (`ges[]=…`).
-- **Escritura parcial.** En `PUT`, una clave ausente deja el campo como está. En `POST`, `codigo`, `producto` y `categoryId` son obligatorios.
+- **Escritura parcial.** En `PUT`, una clave ausente deja el campo como está. En `POST`, `codigo`, `producto` y `categoryId` son obligatorios. `mg` y `unit` van juntos: uno sin el otro responde 422, y «µg» y «cc» se guardan como «mcg» y «mL».
+- **Permisos.** Las lecturas están abiertas a toda cuenta, registros retirados por id incluidos; las escrituras son de editores.
 - **Idempotencia.** El contrato no define claves de idempotencia. El índice único `farm_med_codigo_idx` hace que un `POST` repetido con el mismo código responda 422 con «El código «…» ya existe.».
 - **Sin revisión.** Las escrituras OCS cambian el medicamento directamente, sin la revisión por etapas de la importación.
 
-El payload es el mismo que renderiza la interfaz: las 18 claves de `Medication::toClient()` más las tres listas hijas.
+El payload es el mismo que renderiza la interfaz: las 21 claves de `Medication::toClient()` más las tres listas hijas.
 
 | Claves | Tipo |
 |---|---|
 | `id`, `categoryId` | entero |
 | `codigo`, `producto` | texto, obligatorio |
-| `farmaco`, `mg`, `presentacion`, `programa`, `indicacion`, `dosificacion`, `precauciones`, `observaciones`, `ajusteRenal` | texto o `null` |
+| `farmaco`, `mg`, `unit`, `presentacion`, `programa`, `indicacion`, `dosificacion`, `precauciones`, `observaciones`, `ajusteRenal`, `updatedBy` | texto o `null`; `updatedBy` es el nombre visible de la cuenta |
 | `trazador`, `riesgoColinergicoAm`, `retired` | booleano |
 | `fdaEmbarazo` | `A`, `B`, `C`, `D`, `X` o `null` (sin dato, no lo mismo que segura) |
-| `updatedAt` | `Y-m-d H:i:s` o `null` |
+| `updatedAt`, `unavailableSince` | `Y-m-d H:i:s` o `null` |
 | `ges`, `restricciones`, `abastece` | listas: números de problema GES, textos libres e ids de canal |
 
 ## Transiciones de estado
@@ -113,6 +115,7 @@ POST /import · occ farmacia:import
 
 | Código | Significado | Reintento | Remedio del cliente |
 |---|---|---|---|
+| 403 `{message}` | La cuenta no edita. | No. | Pedir un grupo de cargo de farmacia. |
 | 422 `{message}` | Solicitud entendida y rechazada: validación, guarda de estado o guarda de uso de un vocabulario. | Repetirla igual devuelve lo mismo. | Corregir lo que nombra la frase. |
 | 404 | El medicamento, el lote, la fila o el slug no existe. | No. | Releer la lista. |
 | 400 (OCS) | Consulta ininteligible: `gestacion` fuera de `A`–`X`, o `renal_ajuste` distinto de `0` y `1`. | No. | Corregir el parámetro. |
@@ -133,7 +136,7 @@ POST /import · occ farmacia:import
 - **Integridad referencial en el servicio.** El esquema no tiene claves foráneas. Quitar una palabra de vocabulario cuenta sus usos, retirados incluidos, y borra dentro de una sola transacción.
 - **Unicidad por índice.** Los slugs, `codigo`, los pares medicamento–GES y medicamento–canal, y el par lote–línea tienen índices únicos. Una colisión de slug o de código se traduce a una frase que nombra lo que escribió la persona; las listas hijas se deduplican antes de insertar. Solo los vocabularios agregan una comprobación previa, porque la importación encuentra una palabra por el plegado de su etiqueta: al agregar y al renombrar, `VocabularyService::refuseIfNameTaken()` rechaza una etiqueta cuyo plegado coincide con el slug de otra palabra o con el plegado de su etiqueta, algo que el índice no ve. La comprobación no toma bloqueo: el índice sigue guardando los agregados concurrentes, y nada guarda dos renombres concurrentes.
 - **Última escritura.** `MedicationService::update()` no recibe ni compara una versión del registro: dos guardados concurrentes del mismo medicamento se resuelven por orden de llegada.
-- **Sincronización entre pestañas.** Es una recarga completa al volver a la ventana, sin sondeo ni rutas nuevas. No se recarga mientras hay una ficha, una importación, una exportación o un vocabulario abierto.
+- **Sincronización entre pestañas.** Es una recarga completa al volver a la ventana, sin sondeo ni rutas nuevas. No se recarga mientras hay una ficha, una importación, una exportación o una página de configuración abierta.
 - **Orden de rutas.** `/import/batches` se declara antes de `/import/{id}`, y ninguna ruta `GET` de medicamentos recibe un `{id}`: `/medications/retired` no se confunde con un id.
 
 ## Dominios de fallo
@@ -142,19 +145,19 @@ POST /import · occ farmacia:import
 - **Sin dependencias propias.** La instalación no necesita red, y la aplicación no declara trabajos en segundo plano ({doc}`referencia generada </_generated/referencia/farmacia>`): no hay cola ni servicio aparte que pueda fallar solo.
 - **Caché de rutas.** Después de `occ app:enable`, los procesos del servidor web guardan en APCu las rutas y el estado de la app durante una hora: todas las rutas responden 404 hasta reiniciarlos.
 - **Importación.** El radio de un fallo es un lote: un fallo al aplicar no deja filas escritas, y un fallo al revertir una fila no detiene las demás.
-- **Integridad clínica.** El activo que protege la aplicación es la integridad de los datos de seguridad clínica: una categoría FDA, un ajuste renal o una restricción alterados que un clínico luego confía. Los textos almacenados se muestran con el escape de Vue; `src/` no usa `v-html`.
-- **Exportación.** No pide contraseña ni deja registro de descargas, porque la aplicación no guarda datos personales.
+- **Integridad clínica.** El activo que protege la aplicación es la integridad de los datos de seguridad clínica: una categoría FDA, un ajuste renal o una restricción alterados que un clínico luego confía. Solo los editores los cambian (ADR-0006). Los textos almacenados se muestran con el escape de Vue; `src/` no usa `v-html`.
+- **Exportación.** Es solo para editores y no deja registro de descargas, porque la aplicación no guarda datos de pacientes.
 
 ## Deuda técnica y límites
 
-- **Edición abierta.** Toda cuenta que abre la aplicación puede cambiar el arsenal, campos de seguridad clínica incluidos. La decisión está registrada en `appinfo/routes.php` y en `docs/threat-model.md`; queda abierta la pregunta de si debe ser un ADR y de si esos campos deben quedar fuera de ella.
-- **Sin delegación.** No hay sección de administración ni delegación por grupo.
+- **Sin segunda revisión.** Un cambio de un editor en el formulario o por OCS rige de inmediato; queda solo la línea de auditoría.
+- **Sin ajuste de permisos.** Los dos grupos están fijos en el código: no hay ajuste ni delegación; quien administra esos grupos decide quién edita.
 - **Escrituras directas.** El formulario y la API OCS cambian un medicamento sin paso de revisión.
-- **Auditoría en el registro de la plataforma.** El lote existe para reabrir y deshacer una revisión, y `updated_at` y la marca de retiro dicen que un medicamento cambió, no quién. Quién cambió qué y cuándo queda solo en la línea `HIPAA_AUDIT` de `nextcloud.log`: la acción, el uid de quien la hizo, el `medication_id` y el código (o el `batch_id`), la IP remota y la hora UTC. Esa línea dura lo que dura `nextcloud.log`, que rota a los 100 MiB (`log_rotate_size`) en un único archivo `.1`: una carga sostenida de lecturas OCS puede sacar las líneas antiguas en días, y conservarlas más exige enviar el registro de la plataforma a otro sistema. Estas acciones rutinarias aparecen como advertencias en el registro que ve la administración y en cualquier alerta que dependa de ellas.
+- **Auditoría en el registro de la plataforma.** El lote existe para reabrir y deshacer una revisión. El registro guarda la cuenta del último cambio, pero no un historial: quién cambió qué y cuándo queda solo en la línea `HIPAA_AUDIT` de `nextcloud.log`: la acción, el uid de quien la hizo, el `medication_id` y el código (o el `batch_id`), la IP remota y la hora UTC. Esa línea dura lo que dura `nextcloud.log`, que rota a los 100 MiB (`log_rotate_size`) en un único archivo `.1`: una carga sostenida de lecturas OCS puede sacar las líneas antiguas en días, y conservarlas más exige enviar el registro de la plataforma a otro sistema. Estas acciones rutinarias aparecen como advertencias en el registro que ve la administración y en cualquier alerta que dependa de ellas.
 - **Precisión de la reversión.** La guarda trabaja con la precisión de segundos de la columna: una edición en el mismo segundo que la aplicación se lee como intacta.
 - **Deshacer un deshacer.** Se rechaza; la salida es importar la planilla de nuevo.
 - **Lotes recientes.** `ImportBatchMapper::findRecent()` devuelve los 25 lotes más recientes; es el camino de vuelta a un lote, no un historial.
-- **Escala.** La búsqueda es una subcadena sobre texto plegado, sin ranking, y el arsenal completo viaja como estado inicial de la página: el techo asumido es un vademécum de cientos de filas.
+- **Escala.** La búsqueda es una subcadena sobre texto plegado, sin ranking, y la lista completa viaja como estado inicial de la página: el techo asumido es un vademécum de cientos de filas.
 - **Separadores.** El lector CSV distingue solo punto y coma y coma; un archivo separado por tabuladores se rechaza por no tener la columna Código.
 - **Ida y vuelta.** Una celda que empieza de verdad con «'=» no sobrevive a la exportación y la reimportación. Una restricción guardada que contiene «|» tampoco: la etapa marca esa fila con problemas. Una palabra de vocabulario renombrada tampoco: la exportación escribe el nombre nuevo, que ya no coincide con el slug conservado, y la revisión pide decidirla.
 - **Idioma.** La interfaz escribe sus textos como literales en español, sin `t()` ni catálogo de traducción.
