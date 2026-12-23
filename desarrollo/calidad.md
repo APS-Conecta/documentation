@@ -98,6 +98,7 @@ El workflow `build` corre estos objetivos del Makefile del sitio:
 ```bash
 make html
 make test
+make capture-check
 make fidelity
 make term-check
 make readme-check
