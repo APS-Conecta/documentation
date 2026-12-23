@@ -20,8 +20,8 @@
 #             color-scheme: light; with the browser asking for dark mode the page
 #             still renders light (body[data-theme="light"], white background)
 #   typography the type scale (TYPE_SCALE) at 1440 and 390 px wide, and no sideways scroll at either
-#   print     in print media the menu, search and page index are hidden, and a list item, image and
-#             code block are not cut between sheets
+#   print     in print media the menu, search and page index are hidden, and a list item, image,
+#             code block and table are not cut between sheets
 #   responsive at 360x800 no page scrolls sideways (index, legal notice, catalog) and
 #             the navigation drawer opens
 #   search    Pagefind answers a Spanish query with the expected page, and the
@@ -72,8 +72,15 @@ TYPE_SCALE = (
 SIZED_PAGE = "usuario/farmacia.html"  # has a page index and titles of three levels
 PRINT_PAGE = "administracion/ia/ia.html"  # has a list, an image and a code block in its article
 PRINT_HIDDEN = (".sidebar-drawer", ".aps-buscar", ".toc-drawer")
-PRINT_UNBROKEN = ("article li", "article img", "article pre")
+PRINT_UNBROKEN = ("article li", "article img", "article pre", "article table")
 CAPTURES = importlib.import_module("check-structure").CAPTURES  # the site's capturas/
+
+
+def computed(page, selector, prop):
+    """The computed style `prop` of the first element `selector` matches on `page`, or None."""
+    return page.evaluate(
+        """([sel, prop]) => { const el = document.querySelector(sel);
+            return el ? getComputedStyle(el)[prop] : null; }""", [selector, prop])
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -222,12 +229,7 @@ def main():
 
             # theme: brand sidebar, light declared, and light even when the browser asks for dark.
             errs = []
-            sidebar = page.evaluate(
-                """() => {
-                    const el = document.querySelector('.sidebar-drawer');
-                    return el ? getComputedStyle(el).backgroundColor : null;
-                }"""
-            )
+            sidebar = computed(page, ".sidebar-drawer", "backgroundColor")
             if sidebar is None:
                 errs.append("no .sidebar-drawer element — the Furo theme did not render")
             elif sidebar != SIDEBAR_RGB:
@@ -240,9 +242,7 @@ def main():
                 errs.append(f"{BRAND_CSS} does not declare color-scheme: light")
             elif COLOUR_LITERAL_RE.search(resp.text()):
                 errs.append(f"{BRAND_CSS} writes a colour of its own; colours come from the token file")
-            box = page.evaluate(
-                """() => { const el = document.querySelector('.aps-buscar');
-                    return el ? getComputedStyle(el).backgroundColor : null; }""")
+            box = computed(page, ".aps-buscar", "backgroundColor")
             if box != "rgba(0, 0, 0, 0)":
                 errs.append(f".aps-buscar background is {box}, expected none (no block around the search box)")
             dark = browser.new_context(color_scheme="dark")
@@ -294,9 +294,7 @@ def main():
                     if rel != SIZED_PAGE:
                         continue
                     for row in TYPE_SCALE:
-                        size = tpage.evaluate(
-                            """(sel) => { const el = document.querySelector(sel);
-                                return el ? getComputedStyle(el).fontSize : null; }""", row[0])
+                        size = computed(tpage, row[0], "fontSize")
                         if size != f"{row[col]}px":
                             errs.append(f"{row[0]} is {size} at {width}px wide, expected {row[col]}px")
                 ctx.close()
@@ -309,15 +307,13 @@ def main():
             ppage.goto(urljoin(base_url, PRINT_PAGE), wait_until="networkidle")
             ppage.emulate_media(media="print")
             for sel in PRINT_HIDDEN + PRINT_UNBROKEN:
-                shown = ppage.evaluate(
-                    """(sel) => { const el = document.querySelector(sel);
-                        return el ? [getComputedStyle(el).display, getComputedStyle(el).breakInside] : null; }""", sel)
+                shown = computed(ppage, sel, "display")
                 if shown is None:
                     errs.append(f"{sel} matches nothing on /{PRINT_PAGE}")
-                elif sel in PRINT_HIDDEN and shown[0] != "none":
-                    errs.append(f"{sel} prints (display: {shown[0]})")
-                elif sel in PRINT_UNBROKEN and shown[1] != "avoid":
-                    errs.append(f"{sel} can be cut between sheets (break-inside: {shown[1]})")
+                elif sel in PRINT_HIDDEN and shown != "none":
+                    errs.append(f"{sel} prints (display: {shown})")
+                elif sel in PRINT_UNBROKEN and (cut := computed(ppage, sel, "breakInside")) != "avoid":
+                    errs.append(f"{sel} can be cut between sheets (break-inside: {cut})")
             pctx.close()
             check_family("print", errs)
 
