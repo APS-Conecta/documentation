@@ -76,7 +76,7 @@ repos:
     screen: true
   - repo: farmacia
     kind: nextcloud-app
-    role: "Vademécum y lista de medicamentos del CESFAM con importación CSV por etapas — app Nextcloud 34."
+    role: "Vademécum y lista de medicamentos del CESFAM con importación por etapas y exportación, ambas en Excel o CSV — app Nextcloud 34."
     manuals:
       - usuario/farmacia.md
       - desarrollo/farmacia.md
