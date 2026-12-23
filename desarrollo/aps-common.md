@@ -2,7 +2,7 @@
 tipo: explicacion
 audiencia: desarrollo
 apps: [aps-common]
-resumen: "Las reglas de texto que comparten las aplicaciones propias (CSV, plegado, slugs, rechazo y error de cliente) y sus planillas Excel, cómo llegan a cada una y su cerco."
+resumen: "Las reglas de texto y las planillas Excel que comparten las aplicaciones propias (CSV, plegado, slugs, rechazo y error), cómo llegan a cada una y su cerco."
 ---
 # aps-common
 
