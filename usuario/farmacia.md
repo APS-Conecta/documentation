@@ -172,19 +172,19 @@ Revisar no escribe nada: la aplicación estudia cada fila por separado y muestra
 | {guilabel}`No vienen en la planilla` | Medicamentos activos que la planilla no trae. | Retira solo los marcados. |
 | {guilabel}`Sin cambios` | La fila dice lo mismo que el medicamento. | Nada. |
 
-Nada está marcado al principio. Un medicamento nuevo que tiene el mismo fármaco, concentración y presentación que otro activo lleva un aviso, y entra como cualquiera. En las filas nuevas y en las que cambian, {guilabel}`Editar` permite ajustar la fila antes de aplicar. {guilabel}`Aplicar` escribe todo en una sola operación y dice cuántas filas con problemas no entraron; si la lista cambió desde la revisión, no aplica nada y pide revisar los marcados. {guilabel}`Descartar` cierra el lote sin escribir nada.
+Nada está marcado al principio. Un medicamento nuevo que tiene el mismo fármaco, concentración y presentación que otro activo lleva un aviso, y entra como cualquiera. En las filas nuevas y en las que cambian, {guilabel}`Editar` permite ajustar la fila antes de aplicar. {guilabel}`Aplicar` escribe todo en una sola operación y dice cuántas filas con problemas no entraron; si un medicamento marcado para retirar o restaurar cambió desde la revisión, o si hay marcados para retirar y otro medicamento pasó a faltar en la planilla, no aplica nada y el mensaje dice cuáles. Una fila de {guilabel}`Cambian` se escribe con los valores de la planilla aunque alguien haya editado ese medicamento después de la revisión; si entretanto se retiró o su código ya no está en la lista, no se aplica nada y el mensaje dice la línea. {guilabel}`Descartar` cierra el lote sin escribir nada.
 
 La planilla tiene estas columnas, las mismas de la plantilla y de la exportación:
 
 | Columna | Qué lleva |
 |---|---|
 | Código | La identidad del medicamento. Obligatoria. |
-| Producto | El nombre del producto. |
+| Producto | El nombre del producto. Obligatorio para un medicamento nuevo. |
 | Fármaco (DCI) | El fármaco. |
 | Mg | El valor de la concentración. |
 | Unidad | La unidad de la concentración. |
 | Presentación | La forma farmacéutica. |
-| Categoría | El nombre de una categoría. |
+| Categoría | El nombre de una categoría. Obligatoria para un medicamento nuevo. |
 | Trazador | Sí o No. |
 | GES | Números de problema GES, unidos con «\|». |
 | Restricciones | Textos unidos con «\|». |
@@ -202,7 +202,7 @@ La planilla tiene estas columnas, las mismas de la plantilla y de la exportació
 | Ajuste renal | Texto. |
 
 - **Encabezados.** Se reconocen sin importar acentos ni mayúsculas; las demás columnas se ignoran. «Comentarios» vale como «Observaciones», pero no las dos a la vez.
-- **Columnas ausentes y celdas vacías.** Una columna que el archivo no trae deja ese dato como estaba; una celda vacía de una columna que sí trae lo borra.
+- **Columnas ausentes y celdas vacías.** Una columna que el archivo no trae deja ese dato como estaba; una celda vacía de una columna que sí trae lo borra, salvo en Código, Producto y Categoría, donde deja la fila en {guilabel}`Con problemas`.
 - **Unidades.** Si la celda «Mg» trae una unidad conocida («500 mg»), se separa en valor y unidad. Un valor sin unidad entra y queda marcado «falta la unidad». Un valor que cambia sin unidad descarta la unidad guardada.
 - **Separadores.** En CSV, las columnas van separadas por punto y coma o por coma.
 - **Límites de un Excel.** Se lee solo la primera hoja. Una celda con error (#VALUE!, #REF!…) cuenta como vacía. Un valor de «Mg» como «3.125» puede ser 3,125 o 3125: la fila queda con problemas hasta que se escriba cuál es.
