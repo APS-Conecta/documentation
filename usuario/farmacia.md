@@ -2,13 +2,13 @@
 tipo: guia
 audiencia: usuario
 apps: [farmacia]
-resumen: "Consultar la lista de medicamentos del CESFAM en Farmacia y, para farmacia, mantenerla, completar unidades e importar o exportar la planilla CSV."
+resumen: "Consultar e imprimir la lista de medicamentos del CESFAM y, para farmacia, mantenerla, importarla y exportarla."
 ---
 # Farmacia
 
 ## Objetivo
 
-Farmacia es el vademécum digital del CESFAM: la lista de medicamentos que el centro receta y despacha, con su cobertura (GES, canales de abastece) y su seguridad clínica (categoría FDA en embarazo, ajuste renal, riesgo colinérgico en adulto mayor). No contiene información de pacientes y no gestiona stock ni vencimientos.
+Farmacia es el vademécum digital del CESFAM: la lista de medicamentos que el centro receta y despacha, con su cobertura (GES, canales de abastece) y su seguridad clínica (categoría FDA en embarazo, nivel de lactancia, ajuste renal, riesgo colinérgico en adulto mayor). No contiene información de pacientes y no gestiona stock ni vencimientos.
 
 APS Conecta Gestión ofrece Farmacia como aplicación opcional: se instala solo cuando el operador la marca en «Aplicaciones opcionales» y queda habilitada para todas las cuentas, de modo que todo el equipo consulta la misma lista. Editan y exportan solo los integrantes de los grupos `role-jefe-farmacia` (Jefe/a de Farmacia) y `role-quimico-farmaceutico` (Químico/a Farmacéutico/a) y los administradores de la plataforma. Los demás, TENS de Farmacia incluidos, leen. Los grupos de cargo los crea la suite. La aplicación llega con 16 categorías terapéuticas y sin canales de abastece: cada CESFAM declara los suyos.
 
@@ -16,7 +16,7 @@ APS Conecta Gestión ofrece Farmacia como aplicación opcional: se instala solo 
 
 - Una cuenta en la plataforma del establecimiento. Para leer no se necesita grupo ni rol.
 - Para editar, importar o exportar, pertenecer a uno de los dos grupos de cargo de farmacia o ser administrador.
-- Para importar, un archivo CSV con una fila de encabezado que tenga la columna «Código», de 8 MB como máximo.
+- Para importar, un archivo Excel (.xlsx) o CSV con una fila de encabezado que tenga la columna «Código», de 8 MB como máximo.
 - Para importar sin el navegador, acceso a la línea de comandos `occ` de la instalación.
 
 ## Pasos
@@ -35,14 +35,33 @@ APS Conecta Gestión ofrece Farmacia como aplicación opcional: se instala solo 
 | {guilabel}`Abastece` | Los canales de abastece. |
 | {guilabel}`Programa` | Los programas escritos en los medicamentos. |
 | {guilabel}`Embarazo` (Seguridad) | X, D, C, B y A, cada una con su significado, y «Sin dato». |
+| {guilabel}`Lactancia` (Seguridad) | Los niveles de lactancia del establecimiento y «Sin dato». |
 | {guilabel}`Ajuste renal (ERC)` (Seguridad) | «Requiere ajuste» y «Sin dato». |
 | {guilabel}`Adulto mayor` (Seguridad) | «Riesgo colinérgico». |
 
-Cada opción dice cuántos medicamentos tiene, se elige una por desplegable y los desplegables se combinan. Sobre la lista, una línea dice en palabras qué se está filtrando y {guilabel}`Limpiar filtros` lo deshace. Al elegir un nivel de embarazo o de ajuste renal, un botón dice cuántos medicamentos no tienen ese dato y los muestra al presionarlo. Un dato vacío significa «sin dato», no que el medicamento sea seguro.
+Cada opción dice cuántos medicamentos tiene, se elige una por desplegable y los desplegables se combinan. Sobre la lista, una línea dice en palabras qué se está filtrando y {guilabel}`Limpiar filtros` lo deshace. Al elegir un nivel de embarazo, de lactancia o de ajuste renal, un botón dice cuántos medicamentos no tienen ese dato y los muestra al presionarlo. Un dato vacío significa «sin dato», no que el medicamento sea seguro.
 
-La lista se ve como {guilabel}`Tabla` o como {guilabel}`Tarjetas`, y en un teléfono siempre como tarjetas. La tabla muestra medicamento (fármaco y concentración, presentación y código), indicación y dosis, embarazo, ajuste renal, GES, abastece y comentarios; si falta ancho, oculta primero GES y Abastece, y después Comentarios e Indicación y dosis. Los títulos {guilabel}`Medicamento`, {guilabel}`Embarazo` y {guilabel}`GES` ordenan la lista.
+La lista se ve como {guilabel}`Tabla` o como {guilabel}`Tarjetas`, y en un teléfono, o cuando no cabe la tabla (por ejemplo, con la ficha abierta en una pantalla angosta), siempre como tarjetas. La tabla muestra medicamento (fármaco y concentración, presentación y código), indicación y dosis, embarazo, lactancia, ajuste renal, GES, abastece y comentarios; si falta ancho, oculta primero GES y Abastece, y después Comentarios e Indicación y dosis. Los títulos {guilabel}`Medicamento`, {guilabel}`Embarazo`, {guilabel}`Lactancia` y {guilabel}`GES` ordenan la lista; en Embarazo y en Lactancia, de mayor a menor riesgo.
 
-La ficha es de solo lectura y empieza por la seguridad: embarazo y ajuste renal (con «Sin dato» si faltan) y riesgo en adulto mayor. Después muestra los datos que estén completos: uso clínico, comentarios de farmacia, cobertura, identificación y, al final, la fecha del último cambio y, si se conoce, quién lo hizo. Un medicamento que la farmacia no puede entregar lleva la marca «Sin disponibilidad», con la fecha desde la que rige en la ficha.
+La ficha es de solo lectura y empieza por la seguridad: embarazo y lactancia, cada uno con su nota; ajuste renal (los tres con «Sin dato» si faltan) y riesgo en adulto mayor. «Lactancia» dice «Sin dato» hasta que farmacia lo complete: la aplicación no trae datos de lactancia ni de embarazo. Después muestra los datos que estén completos: uso clínico, comentarios de farmacia, cobertura, identificación y, al final, la fecha del último cambio y, si se conoce, quién lo hizo. Un medicamento que la farmacia no puede entregar lleva la marca «Sin disponibilidad», con la fecha desde la que rige en la ficha.
+
+### Imprimir la lista
+
+Cualquier cuenta puede imprimir.
+
+1. Filtrar o buscar lo que se quiere llevar al papel.
+2. Presionar {guilabel}`Imprimir` en la franja superior.
+3. Elegir el {guilabel}`Diseño` y el {guilabel}`Tamaño de hoja`: {guilabel}`Carta` (21,6 × 27,9 cm, el inicial) u {guilabel}`Oficio` (21,6 × 33 cm).
+4. Revisar en la vista previa las hojas y cuántas salen.
+5. Presionar {guilabel}`Imprimir` en el diálogo para abrir la impresión del navegador.
+
+| Diseño | Qué imprime | Hoja |
+|---|---|---|
+| {guilabel}`Tabla completa` | Todas las columnas; se omite una sin datos en lo elegido, salvo las de embarazo, lactancia y ajuste renal. | Horizontal |
+| {guilabel}`Tarjetas` | Lo esencial, en dos columnas. | Vertical |
+| {guilabel}`Fichas completas` | Todos los datos completos de cada medicamento. | Vertical |
+
+Se imprime lo que está filtrado, agrupado por categoría. Cada hoja lleva el nombre del establecimiento, los filtros activos, la fecha, «Hoja 1 de N» y el significado de las letras de embarazo. Un medicamento no se corta entre hojas, salvo que ocupe más de una.
 
 ### Agregar un medicamento
 
@@ -55,7 +74,7 @@ Quien edita ve un menú a la izquierda; en una pantalla angosta se abre con {gui
 | Sección | Campos |
 |---|---|
 | Identificación | {guilabel}`Fármaco (DCI)`, {guilabel}`Concentración`, {guilabel}`Unidad`, {guilabel}`Presentación`, {guilabel}`Producto (obligatorio)`, {guilabel}`Código (obligatorio)`, {guilabel}`Categoría terapéutica (obligatoria)` |
-| Seguridad | {guilabel}`Categoría FDA en embarazo`, {guilabel}`Ajuste renal (ERC)`, {guilabel}`Riesgo colinérgico en adulto mayor` |
+| Seguridad | {guilabel}`Categoría FDA en embarazo`, {guilabel}`Nota de embarazo`, {guilabel}`Lactancia`, {guilabel}`Nota de lactancia`, {guilabel}`Ajuste renal (ERC)`, {guilabel}`Riesgo colinérgico en adulto mayor` |
 | Uso clínico | {guilabel}`Indicación`, {guilabel}`Dosificación`, {guilabel}`Precauciones`, {guilabel}`Restricciones, una por línea` |
 | Comentarios de farmacia | {guilabel}`Comentarios`, que todos leen en la lista |
 | Cobertura | {guilabel}`Números GES, separados por coma`, {guilabel}`Programa`, {guilabel}`Abastece`, {guilabel}`Trazador (uso monitorio / epidemiológico)` |
@@ -85,11 +104,13 @@ Si hay cambios sin guardar, {guilabel}`Cancelar` o salir del formulario pregunta
 2. Leer el aviso «Sale de la lista, pero conserva sus datos y se puede restaurar.».
 3. Presionar {guilabel}`Retirar` otra vez.
 
-El aviso «… se retiró.» ofrece {guilabel}`Deshacer`. En la versión 0.15.0 el menú izquierdo queda encima de ese aviso y no deja presionarlo con el ratón; se puede llegar a él con el teclado (tecla Tab e Intro) o restaurar el medicamento así:
+El aviso «… se retiró.» ofrece {guilabel}`Deshacer`. Sin ese aviso, se restaura así:
 
 1. Escribir su nombre o su código en {guilabel}`Buscar`: quien edita ve «… está retirado.» bajo los resultados.
 2. Presionar {guilabel}`Ver ficha`.
 3. Presionar {guilabel}`Restaurar`.
+
+También se retira y se restaura desde la revisión de una planilla.
 
 Un medicamento retirado sale de la lista y de la planilla exportada, conserva todos sus datos y quien solo lee no lo ve.
 
@@ -116,75 +137,112 @@ Ninguna unidad se supone ni se convierte.
 
 Para renombrar, presionar el nombre, escribir el nuevo y presionar {guilabel}`Guardar`. Para quitar, presionar {guilabel}`Quitar` y confirmar con {guilabel}`Quitar`.
 
-Cada palabra dice cuántos medicamentos la usan, y no se puede quitar mientras la use alguno, retirados incluidos. Los nombres no pueden quedar vacíos, ni pasar de 128 caracteres, ni contener «|». Un nombre que coincide, sin contar acentos, mayúsculas ni signos, con el de otra palabra o con el nombre con que esa palabra se creó se rechaza con «Ya existe una categoría con ese nombre.» o «Ya existe un canal con ese nombre.». Renombrar cambia solo el nombre visible: la palabra conserva el identificador interno que se derivó del nombre con que se creó. Una planilla que traiga ese nombre original la sigue reconociendo; una planilla exportada después del cambio trae el nombre nuevo, y si este difiere del original en algo más que acentos, mayúsculas o signos, la revisión pide decidir esa palabra.
+Cada palabra dice cuántos medicamentos la usan, y no se puede quitar mientras la use alguno, retirados incluidos. Los nombres no pueden quedar vacíos, ni pasar de 128 caracteres, ni contener «|». Un nombre que coincide, sin contar acentos, mayúsculas ni signos, con el de otra palabra o con el nombre con que esa palabra se creó se rechaza con «Ya existe una categoría con ese nombre.» o «Ya existe un canal con ese nombre.». Renombrar cambia solo el nombre visible: la palabra conserva el identificador interno que se derivó del nombre con que se creó. Una planilla que traiga ese nombre original la sigue reconociendo; una planilla exportada después del cambio trae el nombre nuevo, y si este difiere del original en algo más que acentos, mayúsculas o signos, la fila queda con problemas en la revisión.
+
+### Mantener los niveles de lactancia
+
+1. Presionar {guilabel}`Niveles de lactancia` bajo «Configuración».
+2. Para agregar, escribir el nombre en {guilabel}`Nuevo nivel` y presionar {guilabel}`Agregar`.
+3. Para renombrar, presionar el nombre, escribir el nuevo y presionar {guilabel}`Guardar`.
+4. Para cambiar el color, elegirlo en la lista de la fila: {guilabel}`Rojo`, {guilabel}`Naranja`, {guilabel}`Verde` o {guilabel}`Gris`.
+5. Para ordenar, presionar {guilabel}`↑` o {guilabel}`↓`: la lista va de mayor a menor riesgo y ese es el orden del filtro, de la ficha y de la columna.
+6. Para quitar, presionar {guilabel}`Quitar` y confirmar con {guilabel}`Quitar`.
+
+La instalación trae «Evitar», «Precaución» y «Compatible». Renombrar un nivel lo cambia en todos los medicamentos, y un nivel en uso no se puede quitar. El embarazo usa las categorías FDA (A, B, C, D y X), que son fijas.
 
 ### Importar una planilla
 
-1. Presionar {guilabel}`Importar planilla` en el menú izquierdo.
-2. Elegir el archivo CSV en {guilabel}`Archivo`.
+1. Presionar {guilabel}`Importar planilla` en el menú izquierdo. Si hace falta un archivo en blanco, presionar {guilabel}`Descargar plantilla vacía`: es un Excel con todas las columnas y ninguna fila, con Código y «Mg» como texto.
+2. Elegir el archivo Excel o CSV en {guilabel}`Archivo`.
 3. Presionar {guilabel}`Revisar`.
-4. Leer el resumen del lote y el veredicto de cada fila.
-5. Marcar {guilabel}`Solo filas que esperan una decisión`, si el resumen indica filas pendientes.
-6. Presionar {guilabel}`Resolver` en una fila pendiente.
-7. Elegir la {guilabel}`Categoría terapéutica` o los canales de {guilabel}`Abastece` que corresponden.
-8. Presionar {guilabel}`Resolver` para guardar la decisión.
-9. Repetir los pasos 6 a 8 hasta que ninguna fila espere una decisión.
-10. Presionar {guilabel}`Aplicar`.
+4. Revisar cada grupo de filas y, en las que cambian, el valor anterior y el nuevo de cada campo.
+5. Corregir las filas con problemas con {guilabel}`Corregir`: se abre el mismo formulario de un medicamento, con cada problema junto a su campo. Presionar {guilabel}`Guardar fila`. Si falta la categoría, el formulario ofrece crearla.
+6. En {guilabel}`Están retirados`, marcar {guilabel}`Restaurar` en los que deben volver.
+7. En {guilabel}`No vienen en la planilla`, marcar {guilabel}`Retirar` en los que deben salir de la lista.
+8. Leer el resumen al pie y presionar {guilabel}`Aplicar`.
 
-Revisar no escribe nada: la aplicación estudia cada fila por separado y muestra el lote («Lote #N en revisión») con su resumen y el veredicto de cada fila. {guilabel}`Aplicar` se habilita cuando ninguna fila espera una decisión, y escribe el lote completo en una sola operación: o entra todo lo revisado, o no entra nada. {guilabel}`Descartar` cierra el lote sin escribir nada.
+Revisar no escribe nada: la aplicación estudia cada fila por separado y muestra el lote («Lote #N en revisión») con sus filas en grupos, cada uno con su cantidad.
 
-| Veredicto | Significado |
+| Grupo | Qué contiene | Qué hace {guilabel}`Aplicar` |
+|---|---|---|
+| {guilabel}`Con problemas` | Una celda que no se puede leer, una categoría, un canal o un nivel de lactancia que no existe, o un código repetido. La nota de la fila dice cuál. | No entran; las demás sí. |
+| {guilabel}`Nuevos` | Ningún medicamento tiene ese código. | Los crea. |
+| {guilabel}`Cambian` | Un medicamento activo tiene ese código y la fila lo cambia. | Lo actualiza. |
+| {guilabel}`Están retirados` | El medicamento con ese código está retirado. | Restaura solo los marcados, con los valores de la planilla. |
+| {guilabel}`No vienen en la planilla` | Medicamentos activos que la planilla no trae. | Retira solo los marcados. |
+| {guilabel}`Sin cambios` | La fila dice lo mismo que el medicamento. | Nada. |
+
+Nada está marcado al principio. Un medicamento nuevo que tiene el mismo fármaco, concentración y presentación que otro activo lleva un aviso, y entra como cualquiera. En las filas nuevas y en las que cambian, {guilabel}`Editar` permite ajustar la fila antes de aplicar. {guilabel}`Aplicar` escribe todo en una sola operación y dice cuántas filas con problemas no entraron; si la lista cambió desde la revisión, no aplica nada y pide revisar los marcados. {guilabel}`Descartar` cierra el lote sin escribir nada.
+
+La planilla tiene estas columnas, las mismas de la plantilla y de la exportación:
+
+| Columna | Qué lleva |
 |---|---|
-| crear | Ningún medicamento tiene ese código: la fila crea uno nuevo. |
-| actualizar | Un medicamento activo tiene ese código y la fila lo cambia. |
-| sin cambios | Un medicamento activo tiene ese código y la fila dice lo mismo que él. |
-| omitido | El medicamento con ese código está retirado: la importación no lo toca. |
-| duplicado | La planilla repite un código; la nota indica en qué línea apareció primero. |
-| con problemas | Una celda no se pudo leer; la nota dice cuál. La fila no entra y no impide que entren las demás. |
+| Código | La identidad del medicamento. Obligatoria. |
+| Producto | El nombre del producto. |
+| Fármaco (DCI) | El fármaco. |
+| Mg | El valor de la concentración. |
+| Unidad | La unidad de la concentración. |
+| Presentación | La forma farmacéutica. |
+| Categoría | El nombre de una categoría. |
+| Trazador | Sí o No. |
+| GES | Números de problema GES, unidos con «\|». |
+| Restricciones | Textos unidos con «\|». |
+| Abastece | Nombres de canales, unidos con «\|». |
+| Programa | El programa. |
+| Indicación | Texto. |
+| Dosificación | Texto. |
+| Precauciones | Texto. |
+| Observaciones | Los comentarios de farmacia. |
+| Riesgo colinérgico AM | Sí o No. |
+| FDA embarazo | A, B, C, D, X o vacía, que significa sin dato. |
+| Embarazo nota | Texto. |
+| Lactancia | El nombre de un nivel; se reconoce sin importar acentos ni mayúsculas. |
+| Lactancia nota | Texto. |
+| Ajuste renal | Texto. |
 
-La planilla sigue estas reglas:
-
-- **Columnas.** Se leen Código, Producto, Fármaco (DCI), Mg, Unidad, Presentación, Categoría, Trazador, GES, Restricciones, Abastece, Programa, Indicación, Dosificación, Precauciones, Observaciones (o «Comentarios»), Riesgo colinérgico AM, FDA embarazo y Ajuste renal; las demás se ignoran. Los encabezados se reconocen sin importar acentos ni mayúsculas.
-- **Columnas ausentes.** Una columna que el archivo no trae deja ese dato del medicamento como estaba: una planilla con tres columnas actualiza solo esas tres.
+- **Encabezados.** Se reconocen sin importar acentos ni mayúsculas; las demás columnas se ignoran. «Comentarios» vale como «Observaciones», pero no las dos a la vez.
+- **Columnas ausentes y celdas vacías.** Una columna que el archivo no trae deja ese dato como estaba; una celda vacía de una columna que sí trae lo borra.
 - **Unidades.** Si la celda «Mg» trae una unidad conocida («500 mg»), se separa en valor y unidad. Un valor sin unidad entra y queda marcado «falta la unidad». Un valor que cambia sin unidad descarta la unidad guardada.
-- **Separadores.** Las columnas van separadas por punto y coma o por coma. Las celdas con varios valores (GES, restricciones, abastece) van unidas con «|».
-- **Valores.** Trazador y Riesgo colinérgico AM aceptan Sí o No; FDA embarazo acepta A, B, C, D, X o la celda vacía, que significa sin dato.
-- **Palabras desconocidas.** Si la planilla nombra una categoría o un canal que no existe, la fila queda esperando una decisión. Si la palabra misma falta, cerrar el diálogo con {guilabel}`Cerrar` (el lote sigue en revisión), declararla en {guilabel}`Categorías` o {guilabel}`Canales de abastece` y volver a abrir el lote desde {guilabel}`Lotes recientes`. Al resolver los canales, no marcar ninguno deja el medicamento sin canal.
+- **Separadores.** En CSV, las columnas van separadas por punto y coma o por coma.
+- **Límites de un Excel.** Se lee solo la primera hoja. Una celda con error (#VALUE!, #REF!…) cuenta como vacía. Un valor de «Mg» como «3.125» puede ser 3,125 o 3125: la fila queda con problemas hasta que se escriba cuál es.
 
-Un lote en revisión sobrevive al cierre de la página: {guilabel}`Lotes recientes` lo reabre con las decisiones ya tomadas. Un lote aplicado ofrece {guilabel}`Deshacer`: lo que la importación creó se retira y lo que actualizó vuelve a como estaba, salvo los medicamentos que alguien editó después de aplicar, que se conservan. Un deshacer no se puede deshacer; la salida es importar la planilla de nuevo.
+Un canal o un nivel de lactancia que falta se declara en «Configuración»; después se vuelve al lote desde {guilabel}`Lotes recientes` con {guilabel}`Revisar`, se abre la fila con {guilabel}`Corregir` y se presiona {guilabel}`Guardar fila`.
+
+Un lote en revisión sobrevive al cierre de la página, con las correcciones guardadas. Un lote aplicado ofrece {guilabel}`Deshacer` en {guilabel}`Lotes recientes`: lo que creó se retira, lo que actualizó vuelve a como estaba, lo que retiró se restaura y lo que restauró se retira de nuevo. Lo que cambió después del lote se conserva, y el lote que deshace dice cuántos quedaron así («N deshechos · M sin deshacer: …»). Un deshacer no se puede deshacer; la salida es importar la planilla de nuevo.
 
 ### Exportar la planilla
 
 1. Presionar {guilabel}`Exportar planilla` en el menú izquierdo.
 2. Leer lo que lleva el archivo.
-3. Presionar {guilabel}`Descargar`.
+3. Presionar {guilabel}`Excel` o {guilabel}`CSV`.
 
-El archivo `farmacia-AAAA-MM-DD.csv` lleva todos los medicamentos activos, con todas las columnas y separado por punto y coma, listo para abrir en Excel o LibreOffice. Los retirados no van. {guilabel}`Cancelar` cierra el diálogo sin descargar. El archivo se puede reimportar: la revisión lo recibe fila por fila como cualquier planilla. Una celda que empieza con «=», «+», «-» o «@» sale con un apóstrofo delante, para que la hoja de cálculo no la ejecute como fórmula; la importación quita ese apóstrofo.
+El archivo `farmacia-AAAA-MM-DD.xlsx` o `.csv` lleva todos los medicamentos activos, con todas las columnas; el CSV va separado por punto y coma. Los retirados no van. {guilabel}`Cancelar` cierra el diálogo sin descargar. Ambos se pueden volver a importar y, sin cambios en el archivo, todas las filas quedan en {guilabel}`Sin cambios`. En el CSV, una celda que empieza con «=», «+», «-» o «@» sale con un apóstrofo delante, para que la hoja de cálculo no la ejecute como fórmula; la importación quita ese apóstrofo.
 
 ### Importar sin el navegador
 
-La línea de comandos importa la misma planilla por el mismo camino que la pantalla {guilabel}`Importar planilla`, sin abrir el navegador. La ejecuta quien administra la instalación, desde el servidor.
+La línea de comandos importa la misma planilla, Excel o CSV, con las mismas reglas que la pantalla {guilabel}`Importar planilla`, sin abrir el navegador. La ejecuta quien administra la instalación, desde el servidor.
 
 1. Ejecutar el comando con la ruta del archivo y el nombre de quien lo corre:
 
    ```text
-   occ farmacia:import /ruta/a/la/planilla.csv --actor="quien la corre"
+   occ farmacia:import /ruta/a/la/planilla.xlsx --actor="quien la corre"
    ```
 
 2. Leer el número de lote («Lote #N») que informa el comando.
 3. Abrir la aplicación {guilabel}`Farmacia`, presionar {guilabel}`Importar planilla` y abrir el lote desde {guilabel}`Lotes recientes`.
-4. Revisar las filas, tomar las decisiones pendientes y presionar {guilabel}`Aplicar`.
+4. Revisar las filas y presionar {guilabel}`Aplicar`.
 
-Sin `--apply`, el archivo queda en revisión y las decisiones se toman en la aplicación. Con `--apply`, el lote se aplica de inmediato, pero solo si ninguna fila espera una decisión; si alguna la espera, el comando rechaza `--apply` y deja el lote en revisión. `--actor` registra quién corrió la importación y, si se omite, vale «occ». Las reglas del lote son las mismas que en la pantalla.
+Sin `--apply`, el archivo queda en revisión. Con `--apply`, el lote se aplica de inmediato y las filas con problemas quedan fuera; el comando dice cuántas. El comando nunca retira ni restaura. `--actor` registra quién corrió la importación y, si se omite, vale «occ».
 
 ## Verificación
 
 - Después de {guilabel}`Guardar`, la ficha termina con «Actualizado el …» con la fecha y el nombre de la cuenta.
 - Un medicamento retirado aparece bajo los resultados al buscarlo, para quien edita.
-- Después de {guilabel}`Aplicar`, la página se recarga con la lista al día, y {guilabel}`Lotes recientes` muestra el lote como «aplicado».
-- Después de {guilabel}`Deshacer` un lote, el diálogo sigue abierto y {guilabel}`Lotes recientes` muestra un lote nuevo que «deshace el lote #N», con cuántos medicamentos deshizo («N deshechos») y, si dejó alguno como estaba, cuántos y por qué. Al cerrar el diálogo, la página se recarga.
+- Después de {guilabel}`Aplicar`, la página dice «Lote aplicado.», la lista queda al día y {guilabel}`Lotes recientes` muestra el lote como «aplicado».
+- Después de {guilabel}`Deshacer` un lote, {guilabel}`Lotes recientes` muestra un lote nuevo que «deshace el lote #N», con cuántos medicamentos deshizo («N deshechos») y, si dejó alguno como estaba, cuántos y por qué.
 - Después de importar con `occ farmacia:import`, {guilabel}`Lotes recientes` muestra el lote con el número que informó el comando.
-- Después de {guilabel}`Descargar`, el navegador guarda el archivo `farmacia-AAAA-MM-DD.csv` con la fecha del día.
+- Después de {guilabel}`Excel` o {guilabel}`CSV`, el navegador guarda el archivo `farmacia-AAAA-MM-DD` con la fecha del día.
 
 ## Problemas frecuentes
 
@@ -195,9 +253,9 @@ Sin `--apply`, el archivo queda en revisión y las decisiones se toman en la apl
 | «Todavía no hay medicamentos» | La lista está vacía: importar la planilla o agregar el primer medicamento. |
 | «Nada coincide con lo que buscas» | Probar con menos palabras o quitar un filtro. |
 | «Escribe la concentración o borra la unidad.» o «Elige la unidad.» | Completar los dos campos o dejar ambos vacíos. |
-| {guilabel}`Aplicar` no se habilita | Hay filas que esperan una decisión de vocabulario. Marcar {guilabel}`Solo filas que esperan una decisión` y resolverlas. |
+| {guilabel}`Aplicar` no se habilita («No hay nada que aplicar.») | Ninguna fila crea ni cambia un medicamento y no hay nada marcado. Corregir las filas con problemas o marcar lo que se quiera retirar o restaurar. |
 | «El archivo supera los 8 MB.» | Elegir un archivo más pequeño. |
 | «La primera fila debe ser el encabezado y no tiene una columna «Código». …» | Agregar la columna Código a la fila de encabezado. |
 | {guilabel}`Quitar` no se habilita en una categoría o un canal («Está en uso») | Reclasificar los medicamentos que usan esa palabra, o quitarles el canal. Los retirados también cuentan. |
-| La lista no muestra el cambio de un colega | Al volver a la ventana de Farmacia después de usar otra, la página se recarga sola, salvo que haya una ficha, una página de configuración o un diálogo abierto. |
+| La lista no muestra el cambio de un colega | Al volver a la ventana de Farmacia después de usar otra, la página se recarga sola, salvo que haya una ficha, la página de importación, una de configuración o un diálogo abierto. |
 | Un mensaje de error rojo | El mensaje dice qué falló. Corregir lo que nombra y repetir la acción; si se repite, avisar a la administración de la plataforma. |

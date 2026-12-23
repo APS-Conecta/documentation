@@ -3,7 +3,7 @@ tipo: referencia
 esqueleto: contratos
 audiencia: desarrollo
 apps: [farmacia]
-resumen: "Contratos de farmacia: diseño del vademécum, permisos, superficie OCS, estados de la importación CSV por etapas, errores, invariantes, fallos y deuda técnica."
+resumen: "Contratos de farmacia: diseño, permisos, superficie OCS, importación Excel o CSV por etapas, errores, invariantes, fallos y deuda técnica."
 ---
 # farmacia
 
@@ -11,22 +11,22 @@ resumen: "Contratos de farmacia: diseño del vademécum, permisos, superficie OC
 
 Farmacia es la aplicación del vademécum del CESFAM: la lista de medicamentos con su cobertura y su información de seguridad clínica, sin datos de pacientes y sin stock. Es una app de Nextcloud 34 para PHP 8.2 a 8.5, con licencia AGPL-3.0-or-later. El uso diario está en {doc}`/usuario/farmacia`.
 
-APS Conecta Gestión la ofrece como aplicación opcional del asistente, desactivada por omisión: quien la elige recibe la release más nueva compatible con su Nextcloud, publicada y firmada en el repositorio propio de la aplicación, sin contactar la tienda de aplicaciones (ADR-0017 de la suite); `main` sigue siendo el tronco de desarrollo (ADR-0005). La fase de aplicaciones la habilita sin restricción de grupos: toda cuenta del establecimiento la ve. La aplicación no lee configuración; sus únicos datos de instancia son los dos vocabularios, que se editan en la propia aplicación.
+APS Conecta Gestión la ofrece como aplicación opcional del asistente, desactivada por omisión: quien la elige recibe la release más nueva compatible con su Nextcloud, publicada y firmada en el repositorio propio de la aplicación, sin contactar la tienda de aplicaciones (ADR-0017 de la suite); `main` sigue siendo el tronco de desarrollo (ADR-0005). La fase de aplicaciones la habilita sin restricción de grupos: toda cuenta del establecimiento la ve. La aplicación no tiene ajustes; sus datos de instancia editables son tres vocabularios (categorías, canales de abastece y niveles de lactancia), que se editan en la propia aplicación.
 
 | Decisión | Registro en el repositorio | Consecuencia de diseño |
 |---|---|---|
-| La planilla es una proyección, no el dato | `docs/adr/0001-the-planilla-is-a-projection-not-the-data.md` | La base de datos es la fuente de verdad. La exportación es la lista activa completa y la importación etapa y juzga cada fila antes de escribir. |
+| La planilla es una proyección, no el dato | `docs/adr/0001-the-planilla-is-a-projection-not-the-data.md` | La base de datos es la fuente de verdad. La exportación es la lista activa completa y la importación etapa y juzga cada fila antes de escribir. Una importación retira o restaura solo lo que una persona marca. |
 | Desplegables sobre un solo conjunto | `docs/adr/0007-dropdown-filters-over-one-dataset-replace-the-lentes.md` | Los filtros son funciones puras en el navegador sobre una sola lista, uno por desplegable y combinables; vacío significa «sin dato». La API OCS filtra por su cuenta en el servidor. |
 | Farmacia edita, todos leen | `docs/adr/0006-pharmacy-edits-everyone-reads.md` | Un solo middleware, `EditorsOnly`, protege cada escritura, la importación completa y la exportación: integrantes de `role-jefe-farmacia` y `role-quimico-farmaceutico` y administradores. |
-| Retirar y restaurar son lógicos | `docs/adr/0003-retirar-and-restaurar-are-logical-nothing-is-deleted.md` | `DELETE /medications/{id}` marca `retired`; nada se borra, y una importación no revive un registro retirado. |
+| Retirar y restaurar son lógicos | `docs/adr/0003-retirar-and-restaurar-are-logical-nothing-is-deleted.md` | `DELETE /medications/{id}` marca `retired`; nada se borra, y una importación restaura un registro retirado solo si una persona lo marca. |
 | La lista es un vademécum, no un stock | `docs/adr/0004-the-arsenal-is-a-vademecum-not-a-stock.md` | `farmacia_medication` no tiene columnas de cantidad ni vencimiento; «Sin disponibilidad» es una marca con su fecha. Convertirla en un sistema de stock exige una migración con su propio ADR. |
 | Una acción auditada deja una línea en `nextcloud.log` | `docs/adr/0005-an-audited-action-leaves-one-line-in-nextcloud-log.md` | Alta, edición, retiro, restauración y marca de disponibilidad desde la aplicación; alta, edición y lectura de un medicamento por OCS; y aplicación y reversión de un lote: cada una escribe una línea `HIPAA_AUDIT` por el logger de la aplicación, en nivel `warning`, el más bajo que conserva una instancia con el `loglevel` 2 predeterminado. |
 
-Hay una sola vía de escritura: el formulario, la API OCS y un lote aplicado escriben a través de `MedicationService`, de modo que ninguna puerta puede discrepar sobre qué es un registro. La carga desde el navegador y el comando occ `farmacia:import` terminan en el mismo `ImportService`. La planilla lleva etiquetas que se pliegan a slugs con `Text` de aps-common, y el contrato OCS lleva ids. El servidor, en `Access`, decide quién edita, y la página recibe ese dato para no ofrecer lo que rechazaría; a quien solo lee no le llegan registros retirados. Los vocabularios se direccionan por slug, porque el slug sobrevive a un cambio de nombre.
+Hay una sola vía de escritura: el formulario, la API OCS y un lote aplicado escriben a través de `MedicationService`, de modo que ninguna puerta puede discrepar sobre qué es un registro. La carga desde el navegador y el comando occ `farmacia:import` terminan en el mismo `ImportService`; un `.xlsx` y un CSV dan las mismas filas de celdas, y el `.xlsx` se lee y escribe con `XlsxReader` y `XlsxWriter` de {doc}`aps-common <aps-common>`. La impresión la arma el navegador, con las hojas a tamaño real y sin biblioteca PDF. La planilla lleva etiquetas que se pliegan a slugs con `Text` de aps-common, y el contrato OCS lleva ids. El servidor, en `Access`, decide quién edita, y la página recibe ese dato para no ofrecer lo que rechazaría; a quien solo lee no le llegan registros retirados. Las categorías y los canales se direccionan por slug, porque el slug sobrevive a un cambio de nombre; los niveles de lactancia, por su id.
 
-Las 16 categorías terapéuticas se siembran en el paso de reparación `EnsureSeedData`, registrado para la instalación y para después de cada migración: el `postSchemaChange` de una migración no corre en la primera habilitación. El paso solo escribe en una tabla vacía, así que una categoría renombrada o quitada no reaparece. `farmacia_abastece` empieza vacía, porque los canales de abastece son configuración de cada establecimiento (ADR-0009).
+Las 16 categorías terapéuticas se siembran en el paso de reparación `EnsureSeedData`, registrado para la instalación y para después de cada migración: el `postSchemaChange` de una migración no corre en la primera habilitación. El paso solo escribe en una tabla vacía, así que una categoría renombrada o quitada no reaparece. Los niveles «Evitar», «Precaución» y «Compatible» se siembran en el mismo paso, una sola vez y solo en una tabla vacía. `farmacia_abastece` empieza vacía, porque los canales de abastece son configuración de cada establecimiento (ADR-0009).
 
-El esquema son ocho tablas: `farmacia_medication`, `farmacia_category`, `farmacia_abastece`, `farmacia_medication_abastece`, `farmacia_medication_ges`, `farmacia_medication_restriction`, `farmacia_import` y `farmacia_import_row`.
+El esquema son nueve tablas: `farmacia_medication`, `farmacia_category`, `farmacia_breastfeeding`, `farmacia_abastece`, `farmacia_medication_abastece`, `farmacia_medication_ges`, `farmacia_medication_restriction`, `farmacia_import` y `farmacia_import_row`.
 
 ## Contratos de componentes y API
 
@@ -41,7 +41,7 @@ Las rutas internas de `appinfo/routes.php`, el comando occ, los ajustes y los tr
 Mapa de módulos <../_generated/mapa/farmacia>
 ```
 
-**Rutas internas.** Responden JSON. Toda ruta salvo `GET /` es para editores: a otra cuenta responden 403 con `{"message": "<frase en español>"}`. Una solicitud entendida y rechazada responde 422 con `{"message": …}`, y un registro inexistente, 404 con `{"message": "no existe"}`. Las escrituras llevan protección CSRF; `GET /export` la omite, porque una descarga por navegación no envía el token. Cada escritura de vocabulario responde con la lista completa, no con la fila cambiada. `POST /import` recibe el archivo en el campo `file` y rechaza más de 8 MiB antes de leerlo.
+**Rutas internas.** Responden JSON. Toda ruta salvo `GET /` es para editores: a otra cuenta responden 403 con `{"message": "<frase en español>"}`. Una solicitud entendida y rechazada responde 422 con `{"message": …}`, y un registro inexistente, 404 con `{"message": "no existe"}`. Las escrituras llevan protección CSRF; `GET /export` y `GET /export/template` la omiten, porque una descarga por navegación no envía el token. Cada escritura de vocabulario responde con la lista completa, no con la fila cambiada. `POST /import` recibe el archivo `.xlsx` o CSV en el campo `file` y rechaza más de 8 MiB antes de leerlo; el lector de Excel tiene además los topes que describe {doc}`aps-common <aps-common>`. `PUT /import/rows/{id}` corrige una fila entera, y `POST /import/{id}/apply` recibe los medicamentos por retirar (`retire`, con los que la revisión mostró en `shown`) y las filas por restaurar (`restore`).
 
 **Superficie OCS.** Se registra por atributo en `ApiController`, no en `appinfo/routes.php`. Su contrato es el archivo `openapi.json` del repositorio, que `scripts/openapi.sh` genera desde el controlador; no se edita a mano.
 
@@ -61,13 +61,14 @@ Mapa de módulos <../_generated/mapa/farmacia>
 - **Idempotencia.** El contrato no define claves de idempotencia. El índice único `farm_med_codigo_idx` hace que un `POST` repetido con el mismo código responda 422 con «El código «…» ya existe.».
 - **Sin revisión.** Las escrituras OCS cambian el medicamento directamente, sin la revisión por etapas de la importación.
 
-El payload es el mismo que renderiza la interfaz: las 21 claves de `Medication::toClient()` más las tres listas hijas.
+El payload es el mismo que renderiza la interfaz: las 25 claves de `Medication::toClient()` más las tres listas hijas.
 
 | Claves | Tipo |
 |---|---|
 | `id`, `categoryId` | entero |
+| `breastfeedingLevelId` | entero o `null` |
 | `codigo`, `producto` | texto, obligatorio |
-| `farmaco`, `mg`, `unit`, `presentacion`, `programa`, `indicacion`, `dosificacion`, `precauciones`, `observaciones`, `ajusteRenal`, `updatedBy` | texto o `null`; `updatedBy` es el nombre visible de la cuenta |
+| `farmaco`, `mg`, `unit`, `presentacion`, `programa`, `indicacion`, `dosificacion`, `precauciones`, `observaciones`, `ajusteRenal`, `pregnancyNote`, `breastfeedingLevel`, `breastfeedingNote`, `updatedBy` | texto o `null`; `breastfeedingLevel` es el nombre del nivel y `updatedBy` el nombre visible de la cuenta |
 | `trazador`, `riesgoColinergicoAm`, `retired` | booleano |
 | `fdaEmbarazo` | `A`, `B`, `C`, `D`, `X` o `null` (sin dato, no lo mismo que segura) |
 | `updatedAt`, `unavailableSince` | `Y-m-d H:i:s` o `null` |
@@ -81,11 +82,11 @@ El payload es el mismo que renderiza la interfaz: las 21 claves de `Medication::
 POST /import · occ farmacia:import
             │
             ▼
-         staged ◀── POST /import/rows/{id}/decision (por fila)
+         staged ◀── PUT /import/rows/{id} (corregir una fila)
           │   │
           │   └── POST /import/{id}/discard ──▶ discarded
           │
-          │  POST /import/{id}/apply · --apply  (0 filas unresolved-vocabulary)
+          │  POST /import/{id}/apply · --apply
           ▼
         applied ── POST /import/{id}/revert ──▶ lote nuevo: applied, reverts_id = id
 ```
@@ -93,19 +94,20 @@ POST /import · occ farmacia:import
 | Transición | Guarda | Efectos |
 |---|---|---|
 | → `staged` | El archivo tiene encabezado con la columna «Código» y al menos una fila. | El lote y sus filas se insertan en una transacción, con el SHA-256 del archivo, el actor y los contadores por disposición. Ninguna tabla de medicamentos cambia. |
-| `staged`, decisión de fila | Lote `staged`; la disposición no es `duplicate`, `skipped` ni `unsupported`; la decisión trae `categoryId` o `abastece`. | Escribe la resolución en el payload de la fila, recalcula la disposición contra el registro actual y reduce la nota a lo que sigue pendiente. Nunca reescribe las celdas de la planilla. |
-| `staged` → `applied` | Lote `staged`; ninguna fila `unresolved-vocabulary`. | Cada fila `create` o `update` escribe por `MedicationService` dentro de una transacción; cada `update` guarda su imagen previa; los contadores se recalculan desde las filas recorridas; se marca `applied_at`. |
-| `staged` → `discarded` | Lote `staged`. | El lote se cierra. Las filas quedan como registro de lo rechazado, y `decide()` y `apply()` rechazan un lote que ya no está en revisión. |
-| `applied` → lote de reversión | Lote `applied`; no es una reversión; ningún lote lo revirtió antes. | Crea un lote `applied` con `reverts_id`. Lo creado se retira y lo actualizado recibe su imagen previa completa; un medicamento con `updated_at` posterior a `applied_at` queda como está y se cuenta como omitido. |
+| `staged`, corrección de fila | Lote `staged`. | Reemplaza las celdas de la fila y la juzga de nuevo, igual que a una carga, junto con las filas que comparten su código. |
+| `staged` → `applied` | Lote `staged`; alguna fila crea o actualiza, o hay algo marcado para retirar o restaurar. | Cada fila `create` o `update` sin problemas escribe por `MedicationService` dentro de una transacción; las filas con problemas quedan fuera. Los marcados se retiran o se restauran con los valores de la planilla y quedan registrados en el lote; si la lista cambió desde la revisión, no se aplica nada. Cada escritura sobre un registro existente guarda su imagen previa; los contadores se recalculan desde las filas recorridas; se marca `applied_at`. |
+| `staged` → `discarded` | Lote `staged`. | El lote se cierra. Las filas quedan como registro de lo rechazado, y `correct()` y `apply()` rechazan un lote que ya no está en revisión. |
+| `applied` → lote de reversión | Lote `applied`; no es una reversión; ningún lote lo revirtió antes. | Crea un lote `applied` con `reverts_id`. Lo creado se retira, lo actualizado recibe su imagen previa completa, lo retirado se restaura y lo restaurado vuelve a sus valores y se retira de nuevo; un medicamento con `updated_at` posterior a `applied_at` queda como está y se cuenta como omitido. |
 
-**Fila de importación** (`farmacia_import_row`). Lleva dos ejes. `status` es el triaje de la revisión (`staged`, `unresolved-vocabulary`, `invalid`) y `disposition` es lo que haría la aplicación hoy. `before_values` queda en `null` mientras el lote está en revisión y se captura al aplicar.
+**Fila de importación** (`farmacia_import_row`). Lleva dos ejes. `status` es el triaje de la revisión (`staged`, `unresolved-vocabulary`, `invalid`) y `disposition` es lo que haría la aplicación hoy; una fila con `status` distinto de `staged` no entra. `before_values` queda en `null` mientras el lote está en revisión y se captura al aplicar.
 
 | `disposition` | Condición |
 |---|---|
 | `create` | Ningún medicamento almacenado tiene el código. |
-| `update` | Un medicamento activo tiene el código y la fila lo cambiaría; es provisional mientras haya decisiones pendientes. |
+| `update` | Un medicamento activo tiene el código y la fila lo cambiaría; es provisional mientras la fila tenga problemas. |
 | `unchanged` | Un medicamento activo tiene el código y la fila derivada coincide con él. |
-| `skipped` | El medicamento con ese código está retirado: una importación no deshace un retiro local. |
+| `skipped` | El medicamento con ese código está retirado: solo se restaura si la persona marca la fila. |
+| `restore` | La fila de un retirado que la aplicación restauró; solo existe en un lote aplicado. |
 | `duplicate` | La planilla repite el código; la primera fila es la dueña y la nota nombra su línea. |
 | `unsupported` | La fila no se puede leer como medicamento; su `status` es `invalid` y la nota nombra la celda. |
 
@@ -121,7 +123,7 @@ POST /import · occ farmacia:import
 | 400 (OCS) | Consulta ininteligible: `gestacion` fuera de `A`–`X`, o `renal_ajuste` distinto de `0` y `1`. | No. | Corregir el parámetro. |
 | 412 (OCS) | Falta el encabezado `OCS-APIRequest: true`. | Sí, con el encabezado. | Enviar el encabezado. |
 
-- **Rechazo al aplicar.** Nombra la línea de la planilla («La línea N no se pudo aplicar: …»); la transacción se revierte entera y el lote sigue `staged`.
+- **Rechazo al aplicar.** Nombra la línea de la planilla («La línea N no se pudo aplicar: …»); la transacción se revierte entera y el lote sigue `staged`. Si un medicamento marcado para retirar o restaurar cambió desde la revisión, tampoco se aplica nada y el mensaje dice cuáles.
 - **Código desaparecido.** Si el código de una fila `update` dejó de existir entre la revisión y la aplicación, la aplicación se rechaza con la instrucción de importar la planilla de nuevo.
 - **Reversión parcial.** La reversión no aborta por un registro que no puede restaurar (por ejemplo, una categoría quitada después de aplicar): lo deja como está y lo cuenta.
 - **Frases en la interfaz.** Cuando el servidor responde con `message`, la interfaz muestra esa frase; sin respuesta, muestra una frase propia que termina en «Revisa la conexión e inténtalo de nuevo.». La consola registra una etiqueta estable, el mensaje y el estado HTTP, nunca el cuerpo de la solicitud.
@@ -132,11 +134,11 @@ POST /import · occ farmacia:import
 - **Aplicación atómica.** Una transacción cubre todo el recorrido: si la fila 300 falla, no entra ninguna. Las transacciones anidadas de `MedicationService` no abren puntos de guardado en Nextcloud 34 (DBAL 3, con los puntos de guardado desactivados): el `commit()` anidado no hace nada y el `rollBack()` anidado marca la conexión para revertir, de modo que gana el `rollBack()` externo. `ApplyRollbackTest` fija este comportamiento.
 - **Imagen previa.** Se lee dentro de la misma transacción que va a escribir: el guardado de un colega entre medio queda en la imagen y no debajo de ella.
 - **Predicción igual a escritura.** `ImportService::derivedInput()` se declara una vez y la usan las dos fases: una fila `unchanged` se aplica sin tocar `updated_at`, y una reversión posterior no la confunde con una edición manual.
-- **Disposición viva.** Cada decisión recalcula la disposición contra el registro tal como está en ese momento: un medicamento retirado entre la carga y la decisión se lee `skipped`.
+- **Disposición viva.** Cada corrección recalcula la disposición contra el registro tal como está en ese momento: un medicamento retirado entre la carga y la corrección se lee `skipped`.
 - **Integridad referencial en el servicio.** El esquema no tiene claves foráneas. Quitar una palabra de vocabulario cuenta sus usos, retirados incluidos, y borra dentro de una sola transacción.
 - **Unicidad por índice.** Los slugs, `codigo`, los pares medicamento–GES y medicamento–canal, y el par lote–línea tienen índices únicos. Una colisión de slug o de código se traduce a una frase que nombra lo que escribió la persona; las listas hijas se deduplican antes de insertar. Solo los vocabularios agregan una comprobación previa, porque la importación encuentra una palabra por el plegado de su etiqueta: al agregar y al renombrar, `VocabularyService::refuseIfNameTaken()` rechaza una etiqueta cuyo plegado coincide con el slug de otra palabra o con el plegado de su etiqueta, algo que el índice no ve. La comprobación no toma bloqueo: el índice sigue guardando los agregados concurrentes, y nada guarda dos renombres concurrentes.
 - **Última escritura.** `MedicationService::update()` no recibe ni compara una versión del registro: dos guardados concurrentes del mismo medicamento se resuelven por orden de llegada.
-- **Sincronización entre pestañas.** Es una recarga completa al volver a la ventana, sin sondeo ni rutas nuevas. No se recarga mientras hay una ficha, una importación, una exportación o una página de configuración abierta.
+- **Sincronización entre pestañas.** Es una recarga completa al volver a la ventana, sin sondeo ni rutas nuevas. No se recarga mientras hay una ficha, la página de importación, una exportación, una vista de impresión o una página de configuración abierta, ni mientras falta una respuesta. Después de aplicar o deshacer un lote, la página vuelve a pedir las listas sin recargarse.
 - **Orden de rutas.** `/import/batches` se declara antes de `/import/{id}`, y ninguna ruta `GET` de medicamentos recibe un `{id}`: `/medications/retired` no se confunde con un id.
 
 ## Dominios de fallo
@@ -159,9 +161,10 @@ POST /import · occ farmacia:import
 - **Lotes recientes.** `ImportBatchMapper::findRecent()` devuelve los 25 lotes más recientes; es el camino de vuelta a un lote, no un historial.
 - **Escala.** La búsqueda es una subcadena sobre texto plegado, sin ranking, y la lista completa viaja como estado inicial de la página: el techo asumido es un vademécum de cientos de filas.
 - **Separadores.** El lector CSV distingue solo punto y coma y coma; un archivo separado por tabuladores se rechaza por no tener la columna Código.
-- **Ida y vuelta.** Una celda que empieza de verdad con «'=» no sobrevive a la exportación y la reimportación. Una restricción guardada que contiene «|» tampoco: la etapa marca esa fila con problemas. Una palabra de vocabulario renombrada tampoco: la exportación escribe el nombre nuevo, que ya no coincide con el slug conservado, y la revisión pide decidirla.
+- **Límites de Excel.** Se lee la primera hoja y una celda con error cuenta como vacía. El lector no dice si una celda es número, así que un «Mg» con la forma de «3.125» queda con problemas hasta que se escriba cuál es, salvo que coincida con el valor ya guardado.
+- **Ida y vuelta.** Una celda que empieza de verdad con «'=» no sobrevive a la exportación y la reimportación. Una restricción guardada que contiene «|» tampoco: la etapa marca esa fila con problemas. Una categoría o un canal renombrado tampoco: la exportación escribe el nombre nuevo, que ya no coincide con el slug conservado, y la fila queda con problemas.
 - **Idioma.** La interfaz escribe sus textos como literales en español, sin `t()` ni catálogo de traducción.
 - **Nombre de ruta.** `farmacia.medication.destroy` retira, no destruye; el nombre se conserva porque la ruta es contrato público.
 - **Pruebas.** La suite de integración corre contra la instancia de desarrollo con PostgreSQL real, pero ningún job de CI la ejecuta.
 - **Semilla.** Las 16 categorías sembradas tienen huecos conocidos, como la falta de una categoría oftálmica; se corrigen editando el vocabulario, no el código.
-- **Versión instalada.** La versión vigente es la última release firmada del repositorio propio; `main` puede llevar sin publicar el endurecimiento (un solo trait de rechazo, puertas tipadas, topes declarados en un solo lugar) y el payload OCS tipado, que llegan a los CESFAM con la siguiente release. Los cambios visibles se registran en {doc}`/proyecto/novedades/farmacia`.
+- **Versión instalada.** La versión vigente es la última release firmada del repositorio propio. Los cambios visibles se registran en {doc}`/proyecto/novedades/farmacia`.
