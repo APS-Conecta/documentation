@@ -14,7 +14,7 @@ resumen: "Contratos de recursos-humanos: el registro oficial de permisos del per
 - **El saldo es la suma de los movimientos.** Ningún saldo se guarda ni se escribe encima: cada concesión, uso, anulación, corrección y cierre de año es un movimiento fechado, con quién lo hizo y por qué. Un año cerrado no recibe movimientos (ADR 0001 del repositorio).
 - **Las reglas son datos.** Las cifras de la ley viven en versiones de la norma fechadas que llegan con las actualizaciones de la aplicación, nunca en el código; cada solicitud contada guarda la versión con que se contó (ADR 0002).
 - **La planilla de respaldo es una copia.** La aplicación la reescribe después de cada cambio; una copia corregida vuelve solo por la subida revisada (ADR 0003).
-- **«IA» no lee sus datos** (ADR 0004), y el RUT con el nombre y los apellidos es la llave de la persona (ADR 0006).
+- **«IA» no lee sus datos** (ADR 0004), y la cuenta de Nextcloud es la llave de la persona (ADR 0007): cada cuenta habilitada tiene su ficha, con el nombre de la cuenta.
 
 El vocabulario está en el `CONTEXT.md` del repositorio y la API OCS, en su `openapi.json`, generado desde el controlador.
 
@@ -45,12 +45,12 @@ Cada cuenta tiene un tope de 120 lecturas y 30 escrituras por minuto, contra un 
 
 ### Recursos
 
-Las personas se nombran por su RUT (`{rut}`); las solicitudes, por su `id`. La descripción completa de cada operación, sus parámetros y sus respuestas está en `openapi.json`.
+Las personas se nombran por su cuenta (`{uid}`); las solicitudes, por su `id`. La descripción completa de cada operación, sus parámetros y sus respuestas está en `openapi.json`.
 
 | Recurso | Operaciones |
 |---|---|
 | Quien llama | `GET me`: la cuenta, sus roles y su ficha con saldos, disponible, años de servicio, movimientos y quién decide |
-| Personas | `GET people`, `POST people`, `GET people/{rut}`, `GET team`; `POST people/{rut}/regimes` y `GET people/{rut}/regimes/recount`; `POST people/{rut}/start-date` y `GET people/{rut}/start-date/recount`; `POST people/{rut}/corrections`, `POST people/{rut}/administrative-days`, `POST people/{rut}/jefatura` y `POST people/{rut}/stand-ins` |
+| Personas | `GET people`, `GET people/{uid}`, `GET people/{uid}/cartola`, `GET team`; `POST people/{uid}/regimes` y `GET people/{uid}/regimes/recount`; `POST people/{uid}/start-date` y `GET people/{uid}/start-date/recount`; `POST people/{uid}/prior-service` y `GET people/{uid}/prior-service/recount`; `POST people/{uid}/corrections`, `POST people/{uid}/administrative-days`, `POST people/{uid}/jefatura`, `POST people/{uid}/shift` y `POST people/{uid}/stand-ins` |
 | Solicitudes | `GET requests`, `POST requests`, `GET requests/{id}`, `GET requests/{id}/receipt`, `GET requests/preview`, `GET requests/on-behalf`; `GET requests/accumulation/preview` y `POST requests/accumulation`; `POST requests/{id}/withdrawal` y `POST requests/{id}/cancellation` |
 | Decisiones | `GET decisions`; `POST requests/{id}/approval`, `POST requests/{id}/rejection`, `POST requests/{id}/acknowledgement`, `POST requests/{id}/cancellation/confirmation` y `POST requests/{id}/cancellation/non-confirmation` |
 | Registros | `GET registrations`; `POST requests/{id}/registration`, `POST requests/{id}/outside-registration`, `POST requests/{id}/adjustment`, `POST requests/{id}/cancellation/registration` y `POST sick-leaves` |
@@ -60,11 +60,13 @@ Las personas se nombran por su RUT (`{rut}`); las solicitudes, por su `id`. La d
 | Totales | `GET totals` |
 | Carga inicial | `GET initial-load/template`, `POST initial-load/preview` y `POST initial-load` |
 | Planilla de respaldo | `POST record-sheet/preview` y `POST record-sheet` |
-| Ajustes | `GET` y `POST settings/delegation`; `GET` y `POST settings/overview-groups` |
+| Ajustes | `GET` y `POST settings/delegation`; `GET` y `POST settings/overview-groups`; `GET settings/setup` |
 
 `GET requests/{id}/receipt` responde el comprobante en PDF de una solicitud registrada, como `application/pdf` con el nombre «Comprobante folio N.pdf», a quien lee la solicitud: la persona, su jefatura directa, quien la decide, quien dio un paso de su recorrido, Recursos Humanos y los grupos con vista general. Una solicitud sin registrar responde 404 con «Esta solicitud no tiene comprobante.». El comprobante se genera al registrar la solicitud y lo encabeza el nombre del establecimiento de la clave `establishment` de la configuración de la aplicación ({ref}`recursos-humanos-establecimiento`).
 
 Las subidas de la carga inicial y de la planilla de respaldo van en el campo multipart `file`: un `.xlsx` de a lo más 5 MB y 2000 filas completadas. Cada `preview` revisa sin escribir nada; la operación sin `preview` revisa de nuevo y escribe.
+
+`POST requests`, `POST requests/accumulation` y `POST sick-leaves` piden `givenNames` y `surnames`, la firma escrita de la solicitud, que se lee como `writtenSignature`. Quien decide lee además `overlap`: las ausencias de esos días de la misma jefatura directa.
 
 ### Respuestas y rechazos
 
