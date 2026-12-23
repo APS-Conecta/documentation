@@ -29,7 +29,8 @@ the org's agent rules check at the commit `.github/workflows/aps-agent-rules.yml
 at the commit and over the paths `.github/workflows/aps-voice-check.yml` names.
 `APS_ORG_ROOT=<dir> tools/roster.sh` clones the roster (every `catalogo.yml` repository) there;
 run the gate with that `APS_ORG_ROOT`, `SUITE_SRC=$APS_ORG_ROOT/gestion-aio` and `gh`
-authenticated.
+authenticated. A capture a pull request adds or changes is read by the «Capture check» step of the `build` job
+in `.github/workflows/build.yml`.
 
 - **Standards:** the org's code rules are the site's [«Estándares de código»](desarrollo/estandares-de-codigo.md) page.
 - **Seams:** a test lives at the site's own gates, `build` and `docs`: a change is proven by the check that would fail without it. A pull request names the seam its test lives at; a test at any other seam is a review finding.

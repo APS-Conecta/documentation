@@ -7,6 +7,11 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- A pull request fails when a capture it adds or changes shows a RUT or a phrase of
+  `tools/capture-phrases.txt` (#563).
+
 ### Changed
 
 - «aps-common» (#552): the page describes the Workbook classes (`XlsxReader`, `XlsxWriter`,
