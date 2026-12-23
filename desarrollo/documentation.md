@@ -28,9 +28,9 @@ Cada página declara en su encabezado `tipo`, `audiencia`, `apps` y `resumen`, y
 
 ### Reglas de las guías
 
-Una guía es una página de `usuario/`, `administracion/` o `desarrollo/` que se escribe o se reescribe con estas reglas; `tools/check-structure.py` (`make structure`) las exige.
+Una guía es una página de `usuario/`, `administracion/` o `desarrollo/` que se escribe o se reescribe con estas reglas; `tools/check-structure.py` (`make structure`) exige el encabezado y las secciones, y avisa sobre la extensión; las demás reglas las comprueba la revisión.
 
-- **Encabezado.** `perfil` es el lector de la página y `version` es la aplicación y la versión con que se siguió, por ejemplo `Farmacia 0.16.0`. La página muestra bajo su título «Perfil: …» y «Comprobada con …» (`show_reader` en `_ext/pagefind_meta.py`). `version` sin `perfil` es un error; `perfil` sin `version` es válido.
+- **Encabezado.** `perfil` es el lector de la página y `version` es la aplicación y la versión con que se siguió, por ejemplo `Farmacia 0.16.0`. La página muestra bajo su título «Perfil del usuario final: …» y «Comprobada con …» (`show_reader` en `_ext/pagefind_meta.py`). `version` sin `perfil` es un error; `perfil` sin `version` es válido.
 - **Perfiles.** Guías de uso: «Personal clínico y administrativo». Páginas de administración: «Administradores de la suite en el establecimiento». Instalación y operación: «Equipo de informática municipal». Páginas de desarrollo: «Desarrolladores».
 - **Secciones.** Una o dos frases dicen para qué sirve la aplicación; siguen «Requisitos», «Pasos» y «Problemas frecuentes». «Objetivo» y «Verificación» son opcionales. Las páginas de administración añaden «Qué datos guarda», entre «Pasos» y «Problemas frecuentes». Las páginas de desarrollo mantienen «Propósito y diseño» primero y pueden terminar con «Preparar el entorno», «Cambiar», «Probar», «Publicar» y «Corregir una falla», en ese orden.
 - **Pasos.** Numerados, en voz activa y en imperativo de «tú», con una acción principal cada uno. El resultado esperado es una frase corta, solo donde ayuda. Los botones, campos y mensajes se citan tal como los muestra la aplicación publicada, y las personas ven nombres de cargo, nunca identificadores de grupo.

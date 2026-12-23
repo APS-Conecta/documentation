@@ -42,7 +42,6 @@ SITE_STRUCTURE = {
     "keys": ["tipo", "audiencia", "apps", "resumen"],
     "tipos": ["tutorial", "guia", "referencia", "explicacion"],
     "resumen_max": 160,
-    "perfil_requires": "version",
     "catalog": "catalogo.yml",
     "skeleton_exempt": ["index.md"],
     "skeletons": {
@@ -156,8 +155,8 @@ def problems(rel: str, text: str, catalog: list) -> list:
     elif catalog:
         apps = [a.strip() for a in fm["apps"][1:-1].split(",") if a.strip()]
         out += [f"apps nombra '{a}', que no está en el catálogo" for a in apps if a not in catalog]
-    if fm.get(cfg["perfil_requires"]) and not fm.get("perfil"):
-        out.append(f"{cfg['perfil_requires']} exige perfil")
+    if fm.get("version") and not fm.get("perfil"):
+        out.append("version exige perfil")
     if len(fm["resumen"]) > cfg["resumen_max"]:
         out.append(f"resumen de {len(fm['resumen'])} caracteres (máximo {cfg['resumen_max']})")
     if rel.rsplit("/", 1)[-1] in cfg["skeleton_exempt"]:

@@ -25,11 +25,11 @@ class ReaderLinesTest(unittest.TestCase):
     def test_perfil_and_version_show_under_the_title(self):
         self.assertEqual(
             shown({"perfil": "Personal clínico y administrativo", "version": "Farmacia 0.16.0"}),
-            ["Farmacia", "Perfil: Personal clínico y administrativo<br>Comprobada con Farmacia 0.16.0", "Texto."],
+            ["Farmacia", "Perfil del usuario final: Personal clínico y administrativo<br>Comprobada con Farmacia 0.16.0", "Texto."],
         )
 
     def test_a_perfil_without_version_shows_only_the_perfil(self):
-        self.assertEqual(shown({"perfil": "Desarrolladores"}), ["Farmacia", "Perfil: Desarrolladores", "Texto."])
+        self.assertEqual(shown({"perfil": "Desarrolladores"}), ["Farmacia", "Perfil del usuario final: Desarrolladores", "Texto."])
 
     def test_a_page_without_perfil_shows_nothing(self):
         self.assertEqual(shown({}), ["Farmacia", "Texto."])

@@ -47,7 +47,7 @@ def reader_lines(meta) -> list[str]:
     was followed on (`version`). A page without `perfil` shows none."""
     if not meta.get("perfil"):
         return []
-    lines = [f"Perfil: {str(meta['perfil']).strip()}"]
+    lines = [f"Perfil del usuario final: {str(meta['perfil']).strip()}"]
     if meta.get("version"):
         lines.append(f"Comprobada con {str(meta['version']).strip()}")
     return lines
