@@ -41,16 +41,6 @@ repos:
     status: "En la suite desde v3.1.0-aps1 (2026-09-25)"
     readme: .github/README.md
     screen: true
-  - repo: buscador-documental
-    kind: app-in-design
-    role: "Buscador Documental: busca por palabras o por significado, incluidos escaneos y fotografías, respetando los permisos de Nextcloud."
-    manuals:
-      - usuario/buscador-documental.md
-      - administracion/ia/buscador-documental.md
-      - desarrollo/buscador-documental.md
-    depends_on: [gestion-aio]
-    status: "Construida — fuera de la suite"
-    screen: true
   - repo: ia
     kind: nextcloud-app
     role: "«IA»: revisa documentos y escribe boletines con el modelo local de la suite, junto al Asistente de Nextcloud."

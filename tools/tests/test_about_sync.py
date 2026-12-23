@@ -13,6 +13,7 @@ from test_gen_catalogo_registro import catalogue, load_catalogue  # noqa: E402
 from test_upstream import load  # noqa: E402
 
 about_sync = load("about-sync")
+CATALOGO = Path(__file__).resolve().parents[2] / "catalogo.yml"
 
 TOTEM = load_catalogue(catalogue())[0]
 APS_COMMON = {
@@ -119,16 +120,15 @@ class DriftReportTest(unittest.TestCase):
         github = FakeGitHub({"aps-common": {**APS_COMMON_ABOUT, "archived": False}})
         self.assertIn("aps-common: in sync", run([APS_COMMON], github, dry=True))
 
-    def test_an_app_in_design_row_wants_the_nextcloud_topics_too(self):
-        row = {"repo": "buscador-documental", "kind": "app-in-design", "role": "Buscador.",
-               "manuals": ["desarrollo/buscador-documental.md"]}
-        github = FakeGitHub({"buscador-documental": {
-            "description": "Buscador.",
-            "homepage": "https://aps-conecta.github.io/documentation/desarrollo/buscador-documental.html",
+    def test_a_live_nextcloud_app_row_wants_the_nextcloud_topics_too(self):
+        row = next(r for r in load_catalogue(CATALOGO.read_text(encoding="utf-8")) if r["repo"] == "ia")
+        github = FakeGitHub({"ia": {
+            "description": row["role"],
+            "homepage": "https://aps-conecta.github.io/documentation/desarrollo/ia.html",
             "topics": TOTEM_ABOUT["topics"],
             "archived": False,
         }})
-        self.assertIn("buscador-documental: in sync", run([row], github, dry=True))
+        self.assertIn("ia: in sync", run([row], github, dry=True))
 
     def test_an_archived_repo_is_skipped_even_when_it_drifts(self):
         github = beside_drifting_aps_common({**TOTEM_ABOUT, "archived": True, **DRIFT})
