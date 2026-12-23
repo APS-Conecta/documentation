@@ -21,11 +21,11 @@ Un administrador de Nextcloud no ve ni cambia el registro por serlo: lee las fic
 
   | Grupo | Rol |
   |---|---|
-  | `role-recursos-humanos` | Recursos Humanos: registra y completa las fichas |
+  | `role-recursos-humanos` | Recursos Humanos: registra y corrige las fichas |
   | `role-director-cesfam` | Director/a: decide las solicitudes de quien no tiene jefatura directa |
   | `role-subdirector-jefe-tecnico` | Subdirector/a: decide como Director/a (S) cuando el Director/a está ausente |
 
-  Las jefaturas directas no son un grupo: Recursos Humanos las asigna en cada ficha.
+  Las jefaturas directas no son un grupo: Recursos Humanos las asigna en cada ficha. Mientras nadie esté en `role-recursos-humanos` o en `role-director-cesfam`, **Ajustes › Puesta en marcha** lo dice y nombra quién lo corrige.
 
   Ven en Calendario el calendario «Ausencias del personal» ({ref}`recursos-humanos-ausencias`) los integrantes del grupo de categoría `cat-jefaturas` (también lo crea el Provisionador) y los de `role-director-cesfam` y `role-subdirector-jefe-tecnico`.
 - La aplicación Carpetas de equipo y una carpeta de equipo montada en `Unidades/Recursos Humanos`, donde van la planilla de respaldo y la copia de cada comprobante ({ref}`recursos-humanos-comprobante`). La instalación de la suite crea esa carpeta cuando el establecimiento elige «Recursos Humanos» en «Revisar»; la aplicación no la crea. Sin ella, o sin una persona en el grupo `role-recursos-humanos`, la planilla de respaldo no se escribe. Sin ella, el comprobante queda solo en la aplicación, desde donde se descarga. Cada vez que reescribe la planilla y cada vez que cambian los grupos con vista general, la aplicación da la carpeta a `role-recursos-humanos` con todos los permisos y a los grupos con vista general solo para leer. Cuando un administrador saca un grupo de los grupos con vista general, la aplicación le quita la carpeta, salvo a `role-recursos-humanos`. Los demás grupos conservan su permiso sobre la carpeta, como el que la instalación de la suite da a `role-director-cesfam`, `role-subdirector-jefe-tecnico` y `role-secretario-direccion`.
@@ -40,6 +40,10 @@ Un administrador de Nextcloud no ve ni cambia el registro por serlo: lee las fic
 - Salida a internet hacia `api.boostr.cl`, de donde la revisión en línea lee la lista nacional de días feriados. Sin salida, la aplicación sigue con la lista que trae y **Ajustes › Días feriados** avisa que la revisión falló.
 
 ## Pasos
+
+### Conocer las fichas por defecto
+
+La aplicación crea la ficha de cada cuenta habilitada: al crearse la cuenta, al instalar o actualizar la aplicación y, si aún falta, en el trabajo horario `DefaultRecords`. Lleva como fecha de ingreso ese día, régimen «Estatuto APS», sin servicio público anterior, sin turnos ni jefatura directa, y las concesiones que correspondan. Las cuentas deshabilitadas no reciben ficha. Recursos Humanos corrige los valores ({doc}`/usuario/recursos-humanos`).
 
 ### Elegir los grupos con vista general
 
@@ -72,6 +76,9 @@ El nombre aparece en los comprobantes que se generan después; los ya generados 
 
 | Trabajo | Cada cuánto | Qué hace |
 |---|---|---|
+| `DefaultRecords` | Cada hora | Crea la ficha por defecto de las cuentas habilitadas que no la tienen |
+| `OutOfOffice` | Cada hora | Pone al día la respuesta de ausencia de cada persona ({ref}`recursos-humanos-ausente`) |
+| `Reminders` | Cada hora | Envía los recordatorios de las solicitudes que llevan 2 días hábiles esperando decisión o registro |
 | `GrantsDue` | Cada hora | Escribe las concesiones del año a medida que vencen: el feriado legal, su alza por años de servicio, los días administrativos y la capacitación |
 | `HolidayRefresh` | Cada hora; lee la lista en línea en su primera vuelta tras la instalación, cada 1 de diciembre y 2 de enero, y cada semana de diciembre y enero | Suma a la lista nacional de días feriados los días que se anuncian tarde y recalcula las solicitudes que cubren cada día nuevo |
 | `YearClose` | Cada hora | El 1 de enero hace el cierre del año anterior; el 2 de noviembre, el 1 y el 21 de diciembre avisa a cada persona los días que vencerían |
@@ -85,6 +92,9 @@ Cada trabajo tiene su orden, para correrlo de inmediato o para una fecha dada:
 
 | Orden | Qué hace |
 |---|---|
+| `occ recursos_humanos:default-records [--date=AAAA-MM-DD]` | Crea la ficha por defecto de las cuentas habilitadas sin ficha, con ese día como ingreso |
+| `occ recursos_humanos:out-of-office [--date=AAAA-MM-DD]` | Pone al día las respuestas de ausencia a ese día |
+| `occ recursos_humanos:reminders [--date=AAAA-MM-DD]` | Envía los recordatorios que correspondan ese día; cada uno sale una sola vez |
 | `occ recursos_humanos:grants [--date=AAAA-MM-DD]` | Escribe las concesiones vencidas hasta ese día |
 | `occ recursos_humanos:holidays [--year=AAAA]` | Revisa en línea la lista nacional de días feriados de ese año y recalcula las solicitudes que cubre cada día nuevo |
 | `occ recursos_humanos:year-close [--date=AAAA-MM-DD]` | Cierra el año anterior a ese día |
@@ -126,14 +136,14 @@ Cada cambio de estado de una solicitud y cada movimiento escrito es un evento de
 | `RequestRecounted` | Un cambio en la lista de días feriados vuelve a contar los días de la solicitud |
 | `MovementWritten` | Se escribe un movimiento: una concesión, un uso, una anulación, un cierre de año o una corrección, entre otros |
 
-Un evento de solicitud lleva, en `request`, el identificador de la solicitud (`id`), el RUT de la persona (`rut`), si es un permiso o una acumulación (`kind`: `leave` o `accumulation`), el tipo de permiso (`leaveType` y su nombre, `leaveTypeTitle`), el primer y el último día (`from`, `to`), la unidad (`measure`: `days` o `hours`), lo que contó la aplicación (`days`), el ajuste de Recursos Humanos (`adjustedDays`), el estado (`state`) y el de su anulación (`cancellation`). Una licencia médica va como `absent`, «Ausente», solo con sus fechas: sin tipo, sin unidad y sin días. Por ejemplo, el cuerpo que recibe el otro sistema cuando Recursos Humanos registra un feriado legal:
+Un evento de solicitud lleva, en `request`, el identificador de la solicitud (`id`), la cuenta de la persona (`uid`), si es un permiso o una acumulación (`kind`: `leave` o `accumulation`), el tipo de permiso (`leaveType` y su nombre, `leaveTypeTitle`), el primer y el último día (`from`, `to`), la unidad (`measure`: `days` o `hours`), lo que contó la aplicación (`days`), el ajuste de Recursos Humanos (`adjustedDays`), el estado (`state`) y el de su anulación (`cancellation`). Una licencia médica va como `absent`, «Ausente», solo con sus fechas: sin tipo, sin unidad y sin días. Por ejemplo, el cuerpo que recibe el otro sistema cuando Recursos Humanos registra un feriado legal:
 
 ```json
 {
   "event": {
     "class": "OCA\\RecursosHumanos\\Events\\RequestRegistered",
     "request": {
-      "id": 41, "rut": "12345678-5", "kind": "leave",
+      "id": 41, "uid": "jperez", "kind": "leave",
       "leaveType": "annualLeave", "leaveTypeTitle": "Feriado legal",
       "from": "2027-03-01", "to": "2027-03-05", "measure": "days",
       "days": 5, "adjustedDays": null, "state": "registered", "cancellation": null
@@ -144,7 +154,7 @@ Un evento de solicitud lleva, en `request`, el identificador de la solicitud (`i
 }
 ```
 
-Un `MovementWritten` lleva, en `movement`, el identificador del movimiento (`id`), el RUT (`rut`), el tipo de permiso (`leaveType`, `leaveTypeTitle`), el año del saldo (`period`), la fecha (`date`), la clase de movimiento (`kind`, como `grant`, `use`, `cancellation`, `yearClose` o `correction`), la cantidad con su signo (`quantity`) y la solicitud de la que viene (`request`), nunca su motivo.
+Un `MovementWritten` lleva, en `movement`, el identificador del movimiento (`id`), la cuenta de la persona (`uid`), el tipo de permiso (`leaveType`, `leaveTypeTitle`), el año del saldo (`period`), la fecha (`date`), la clase de movimiento (`kind`, como `grant`, `use`, `cancellation`, `yearClose` o `correction`), la cantidad con su signo (`quantity`) y la solicitud de la que viene (`request`), nunca su motivo.
 
 Para registrar los webhooks:
 
@@ -171,7 +181,7 @@ La app de webhooks envía cada evento desde un trabajo en segundo plano: con el 
 (recursos-humanos-auditoria)=
 ### Revisar el registro de auditoría
 
-Cada decisión, registro, corrección, recálculo, jefatura asignada, subrogante, delegación y cambio de ajustes deja una línea en el {nc-ref}`registro de auditoría <config-admin-audit>` de Nextcloud, con la cuenta que actuó. La línea nombra la acción y los identificadores sobre los que actuó; nunca un nombre, un RUT ni un motivo. Lo que una persona pide para sí, como una solicitud o un desistimiento, y la toma de conocimiento de un aviso de ausencia no dejan línea.
+Cada decisión, registro, corrección, recálculo, jefatura asignada, subrogante, delegación y cambio de ajustes deja una línea en el {nc-ref}`registro de auditoría <config-admin-audit>` de Nextcloud, con la cuenta que actuó. La línea nombra la acción y los identificadores sobre los que actuó; nunca un nombre ni un motivo. Lo que una persona pide para sí, como una solicitud o un desistimiento, y la toma de conocimiento de un aviso de ausencia no dejan línea.
 
 La app `admin_audit` escribe esas líneas en el nivel informativo, bajo el nivel de registro predeterminado. Para que queden en `audit.log`, activar la app y dejar pasar sus líneas:
 
@@ -192,8 +202,10 @@ Cada línea empieza con `Recursos Humanos: `:
 | Un día feriado nuevo o quitado vuelve a contar una solicitud | `Request <id> recounted` |
 | **Cambiar régimen** | `Regime changed in record <id>` |
 | **Corregir fecha de ingreso** | `Start date corrected in record <id>` |
+| **Corregir servicio anterior** | `Prior service corrected in record <id>` |
+| **Cambiar turno** | `Shift changed in record <id>` |
 | **Asignar jefatura** | `Jefatura assigned in record <id>` |
-| **Corregir saldo**, o cada saldo que cambia una planilla de respaldo corregida al guardarla | `Balance corrected by Movement <id>` |
+| **Corregir saldo**, o cada saldo que cambia una planilla de respaldo corregida o la carga inicial al guardarla | `Balance corrected by Movement <id>` |
 | **Nombrar subrogante** | `Stand-in <id> named` |
 | **Guardar delegación** | `Delegation <id> recorded` |
 | **Guardar grupos** en **Grupos con vista general** | `Overview groups set` |
