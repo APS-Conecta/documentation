@@ -28,7 +28,7 @@ Las notificaciones de Nextcloud avisan a quien decide cuando alguien pide días,
 
 ## Requisitos
 
-- Una cuenta de la plataforma habilitada. La aplicación crea su ficha con valores por defecto al crearse la cuenta: fecha de ingreso ese día, «Estatuto APS», sin servicio público anterior, sin turnos y sin jefatura directa. Recursos Humanos corrige lo que no corresponda en **Personal** o con la **Carga inicial**. La ficha lleva el nombre de la cuenta, que sigue sus cambios y se conserva si la cuenta se borra. Si la fecha de ingreso de la ficha es posterior al 1 de enero, mientras Recursos Humanos no fije los días administrativos del año (o corrija la fecha de ingreso), la persona solo puede pedir los tipos de permiso sin saldo.
+- Una cuenta de la plataforma habilitada. La aplicación crea su ficha con valores por defecto al crearse la cuenta: fecha de ingreso ese día, «Estatuto APS», sin servicio público anterior, sin turnos y sin jefatura directa. Recursos Humanos corrige lo que no corresponda en **Personal** o con la **Carga inicial**. La ficha lleva el nombre de la cuenta, que sigue sus cambios y se conserva si la cuenta se borra. Si la fecha de ingreso de la ficha es posterior al 1 de enero, hasta que Recursos Humanos fije los días administrativos del año o la fecha de ingreso quede corregida, la persona solo puede pedir los tipos de permiso sin saldo.
 - Para decidir: ser la jefatura directa que Recursos Humanos asigna a la persona, su subrogante en el rango de fechas, o el Director/a. Las jefaturas y sus subrogantes deciden por la delegación del Director/a que Recursos Humanos registra en **Ajustes**; mientras no la registre, decide el Director/a o, si está ausente, el Subdirector/a.
 - Para registrar: pertenecer al grupo de cargo Recursos Humanos.
 - «Recursos Humanos» es una aplicación opcional de la suite, desactivada por omisión; la administración del establecimiento decide instalarla ({doc}`/administracion/recursos-humanos`).
@@ -168,7 +168,7 @@ Quien no tiene jefatura directa recibe la decisión del Director/a. Mientras Rec
 - **Tiempo ocupado:** los eventos no cuentan como tiempo ocupado de quien lee el calendario.
 
 (recursos-humanos-ausente)=
-### La respuesta de ausencia de Nextcloud
+### La respuesta de ausencia
 
 La aplicación pone la respuesta de ausencia de Nextcloud ({doc}`/usuario/groupware/absence`) en tu ausencia en curso o en la próxima: una solicitud aprobada o registrada, una licencia médica o un aviso de ausencia en conocimiento.
 
