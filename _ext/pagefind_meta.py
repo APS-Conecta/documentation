@@ -42,8 +42,32 @@ def abstract_to_metadata(app, doctree):
             topic.parent.remove(topic)
 
 
+def reader_lines(meta) -> list[str]:
+    """The lines a guide shows under its title: its reader (`perfil`) and the app and release it
+    was followed on (`version`). A page without `perfil` shows none."""
+    if not meta.get("perfil"):
+        return []
+    lines = [f"Perfil del usuario final: {str(meta['perfil']).strip()}"]
+    if meta.get("version"):
+        lines.append(f"Comprobada con {str(meta['version']).strip()}")
+    return lines
+
+
+def show_reader(app, doctree):
+    """Puts `reader_lines` in a paragraph after the page title, one line each."""
+    lines = reader_lines(app.env.metadata[app.env.docname])
+    title = next(doctree.findall(nodes.title), None)
+    if not lines or title is None:
+        return
+    para = nodes.paragraph(classes=["aps-lector"])
+    for i, line in enumerate(lines):
+        para += nodes.Text(line) if i == 0 else [nodes.raw("", "<br>", format="html"), nodes.Text(line)]
+    title.parent.insert(title.parent.index(title) + 1, para)
+
+
 def setup(app):
     # After the metadata collector (priority 500), which would otherwise reset the entry.
     app.connect("doctree-read", abstract_to_metadata, priority=900)
+    app.connect("doctree-read", show_reader, priority=900)
     app.connect("html-page-context", context)
     return {"parallel_read_safe": True, "parallel_write_safe": True}

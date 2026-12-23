@@ -1,7 +1,9 @@
 """check-structure (scribe Q24, ported): typed front matter and the H2 skeleton of each page."""
 
 import sys
+import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -12,8 +14,8 @@ cs = load("check-structure")
 CATALOG = ["gestion-aio", "territorio"]
 
 
-def page(tipo, audiencia, apps, resumen, body="", esqueleto=None):
-    extra = f"esqueleto: {esqueleto}\n" if esqueleto else ""
+def page(tipo, audiencia, apps, resumen, body="", esqueleto=None, extra=""):
+    extra += f"esqueleto: {esqueleto}\n" if esqueleto else ""
     return (
         "---\n"
         f"tipo: {tipo}\n"
@@ -44,17 +46,17 @@ class CheckStructureTest(unittest.TestCase):
         text = page("guia", "administracion", "[AIO]", "Corta.", GUIA_BODY)
         self.assertIn("apps nombra 'AIO', que no está en el catálogo", self.problems("administracion/x.md", text))
 
-    def test_a_guia_without_verificacion_fails(self):
-        body = "## Objetivo\n\nUno.\n\n## Requisitos\n\nDos.\n\n## Pasos\n\nTres.\n"
+    def test_a_guia_without_pasos_fails(self):
+        body = "## Objetivo\n\nUno.\n\n## Requisitos\n\nDos.\n"
         self.assertIn(
-            "esqueleto H2 de guia: falta 'Verificación'",
+            "esqueleto H2 de guia: falta 'Pasos'",
             self.problems("administracion/x.md", page("guia", "administracion", "[gestion-aio]", "Corta.", body)),
         )
 
     def test_an_out_of_order_h2_fails(self):
         body = "## Requisitos\n\nDos.\n\n## Objetivo\n\nUno.\n\n## Pasos\n\nTres.\n\n## Verificación\n\nCuatro.\n"
         self.assertIn(
-            "H2 'Objetivo' está desordenado para guia (Objetivo, Requisitos, Pasos, Verificación, Problemas frecuentes)",
+            "H2 'Objetivo' está desordenado para guia (Objetivo, Requisitos, Pasos, Qué datos guarda, Verificación, Problemas frecuentes)",
             self.problems("administracion/x.md", page("guia", "administracion", "[gestion-aio]", "Corta.", body)),
         )
 
@@ -91,6 +93,64 @@ class CheckStructureTest(unittest.TestCase):
             "esqueleto 'x' no es uno de plataforma, borrador, contratos",
             self.problems("desarrollo/x.md", page("referencia", "desarrollo", "[territorio]", "Corta.", "", esqueleto="x")),
         )
+
+
+class GuideRulesTest(unittest.TestCase):
+    """The guide rules of desarrollo/documentation.md: perfil and version, optional sections, own words."""
+
+    def problems(self, rel, text):
+        return cs.problems(rel, text, CATALOG)
+
+    def guia(self, body, extra=""):
+        return page("guia", "usuario", "[gestion-aio]", "Corta.", body, extra=extra)
+
+    def test_a_version_without_a_perfil_fails(self):
+        text = self.guia(GUIA_BODY, "version: Farmacia 0.16.0\n")
+        self.assertIn("version exige perfil", self.problems("usuario/x.md", text))
+
+    def test_a_perfil_with_its_version_passes(self):
+        text = self.guia(GUIA_BODY, "perfil: Personal clínico\nversion: Farmacia 0.16.0\n")
+        self.assertEqual(self.problems("usuario/x.md", text), [])
+
+    def test_objetivo_and_verificacion_are_optional(self):
+        self.assertEqual(self.problems("usuario/x.md", self.guia("## Requisitos\n\nDos.\n\n## Pasos\n\nTres.\n")), [])
+
+    def test_que_datos_guarda_sits_between_pasos_and_problemas_frecuentes(self):
+        body = "## Requisitos\n\nA.\n\n## Pasos\n\nB.\n\n## Qué datos guarda\n\nC.\n\n## Problemas frecuentes\n\nD.\n"
+        self.assertEqual(self.problems("usuario/x.md", self.guia(body)), [])
+        late = "## Requisitos\n\nA.\n\n## Pasos\n\nB.\n\n## Problemas frecuentes\n\nD.\n\n## Qué datos guarda\n\nC.\n"
+        self.assertTrue(any("desordenado" in m for m in self.problems("usuario/x.md", self.guia(late))))
+
+    def test_a_developer_page_may_end_with_the_five_steps(self):
+        body = "## Propósito y diseño\n\nUno.\n\n## Deuda técnica y límites\n\nDos.\n\n" + "".join(
+            f"## {h}\n\nTexto.\n\n" for h in ["Preparar el entorno", "Cambiar", "Probar", "Publicar", "Corregir una falla"])
+        text = page("referencia", "desarrollo", "[territorio]", "Corta.", body, esqueleto="contratos")
+        self.assertEqual(self.problems("desarrollo/x.md", text), [])
+
+    def words(self, body):
+        return cs.word_warnings("usuario/x.md", self.guia(body))
+
+    def test_a_page_at_the_limit_has_no_warning_and_one_word_over_has(self):
+        at = "palabra " * (cs.WORDS_MAX - 2) + "fin"  # plus the one-word title: WORDS_MAX words
+        self.assertEqual(self.words(at), [])
+        over = self.words(at + " más")
+        self.assertEqual(len(over), 1)
+        self.assertIn(f"{cs.WORDS_MAX + 1} palabras propias (máximo {cs.WORDS_MAX})", over[0])
+
+    def test_a_page_over_the_limit_warns_and_main_passes(self):
+        with tempfile.TemporaryDirectory() as root:
+            (Path(root) / "usuario").mkdir()
+            (Path(root) / "usuario/x.md").write_text(self.guia("## Requisitos\n\n" + "palabra " * cs.WORDS_MAX + "\n\n## Pasos\n\nUno.\n"))
+            with mock.patch.object(cs, "REPO_ROOT", Path(root)):
+                code, out = run_main(cs.main, ["usuario/x.md"])
+        self.assertEqual(code, 0)
+        self.assertIn("WARN usuario/x.md: ", out)
+        self.assertIn("0 problema(s); 1 aviso(s)", out)
+
+    def test_words_inside_a_nextcloud_block_are_not_counted(self):
+        block = "````{upstream} admin_manual/x.rst@sha\n" + "ajeno " * (cs.WORDS_MAX + 50) + "\n````\n"
+        self.assertEqual(self.words("Texto propio.\n\n" + block), [])
+
 
 
 # The README shape of APS-Conecta/.github#22, written out here rather than read from the tool.

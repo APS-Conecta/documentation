@@ -26,6 +26,17 @@ El sitio se compila con Sphinx y MyST, con el tema Furo y el idioma `es`, y se p
 
 Cada página declara en su encabezado `tipo`, `audiencia`, `apps` y `resumen`, y lleva el esqueleto de secciones H2 de su `tipo`; `tools/check-structure.py` (`make structure`) lo exige con nivel de error. La extensión `_ext/pagefind_meta.py` convierte `audiencia` y `apps` en filtros de la búsqueda Pagefind, y `resumen` en la descripción de la página.
 
+### Reglas de las guías
+
+Una guía es una página de `usuario/`, `administracion/` o `desarrollo/` que se escribe o se reescribe con estas reglas; `tools/check-structure.py` (`make structure`) exige el encabezado y las secciones, y avisa sobre la extensión; las demás reglas las comprueba la revisión.
+
+- **Encabezado.** `perfil` es el lector de la página y `version` es la aplicación y la versión con que se siguió, por ejemplo `Farmacia 0.16.0`. La página muestra bajo su título «Perfil del usuario final: …» y «Comprobada con …» (`show_reader` en `_ext/pagefind_meta.py`). `version` sin `perfil` es un error; `perfil` sin `version` es válido.
+- **Perfiles.** Guías de uso: «Personal clínico y administrativo». Páginas de administración: «Administradores de la suite en el establecimiento». Instalación y operación: «Equipo de informática municipal». Páginas de desarrollo: «Desarrolladores».
+- **Secciones.** Una o dos frases dicen para qué sirve la aplicación; siguen «Requisitos», «Pasos» y «Problemas frecuentes». «Objetivo» y «Verificación» son opcionales. Las páginas de administración añaden «Qué datos guarda», entre «Pasos» y «Problemas frecuentes». Las páginas de desarrollo mantienen «Propósito y diseño» primero y pueden terminar con «Preparar el entorno», «Cambiar», «Probar», «Publicar» y «Corregir una falla», en ese orden.
+- **Pasos.** Numerados, en voz activa y en imperativo de «tú», con una acción principal cada uno. El resultado esperado es una frase corta, solo donde ayuda. Los botones, campos y mensajes se citan tal como los muestra la aplicación publicada, y las personas ven nombres de cargo, nunca identificadores de grupo.
+- **Extensión.** Hasta unas 2.000 palabras de texto propio por página. `make structure` imprime `WARN <archivo>: …` por cada página que las supera y no falla; las palabras de un bloque `{upstream}` (el texto de Nextcloud) no cuentan (`word_warnings`).
+- **Prueba.** Cada paso se sigue en la suite de pruebas, en la versión publicada, antes de que el pull request esté listo, y el pull request lo dice.
+
 ### Idioma y registro
 
 La organización escribe en español lo que su personal lee y en inglés lo que solo una máquina o quien desarrolla lee. Un solo reparto, sin lista de repositorios:
