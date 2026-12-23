@@ -2,19 +2,19 @@
 tipo: explicacion
 audiencia: desarrollo
 apps: [aps-common]
-resumen: "Las reglas de texto que comparten las aplicaciones propias (CSV, plegado, slugs, rechazo y error de cliente), cómo llegan a cada una y su cerco."
+resumen: "Las reglas de texto que comparten las aplicaciones propias (CSV, plegado, slugs, rechazo y error de cliente) y sus planillas Excel, cómo llegan a cada una y su cerco."
 ---
 # aps-common
 
 ## Contexto
 
-aps-common enuncia una sola vez las reglas de texto compartidas por las aplicaciones propias de APS Conecta: el dialecto CSV (`Csv`), la familia de plegado y slugs (`Text` y su mitad JS en `js/`), la postura de rechazo (`Refusal` y `Refuses`) y la única forma del error en el cliente (`js/api.js`).
+aps-common enuncia una sola vez las reglas de texto compartidas por las aplicaciones propias de APS Conecta: el dialecto CSV (`Csv`), la familia de plegado y slugs (`Text` y su mitad JS en `js/`), la postura de rechazo (`Refusal`, `Refuses` y `RefusesOcs`) y la única forma del error en el cliente (`js/api.js`). También lee y escribe planillas Excel (`XlsxReader` y `XlsxWriter`).
 
-El paquete existe porque, sin él, dos aplicaciones copiarían y adaptarían el mismo código hasta que las copias divergieran. Su doctrina es «idéntico byte a byte»: lo que las aplicaciones copian se extrajo literal de ellas, los mismos bytes que ya corrían, no una reescritura inspirada en ellos, porque las copias que reemplaza ya habían empezado a divergir.
+El paquete existe porque, sin él, dos aplicaciones copiarían y adaptarían el mismo código hasta que las copias divergieran. Su doctrina es «idéntico byte a byte»: lo que las aplicaciones copian se extrajo literal de ellas, los mismos bytes que ya corrían, no una reescritura inspirada en ellos, porque las copias que reemplaza ya habían empezado a divergir. Las clases de planilla Excel son la excepción: el lector y el escritor de recursos-humanos, recortados a filas de celdas.
 
-Es una biblioteca de Composer, no una aplicación: no tiene `appinfo`, rutas ni base de datos, y no depende de ninguna clase OCP salvo un trait deliberadamente ligado a OCP, que la batería de pruebas del propio paquete nunca carga. Su estado es estable, `composer.json` declara la versión 1.0.0 y la copian seis aplicaciones propias.
+Es una biblioteca de Composer, no una aplicación: no tiene `appinfo`, rutas ni base de datos, y no depende de ninguna clase OCP salvo dos traits deliberadamente ligados a OCP (`Refuses` y `RefusesOcs`), que la batería de pruebas del propio paquete nunca carga. Su estado es estable, `composer.json` declara la versión 1.0.0 y la copian seis aplicaciones propias.
 
-`composer.json` declara la licencia AGPL-3.0-or-later: la obligación viene de lo que enlazan las aplicaciones, no de una elección del paquete. El paquete no tiene dependencias de ejecución más allá de PHP `^8.1`, así que no hay terceros que atribuir.
+`composer.json` declara la licencia AGPL-3.0-or-later: la obligación viene de lo que enlazan las aplicaciones, no de una elección del paquete. El paquete exige PHP `^8.1` y las extensiones `dom`, `xmlreader` y `zip` de PHP (el `require` de [`composer.json`](https://github.com/APS-Conecta/aps-common/blob/55231cc86c863afb0e709ad1d1a2386a410a5e28/composer.json)); no requiere ninguna biblioteca, así que no hay terceros que atribuir.
 
 Una regla pertenece aquí cuando dos o más aplicaciones deben coincidir en su comportamiento y una divergencia rompe en silencio búsquedas o viajes de ida y vuelta: el dialecto CSV de es-CL, el plegado de acentos, los slugs, la neutralización de fórmulas y la forma del mensaje de error. Las formas propias de cada aplicación no se mueven: la exportación con pérdida de territorio y la planilla de ida y vuelta de farmacia son distintas a propósito.
 
@@ -46,14 +46,24 @@ Mapa de módulos <../_generated/mapa/aps-common>
 | --- | --- | --- | --- |
 | Plegado | `src/Text.php` (`fold()`), `js/filters.js` (`fold`) | Descompone y pasa a minúsculas. La mitad PHP quita las marcas combinantes (`\p{Mn}`) y colapsa los espacios repetidos; la JS quita los caracteres con la propiedad Unicode `Diacritic` (`\p{Diacritic}`), entre ellos signos sueltos como `^` y `·` que la mitad PHP conserva, y no colapsa espacios. | Una lista de siete letras españolas es una lista a la que le falta una; una búsqueda en el cliente conserva sus espacios internos. `js/fold-corpus.json` fija las mismas respuestas para ambas mitades. |
 | Slug | `src/Text.php` (`slugFor()`) | Las letras de la `a` a la `z` y los dígitos del `0` al `9` del plegado, un `_` por cada tramo de otros caracteres entre ellos y ninguno en los extremos; corte en 64 (`Text::SLUG_LENGTH`) y nuevo recorte después del corte. | 64 es el tope de las columnas `VARCHAR(64)` de los consumidores; el recorte evita que un nombre cortado a mitad de un separador produzca un slug que la misma etiqueta no produciría dos veces. |
-| Rechazo | `src/Refusal.php`, `src/Refuses.php` | Un envío entendido y rechazado es un 422 cuyo mensaje dice qué corregir; un registro que nadie tiene es un 404. | Nunca un 200 silencioso ni un 500 que la persona frente a la pantalla no puede ver. |
+| Rechazo | `src/Refusal.php`, `src/Refuses.php`, `src/RefusesOcs.php` | Un envío entendido y rechazado es un 422 cuyo mensaje dice qué corregir; un registro que nadie tiene es un 404. | Nunca un 200 silencioso ni un 500 que la persona frente a la pantalla no puede ver. |
 | Forma del error | `js/api.js` | `messageFrom` devuelve la frase del servidor o un respaldo honesto, y siempre se puede esperar con `await`, incluso con un cuerpo `Blob`. `loggers` escribe una etiqueta estable, el mensaje de la excepción y el estado HTTP, nunca el objeto. | Un `AxiosError` serializa el cuerpo de la solicitud, y un guardado fallido no debe dejar datos clínicos en las herramientas de desarrollo del navegador. |
+
+### Planillas Excel
+
+El paquete lee y escribe planillas `.xlsx` con las clases propias de PHP (`ZipArchive`, `XMLReader` y `DOMDocument`), sin biblioteca de hojas de cálculo.
+
+| Clase | Para qué | Límites |
+| --- | --- | --- |
+| [`XlsxReader`](https://github.com/APS-Conecta/aps-common/blob/55231cc86c863afb0e709ad1d1a2386a410a5e28/src/XlsxReader.php) | `XlsxReader::rows()` lee la primera hoja y entrega las mismas filas de celdas que el lector CSV (`Csv::rows()`). | Lee solo valores: un número es su texto almacenado, una fecha es el número de días de Excel y una celda con error queda vacía; no lee estilos, fórmulas ni formatos de número. Rechaza la planilla que descomprimida pasa de 20 MB, el resguardo contra una bomba zip, y la que pasa de un millón de celdas, contando las vacías. |
+| [`XlsxWriter`](https://github.com/APS-Conecta/aps-common/blob/55231cc86c863afb0e709ad1d1a2386a410a5e28/src/XlsxWriter.php) | `XlsxWriter::write()` escribe filas de celdas como planilla. | Una sola hoja. Cada celda es texto, así que `007` y `1:1.000` quedan como se escribieron y nada corre como fórmula, sin el apóstrofo del CSV; una celda `null` o vacía queda en blanco. |
+| [`InvalidXlsxException`](https://github.com/APS-Conecta/aps-common/blob/55231cc86c863afb0e709ad1d1a2386a410a5e28/src/InvalidXlsxException.php) | El rechazo de `XlsxReader`: el archivo no es una planilla o pasa de un límite. Su mensaje es la frase en español que lee la persona. | Implementa `Refusal`, así que un controlador con `Refuses` responde 422. |
 
 ### Contrato de rechazo
 
-El rechazo vive en dos archivos, con dos niveles de prueba. `Refusal` es una interfaz marcadora en PHP puro: toda familia `Invalid*Exception` de las aplicaciones la implementa, así que un solo `catch` las nombra a todas, y la batería del paquete la carga en milisegundos. Está en su propio archivo porque todo autocargador resuelve por nombre de archivo, y un marcador escondido en `Refuses.php` sería un 500 «Interface not found» que depende del orden de carga.
+El rechazo vive en tres archivos, con dos niveles de prueba. `Refusal` es una interfaz marcadora en PHP puro: toda familia `Invalid*Exception` de las aplicaciones la implementa, así que un solo `catch` las nombra a todas, y la batería del paquete la carga en milisegundos. Está en su propio archivo porque todo autocargador resuelve por nombre de archivo, y un marcador escondido en `Refuses.php` sería un 500 «Interface not found» que depende del orden de carga.
 
-`Refuses` es el trait que mezclan los controladores de las aplicaciones. Depende de clases OCP (`JSONResponse`, `Http`, `DoesNotExistException`), por eso el paquete nunca lo carga y es la única excepción documentada a la regla de no depender de OCP. Su método `attempt()` traduce el resultado de la acción así:
+`Refuses` es el trait que mezclan los controladores de las aplicaciones. Depende de clases OCP (`JSONResponse`, `Http`, `DoesNotExistException`), por eso el paquete nunca lo carga. [`RefusesOcs`](https://github.com/APS-Conecta/aps-common/blob/55231cc86c863afb0e709ad1d1a2386a410a5e28/src/RefusesOcs.php) es el mismo 422 dentro del sobre OCS, para los controladores OCS, y también depende de OCP: son las dos excepciones documentadas a la regla de no depender de OCP. Su método `attempt()` traduce el resultado de la acción así:
 
 | La acción | Estado HTTP | Cuerpo |
 | --- | --- | --- |
@@ -104,7 +114,7 @@ node --test js/*.test.js
 - **Un hueco declarado en el cerco.** epidemiologia consume solo la mitad JS y no tiene compuerta de deriva; ADR-0001 lo registra como conocido y aceptado.
 - **Sin versión en los consumidores.** Nada fija una versión en las copias de las aplicaciones: el cerco, no un número de versión, las mantiene alineadas.
 - **Copia editable en una emergencia.** Una copia dentro de una aplicación se puede editar localmente; el siguiente `aps-sync` la sobrescribe y la compuerta de deriva lo informa. El subárbol es una proyección, no un fork.
-- **Trait sin prueba en el paquete.** La batería del paquete fija solo la interfaz `Refusal`; el trait `Refuses` queda cubierto por las pruebas de controladores de las aplicaciones que verifican el cuerpo de un 422.
-- **Adopción parcial del trait.** No todo controlador responde por `Refuses`: el `ApiController` de farmacia conserva su propio rechazo con envoltura, y algunos controladores conservan capturas por método donde estrechan la respuesta a propósito.
+- **Trait sin prueba en el paquete.** La batería del paquete fija solo la interfaz `Refusal`; los traits `Refuses` y `RefusesOcs` no tienen prueba propia en el paquete: los cubren las pruebas de controladores de las aplicaciones que verifican el cuerpo de un 422.
+- **Adopción parcial del trait.** No todo controlador responde por `Refuses`: el `ApiController` de farmacia, un controlador OCS, responde con `RefusesOcs` ([`ApiController.php:52`](https://github.com/APS-Conecta/farmacia/blob/3c87f91666bdcc14630a8f73179af23ec65924b0/lib/Controller/ApiController.php#L52)), y algunos controladores conservan capturas por método donde estrechan la respuesta a propósito.
 - **Dos separadores, sin olfateo.** La detección del separador considera solo `;` y `,`; un archivo separado por tabulaciones se lee como una sola columna y se rechaza por faltarle la columna de coincidencia.
 - **El apóstrofo está en los bytes.** Excel y LibreOffice no muestran el apóstrofo de una celda neutralizada, pero un programa que lee el archivo sí lo ve. Un número de teléfono que empieza con `+56` también lo recibe: es el precio de no adivinar qué `+` inicial es aritmética.
