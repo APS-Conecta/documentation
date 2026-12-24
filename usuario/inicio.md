@@ -45,3 +45,9 @@ Para volver a Inicio desde otra aplicación, hacer clic en el icono de casa de l
 | El menú ⋯ no ofrece «Eliminar página». | IntraVox no ofrece «Eliminar página» en Inicio, la página principal, ni en una página protegida. En otra página, la opción falta cuando la cuenta no tiene permiso para eliminar en la carpeta Intranet: pedir el cambio de permisos a la administración del centro. |
 
 La interfaz web común a todas las aplicaciones se describe en {doc}`/usuario/interfaz-web`.
+
+```{toctree}
+:hidden:
+
+inicio-publicar-aviso
+```
