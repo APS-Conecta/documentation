@@ -12,11 +12,17 @@
 <script>
   window.addEventListener("DOMContentLoaded", function () {
     if (typeof PagefindUI === "undefined") return;
-    new PagefindUI({
-      element: "#buscar",
-      showSubResults: true,
-      showImages: false,
-      translations: { placeholder: "Buscar" }
-    });
+    function buscar(element, placeholder) {
+      new PagefindUI({
+        element: element,
+        showSubResults: true,
+        showImages: false,
+        translations: { placeholder: placeholder }
+      });
+    }
+    buscar("#buscar", "Buscar");
+    if (document.getElementById("buscar-inicio")) {
+      buscar("#buscar-inicio", "Busca una tarea, una aplicación o un mensaje de error");
+    }
   });
 </script>

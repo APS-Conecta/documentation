@@ -22,6 +22,8 @@
 #   typography the type scale (TYPE_SCALE) at 1440 and 390 px wide, and no sideways scroll at either
 #   print     in print media the menu, search and page index are hidden, and a list item, image,
 #             code block and table are not cut between sheets
+#   home      the home page: the search and the four doors, each door's links reachable by keyboard,
+#             every link resolving, and a short page (the menu holds the full list)
 #   responsive at 360x800 no page scrolls sideways (index, legal notice, catalog) and
 #             the navigation drawer opens
 #   search    Pagefind answers a Spanish query with the expected page, and the
@@ -73,6 +75,10 @@ SIZED_PAGE = "usuario/farmacia.html"  # has a page index and titles of three lev
 PRINT_PAGE = "administracion/ia/ia.html"  # has a list, an image and a code block in its article
 PRINT_HIDDEN = (".sidebar-drawer", ".aps-buscar", ".toc-drawer")
 PRINT_UNBROKEN = ("article li", "article img", "article pre", "article table")
+HOME_DOORS = ("Uso la suite", "La instalo", "La administro", "La desarrollo")
+HOME_SEARCH = "#buscar-inicio input"
+HOME_LINKS = "article a[href]:not(.headerlink)"
+HOME_MAX_LINKS = 20  # four doors, three links each, three shortcuts: far under the menu's list
 CAPTURES = importlib.import_module("check-structure").CAPTURES  # the site's capturas/
 
 
@@ -258,6 +264,37 @@ def main():
             if look["bg"] != "rgb(255, 255, 255)":
                 errs.append(f"with a dark preference the body background is {look['bg']}, expected white")
             check_family("theme", errs)
+
+            # home: the search and four doors; every link resolves and takes the keyboard; no page list.
+            errs = []
+            for width in (1440, 390):
+                hctx = browser.new_context(viewport={"width": width, "height": 844})
+                hpage = hctx.new_page()
+                hpage.goto(base_url, wait_until="networkidle")
+                doors = hpage.eval_on_selector_all("article h2", "els => els.map(e => e.textContent.trim())")
+                if doors[:len(HOME_DOORS)] != list(HOME_DOORS):
+                    errs.append(f"at {width}px the doors are {doors}, expected {list(HOME_DOORS)}")
+                links = hpage.eval_on_selector_all(HOME_LINKS, "els => els.map(e => e.href)")
+                if hpage.query_selector(HOME_SEARCH) is None:
+                    errs.append(f"{HOME_SEARCH} matches nothing on the home page")
+                else:
+                    hpage.focus(HOME_SEARCH)
+                    reached = set()
+                    for _ in range(len(links) + 5):
+                        hpage.keyboard.press("Tab")
+                        reached.add(hpage.evaluate("() => document.activeElement.href || ''"))
+                    errs += [f"at {width}px {u} is out of the keyboard's reach" for u in links if u not in reached]
+                if not 0 < len(links) <= HOME_MAX_LINKS:
+                    errs.append(f"the home page has {len(links)} links, expected 1 to {HOME_MAX_LINKS}")
+                if width == 1440:
+                    for url in links:
+                        resp = hctx.request.get(url)
+                        if not resp.ok:
+                            errs.append(f"home link {url} -> HTTP {resp.status}")
+                    if hpage.locator(".sidebar-tree a").count() <= HOME_MAX_LINKS:
+                        errs.append(f"the menu holds {HOME_MAX_LINKS} links or fewer; it must list every page")
+                hctx.close()
+            check_family("home", errs)
 
             # responsive: nothing scrolls sideways at phone width; the navigation drawer opens.
             errs = []
