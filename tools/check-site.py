@@ -22,7 +22,7 @@
 #   typography the type scale (TYPE_SCALE) at 1440 and 390 px wide, and no sideways scroll at either
 #   print     in print media the menu, search and page index are hidden, and a list item, image,
 #             code block and table are not cut between sheets
-#   home      the home page: the search and the four doors, each door's links reachable by keyboard,
+#   home      the home page: its title, the search (a typed query lists the expected page) and the four doors, each door's links reachable by keyboard,
 #             every link resolving, and a short page (the menu holds the full list)
 #   responsive at 360x800 no page scrolls sideways (index, legal notice, catalog) and
 #             the navigation drawer opens
@@ -44,7 +44,7 @@ import threading
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urljoin, urlparse
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import TimeoutError as PlaywrightTimeout, sync_playwright
 
 # The 6 brand assets (gestion-aio aps/brand and aps/theme/apsconecta/core — the
 # fetch-brand contract): the token file, its 2 variable woff2 faces + the 2 logo SVGs + the favicon.
@@ -75,6 +75,7 @@ SIZED_PAGE = "usuario/farmacia.html"  # has a page index and titles of three lev
 PRINT_PAGE = "administracion/ia/ia.html"  # has a list, an image and a code block in its article
 PRINT_HIDDEN = (".sidebar-drawer", ".aps-buscar", ".toc-drawer")
 PRINT_UNBROKEN = ("article li", "article img", "article pre", "article table")
+HOME_TITLE = "¿Qué necesitas hacer?"
 HOME_DOORS = ("Uso la suite", "La instalo", "La administro", "La desarrollo")
 HOME_SEARCH = "#buscar-inicio input"
 HOME_LINKS = "article a[href]:not(.headerlink)"
@@ -271,6 +272,9 @@ def main():
                 hctx = browser.new_context(viewport={"width": width, "height": 844})
                 hpage = hctx.new_page()
                 hpage.goto(base_url, wait_until="networkidle")
+                title = hpage.locator("article h1").first.text_content().strip()
+                if not title.startswith(HOME_TITLE):
+                    errs.append(f"at {width}px the home title is {title!r}, expected it to start with {HOME_TITLE!r}")
                 doors = hpage.eval_on_selector_all("article h2", "els => els.map(e => e.textContent.trim())")
                 if doors[:len(HOME_DOORS)] != list(HOME_DOORS):
                     errs.append(f"at {width}px the doors are {doors}, expected {list(HOME_DOORS)}")
@@ -284,6 +288,15 @@ def main():
                         hpage.keyboard.press("Tab")
                         reached.add(hpage.evaluate("() => document.activeElement.href || ''"))
                     errs += [f"at {width}px {u} is out of the keyboard's reach" for u in links if u not in reached]
+                    # typed after the Tab loop, so result links stay out of the link count
+                    hpage.focus(HOME_SEARCH)
+                    hpage.keyboard.type(SEARCH_QUERY)
+                    try:
+                        hpage.wait_for_selector(
+                            f'#buscar-inicio .pagefind-ui__result-link[href*="{SEARCH_EXPECT}"]', timeout=10000
+                        )
+                    except PlaywrightTimeout:
+                        errs.append(f"at {width}px the home search did not list {SEARCH_EXPECT} for {SEARCH_QUERY!r}")
                 if not 0 < len(links) <= HOME_MAX_LINKS:
                     errs.append(f"the home page has {len(links)} links, expected 1 to {HOME_MAX_LINKS}")
                 if width == 1440:
