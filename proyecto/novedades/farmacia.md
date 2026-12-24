@@ -14,6 +14,12 @@ Esta página registra los cambios de farmacia que ve una persona usuaria o admin
 
 | Versión | Fecha | Cambio |
 |---|---|---|
+| 0.17.0 | 2026-12-24 | **Antes de actualizar:** la etiqueta de auditoría en `nextcloud.log` pasa de `HIPAA_AUDIT` a `FARMACIA_AUDIT`: una búsqueda o una alerta debe buscar las dos. |
+| 0.17.0 | 2026-12-24 | **Antes de actualizar:** una revisión de importación abierta en el navegador durante la actualización se recarga: sin recargar, «Aplicar» no aplica nada si el lote cambia o restaura un medicamento. Después se abre el lote desde «Lotes recientes» y se marca de nuevo. |
+| 0.17.0 | 2026-12-24 | **Antes de actualizar:** para scripts: `POST /import/{id}/apply` no aplica nada cuando el lote cambia o restaura un medicamento y `marks` no devuelve el `mark` que la revisión entregó con esa fila. `occ farmacia:import --apply` no lo necesita. |
+| 0.17.0 | 2026-12-24 | «Aplicar» ya no sobrescribe un medicamento de «Cambian» que alguien editó después de la revisión: no aplica nada, dice cuál y vuelve a mostrar su antes → después. |
+| 0.17.0 | 2026-12-24 | Cada fila de «Están retirados» muestra lo que «Restaurar» cambiaría, o dice que no cambia nada, y «Aplicar» tampoco sobrescribe un medicamento marcado que cambió después de la revisión. |
+| 0.17.0 | 2026-12-24 | Un formulario abierto cuando se aplica o se deshace un lote toma los valores guardados en los campos que no se editaron, así «Guardar» no revierte la importación; si la lista no se puede volver a leer y se cancela la recarga, la aplicación pide recargar la página. |
 | 0.16.0 | 2026-12-23 | **Antes de actualizar:** la actualización (`occ upgrade`) cambia la base de datos: agrega los niveles de lactancia («Evitar», «Precaución» y «Compatible») y las columnas de las notas. Cada medicamento existente muestra «Lactancia» como «Sin dato» hasta que farmacia lo complete. |
 | 0.16.0 | 2026-12-23 | **Antes de actualizar:** aplicar un lote ya no espera que se resuelvan todos los problemas: las filas con problemas quedan fuera y las demás entran, en la pantalla y con `occ farmacia:import --apply`. |
 | 0.16.0 | 2026-12-23 | Cada medicamento admite un nivel de lactancia y una nota, y una nota de embarazo; la lista gana la columna y el filtro «Lactancia», y farmacia mantiene los niveles en «Niveles de lactancia». |
