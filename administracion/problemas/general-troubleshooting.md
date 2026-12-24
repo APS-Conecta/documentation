@@ -109,8 +109,8 @@ Si hace falta subir archivos directamente desde el mismo servidor, usar un clien
 Algunos problemas y mensajes de error comunes que aparecen en los archivos de registro, como se describe arriba:
 
 - `SQLSTATE[HY000] [1040] Too many connections` -> Hay que aumentar el límite de conexiones de la base de datos; consultar el manual de la base de datos para obtener más información.
-- `SQLSTATE[HY000]: General error: 5 database is locked` -> Se está usando `SQLite`, que no puede gestionar muchas solicitudes en paralelo. Considerar la conversión a otra base de datos, como se describe en {nc-doc}`admin_manual/configuration_database/db_conversion`.
-- `SQLSTATE[HY000]: General error: 2006 MySQL server has gone away` -> Consultar {nc-ref}`db-troubleshooting-label` para obtener más información.
+- `SQLSTATE[HY000]: General error: 5 database is locked` -> Se está usando `SQLite`, que no puede gestionar muchas solicitudes en paralelo. Considerar la conversión a otra base de datos, como se describe en {nc-doc}`Conversión del tipo de base de datos <admin_manual/configuration_database/db_conversion>`.
+- `SQLSTATE[HY000]: General error: 2006 MySQL server has gone away` -> Consultar {nc-ref}`Solución de problemas <db-troubleshooting-label>` para obtener más información.
 - `SQLSTATE[HY000] [2002] No such file or directory` -> Hay un problema al acceder al archivo de la base de datos SQLite en el directorio de datos (`data/nextcloud.db`). Comprobar los permisos de esta carpeta o archivo, o si existe siquiera. Si se usa MySQL, iniciar la base de datos.
 - `Connection closed / Operation cancelled` -> Puede deberse a una configuración incorrecta de `KeepAlive` en la configuración de Apache. Asegurarse de que `KeepAlive` esté establecido en `On` y probar también a aumentar los límites de `KeepAliveTimeout` y `MaxKeepAliveRequests`.
 - `No basic authentication headers were found` -> Este error aparece en el archivo `data/nextcloud.log`. Algunos módulos de Apache, como `mod_fastcgi`, `mod_fcgid` o `mod_proxy_fcgi`, no pasan a PHP las cabeceras de autenticación necesarias, por lo que falla el inicio de sesión en Nextcloud mediante clientes WebDAV, CalDAV y CardDAV.
@@ -194,7 +194,7 @@ Estas deben redirigir a los clientes a los endpoints correctos. Si Nextcloud se 
 En los sistemas Debian/Ubuntu, el `DocumentRoot` de Apache es `/var/www/html` de forma predeterminada. En otras distribuciones esta ruta puede ser distinta. Ajustar las rutas de los ejemplos siguientes en consecuencia.
 :::
 
-Para el primer caso, el archivo {file}`.htaccess` que se distribuye con Nextcloud debería hacer este trabajo cuando se ejecuta Apache. Hay que asegurarse de que el servidor web use este archivo. Además, se necesita el módulo mod_rewrite de Apache instalado y `AllowOverride All` establecido en {file}`apache2.conf` o en el archivo del vHost para procesar estas redirecciones. Si se ejecuta Nginx, consultar {nc-doc}`admin_manual/installation/nginx`.
+Para el primer caso, el archivo {file}`.htaccess` que se distribuye con Nextcloud debería hacer este trabajo cuando se ejecuta Apache. Hay que asegurarse de que el servidor web use este archivo. Además, se necesita el módulo mod_rewrite de Apache instalado y `AllowOverride All` establecido en {file}`apache2.conf` o en el archivo del vHost para procesar estas redirecciones. Si se ejecuta Nginx, consultar {nc-doc}`Configuración de NGINX <admin_manual/installation/nginx>`.
 
 Para el segundo caso, hay que añadir lo siguiente a {file}`/etc/apache2/apache2.conf`, sustituyendo `/var/www/html` por el `DocumentRoot` real si es distinto:
 
@@ -222,7 +222,7 @@ Asegurarse de cambiar /nextcloud por la subcarpeta real en la que se ejecuta la 
 Si las directivas anteriores se ponen directamente en un archivo de configuración de Apache (normalmente dentro de `/etc/apache2/`) en lugar de en `.htaccess`, hay que anteponer una barra `/` al primer argumento de cada opción `RewriteRule`, por ejemplo `^/\.well-known/carddav`. Esto se debe a que Apache normaliza las rutas para su uso en los archivos `.htaccess` eliminando cualquier número de barras iniciales, pero no lo hace para su uso en sus archivos de configuración principales.
 :::
 
-Si se ejecuta NGINX, asegurarse de que `location = /.well-known/carddav {` y `location = /.well-known/caldav {` estén configurados correctamente como se describe en {nc-doc}`admin_manual/installation/nginx`, y adaptarlos para usar una subcarpeta si es necesario.
+Si se ejecuta NGINX, asegurarse de que `location = /.well-known/carddav {` y `location = /.well-known/caldav {` estén configurados correctamente como se describe en {nc-doc}`Configuración de NGINX <admin_manual/installation/nginx>`, y adaptarlos para usar una subcarpeta si es necesario.
 
 Ahora cambiar la URL en los ajustes del cliente para usar solo:
 
