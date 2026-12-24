@@ -42,8 +42,9 @@ En un teléfono, la navegación se abre con {guilabel}`☰`, junto al cuadro de 
 
 1. Escribe un nombre en {guilabel}`Buscar lugares, activos o calles…`.
 2. Elige un resultado para abrirlo.
-3. Para ver un solo sector en la lista, elígelo en {guilabel}`Sector`, a la izquierda.
+3. Para ver un solo sector, elígelo en {guilabel}`Sector`, a la izquierda.
 
+El sector elegido limita el mapa, la lista y la {guilabel}`Tabla`; {guilabel}`Todos` quita ese filtro.
 Lo que escribes en el cuadro filtra solo la {guilabel}`Tabla`.
 
 ### Agregar un lugar
@@ -197,6 +198,9 @@ Cada exportación con datos de contacto queda registrada, y la administración p
 
 La planilla ODS agrega o actualiza muchos lugares a la vez.
 También puedes importar GeoJSON, KML, KMZ o CSV: en esos formatos una fila inválida rechaza el archivo entero.
+Con esos formatos no hay revisión: completa {guilabel}`Conjunto de datos`, elige el {guilabel}`Archivo` y presiona {guilabel}`Importar`, que guarda de inmediato.
+
+Para importar una planilla ODS:
 
 1. Presiona {guilabel}`Más`.
 2. Selecciona {guilabel}`Importar`.
@@ -205,13 +209,14 @@ También puedes importar GeoJSON, KML, KMZ o CSV: en esos formatos una fila inv�
 5. Escribe un nombre en {guilabel}`Conjunto de datos`.
 6. Elige tu planilla en {guilabel}`Archivo`.
 7. Presiona {guilabel}`Revisar planilla`. Todavía no se guarda nada.
-8. Si una fila pide corrección, elige su categoría en {guilabel}`Corregir clasificación de fila …`.
-9. Presiona {guilabel}`Aplicar clasificación`.
+8. Si una fila pide corrección, elige su categoría y subcategoría en {guilabel}`Corregir clasificación de fila …`.
+9. En ese caso, presiona {guilabel}`Aplicar clasificación`.
 10. Marca las filas que quieres importar; la fila corregida queda sin marcar.
 11. Presiona {guilabel}`Confirmar importación`.
 
 «Nombre», «Categoría» y «Subcategoría» son obligatorios.
 La latitud y la longitud van juntas o quedan vacías.
+Un lugar sin coordenadas no aparece en el mapa ni en {guilabel}`En esta vista`: encuéntralo con el cuadro de búsqueda o en {guilabel}`Tabla`.
 Una celda opcional vacía conserva el dato guardado, y una fila que falta no retira nada.
 Para borrar un dato, abre {guilabel}`Ver cambios y campos opcionales` en la fila y márcalo en {guilabel}`Borrar información existente (opcional)`.
 
