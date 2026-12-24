@@ -16,65 +16,71 @@ La aplicación lee y enlaza información pública. Guarda solo lo necesario para
 
 ## Requisitos
 
-- Una cuenta de la plataforma: todas las vistas de la aplicación están disponibles para cualquier persona con sesión iniciada.
+- Una cuenta de la plataforma: todas las pantallas de la aplicación están disponibles para cualquier persona con sesión iniciada.
 - Para EPIVIGILA, una conexión a Red MINSAL y la clave única, que se escribe solo en el sitio del MINSAL.
 
 :::{note}
-Esta guía describe la versión 0.11.3 de la aplicación. La instalación de un establecimiento trae la versión que fija el inventario de aplicaciones de APS Conecta Gestión, hoy la 0.9.0 (la tabla de componentes del {doc}`aviso </aviso>` la muestra). En esa versión el panel de navegación muestra **Inicio**, **Alertas vigentes**, **Informe semanal ETI e IRAG**, **Tablero ETI e IRAG**, **EPIVIGILA** y **Alertas del ISP**, sin los cinco sectores de alertas que llegaron en la versión 0.11.0. Las alertas vigentes y el informe semanal se leen de epi.minsal.cl, un sitio cerrado a toda red desde octubre de 2025.
+Esta guía describe la versión 0.13.0 de la aplicación. En una versión anterior, el panel de navegación muestra una entrada por cada lista de alertas en vez de **Alertas** y **Vigilancia**.
 :::
 
 ## Pasos
 
 ### Leer Inicio
 
-**Inicio** muestra una tarjeta por cada sector de alertas, en el orden del panel de navegación, y al final la tarjeta **Circulación de Virus Respiratorios**. Cada tarjeta de sector nombra a quien publica y muestra completa la alerta más reciente, con su fecha y el momento de la última lectura («leído hace…»).
+**Inicio** reúne lo más nuevo en una sola pantalla:
+
+- **Última alerta vigente del MINSAL**, destacada, con el mes en que se publicó.
+- **También vigentes**, las demás alertas del MINSAL. En un teléfono o una ventana angosta esta lista no aparece: esas alertas están en **Alertas**.
+- **Lo último del ISP y la OPS/OMS**, de la más nueva a la más antigua.
+- **Virus respiratorios**, los informes de las últimas semanas.
+
+Cada lista muestra las alertas que caben enteras en la ventana.
 
 1. Abrir **Epidemiología** en el menú de aplicaciones. Se abre **Inicio**.
-2. Leer la alerta más reciente de cada tarjeta.
-3. Hacer clic en el título de una alerta para abrir su documento en el sitio oficial, en una pestaña nueva.
-4. Hacer clic en el botón **Ver…** de una tarjeta (por ejemplo, «Ver 13 alertas vigentes») para abrir la lista completa de ese sector.
-5. Hacer clic en **Ver todos**, en la tarjeta **Circulación de Virus Respiratorios**, para abrir la lista de informes. La tarjeta muestra las tres últimas semanas.
+2. Hacer clic en **Abrir el documento** o en el título de una alerta para abrirla en el sitio oficial, en una pestaña nueva.
+3. Hacer clic en **Ver las … del MINSAL** o en **Ver todas las alertas** para abrir la lista completa en **Alertas**.
+4. Hacer clic en una semana de **Virus respiratorios** para abrir el PDF de su informe.
 
-### Buscar en una lista de alertas
+### Buscar en Alertas
 
-El panel de navegación agrupa los sectores por quien publica:
+**Alertas** reúne en una lista las alertas de las tres instituciones, de la más nueva a la más antigua y agrupadas por mes. Un documento que aparece en más de una lista, como algunas notas de farmacovigilancia del ISP, se muestra una sola vez.
 
-| Grupo | Sector | Qué contiene |
-|---|---|---|
-| **MINSAL** | **Alertas vigentes** | Los oficios vigentes que el MINSAL publica en su página de alertas vigentes. |
-| **MINSAL** | **Departamento de Epidemiología** | Las alertas que el Departamento de Epidemiología mantiene vigentes en su propia página. |
-| **ISP** | **Medicamentos (ANAMED)**, **Farmacovigilancia**, **Vigilancia de cosméticos** | Las alertas del ISP en esas tres categorías. |
-| **OPS/OMS** | **Alertas y actualizaciones** | Las alertas y actualizaciones epidemiológicas de la OPS/OMS. |
+| Institución | Qué contiene |
+|---|---|
+| **MINSAL** | Los oficios de su página de alertas vigentes y las alertas que el Departamento de Epidemiología mantiene vigentes en la suya. |
+| **ISP** | Las alertas de medicamentos (ANAMED), farmacovigilancia y vigilancia de cosméticos. |
+| **OPS/OMS** | Las alertas y actualizaciones epidemiológicas. |
 
-1. Hacer clic en el sector en el panel de navegación.
-2. Escribir una palabra del título en **Buscar**. Las tildes no cambian el resultado.
-3. Elegir un año en el menú **Año**.
-4. Elegir un mes en el menú **Mes**. El menú ofrece solo los meses que tienen alertas en el año elegido.
-5. En **Alertas y actualizaciones**, elegir **Alerta**, **Actualización** u **Otra publicación** en el menú **Tipo**.
-6. Hacer clic en el título de una alerta para abrir su documento en el sitio oficial, en una pestaña nueva.
-7. Quitar un filtro con el botón de cierre que aparece junto a él, bajo la barra de búsqueda. Quitar el año quita también el mes.
+1. Hacer clic en **Alertas** en el panel de navegación.
+2. Elegir **MINSAL**, **ISP** u **OPS/OMS** para ver solo las alertas de esa institución, o **Todas**.
+3. Escribir una palabra del título en **Buscar**. Las tildes no cambian el resultado.
+4. Elegir un año en el menú **Año** y un mes en el menú **Mes**. El menú **Mes** ofrece solo los meses que tienen alertas.
+5. Elegir una clase de alerta en el menú **Tipo**, por ejemplo **Retiro del mercado**. Con **MINSAL** elegido, este menú no aparece.
+6. Pasar de página con **Siguiente** y **Anterior**. En un teléfono o una ventana angosta la lista es una sola y se desplaza.
+7. Hacer clic en el título de una alerta para abrir su documento en el sitio oficial, en una pestaña nueva.
+8. Quitar un filtro con el botón de cierre que aparece junto a él. Quitar el año quita también el mes.
 
-La barra indica cuántas alertas tiene la lista y, con un filtro aplicado, cuántas coinciden (por ejemplo, «5 de 13 alertas vigentes»). Cada alerta muestra el día que indica quien la publica; cuando la fuente no indica un día, como la página de Alertas vigentes, muestra solo el mes.
+Cada alerta muestra su fecha y la institución que la publica. Las del ISP y de la OPS/OMS llevan además una etiqueta corta, como «Retiro del mercado N° 42/26», en lugar del comienzo que se repite en sus títulos. El título completo aparece al dejar el puntero sobre él. Cuando la fuente no indica un día, como la página de alertas vigentes del MINSAL, la alerta muestra solo el mes.
 
 ### Abrir un informe de Circulación de Virus Respiratorios
 
-1. Hacer clic en **Circulación de Virus Respiratorios**, bajo **ISP**.
-2. Buscar la semana epidemiológica en la lista: cada fila muestra **Semana**, el número de la semana y el mes de publicación.
-3. Hacer clic en la fila para abrir el PDF del informe en una pestaña nueva.
+1. Hacer clic en **Vigilancia** en el panel de navegación.
+2. Hacer clic en la semana epidemiológica, en la fila **Virus respiratorios**. El PDF se abre en una pestaña nueva.
+3. Para una semana anterior, abrir el menú **Más semanas**. Aparece cuando hay más de siete informes.
 
 La aplicación guarda una copia de cada informe y abre esa copia. Cuando el ISP publica una versión corregida de una semana, la copia nueva reemplaza a la anterior. Si la copia no está disponible, el enlace abre la página del ISP para esa semana.
 
 ### Consultar el Tablero ETI e IRAG
 
-1. Hacer clic en **Tablero ETI e IRAG**, bajo **MINSAL**.
-2. Esperar a que el Tablero ETI e IRAG termine de cargar: la primera vez tarda entre 15 y 20 segundos. Después queda cargado al cambiar de sección.
+1. Hacer clic en **Vigilancia** en el panel de navegación. El Tablero ETI e IRAG ocupa el resto de la pantalla.
+2. Esperar a que termine de cargar: la primera vez tarda entre 15 y 20 segundos. Después queda cargado al cambiar de pantalla.
 3. Elegir la región dentro del Tablero ETI e IRAG.
+4. Para verlo más grande, hacer clic en **Abrir en una pestaña nueva**.
 
 ### Entrar a EPIVIGILA
 
-1. Hacer clic en **EPIVIGILA**, bajo **MINSAL**.
-2. Hacer clic en **Abrir EPIVIGILA**. El sistema se abre en el sitio del MINSAL, en una pestaña nueva.
-3. Iniciar sesión en el sitio del MINSAL con la clave única.
+1. Hacer clic en **Abrir EPIVIGILA**, al pie del panel de navegación. El sistema se abre en el sitio del MINSAL, en una pestaña nueva.
+2. Iniciar sesión en el sitio del MINSAL con la clave única.
 
 ### Encontrar una alerta desde la búsqueda unificada
 
@@ -87,15 +93,15 @@ La búsqueda cubre los seis sectores de alertas; los informes semanales no apare
 
 ## Verificación
 
-- Cada tarjeta de sector de **Inicio** y cada lista indican cuándo se leyó la fuente por última vez («leído hace…»). La aplicación revisa cada fuente una vez por hora, aunque nadie la abra, así que lo que publica una institución llega a **Inicio** en un plazo de unas dos horas.
-- Una tarjeta marcada **sin contacto** corresponde a una fuente que la aplicación no pudo leer.
-- **Sin alertas** significa que la fuente respondió y no tiene alertas en este momento. **Sin coincidencias** significa que ninguna alerta de la lista coincide con los filtros elegidos.
+- **Última lectura**, al pie del panel de navegación, dice cuándo se leyó cada institución. La aplicación revisa cada fuente una vez por hora, aunque nadie la abra, así que lo que publica una institución llega a **Inicio** en un plazo de unas dos horas.
+- **sin contacto** señala una institución a la que la aplicación no pudo leer, entera o en parte. **sin fecha** aparece unos minutos después de una actualización, hasta la lectura siguiente.
+- **Sin alertas** significa que las fuentes respondieron y no tienen alertas en este momento. **Sin coincidencias** significa que ninguna alerta coincide con los filtros elegidos.
 
 ## Problemas frecuentes
 
-- **Aviso «Problemas técnicos.»** El aviso dice «No hemos podido contactar con…, así que esta lista puede estar incompleta.». La lista que sigue es la última copia buena que guardó la aplicación. Hacer clic en **Ver en el sitio oficial** para leer la lista en el sitio de quien la publica.
-- **Un sector muestra el aviso y ninguna alerta.** La aplicación todavía no ha podido leer esa fuente, así que no afirma que no haya alertas. El sitio epi.minsal.cl rechaza las conexiones de un servidor instalado en un centro de datos y el ISP no le responde (medido el 27 de septiembre de 2026): en ese caso los sectores **Departamento de Epidemiología**, **Medicamentos (ANAMED)**, **Farmacovigilancia** y **Vigilancia de cosméticos** muestran solo el aviso. Desde una conexión residencial se leen los seis sectores.
-- **El PDF de una alerta no abre.** Cada enlace es el que publica la institución, sin cambios. Parte de los documentos de **Alertas vigentes** enlazan a epi.minsal.cl, el sitio anterior del MINSAL: en septiembre de 2026 esos enlaces no abrían desde ninguna red.
+- **Aviso «Problemas técnicos.»** Nombra a quien no se pudo leer. Si dice que se muestra la última copia, puede faltar lo más reciente; si no, la lista puede estar incompleta. Hacer clic en el enlace del aviso para leer la lista en el sitio de quien la publica.
+- **«Depto. de Epidemiología» aparece siempre sin contacto.** El sitio epi.minsal.cl rechaza las conexiones de un servidor instalado en un centro de datos (medido el 22 de diciembre de 2026). Las alertas de la otra página del MINSAL se leen igual. Mientras tanto, **Alertas** muestra el aviso «Problemas técnicos.» con **Todas** y con **MINSAL**. Desde una conexión residencial se leen las dos.
+- **El PDF de una alerta no abre.** Cada enlace es el que publica la institución, sin cambios. Parte de los documentos del MINSAL enlazan a epi.minsal.cl, el sitio anterior del MINSAL: en septiembre de 2026 esos enlaces no abrían desde ninguna red.
 - **Tablero no disponible**. Recargar la página.
 - **No pudimos mostrar esta sección**. Recargar la página. Las demás secciones siguen funcionando.
 - **No se puede entrar a EPIVIGILA.** Solo ingresan los establecimientos públicos con conexión a Red MINSAL. Si no es posible entrar, notificar a la SEREMI con sus propios formularios de notificación obligatoria: la aplicación no los distribuye.

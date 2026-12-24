@@ -15,7 +15,7 @@ Las aplicaciones propias de la suite corren dentro de la plataforma y reciben su
 | Capa | Qué es | Dónde está documentada |
 | --- | --- | --- |
 | APIs de la plataforma | OCS para acciones y WebDAV para archivos | {doc}`/desarrollo/plataforma/client-apis/index`, {doc}`/desarrollo/plataforma/client-apis/ocs/ocs-api-overview` y {doc}`/desarrollo/plataforma/client-apis/files` |
-| Contratos de las aplicaciones | Rutas OCS y REST de cada aplicación propia, con su especificación OpenAPI | {doc}`/desarrollo/territorio`, {doc}`/desarrollo/farmacia`, {doc}`/desarrollo/estadistica` y {doc}`/desarrollo/epidemiologia` |
+| Contratos de las aplicaciones | Rutas OCS y REST de cada aplicación propia, con su especificación OpenAPI | {doc}`/desarrollo/farmacia`, {doc}`/desarrollo/estadistica` y {doc}`/desarrollo/epidemiologia` |
 | Fuentes externas | Servicios oficiales que una aplicación consulta o importa | Las demás páginas de esta sección y el catálogo de {doc}`/desarrollo/databases` |
 
 Las aplicaciones que consultan servicios externos desde el servidor usan el cliente HTTP de la plataforma (`IClientService`), con un `User-Agent` propio de la forma `APS-Conecta-<App>/1.0 (+<repositorio>)` y un paquete de CA propio cuando el servidor sirve una cadena TLS incompleta. Nunca se desactiva la verificación. Epidemiología y estadística son los ejemplos vigentes; ver {doc}`/desarrollo/epidemiologia` y {doc}`/desarrollo/estadistica`.

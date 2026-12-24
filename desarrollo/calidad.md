@@ -70,7 +70,7 @@ En CI, `aps-drift` corre antes que `test`: el `composer install` del contenedor 
 
 Las demás aplicaciones varían sobre la plantilla:
 
-- **territorio** agrega el objetivo `notices`, que exige que cada paquete distribuido figure en `THIRD-PARTY-NOTICES.md`, y un job que regenera la especificación OpenAPI contra una instancia y exige que coincida con la confirmada.
+- **territorio** agrega el objetivo `notices`, que exige que cada paquete distribuido figure en `THIRD-PARTY-NOTICES.md`, y un job con la comprobación `Instance suites (integration, browser)`, que corre la suite de integración y la puerta del navegador contra una instancia desechable.
 - **epidemiologia** corre sus pruebas unitarias contra el código del servidor que trae la imagen y el chequeo del paquete. Su humo necesita una instancia aprovisionada con un usuario administrador y una contraseña de aplicación, y sigue siendo manual.
 - **IntraVox** corre pruebas unitarias de PHP, análisis estático con PHPStan, un guardián del empaquetado y guardianes del frontend, entre ellos la tabla de rutas al día y la cobertura de OpenAPI.
 
@@ -98,6 +98,7 @@ El workflow `build` corre estos objetivos del Makefile del sitio:
 ```bash
 make html
 make test
+make capture-check
 make fidelity
 make term-check
 make readme-check
@@ -110,6 +111,7 @@ make check-site
 |---|---|
 | `html` | Que el sitio compila con `-W --keep-going` después de obtener la marca, el clon upstream y las páginas generadas; la tabla de componentes falla si gestion-aio distribuye algo que `componentes.yml` no declara, o al revés |
 | `test` | Las pruebas unitarias de `tools/` y las autopruebas de los generadores |
+| `capture-check` | Que las capturas añadidas o cambiadas no muestren un RUT ni una frase de `tools/capture-phrases.txt`; requiere `tesseract` con los datos en español |
 | `fidelity` | Que cada bloque tejido dice lo que dice su fuente upstream, con cobertura completa |
 | `term-check` | Las formas aprobadas de `glosario.yml` y ningún «usted», «Ud.» ni vosotros |
 | `readme-check` | El `README` de cada fila del catálogo salvo la de tipo `org-defaults`: la forma, la imagen, el registro y el idioma |

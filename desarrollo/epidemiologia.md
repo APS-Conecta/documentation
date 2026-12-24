@@ -13,7 +13,7 @@ resumen: "Contratos de epidemiologia: la ruta OCS de las fuentes, el ciclo de vi
 
 La unidad del diseño es la **fuente** (`CONTEXT.md`): lo que la aplicación lee, interpreta y persiste, con su propia frescura y su propio estado degradado. Son siete, en el orden de `Sources::ALL`:
 
-| id | Sector en la interfaz | Grano del host | Regla de almacenamiento | Intérprete |
+| id | Sector | Grano del host | Regla de almacenamiento | Intérprete |
 |---|---|---|---|---|
 | `alerts` | Alertas vigentes | `alerts` (degreyd.minsal.cl) | vigente: el conjunto se reemplaza entero | `PageParser` |
 | `epi_alerts` | Departamento de Epidemiología | `epi` (epi.minsal.cl) | vigente | `PageParser` |
@@ -29,7 +29,8 @@ Las decisiones que sostienen esa forma están en los ADR del repositorio (`docs/
 - **Las fuentes persisten y el cliente se identifica** (`docs/adr/0015-the-fuentes-persist-and-the-fetcher-introduces-itself.md`). Cada solicitud lleva el User-Agent `APS-Conecta-Epidemiologia/1.0`, respeta el freno del host y acepta una negativa como respuesta.
 - **Un contrato OCS de una sola ruta, con clave por fuente** (`docs/adr/0006-one-ocs-route-keyed-by-source.md`). El tablero y EPIVIGILA no son fuentes: son enlaces, sin nada que leer, guardar en caché ni degradar, y quedan fuera de la carga útil.
 - **Sin catálogo `l10n/es.json`** (`docs/adr/0011-no-l10n-file-and-no-seam-without-an-adapter.md`). Las cadenas de la interfaz ya están en español en el código fuente, y el catálogo sería un mapa de identidad.
-- **Sin rasterizar PDF** (`docs/adr/0002-no-pdf-rasterisation.md`). La imagen oficial del servidor trae la extensión `imagick` pero no Ghostscript, así que el informe se muestra como una tarjeta por semana epidemiológica.
+- **Sin rasterizar PDF** (`docs/adr/0002-no-pdf-rasterisation.md`). La imagen oficial del servidor trae la extensión `imagick` pero no Ghostscript, así que el informe se muestra como un enlace por semana epidemiológica.
+- **Una sola pantalla de alertas, de la más nueva a la más antigua** (`docs/adr/0019-one-alertas-screen-newest-first.md`). La interfaz tiene tres pantallas, **Inicio**, **Alertas** y **Vigilancia**, y ninguna por sector: **Alertas** une los seis y muestra cada documento una vez. Desde 1025 px de ancho llenan la ventana sin desplazarse.
 
 La aplicación se integra con la plataforma por tres registros de `Application`: un proveedor de {doc}`búsqueda unificada </desarrollo/plataforma/digging-deeper/search>`, un {doc}`notificador </desarrollo/plataforma/digging-deeper/notifications>` y una {doc}`comprobación de configuración </desarrollo/plataforma/digging-deeper/setup-checks>`. Su licencia es AGPL-3.0-or-later, heredada de `@nextcloud/vue`, que el bundle compila.
 
@@ -148,19 +149,18 @@ Servidor:
 
 Interfaz:
 
-1. `src/panes.js`: una fuente de alertas es un sector, una entrada del registro con su `source` (el id del servidor), su grupo y el nombre de un ícono, más su entrada en `PANE_NAMES`. De esa entrada se derivan el panel (un `AlertsPane` más), la fila de navegación, la tarjeta de Inicio, las verificaciones de sectores de `scripts/layout.mjs` y la clavija de `panes.test.js` contra `Sources.php`.
-2. `src/App.vue`: el componente del nombre de ícono en `ICONS`.
-3. `src/pure.js`: su entrada en `SITIOS`, la página del propio publicador para esa lista, adonde el aviso de degradación envía a quien lee.
-4. Un publicador nuevo: su entrada en `FUENTES` —`name` (a mitad de frase, con su artículo), `caption` (por sí solo: el rótulo de la navegación y de las tarjetas) y `count` (su sustantivo para lo que contienen sus listas)—, un bloque con rótulo en `App.vue` escrito como los tres que hay (los grupos no se pliegan, `docs/adr/0008-nav-groups-do-not-collapse.md`) y su nombre en el crédito del pie.
-5. `src/state.js`: nada, porque `source(id)` lee cualquier id y una clave ausente se lee como degradada, nunca como cero.
-6. `SURFACES` de `tests/unit/attribution.test.js`, si un archivo nuevo muestra nombres de publicadores.
+1. `src/panes.js`: una fuente de alertas es un sector, una entrada de `SECTORS` con el id del servidor y su grupo. De esa entrada se derivan sus filas en **Alertas** e **Inicio**, su parte en «Última lectura» y la clavija de `panes.test.js` contra `Sources.php`. El orden decide qué copia queda cuando dos sectores traen el mismo documento.
+2. `src/pure.js`: su entrada en `SITIOS`, la página del propio publicador para esa lista, adonde el aviso de degradación envía a quien lee.
+3. Un publicador nuevo: su entrada en `FUENTES` —`name` (a mitad de frase, con su artículo), `caption` (por sí solo: el rótulo de su botón, de sus filas y de su lectura)—. Si sus títulos repiten un comienzo, su patrón en `describeAlert()`, que lo convierte en etiqueta y en opción del menú **Tipo**.
+4. `src/state.js`: nada, porque `source(id)` lee cualquier id y una clave ausente se lee como degradada, nunca como cero.
+5. `SURFACES` de `tests/unit/attribution.test.js`, si un archivo nuevo muestra nombres de publicadores.
 
 Compuertas que deben seguir en verde:
 
 1. `scripts/test.sh`: `SourcesTest` recorre `ALL` por todos los métodos y `AlertRepositoryTest` la recorre por `AlertRepositories`.
 2. `npm test` y luego `npm run build`, que debe producir `js/epidemiologia-main.mjs` y `css/epidemiologia-style.css`.
 3. `scripts/smoke.sh`: su línea `for source in …` nombra cada id a mano; agregar el nuevo.
-4. `scripts/layout.sh`: las verificaciones de sectores derivan del registro, y la verificación 7 vuelve a medir la navegación contra el ADR 0008.
+4. `scripts/layout.sh`: las verificaciones derivan del registro. Mide siete tamaños de ventana y simula las fuentes caídas.
 
 ## Transiciones de estado
 
@@ -208,7 +208,7 @@ Un trabajo `TIME_INSENSITIVE` corre solo dentro de la ventana de mantenimiento, 
 | `Unreadable` | el host respondió (una negativa, una página de WAF, un documento reestructurado) y la fuente no se lee | cuenta como falla; las demás fuentes del host se consultan igual |
 | `Unreachable` | no hubo respuesta: tiempo agotado, conexión rechazada, DNS o TLS | cuenta como falla; las demás fuentes de ese host se registran como fallidas sin consultarlas |
 
-`ProbeRecord` guarda en la configuración de la aplicación los días consecutivos de falla (`probe_failures_<id>`) y la fecha de la primera (`probe_failing_since_<id>`). Una lectura sana borra la racha. `ProbeJob` notifica en los días 2, 7 y 30 de falla consecutiva, con una sola notificación por host y pase, que nombra las demás fuentes caídas del mismo host. La reciben los usuarios de los grupos de `notify_groups` (por omisión, `["admin"]`). La comprobación de configuración «Epidemiología: conexión con las fuentes» lee los mismos contadores en Administración → Visión general: informa mientras el sondeo no ha corrido, marca éxito sin fallas y advierte con cada fuente caída y su fecha de inicio.
+`ProbeRecord` guarda en la configuración de la aplicación los días consecutivos de falla (`probe_failures_<id>`) y la fecha de la primera (`probe_failing_since_<id>`). Una lectura sana borra la racha. `ProbeJob` notifica en los días 2, 7 y 30 de falla consecutiva, con una sola notificación por host y pase, que nombra las demás fuentes caídas del mismo host. La reciben los usuarios de los grupos de `notify_groups` (por omisión, `["admin"]`). La comprobación de configuración «Epidemiología: conexión con las fuentes» lee los mismos contadores en Administración → Visión general: informa mientras el sondeo no ha corrido, marca éxito sin fallas y advierte con cada fuente caída y su fecha de inicio. Si la causa es que el certificado del ISP no se pudo verificar ni renovar, también lo dice.
 
 ### Relleno histórico
 
@@ -262,8 +262,8 @@ Al leer una fuente, en el servidor:
 ## Dominios de fallo
 
 - **El host es el dominio de falla.** Una negativa o un tiempo agotado de www.ispch.gob.cl detiene a la vez el informe y las tres fuentes de alertas del ISP; degreyd.minsal.cl, epi.minsal.cl y www.paho.org fallan cada uno por su cuenta.
-- **El punto de vista importa.** Desde un centro de datos, epi.minsal.cl responde con el 403 de Cloudflare y el ISP no responde (medido el 27 de septiembre de 2026): cuatro sectores muestran solo su aviso, y la notificación los nombra, junto con el informe, en los días 2, 7 y 30. Una instalación con conexión residencial lee los seis.
-- **El certificado del ISP.** www.ispch.gob.cl envía solo su certificado hoja. La aplicación trae el intermedio que falta (`certs/gsgccr6alphasslca2025.crt`) y `CertificateBundle` lo une a las anclas de la instancia solo para las solicitudes al ISP, sin desactivar la verificación. Si la instancia no tiene un directorio temporal con escritura, la unión se omite y las cuatro fuentes del ISP se degradan.
+- **El punto de vista importa.** Desde un centro de datos, epi.minsal.cl responde con el 403 de Cloudflare y «Última lectura» lo muestra «sin contacto». El ISP no respondía el 27 de septiembre de 2026, y sí el 22 de diciembre. Una instalación con conexión residencial lee los seis sectores.
+- **El certificado del ISP.** www.ispch.gob.cl envía solo su certificado hoja. La aplicación trae el intermedio que falta (en `certs/`) y `CertificateBundle` lo une a las anclas de la instancia solo para las solicitudes al ISP, sin desactivar la verificación. Si el ISP cambia de emisor, la aplicación renueva el intermedio por su cuenta (ADR-0018). Si la instancia no tiene un directorio temporal con escritura, la unión se omite y las cuatro fuentes del ISP se degradan.
 - **El WAF del ISP responde vacío a un User-Agent literal `curl/*`**, igual que una falla de TLS; la aplicación se identifica en cada solicitud, así que una reproducción con `curl` sin User-Agent no prueba que el host esté caído.
 - **Una lectura fría ocurre durante la carga de la página.** La primera lectura de una fuente sin nada guardado se hace en línea, acotada a 15 s por fuente; las siguientes se encolan.
 - **En la interfaz, un panel que falla no arrastra a los demás**: cada panel tiene su propio límite de errores.
@@ -271,14 +271,16 @@ Al leer una fuente, en el servidor:
 
 ### Rotar el certificado del ISP
 
-Si el ISP deja de responder, leer la cadena antes de suponer una caída. Esto muestra con qué firma hoy y dónde vive su intermedio:
+La aplicación lo hace sola. Cuando una solicitud a www.ispch.gob.cl falla la verificación (`cURL error 60`), `CertificateBundle::get()` lee en el certificado hoja la dirección de su emisor, descarga ese intermedio y repite la solicitud una vez. Solo acepta un certificado de autoridad que encadene con una raíz en la que la instancia ya confía. Lo guarda en la configuración de la aplicación (`isp_intermediate`), donde sobrevive a reinicios y actualizaciones. La verificación de los datos nunca se desactiva.
+
+Si la renovación falla, la comprobación «Epidemiología: conexión con las fuentes» lo dice después del siguiente sondeo diario. Una instalación que sale a Internet solo por un proxy no puede renovarlo, porque el certificado hoja se lee con una conexión directa. En ese caso, esto muestra quién firma hoy y dónde vive su intermedio:
 
 ```text
 openssl s_client -connect www.ispch.gob.cl:443 -servername www.ispch.gob.cl </dev/null 2>/dev/null \
   | openssl x509 -noout -issuer -ext authorityInfoAccess
 ```
 
-Si cambió, hay dos arreglos. El de una instancia es importar el certificado de «CA Issuers» que muestra esa salida, con `occ security:certificates:import`. El durable es reemplazar `certs/gsgccr6alphasslca2025.crt` del repositorio por ese mismo certificado, conversión de DER incluida, como detalla `certs/README.md`. El 15 de septiembre de 2026 la hoja del ISP se reemitió bajo `GlobalSign GCC R6 AlphaSSL CA 2025` mientras el almacén de confianza seguía con el de `GlobalSign RSA OV SSL CA 2018`: toda solicitud falló con `cURL error 60` y la fuente quedó muerta sin que nada dijera por qué. Se midió en un host sin importación, el 16 de septiembre: `cURL error 60` con solo las anclas del sistema y `200` con esas mismas anclas más ese único archivo. La verificación sigue activa en todo momento, porque un certificado en un CAfile es un ancla adicional, no una forma de evitar la verificación: nunca se usa `verify=False`.
+Con esa dirección, importar el certificado de «CA Issuers» con `occ security:certificates:import`. Para que una instalación nueva parta con él, reemplazar además el archivo de `certs/`, como detalla `certs/README.md`.
 
 Nada oculta la falla: la advertencia lleva el error de transporte, así que el código de cURL queda en `nextcloud.log` sin bajar el nivel de registro a `debug`.
 
@@ -287,7 +289,6 @@ Nada oculta la falla: la advertencia lleva el error de transporte, así que el c
 - **Los establecimientos reciben la versión que resuelve el instalador.** La suite instala epidemiologia desde la release más nueva compatible con su Nextcloud, publicada y firmada en el repositorio propio de la aplicación (ADR-0017 de la suite); la versión queda registrada en el archivo de bloqueo del servidor. Esta página describe la versión de `main`.
 - **Una actualización de `<version>` deja la instancia en «requiere actualización»** hasta que corre `occ upgrade`; `occ app:enable` sobre una aplicación ya activa no registra los trabajos.
 - **La migración de la versión 0.11.0 reescribe la clave primaria** de `epidemiologia_alert` a `(fuente, url)`, y Nextcloud no tiene migraciones de retroceso: el único retroceso es restaurar un respaldo de la base de datos tomado antes y reinstalar la versión 0.10.0.
-- **El certificado del ISP fija un emisor.** El certificado hoja vence el 23 de noviembre de 2026 y nada detecta un cambio de emisor; si cambia, las cuatro fuentes del ISP fallan con `cURL error 60` hasta reemplazar el archivo de `certs/`.
 - **Superficie de SSRF.** La dirección del PDF de cada informe sale del feed y puede apuntar a cualquier host https; la protegen el cliente HTTP de la plataforma, que rechaza direcciones locales, el tiempo máximo, el tope de 8 MiB y la firma `%PDF`. El modelo de amenazas no registra riesgos aceptados.
 - **Sin `#[CORS]`** en la ruta OCS, a la espera de un origen concreto.
 - **Nada propaga el establecimiento a la aplicación**: lee `notify_groups` y sus propios contadores, y nada más.
@@ -295,7 +296,7 @@ Nada oculta la falla: la advertencia lleva el error de transporte, así que el c
 - **Orden dentro del mes.** La tabla no conserva el orden de las alertas de degreyd.minsal.cl dentro de un mes (no hay columna de secuencia y esa página no publica días); la caché sí lo conserva.
 - **Topes sin medir o parciales.** El tope de 8 MiB por documento nunca se midió contra el ISP; el tope de 512 KiB del feed acota la interpretación, no la descarga; la espera base del freno supone una cadencia horaria.
 - **Drupal responde 200 vacío después de su última página**, y el relleno lo lee como ilegible, no como agotado; hoy no ocurre porque la lista de la OPS/OMS tenía 38 páginas el 28 de septiembre de 2026 y el relleno recorre dos.
-- **No construido:** notificaciones al personal por alertas nuevas, facetas por enfermedad o por subtipo del ISP, deduplicación entre sectores, niveles de gravedad, las otras 21 categorías del ISP y cualquier forma de evadir un bloqueo.
+- **No construido:** notificaciones al personal por alertas nuevas, facetas por enfermedad o por subtipo del ISP, deduplicación entre sectores en el servidor, niveles de gravedad, las otras 21 categorías del ISP y cualquier forma de evadir un bloqueo.
 - **Límites del dominio.** El contexto no tiene palabra para una tasa local de enfermedad, porque ninguna fuente la produce, ni organiza nada por enfermedad: ninguna fuente publica a ese grano.
 
 (epidemiologia-trampas)=

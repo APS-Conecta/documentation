@@ -1,0 +1,6 @@
+# SPDX-FileCopyrightText: 2026 APS Conecta
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# A refusal or warning no published capture may show, one per line; case, accents and line breaks are ignored.
+Nadie puede decidir tus solicitudes
+todavía no completa tu ficha
+Completar ficha

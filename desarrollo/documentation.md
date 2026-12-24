@@ -26,6 +26,17 @@ El sitio se compila con Sphinx y MyST, con el tema Furo y el idioma `es`, y se p
 
 Cada página declara en su encabezado `tipo`, `audiencia`, `apps` y `resumen`, y lleva el esqueleto de secciones H2 de su `tipo`; `tools/check-structure.py` (`make structure`) lo exige con nivel de error. La extensión `_ext/pagefind_meta.py` convierte `audiencia` y `apps` en filtros de la búsqueda Pagefind, y `resumen` en la descripción de la página.
 
+### Reglas de las guías
+
+Una guía es una página de `usuario/`, `administracion/` o `desarrollo/` que se escribe o se reescribe con estas reglas; `tools/check-structure.py` (`make structure`) exige el encabezado y las secciones, y avisa sobre la extensión; las demás reglas las comprueba la revisión.
+
+- **Encabezado.** `perfil` es el lector de la página y `version` es la aplicación y la versión con que se siguió, por ejemplo `Farmacia 0.16.0`. La página muestra bajo su título «Perfil del usuario final: …» y «Comprobada con …» (`show_reader` en `_ext/pagefind_meta.py`). `version` sin `perfil` es un error; `perfil` sin `version` es válido.
+- **Perfiles.** Guías de uso: «Personal clínico y administrativo». Páginas de administración: «Administradores de la suite en el establecimiento». Instalación y operación: «Equipo de informática municipal». Páginas de desarrollo: «Desarrolladores».
+- **Secciones.** Una o dos frases dicen para qué sirve la aplicación; siguen «Requisitos», «Pasos» y «Problemas frecuentes». «Objetivo» y «Verificación» son opcionales. Las páginas de administración añaden «Qué datos guarda», entre «Pasos» y «Problemas frecuentes». Las páginas de desarrollo mantienen «Propósito y diseño» primero y pueden terminar con «Preparar el entorno», «Cambiar», «Probar», «Publicar» y «Corregir una falla», en ese orden.
+- **Pasos.** Numerados, en voz activa y en imperativo de «tú», con una acción principal cada uno. El resultado esperado es una frase corta, solo donde ayuda. Los botones, campos y mensajes se citan tal como los muestra la aplicación publicada, y las personas ven nombres de cargo, nunca identificadores de grupo.
+- **Extensión.** Hasta unas 2.000 palabras de texto propio por página. `make structure` imprime `WARN <archivo>: …` por cada página que las supera y no falla; las palabras de un bloque `{upstream}` (el texto de Nextcloud) no cuentan (`word_warnings`).
+- **Prueba.** Cada paso se sigue en la suite de pruebas, en la versión publicada, antes de que el pull request esté listo, y el pull request lo dice.
+
 ### Idioma y registro
 
 La organización escribe en español lo que su personal lee y en inglés lo que solo una máquina o quien desarrolla lee. Un solo reparto, sin lista de repositorios:
@@ -115,6 +126,7 @@ El flujo `build` corre en cada pull request, en cada push a `main` y a diario, p
 | Compuerta | Qué prueba |
 | --- | --- |
 | `make html` | Obtiene la marca y el texto original, corre los generadores, compila con advertencias como errores, publica cada archivo de `capturas/` — el conjunto congelado (#474) — bajo `_images/` y construye el índice de Pagefind. |
+| `make capture-check` | Que ninguna captura añadida o cambiada desde `BASE` (por omisión, `origin/main`) muestre un RUT o una frase de `tools/capture-phrases.txt`. Requiere `tesseract` con los datos en español. El flujo `build` lo corre en los pull requests que cambian una captura o la propia comprobación. |
 | `make test` | Las pruebas unitarias de `tools/tests` y las autopruebas de `gen-componentes` e `ia-check`. |
 | `make fidelity` | La fidelidad de cada bloque tejido y la cobertura de todos los documentos mapeados. |
 | `make term-check` | Las formas aprobadas de `glosario.yml`, ningún «usted», «Ud.» ni vosotros, y ningún párrafo del sitio que se lea como inglés. |
@@ -133,7 +145,7 @@ Dos flujos más completan el repositorio. `about-sync` corre cuando cambian `cat
 
 Las capturas de pantalla del manual (el inicio de sesión, «Inicio» y los pasos del asistente de instalación) se guardan en `capturas/` y vienen del artefacto `acceptance-screenshots` de la ejecución que publica cada versión de APS Conecta Gestión. La actualización del manual de cada versión las renueva a mano; nada lo automatiza. Las capturas de «IA» (`capturas/ia-*.png`) vienen de la instancia desechable de desarrollo del repositorio ia, con su `main` y datos de ejemplo. Las de «Recursos Humanos» (`capturas/recursos-humanos-*.png`) vienen de la instancia desechable de desarrollo del repositorio recursos-humanos, con su `main` y datos de ejemplo.
 
-La captura de cada aplicación con pantalla, una fila de `catalogo.yml` con `screen: true`, no se guarda en el repositorio: `make captures` (`tools/fetch-captures.py`) descarga en `capturas/<slug>.png`, con `<slug>` el nombre del repositorio en minúsculas, el archivo `<repositorio>.png` de la versión publicada más reciente de gestion-aio o de buscador-documental que lo lleva, prepublicaciones de prueba incluidas. La ejecución que publica cada versión de gestion-aio adjunta una captura por aplicación de la suite con pantalla, y la publicación de cada versión de buscador-documental adjunta la suya. El flujo `build` la descarga en cada compilación y publica el sitio con cada push a `main` y a diario, así que `https://aps-conecta.github.io/documentation/_images/<slug>.png` es una URL estable que muestra la captura de la versión más reciente que la lleva desde la publicación siguiente a esa versión.
+La captura de cada aplicación con pantalla, una fila de `catalogo.yml` con `screen: true`, es un archivo `capturas/<slug>.png`, con `<slug>` el nombre del repositorio en minúsculas: se guarda en el repositorio y se renueva a mano cuando una pantalla cambia de verdad. `make html` la publica, así que `https://aps-conecta.github.io/documentation/_images/<slug>.png` es una URL estable, la que incrusta su `README`.
 
 ## Compromisos y límites
 

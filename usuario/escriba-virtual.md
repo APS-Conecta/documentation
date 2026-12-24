@@ -28,7 +28,7 @@ resumen: "Grabar una reunión con «Escriba Virtual», seguir su transcripción 
 - Una cuenta en la plataforma, con «IA» instalada. «IA» es una aplicación opcional de la suite, desactivada por omisión; la administración del establecimiento decide instalarla (vea {doc}`/administracion/ia/escriba-virtual`).
 - Que «Escriba Virtual» esté encendido para quien administra «IA» y, si se limitó a grupos, pertenecer a uno de ellos. Si no aparece en la navegación de «IA», pedírselo.
 - Un micrófono. En un teléfono, la pantalla debe quedar desbloqueada mientras graba: «Escriba Virtual» la mantiene encendida.
-- Una carpeta donde se puedan crear archivos, como destino de las actas (vea [Elegir los destinos](#elegir-los-destinos)). La carpeta Recursos Humanos (Unidades/Recursos Humanos) no se puede elegir.
+- Una carpeta donde se puedan crear archivos, como destino de las actas (vea [Configuración](#configuracion)). La carpeta Recursos Humanos (Unidades/Recursos Humanos) no se puede elegir.
 - Reuniones en español: es el único idioma que «Escriba Virtual» transcribe.
 
 ## Pasos
@@ -36,12 +36,12 @@ resumen: "Grabar una reunión con «Escriba Virtual», seguir su transcripción 
 ### Abrir «Escriba Virtual»
 
 1. Abrir **IA** en la barra superior.
-2. Elegir **Escriba Virtual** en la navegación de la izquierda, después de **Revisiones**; debajo queda **Destinos**.
+2. Elegir **Escriba Virtual** en la navegación de la izquierda, después de **Revisiones**. Debajo queda **Configuración**.
 
-La página reúne el botón **Nueva acta** y las reuniones propias por estado: «Ahora», «En curso», «Listas para revisar» y «Finalizadas». Solo cada persona ve su lista.
+La página reúne el botón **Nueva acta** y las reuniones propias por estado: «Ahora», «En curso», «Listas para revisar» y «Finalizadas». Solo cada persona ve su lista. Arriba de ella, el filtro **Equipo** muestra «Todos los equipos» y una opción por cada equipo de los destinos de tus reuniones; un destino que no es de un equipo (una Instancia) tiene su propia opción.
 
 :::{figure} ../capturas/ia-escriba-inicio.png
-:alt: La página de «Escriba Virtual» con el botón «Nueva acta», «Reunión de sector» bajo «Ahora» con «Grabando», y «Consejo técnico» bajo «Listas para revisar» con «Acta lista».
+:alt: La página de «Escriba Virtual» con el botón «Nueva acta», el filtro «Equipo» con «Todos los equipos», «Reunión de sector» bajo «Ahora» con «Grabando», y «Consejo técnico» bajo «Listas para revisar» con «Acta lista».
 
 Las reuniones propias por estado, con una grabándose.
 :::
@@ -52,17 +52,19 @@ Las reuniones propias por estado, con una grabándose.
    - **Título o tipo de reunión**, como «Consejo técnico»: el acta se titula «ACTA DE REUNIÓN — CONSEJO TÉCNICO».
    - **Lugar**, **Preside** y los **Asistentes**, cada persona en una línea como «Nombre — Cargo», aunque no tenga cuenta en la plataforma; bajo **Se excusan**, quienes avisaron que no vendrían, con su motivo.
    - La **Tabla (opcional)**, un tema por línea. Si se deja vacía, la IA arma la Tabla con los temas que se trataron.
-2. Elegir el **Destino**. El predeterminado ya viene elegido; el acta queda en la carpeta «Actas» de ese destino, o en el destino mismo si ya se llama «Actas».
-3. Si el equipo tiene más de un micrófono, elegir el que mejor oiga la sala.
+2. Elegir el **Destino**, entre los que puedes abrir y donde puedes crear archivos, ordenados por tipo (Programa, Sector, Unidad, Equipo o Instancia). Viene elegido el de tu reunión más reciente, o el primero de la lista. El acta queda en la carpeta «Actas» de ese destino, o en el destino mismo si ya se llama «Actas». Bajo el selector, «Su encabezado dirá …» muestra la fila del encabezado del acta, como «Programa: Cardiovascular». El enlace **Administrar destinos** abre **Configuración**.
+3. Elegir el micrófono, si el equipo tiene más de uno, y ajustar el **Volumen del micrófono**, de 0 a 200 %. **Probar** graba 5 segundos de prueba con ese micrófono y ese volumen, y los reproduce, para comprobar cómo suena antes de la reunión; mientras dura la prueba no se puede comenzar la grabación. El micrófono y el volumen se recuerdan en este navegador.
 4. Marcar «Informé a los asistentes que la reunión será grabada.». Sin esa confirmación no se puede grabar: la grabación nunca es secreta.
 5. Presionar **Comenzar grabación**.
 
 La fecha y la hora de inicio y de término las toma «Escriba Virtual» solo: nadie las escribe, y el horario del acta es exacto.
 
-:::{figure} ../capturas/ia-escriba-nueva.png
-:alt: «Nueva acta» con el encabezado completo: el título «Consejo técnico», el Lugar, quien Preside, los Asistentes, quienes Se excusan, la Tabla, el Destino «Actas del equipo (predeterminado)», el aviso marcado y «Listo para grabar.».
+El acta lleva, después del Secretario/a de actas, la fila del encabezado con el tipo y el nombre del destino, como «Programa: Cardiovascular».
 
-«Nueva acta» completa, lista para grabar.
+:::{figure} ../capturas/ia-escriba-nueva.png
+:alt: La parte baja de «Nueva acta»: el Lugar, quien Preside, los Asistentes, quienes Se excusan, la Tabla, el Destino con el aviso de su encabezado, el Micrófono con su volumen y «Probar», el aviso marcado y «Listo para grabar.».
+
+La parte baja de «Nueva acta», lista para grabar.
 :::
 
 ### Arrastrar el acta anterior
@@ -77,14 +79,15 @@ Así ningún tema que quedó pendiente se olvida, y las correcciones hechas al a
 
 ### Grabar la reunión
 
-Mientras corre la reunión, la página muestra el tiempo grabado y el nivel de sonido que oye el micrófono, y la transcripción en vivo: cada parte aparece con su hora, unos segundos después de cada pausa, y la última se ve como «procesando…» hasta que llega su texto.
+Mientras corre la reunión, la página muestra el tiempo grabado, el nivel de sonido que oye el micrófono con una palabra que lo resume («Muy bajo», «Bien» o «Muy alto: se satura»), el **Volumen del micrófono**, que se puede cambiar sin parar la grabación, y la transcripción en vivo: cada parte aparece con su hora, unos segundos después de cada pausa, y la última se ve como «procesando…» hasta que llega su texto.
 
 :::{figure} ../capturas/ia-escriba-grabando.png
-:alt: Una grabación en curso: el tiempo grabado, el nivel de sonido, «Pausar» y «Terminar reunión», y la «Transcripción en vivo» con sus partes y su hora.
+:alt: Una grabación en curso: el tiempo grabado, el «Volumen del micrófono», el nivel de sonido con «Bien», «Pausar», «Silenciar» y «Terminar reunión», y la «Transcripción en vivo» con sus partes y su hora.
 
 La grabación de una reunión con su transcripción en vivo.
 :::
 
+- **Silenciar** deja de enviar sonido sin pausar la reunión: el tiempo sigue corriendo y la página dice «Grabando · silenciado». **Activar sonido** lo devuelve. Lo que se diga mientras está silenciado no se graba.
 - **Pausar** corta la grabación; **Reanudar** la sigue. «Lo que se diga mientras está en pausa no se graba ni queda en el acta», y el tiempo en pausa no cuenta para el horario.
 - Si el texto se atrasa, el aviso «El texto va atrasado» dice cuántas partes faltan: la grabación está completa y el texto se pone al día solo.
 - Si se corta la conexión, el aviso «Sin conexión: guardando en este equipo» dice que las partes esperan en el equipo y se envían solas al volver. No cerrar la pestaña.
@@ -134,23 +137,26 @@ El panel de un acta lista, en su pestaña «Transcripción».
 
 Un día después de escrita, si nadie finaliza, la grabación y la transcripción se borran solas y la reunión pasa a «Finalizadas»: del acta queda solo el archivo.
 
-(elegir-los-destinos)=
-### Elegir los destinos
+(configuracion)=
+### Configuración
 
-**Destinos** guarda las carpetas donde cada persona guarda sus actas; la predeterminada aparece elegida en cada acta nueva, y se puede cambiar al comenzar.
+**Configuración** reúne los destinos del establecimiento y los ajustes de **Este equipo**.
 
 :::{figure} ../capturas/ia-escriba-destinos.png
-:alt: «Destinos» con dos destinos: «Actas del equipo», marcado «Predeterminado», y «Programa cardiovascular», cada uno con su menú ⋯.
+:alt: La página «Configuración» con «Agregar destino» y los destinos agrupados bajo sus encabezados por tipo (Dirección y Subdirección, Programas, Sectores, Unidades e Instancias), cada uno con su menú ⋯.
 
-«Destinos», con el destino predeterminado marcado.
+La lista de destinos, con el menú ⋯ de cada uno.
 :::
 
-1. Presionar **Agregar destino** y elegir una carpeta donde se puedan crear archivos, con el selector de carpetas.
-2. En el menú ⋯ de un destino, **Usar como predeterminado** o **Quitar de mis destinos**.
+Los destinos son las carpetas donde se guardan las actas, compartidas por quienes pueden abrirlas. Ves los que puedes abrir, agrupados por tipo: Dirección y Subdirección, Programas, Sectores, Unidades e Instancias.
 
-Cada acta queda en la carpeta «Actas» del destino, que se crea con la primera acta; si el destino ya se llama «Actas», queda en él. Quitar un destino no mueve ni borra las actas que ya tiene.
+- «IA» crea el destino de cada equipo (sector, programa, unidad, Dirección y Subdirección) con lo que declaró la instalación, la primera vez que ve el equipo. Un destino que se quitó no vuelve a crearse.
+- Quienes administran «IA», la dirección y la subdirección administran todos los destinos; la jefatura de cada equipo administra los de su equipo. Los demás ven la lista sin cambiarla, y si no hay ninguno que puedan abrir, el aviso dice que quien administra «IA» los agrega.
+- Quien administra un destino ve **Agregar destino** y, en el menú ⋯ de cada uno, **Cambiar nombre** y **Quitar destino**. La jefatura de un equipo agrega destinos dentro de la carpeta de su equipo; quienes administran todos, en cualquier carpeta. La carpeta se elige con el selector de carpetas, y debe ser una donde se puedan crear archivos.
 
-Cada acta queda con los permisos de su carpeta: quien puede abrir la carpeta puede leer y corregir el acta. La carpeta Recursos Humanos (Unidades/Recursos Humanos) no se puede elegir como destino, y «IA» nunca la lee.
+Cada acta queda en la carpeta «Actas» del destino, que se crea con la primera acta; si el destino ya se llama «Actas», queda en él. Cada acta queda con los permisos de su carpeta: quien puede abrir la carpeta puede leer y corregir el acta. Quitar un destino no mueve ni borra las actas que ya tiene. La carpeta Recursos Humanos (Unidades/Recursos Humanos) no se puede elegir como destino, y «IA» nunca la lee.
+
+**Este equipo** reúne el micrófono y el **Volumen del micrófono**, con **Probar**. Se guardan solo en este navegador: no se envían al servidor.
 
 ## Verificación
 
@@ -164,7 +170,7 @@ Cada acta queda con los permisos de su carpeta: quien puede abrir la carpeta pue
 | Lo que se ve | Qué significa | Qué hacer |
 |---|---|---|
 | «Falta el título.» | El encabezado no tiene título | Escribir el título |
-| «Falta elegir el destino.» | No hay destino elegido | Elegir uno, o agregarlo en **Destinos** |
+| «Falta elegir el destino.» | No hay destino elegido | Elegir uno; quien administra los destinos los agrega en **Configuración** |
 | «Falta confirmar que informaste la grabación.» | Falta marcar el aviso a los asistentes | Marcar «Informé a los asistentes que la reunión será grabada.» |
 | «Ya estás grabando «…». Termínala antes de comenzar otra.» | La persona ya graba una reunión, en ese equipo o en otro | Terminar esa reunión; el aviso enlaza a la grabación en curso |
 | «No se pudo usar el micrófono. Permite que esta página lo use y vuelve a intentarlo.» | El navegador no dio permiso para el micrófono | Dar el permiso en el navegador y volver a intentar |

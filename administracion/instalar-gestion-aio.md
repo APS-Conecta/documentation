@@ -141,7 +141,7 @@ Si el mensaje sigue después de la excepción en el router, comprueba que el com
 
 ### 5. Equipos
 
-1. Escribir los sectores en «Sectores» y los programas en «Programas», uno por línea. Cada uno es un equipo, con su carpeta compartida; el asistente los muestra mientras escribe. Por ejemplo, «Norte» es el equipo «Sector Norte», con la carpeta `Sectores/Sector Norte`, y «Cardiovascular» es «Programa Cardiovascular», con la carpeta `Programas/Cardiovascular`.
+1. Escribir los sectores en «Sectores», los programas en «Programas» y las unidades en «Unidades», uno por línea. «Unidades» parte con SOME, Farmacia, Dental, OIRS y Estadística-REM: quitar las que el establecimiento no tenga y agregar las que falten, por ejemplo «Vacunatorio». Cada sector, programa y unidad es un equipo, con su carpeta compartida; el asistente los muestra mientras escribe. Por ejemplo, «Norte» es el equipo «Sector Norte», con la carpeta `Sectores/Sector Norte`, y «Cardiovascular» es «Programa Cardiovascular», con la carpeta `Programas/Cardiovascular`; «Vacunatorio» es la unidad «Vacunatorio», con la carpeta `Unidades/Vacunatorio`. Una unidad no puede repetir el nombre de otra unidad, de un sector, de «Dirección», «Subdirección» o «Recursos Humanos» (se comparan sin distinguir mayúsculas ni tildes), y tiene hasta 40 caracteres; «Dirección» y «Subdirección» son unidades fijas y privadas que no se escriben aquí.
 2. Presionar «Descargar la planilla» y completar su hoja «Personal» como indica su hoja «Instrucciones», una persona por fila.
 3. Subir la planilla, como libro de Excel o como CSV, en «Subir la planilla completa». El asistente lista a las personas que creará, cada una con su cargo. Si la planilla tiene errores, muestra cada uno con su número de línea y no carga a nadie: corregirla y subirla de nuevo.
 4. Revisar la lista. Para quitar a alguien que dejó el establecimiento, usar «Retirar».
@@ -153,7 +153,7 @@ Si el mensaje sigue después de la excepción en el router, comprueba que el com
 «Equipos» con los sectores, los programas y el personal de la planilla.
 :::
 
-Cada sector tiene además su cuenta de jefatura. Los sectores y los programas quedan fijos al presionar «Instalar».
+Cada sector, cada unidad y cada programa tiene además su cuenta de jefatura: `jefe.<sector>`, `jefe.<unidad>` (Cargo «Jefe/a de Unidad»; para SOME y Farmacia, `jefe.some` y `jefe.farmacia`) y `jefe.<programa>`, o `jefe.programa-<programa>` cuando un sector o una unidad ya tiene ese nombre de usuario. Los sectores y los programas quedan fijos al presionar «Instalar».
 
 #### La planilla del personal
 
@@ -174,12 +174,12 @@ Cada sector tiene además su cuenta de jefatura. Los sectores y los programas qu
 
 | Categoría | Cargos |
 |---|---|
-| Jefaturas | Director/a de CESFAM (con el tipo del establecimiento), Subdirector/a Médico o Jefe Técnico, Jefe/a de Sector (Gestión MAIS), Jefe/a de SOME, Jefe/a de Programa, Médico/a Gestor/a, Jefe/a de Apoyo Clínico, Jefe/a de Servicios Generales |
-| Clínicos | Médico General / de Familia, Cirujano Dentista, Químico Farmacéutico (Dir. Técnico Farmacia), Enfermera/o, Matrona/Matrón, Kinesiólogo/a, Psicólogo/a, Trabajador/a Social, Nutricionista, Terapeuta Ocupacional, Fonoaudiólogo/a, Tecnólogo/a Médico/a, Educador/a de Párvulos, Profesor/a de Educación Física, Gestor/a Comunitario/a, Médico/a Oftalmólogo/a |
+| Jefaturas | Director/a de CESFAM (con el tipo del establecimiento), Subdirector/a Médico o Jefe Técnico, Jefe/a de Sector (Gestión MAIS), Jefe/a de SOME, Jefe/a de Farmacia (Director/a Técnico/a), Jefe/a de Unidad, Jefe/a de Programa, Médico/a Gestor/a, Jefe/a de Apoyo Clínico, Jefe/a de Servicios Generales |
+| Clínicos | Médico General / de Familia, Cirujano Dentista, Químico/a Farmacéutico/a, Enfermera/o, Matrona/Matrón, Kinesiólogo/a, Psicólogo/a, Trabajador/a Social, Nutricionista, Terapeuta Ocupacional, Fonoaudiólogo/a, Tecnólogo/a Médico/a, Educador/a de Párvulos, Profesor/a de Educación Física, Gestor/a Comunitario/a, Médico/a Oftalmólogo/a |
 | Técnicos | TENS – Procedimientos / Vacunatorio, TENS – Farmacia / PNAC, TONS (Técnico en Odontología), Podólogo/a, Técnico/a en Rehabilitación, Facilitador/a Intercultural, Técnico/a de Salud |
 | Administrativos | Administrativo SOME, Encargado/a OIRS, Encargado/a de Estadística (REM), Conductor (Ambulancia / Traslado), Auxiliar de Servicio, Informático/a (Soporte TI), Recursos Humanos, Abastecimiento y Finanzas, Secretario/a de Dirección, Guardia de Seguridad |
 
-Cada persona entra al grupo «Todo el personal», al de su cargo y al de la categoría de su cargo, así que se le puede compartir un archivo por su cargo («Enfermera/o») o por su categoría («Clínicos»). La persona marcada en «Primer administrador» entra además al grupo de administración de la suite. Los usuarios `admin`, `director`, `subdirector`, `jefe.farmacia`, `jefe.some` y los de las jefaturas de sector están reservados para el administrador de la suite y las cuentas de cargo: la planilla los rechaza.
+Cada persona entra al grupo «Todo el personal», al de su cargo y al de la categoría de su cargo, así que se le puede compartir un archivo por su cargo («Enfermera/o») o por su categoría («Clínicos»). La persona marcada en «Primer administrador» entra además al grupo de administración de la suite. Los usuarios `admin`, `director`, `subdirector`, `jefe.farmacia`, `jefe.some` y los de las jefaturas de sector, de unidad y de programa están reservados para el administrador de la suite y las cuentas de cargo: la planilla los rechaza.
 
 La planilla se sube en uno de dos formatos:
 
@@ -190,11 +190,11 @@ Los dos formatos cargan las mismas personas y dan los mismos errores. Los encabe
 
 #### Las carpetas del establecimiento
 
-Todo lo compartido es de todo el personal. Cada persona lee, escribe, elimina y comparte en la carpeta de cada sector y de cada programa, en las de las unidades SOME, Farmacia, Dental, OIRS y Estadística-REM, y en `Intranet`, que guarda las páginas de bienvenida: todo el personal las edita.
+Todo lo compartido es de todo el personal. Cada persona lee, escribe, elimina y comparte en la carpeta de cada sector y de cada programa, en las de las unidades que declaró «Equipos», en `Protocolos y normativa` y en `Intranet`, que guarda las páginas de bienvenida: todo el personal las edita.
 
 Las carpetas `Unidades/Dirección` y `Unidades/Subdirección` son solo del equipo directivo. Las ven y las usan las personas con cargo Director/a, Subdirector/a Médico o Jefe Técnico o Secretario/a de Dirección, y las cuentas de cargo `director` y `subdirector`. El resto del personal no las ve.
 
-Si el establecimiento elige «Recursos Humanos» en «Revisar», la instalación crea además la carpeta `Unidades/Recursos Humanos` y se la da solo a las personas con cargo Recursos Humanos, Director/a, Subdirector/a Médico o Jefe Técnico o Secretario/a de Dirección, y a las cuentas de cargo `director` y `subdirector`. Desde entonces, la aplicación fija los grupos de esa carpeta: el grupo de cargo Recursos Humanos y los grupos con vista general, y ningún otro grupo ({doc}`/administracion/recursos-humanos`).
+Si el establecimiento elige «Recursos Humanos» en «Revisar», la instalación crea además la carpeta `Unidades/Recursos Humanos` y se la da solo a las personas con cargo Recursos Humanos, Director/a, Subdirector/a Médico o Jefe Técnico o Secretario/a de Dirección, y a las cuentas de cargo `director` y `subdirector`. Desde entonces, la aplicación da la carpeta al grupo de cargo `role-recursos-humanos`, con todos los permisos, y a los grupos con vista general, solo para leer; se la quita a un grupo que un administrador saca de los grupos con vista general y deja como están las demás concesiones, entre ellas las de la dirección que esta instalación da ({doc}`/administracion/recursos-humanos`).
 
 #### Retirar a una persona
 
@@ -376,7 +376,7 @@ La suite no obliga a cambiar la contraseña temporal: la página de ayuda y la j
 (instalar-gestion-aio-jefatura)=
 #### La jefatura
 
-Las cuentas de cargo de jefatura administran el grupo «Todo el personal»: `director`, `subdirector`, `jefe.farmacia`, `jefe.some` y la jefatura de cada sector (por ejemplo, `jefe.norte`). La facultad es del cargo y pasa a quien lo ocupe después. Cada cuenta entra con la primera contraseña que lista el archivo de contraseñas.
+Solo las cuentas del equipo directivo, `director` y `subdirector`, administran el grupo «Todo el personal»; las demás cuentas de cargo de jefatura (`jefe.farmacia`, `jefe.some` y la jefatura de cada sector, unidad o programa, por ejemplo `jefe.norte`) administran solo el grupo «Personal fuera del equipo directivo». La facultad es del cargo y pasa a quien lo ocupe después. Cada cuenta entra con la primera contraseña que lista el archivo de contraseñas.
 
 1. Iniciar sesión con la cuenta de cargo y abrir «Cuentas» en el menú de la cuenta.
 2. En la fila de la persona, presionar «Editar».
@@ -384,7 +384,7 @@ Las cuentas de cargo de jefatura administran el grupo «Todo el personal»: `dir
 4. Cuando la suite lo pida, escribir la contraseña de la propia cuenta de cargo.
 5. Entregar la contraseña temporal a la persona, en persona.
 
-En «Cuentas», la jefatura también crea una cuenta en «Todo el personal» con «Cuenta nueva», cambia el nombre y el correo de una cuenta, y la deshabilita o la elimina. Cada acción pide la contraseña de la cuenta de cargo. Las cuentas de administración, `admin` y la del primer administrador, quedan fuera de su alcance: ninguna jefatura las cambia, las deshabilita ni las elimina.
+En «Cuentas», la jefatura también crea una cuenta con «Cuenta nueva» (`director` y `subdirector` en «Todo el personal»; las demás jefaturas en «Personal fuera del equipo directivo»), cambia el nombre y el correo de una cuenta, y la deshabilita o la elimina. Cada acción pide la contraseña de la cuenta de cargo. Las cuentas de administración, `admin` y la del primer administrador, quedan fuera de su alcance: ninguna jefatura las cambia, las deshabilita ni las elimina.
 
 El registro de auditoría anota cada cambio de contraseña como `Password of user "<usuario>" has been changed`, con la cuenta que lo hizo en su campo `user`. Para leerlo en el servidor:
 

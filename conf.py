@@ -84,6 +84,7 @@ templates_path = ['_templates']
 exclude_patterns = [
     'README.md',
     'CHANGELOG.md',
+    'changelog.d',        # fragments of CHANGELOG.md: not site pages
     'AGENTS.md',          # reglas para agentes de IA: no son páginas del sitio
     'docs/agents',
     '.git',

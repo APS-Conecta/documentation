@@ -7,14 +7,20 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- A pull request fails when a capture it adds or changes shows a RUT or a phrase of
+  `tools/capture-phrases.txt` (#563).
+
 ### Changed
 
-- Euro-Office's connector is a fork app of the suite manifest, installed from APS's signed
-  release (APS-Conecta/gestion-aio#286), and opens documents in the same tab under the suite's
-  top bar (APS-Conecta/gestion-aio#291): the catalogue row, the eurooffice developer and news
-  pages (v11.0.11: upstream 11.0.7 and main up to c36d8fa, without the Assistant entry), the
-  AIO, apps, architecture and provisioning pages, the office administration page (the `sameTab`
-  and `enableSharing` keys), the two office user guides and the components table follow.
+- «aps-common» (#552): the page describes the Workbook classes (`XlsxReader`, `XlsxWriter`,
+  `InvalidXlsxException`), their limits, the PHP extensions the package requires and the second OCP-bound
+  trait, `RefusesOcs`, at APS-Conecta/aps-common@55231cc; «Desarrollo de aplicaciones» counts the two traits; the
+  «Plegado» row says both halves remove the combining marks (`\p{Mn}`).
+
+- «Epidemiología» (#528) describes v0.13.0: the guide and the developer page follow its three screens, the
+  release notes gain 0.12.3, 0.12.4 and 0.13.0, and the screenshot is taken again.
 
 - The repository carries the org's shared agent rules (#480): `AGENTS.md` opens with the block
   rendered from APS-Conecta/.github and keeps only this repository's rules under "This repo"; the

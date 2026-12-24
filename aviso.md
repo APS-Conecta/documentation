@@ -34,12 +34,12 @@ La tabla de componentes, al final de esta sección, lista cada componente de ter
 |---|---|---|
 | Instalación simplificada: asistente en español de Chile, establecimiento elegido del registro DEIS y confirmado en el mapa, personal cargado desde una planilla Excel o CSV, configuración completa por pasos | Una instalación estándar exige un administrador de sistemas que el centro no tiene | `aps/bootstrap/` y `aps/provisionador/` de gestion-aio |
 | Carpetas de grupo propias de cada establecimiento en tres áreas: Unidades, Sectores y Programas | Cada centro archiva a su manera y nadie sabe dónde va un documento | `aps/provisionador/teams.py` y `aps/provisionador/steps/folders.py` de gestion-aio |
-| Acceso por cargo: 41 cargos comunes a todos los establecimientos, en 4 categorías, más los equipos propios de cada centro | El acceso ligado a personas se rompe con cada rotación de personal | `aps/provisionador/teams.py` y `aps/provisionador/steps/groups.py` de gestion-aio |
+| Acceso por cargo: 43 cargos comunes a todos los establecimientos, en 4 categorías, más los equipos propios de cada centro | El acceso ligado a personas se rompe con cada rotación de personal | `aps/provisionador/teams.py` y `aps/provisionador/steps/groups.py` de gestion-aio |
 | Permisos por grupo en cada carpeta, sin reglas de denegación; administrar incluye eliminar | Carpetas donde un archivo subido por error nunca se puede quitar | `aps/provisionador/teams.py` y `aps/provisionador/steps/folders.py` de gestion-aio |
 | Una sola copia viva: edición simultánea en Euro-Office e historial de versiones | «No hay una versión confiable»: copias `_final2` | `aps/provisionador/steps/office.py` de gestion-aio |
 | Portada de intranet (Inicio) como página de entrada, con una bienvenida que nombra el establecimiento | El personal entra a una lista de archivos en vez de la información institucional | `aps/provisionador/steps/welcome.py` de gestion-aio |
 | Idioma español con el formato regional es_CL y nombre del producto en toda la interfaz | Una plataforma genérica, pensada primero en inglés | `aps/provisionador/steps/locale.py` y `aps/provisionador/steps/theme.py` de gestion-aio |
-| Aplicaciones del sector: farmacia (vademécum y arsenal), estadística (REM), epidemiología (alertas por sector) y territorio (sectores en el mapa) | Trabajo que hoy vive en planillas fuera de la intranet | Un repositorio por aplicación; ver el catálogo |
+| Aplicaciones del sector: farmacia (vademécum y lista de medicamentos), estadística (REM), epidemiología (alertas por sector) y territorio (sectores en el mapa) | Trabajo que hoy vive en planillas fuera de la intranet | Un repositorio por aplicación; ver el catálogo |
 
 ### Código propio
 

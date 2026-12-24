@@ -23,7 +23,7 @@ Las decisiones están en los ADR del repositorio, en `docs/adr/`:
 | 0003 | Las actas viven dentro de «IA»: «Escriba Virtual» es una sección de «IA», no una aplicación propia |
 | 0004 | Cada acta se escribe una sola vez, como ODT en el destino del Secretario de actas, y se corrige en ese archivo: «IA» nunca lo reescribe, y **Rehacer acta** escribe un archivo nuevo junto a él |
 | 0005 | La grabación y la transcripción se guardan como archivos en la carpeta personal de la cuenta de grabaciones, no en la base de datos, y el respaldo nocturno de la suite salta esa carpeta; lo que pasa por la base de datos lo detalla {doc}`/administracion/ia/escriba-virtual` |
-| 0006 | «IA» es la sede de la IA de la suite: una función de IA nueva es una sección de «IA» y reutiliza su acceso al modelo, su motor de trabajos y sus reintentos, la ventana fuera de horario, las entradas de «Estado» y el trabajo de retención; una aplicación que solo necesita una respuesta breve la pide a la IA de la plataforma sin depender de «IA»; el instalador mantiene el servidor del modelo, el modelo fijado y el contenedor del modelo de voz; y el Buscador Documental sigue como producto aparte, fuera de la suite |
+| 0006 | «IA» es la sede de la IA de la suite: una función de IA nueva es una sección de «IA» y reutiliza su acceso al modelo, su motor de trabajos y sus reintentos, la ventana fuera de horario, las entradas de «Estado» y el trabajo de retención; una aplicación que solo necesita una respuesta breve la pide a la IA de la plataforma sin depender de «IA»; el instalador mantiene el servidor del modelo, el modelo fijado y el contenedor del modelo de voz |
 
 El vocabulario está en el `CONTEXT.md` del repositorio y la API OCS, en su `openapi.json`, generado desde el controlador.
 
