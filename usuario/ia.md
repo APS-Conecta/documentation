@@ -246,5 +246,5 @@ Presionar una fila abre su panel lateral, con **Abrir en Archivos** y tres pesta
 ```{toctree}
 :hidden:
 
-escriba-virtual
+Escriba Virtual <escriba-virtual>
 ```
