@@ -18,9 +18,7 @@ Epidemiología <epidemiologia>
 Estadística <estadistica>
 Farmacia <farmacia>
 IA <ia>
-Escriba Virtual <escriba-virtual>
 Inicio (IntraVox) <inicio>
-Publicar un aviso en Inicio <inicio-publicar-aviso>
 Recursos Humanos <recursos-humanos>
 Territorio <territorio>
 ```

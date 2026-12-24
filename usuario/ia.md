@@ -242,3 +242,9 @@ Presionar una fila abre su panel lateral, con **Abrir en Archivos** y tres pesta
 | «Esta edición ya no está, o ya no puedes leerla: …» | La persona ya no puede abrir uno de los documentos de la edición | Pedir acceso al documento a quien lo comparte |
 | «Todo el grupo editor debe poder abrir cada fuente, y «…» no la puede abrir: …» | Una persona del grupo editor no puede abrir esa fuente | Compartir la fuente con todo el grupo editor |
 | «Esa carpeta ya tiene una acción automática.» | Una carpeta admite una sola acción automática | Cambiar la acción que ya tiene |
+
+```{toctree}
+:hidden:
+
+escriba-virtual
+```
