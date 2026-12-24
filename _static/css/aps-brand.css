@@ -66,3 +66,25 @@ article h3 { font-size: 22px; }
   padding: 0.5rem;
   background: var(--aps-violet-dark);
 }
+
+/* ---- Home page: the search and the four doors ---- */
+.aps-buscar-inicio { margin: 1rem 0 1.5rem; }
+.aps-puertas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 1.25rem;
+}
+.aps-puerta {
+  padding: 1rem 1.5rem;
+  border: 1px solid var(--aps-violet-tint-hover);
+  border-radius: 0.75rem;
+}
+.aps-puerta h2 { margin-top: 0; }
+.aps-puerta ul, .aps-atajos ul { padding-left: 0; list-style: none; }
+.aps-puerta li, .aps-atajos li { padding: 0.25rem 0; }
+.aps-atajos {
+  margin-top: 1.25rem;
+  padding: 0.5rem 1.5rem;
+  border-radius: 0.75rem;
+  background: var(--aps-violet-wash);
+}
