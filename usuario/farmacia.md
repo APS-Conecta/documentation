@@ -157,7 +157,7 @@ La instalación trae «Evitar», «Precaución» y «Compatible». Renombrar un 
 3. Presionar {guilabel}`Revisar`.
 4. Revisar cada grupo de filas y, en las que cambian, el valor anterior y el nuevo de cada campo.
 5. Corregir las filas con problemas con {guilabel}`Corregir`: se abre el mismo formulario de un medicamento, con cada problema junto a su campo. Presionar {guilabel}`Guardar fila`. Si falta la categoría, el formulario ofrece crearla.
-6. En {guilabel}`Están retirados`, marcar {guilabel}`Restaurar` en los que deben volver.
+6. En {guilabel}`Están retirados`, marcar {guilabel}`Restaurar` en los que deben volver. Cada fila muestra lo que {guilabel}`Restaurar` cambiaría, antes → después, o el aviso «Hoy no cambia nada en este medicamento».
 7. En {guilabel}`No vienen en la planilla`, marcar {guilabel}`Retirar` en los que deben salir de la lista.
 8. Leer el resumen al pie y presionar {guilabel}`Aplicar`.
 
@@ -172,7 +172,7 @@ Revisar no escribe nada: la aplicación estudia cada fila por separado y muestra
 | {guilabel}`No vienen en la planilla` | Medicamentos activos que la planilla no trae. | Retira solo los marcados. |
 | {guilabel}`Sin cambios` | La fila dice lo mismo que el medicamento. | Nada. |
 
-Nada está marcado al principio. Un medicamento nuevo que tiene el mismo fármaco, concentración y presentación que otro activo lleva un aviso, y entra como cualquiera. En las filas nuevas y en las que cambian, {guilabel}`Editar` permite ajustar la fila antes de aplicar. {guilabel}`Aplicar` escribe todo en una sola operación y dice cuántas filas con problemas no entraron; si un medicamento marcado para retirar o restaurar cambió desde la revisión, o si hay marcados para retirar y otro medicamento pasó a faltar en la planilla, no aplica nada y el mensaje dice cuáles. Una fila de {guilabel}`Cambian` se escribe con los valores de la planilla aunque alguien haya editado ese medicamento después de la revisión; si entretanto se retiró o su código ya no está en la lista, no se aplica nada y el mensaje dice la línea. {guilabel}`Descartar` cierra el lote sin escribir nada.
+Nada está marcado al principio. Un medicamento nuevo que tiene el mismo fármaco, concentración y presentación que otro activo lleva un aviso, y entra como cualquiera. En las filas nuevas y en las que cambian, {guilabel}`Editar` permite ajustar la fila antes de aplicar. {guilabel}`Aplicar` escribe todo en una sola operación y dice cuántas filas con problemas no entraron; si un medicamento marcado para retirar o restaurar cambió desde la revisión, o si hay marcados para retirar y otro medicamento pasó a faltar en la planilla, no aplica nada y el mensaje dice cuáles. Tampoco aplica nada si, después de la revisión, alguien editó un medicamento de {guilabel}`Cambian` o uno marcado en {guilabel}`Están retirados`: el mensaje dice cuál («… se editó») y la revisión vuelve a mostrar su antes → después. Una revisión que quedó abierta en el navegador durante la actualización se recarga antes de {guilabel}`Aplicar`; después se abre el lote desde {guilabel}`Lotes recientes` y se marca de nuevo. Si entretanto se retiró o su código ya no está en la lista, no se aplica nada y el mensaje dice la línea. {guilabel}`Descartar` cierra el lote sin escribir nada.
 
 La planilla tiene estas columnas, las mismas de la plantilla y de la exportación:
 
