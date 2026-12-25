@@ -279,7 +279,7 @@ Para agregar un día feriado:
 6. Presiona {guilabel}`Guardar`.
 
 Si la ficha no tiene jefatura, la planilla propone la de su sector o unidad.
-Deja la celda vacía si la persona es la jefatura, está en varios sectores o unidades o en ninguno, o su grupo no tiene una jefatura única con cuenta habilitada.
+La celda viene vacía si la persona es la jefatura, está en varios sectores o unidades o en ninguno, o su grupo no tiene una jefatura única con cuenta habilitada.
 {guilabel}`Guardar` escribe las jefaturas propuestas, aunque subas la planilla sin cambios.
 La revisión no nombra la jefatura: compruébala antes en la planilla.
 Si borras una propuesta, la próxima planilla la repite.
