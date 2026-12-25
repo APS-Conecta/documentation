@@ -58,6 +58,10 @@ El acceso se concede siempre a grupos, nunca a personas: cada cuenta ve las carp
 | Unidades/Dirección y Unidades/Subdirección | Director/a de «tipo de establecimiento», Subdirector/a Médico o Jefe Técnico y Secretario/a de Dirección |
 | Sectores/«sector» | Todo el personal |
 
+Las carpetas de los programas, de los sectores y de las unidades que declaró el establecimiento son abiertas: trabajas en todas, cualquiera sea tu sector o unidad.
+
+Cada sector y cada unidad que declaró el establecimiento tiene además un grupo de equipo con su nombre, como «Sector Norte» o «Farmacia», con sus personas y su jefatura. El grupo no abre carpetas: sirve para compartir un archivo con todo el equipo a la vez. Un programa no tiene grupo.
+
 ### Una sola copia viva
 
 Estas reglas existen para que cada documento tenga una versión confiable:
