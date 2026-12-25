@@ -16,7 +16,6 @@ Estas páginas explican cómo guardar, compartir y editar los documentos del est
 
 archivos/index
 oficina
-oficina-crear-documento
 colectivos/index
 escritorio/index
 ```
