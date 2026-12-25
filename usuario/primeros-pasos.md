@@ -4,7 +4,7 @@ audiencia: usuario
 apps: [gestion-aio]
 resumen: "El primer día en la suite: iniciar sesión, cambiar la contraseña, abrir las aplicaciones, encontrar tus archivos, escribir en Talk y ver el calendario."
 perfil: Personal clínico y administrativo
-version: Nextcloud 34.0.5
+version: Nextcloud Server 34.0.5
 ---
 # Primeros pasos
 
