@@ -125,5 +125,5 @@ Los demás ajustes que escribe la suite están en {ref}`aprovisionamiento-suite`
 | «El 'token' de seguridad del documento tiene un formato incorrecto.» | La clave secreta del conector no es la del servidor de documentos. {ref}`Reinicia la suite <oficina-reiniciar>`. |
 | En un computador, los documentos se abren en otra pestaña | Activa {guilabel}`Abrir archivo en la misma pestaña`, en «Ajustes comunes», y presiona {guilabel}`Guardar` al final de esa sección. |
 | La página de Euro-Office muestra solo «Ajustes de servidor» | La última comprobación falló. {ref}`Revisa la conexión <oficina-revisar>`. |
-| La página de AIO dice «El inicio de sesión directo está bloqueado porque APS Conecta Gestión está en ejecución.» | Ábrela como indica {ref}`instalar-gestion-aio-cambiar-destino`, desde el servidor. |
+| La página de AIO dice «El inicio de sesión directo está bloqueado porque APS Conecta Gestión está en ejecución.» | Ábrela desde el servidor, como indica {ref}`copias-abrir-aio`. |
 | El problema sigue después de reiniciar | Contacta a APS Conecta con la respuesta de la comprobación y la hora. |
