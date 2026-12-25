@@ -28,7 +28,7 @@ APS Conecta configura las direcciones pública e interna, la autenticación JWT 
 
 ## Notas
 
-La sección «Respecto del original» del [README del fork](https://github.com/APS-Conecta/eurooffice/blob/main/.github/README.md) y su `CHANGELOG.md` describen cada cambio. La configuración pertenece a la suite.
+La sección «Qué hace» del [README del fork](https://github.com/APS-Conecta/eurooffice/blob/main/.github/README.md) y su `CHANGELOG.md` describen cada cambio. La configuración pertenece a la suite.
 
 `aps/keep-list.txt` de gestion-aio registra por qué la suite instala este fork en lugar de la publicación de la tienda: el responsable prefiere el fork, con sus correcciones y el editor en la misma pestaña bajo la barra superior, y el fork se retira si el responsable vuelve a preferir la copia de la tienda.
 

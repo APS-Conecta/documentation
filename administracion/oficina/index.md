@@ -32,7 +32,7 @@ Gracias a la asociación de {vendor}`Nextcloud` con Collabora, {vendor}`Nextclou
 
 ## En APS Conecta Gestión
 
-La oficina de APS Conecta Gestión utiliza Euro-Office DocumentServer oficial 9.3.7-1 y el conector `eurooffice` del {doc}`fork de APS Conecta </desarrollo/eurooffice>`, identificado como «Euro-Office». El instalador configura este editor como servicio de oficina de la suite.
+La oficina de APS Conecta Gestión utiliza Euro-Office DocumentServer oficial 9.3.7 y el conector `eurooffice` del {doc}`fork de APS Conecta </desarrollo/eurooffice>`, identificado como «Euro-Office». El instalador configura este editor como servicio de oficina de la suite.
 
 
 El paso «Office con Euro-Office» del Provisionador asegura el conector del fork, que reemplaza la copia de la tienda que instala el arranque de AIO, y activa también la aplicación `office` de la plataforma, para todo el personal: crea y lista los documentos, y Euro-Office los abre por defecto. En un navegador de escritorio, el documento se abre en la misma pestaña, bajo la barra superior de la suite, y el editor ocupa el resto de la ventana; en un teléfono o una tableta se abre a pantalla completa en una pestaña nueva.
@@ -53,7 +53,7 @@ Las razones de cada valor:
 
 - **Conexiones entre servidores.** La plataforma y el servidor de documentos se comunican por dentro de la red de la suite, como AIO conecta Collabora, así que esas dos conexiones no dependen del certificado de la suite.
 - **Formatos ODF.** El conector declara ODF como edición con pérdida. Por decisión del responsable, los documentos `odt`, `ods` y `odp` se editan mediante conversión a OOXML, con la pérdida de formato que eso implica; `editFormats` activa la edición y `defFormats` hace que un clic en **Archivos** los abra en el editor.
-- **Misma pestaña.** `sameTab` activado y `enableSharing` desactivado mantienen el editor bajo la barra superior de la suite. La comprobación final de la instalación detecta un cambio de cualquiera de los dos, y «Reintentar» los vuelve a fijar.
+- **Misma pestaña.** `sameTab` activado y `enableSharing` desactivado mantienen el editor bajo la barra superior de la suite. La comprobación final de la instalación detecta un cambio de cualquiera de los dos.
 
 ### Recuperación del servicio
 
