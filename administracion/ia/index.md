@@ -11,6 +11,12 @@ resumen: "Índice de la IA de la plataforma base: visión general, asistente, ap
 
 Esta sección reúne, para quienes administran el servidor, las páginas sobre las funciones de inteligencia artificial de la plataforma base: la visión general, el asistente, las apps que ejecutan modelos de IA en el propio servidor, la IA como servicio, el diagnóstico y el cumplimiento de la Ley de IA de la UE. En APS Conecta Gestión esto difiere, como indica el aviso al inicio del texto traducido.
 
+## En APS Conecta Gestión
+
+APS Conecta Gestión no instala el Asistente: la app `assistant` no está en el manifiesto de la suite (`aps/provisionador/apps.json`, en gestion-aio). Su inteligencia artificial es opcional y viene desactivada por omisión: la [IA local](#instalar-gestion-aio-ia-local) corre el modelo en el servidor del establecimiento y apunta a él el conector `integration_openai` de la plataforma, y la aplicación {doc}`ia` revisa documentos y escribe boletines con ese modelo. Las aplicaciones de IA que corren como aplicaciones externas (ExApps) necesitan además un daemon de despliegue de AppAPI, y el Provisionador de gestion-aio no registra ninguno. Lo que ve cada persona usuaria está en {doc}`/usuario/asistente-ia`.
+
+## Manual de la plataforma base
+
 ````{upstream} admin_manual/ai/index.rst@3ad91587229242efe4502ce61aed9c0f1154bd5e
 :difiere: administracion/ia/index
 
@@ -29,10 +35,6 @@ Esta sección reúne, para quienes administran el servidor, las páginas sobre l
 - {nc-doc}`admin_manual/ai/insight_and_debugging`
 - {nc-doc}`admin_manual/ai/eu_ai_act`
 ````
-
-## En APS Conecta Gestión
-
-APS Conecta Gestión no instala el Asistente: la app `assistant` no está en el manifiesto de la suite (`aps/provisionador/apps.json`, en gestion-aio). Su inteligencia artificial es opcional y viene desactivada por omisión: la [IA local](#instalar-gestion-aio-ia-local) corre el modelo en el servidor del establecimiento y apunta a él el conector `integration_openai` de la plataforma, y la aplicación {doc}`ia` revisa documentos y escribe boletines con ese modelo. Las aplicaciones de IA que corren como aplicaciones externas (ExApps) necesitan además un daemon de despliegue de AppAPI, y el Provisionador de gestion-aio no registra ninguno. Lo que ve cada persona usuaria está en {doc}`/usuario/asistente-ia`.
 
 ```{toctree}
 :maxdepth: 1

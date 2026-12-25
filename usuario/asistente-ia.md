@@ -12,6 +12,12 @@ resumen: "Asistente de IA de la plataforma base: ajustes personales, ejecutar ta
 
 Esta página describe el asistente de IA de la plataforma base: sus ajustes personales, cómo ejecutar tareas y recibir sus resultados, el historial de tareas, el chat con IA y los selectores inteligentes. En APS Conecta Gestión esto difiere, como indica el aviso al inicio del texto traducido.
 
+## En APS Conecta Gestión
+
+APS Conecta Gestión no instala el Asistente. Para revisar documentos y leer boletines con el modelo local está {doc}`ia`, una aplicación opcional de la suite que no es un chat.
+
+## Manual de la plataforma base
+
 ````{upstream} user_manual/ai_assistant.rst@3ad91587229242efe4502ce61aed9c0f1154bd5e
 :difiere: usuario/asistente-ia
 El asistente de IA de Nextcloud da acceso a herramientas basadas en IA directamente desde la interfaz web. Se pueden ejecutar tareas como el resumen de textos, la generación de imágenes y la transcripción de voz, mantener conversaciones de ida y vuelta con un modelo de lenguaje conectado e insertar contenido generado por IA en documentos y mensajes mediante los selectores inteligentes.
@@ -54,7 +60,3 @@ La aplicación del asistente ofrece tres selectores inteligentes, accesibles en 
 
 Cualquier resultado generado mediante el selector inteligente se puede insertar directamente en el contexto actual.
 ````
-
-## En APS Conecta Gestión
-
-APS Conecta Gestión no instala el Asistente. Para revisar documentos y leer boletines con el modelo local está {doc}`ia`, una aplicación opcional de la suite que no es un chat.

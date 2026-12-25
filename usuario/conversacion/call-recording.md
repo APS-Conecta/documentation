@@ -12,6 +12,12 @@ resumen: "Grabar llamadas de Talk: iniciar y detener una grabación, compartir e
 
 Esta página explica cómo un moderador inicia y detiene la grabación de una llamada de Talk, dónde queda el archivo grabado y cómo funciona el consentimiento de grabación para los participantes.
 
+## En APS Conecta Gestión
+
+La grabación permanece desactivada en APS Conecta Gestión. Esta página conserva la referencia de uso de la función oficial de Talk.
+
+## Manual de la plataforma base
+
 ````{upstream} user_manual/talk/call_recording.rst@3ad91587229242efe4502ce61aed9c0f1154bd5e
 La función de grabación permite:
 
@@ -45,7 +51,3 @@ Esta sección informa a los participantes de que la llamada puede grabarse. Para
 
 Una vez terminada la llamada, la grabación se procesa y se guarda en el chat como archivo compartido. Los participantes pueden reproducirla directamente desde el chat o descargarla desde los elementos compartidos de la conversación.
 ````
-
-## En APS Conecta Gestión
-
-La grabación permanece desactivada en APS Conecta Gestión. Esta página conserva la referencia de uso de la función oficial de Talk.

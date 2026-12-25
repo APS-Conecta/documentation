@@ -11,6 +11,12 @@ resumen: "La aplicación Correo: cuentas y ajustes, redacción, bandeja de salid
 
 Esta página describe la aplicación Correo: la gestión de cuentas y sus ajustes, la redacción de mensajes, la bandeja de salida, las acciones sobre buzones y mensajes, los filtros y la respuesta automática, la seguridad y la integración con el panel y el calendario. Está dirigida a usuarios que leen y envían correo desde la interfaz web.
 
+## En APS Conecta Gestión
+
+APS Conecta Gestión no instala Correo.
+
+## Manual de la plataforma base
+
 ````{upstream} user_manual/groupware/mail.rst@3ad91587229242efe4502ce61aed9c0f1154bd5e
 :difiere: usuario/groupware/correo
 :::{note}
@@ -591,7 +597,3 @@ La aplicación Correo implementa varios atajos de teclado para agilizar su uso.
 
 Para ver la lista completa de los atajos admitidos, consultar los ajustes del correo en la instancia.
 ````
-
-## En APS Conecta Gestión
-
-APS Conecta Gestión no instala Correo.

@@ -11,21 +11,6 @@ resumen: "Talk, la mensajería y las llamadas del establecimiento: cuándo está
 
 **Talk** es la aplicación de mensajería y llamadas: chat, conversaciones de grupo, llamadas de audio y video y uso compartido de pantalla. Esta sección reúne el manual de Talk de la plataforma base y, al final, lo que APS Conecta Gestión fija para el establecimiento: cuándo está disponible Talk, cómo se conectan sus llamadas y para qué se usa.
 
-````{upstream} user_manual/talk/index.rst@3ad91587229242efe4502ce61aed9c0f1154bd5e
-Nextcloud Talk ofrece audio/video y chat de texto integrados en Nextcloud. Está disponible como interfaz web, cliente de escritorio y aplicaciones móviles para Android e iOS.
-
-Hay más información sobre Nextcloud Talk [en su sitio web](https://nextcloud.com/talk/).
-Los clientes de escritorio y móviles se descargan desde [nextcloud.com/install](https://nextcloud.com/install/).
-
-- {nc-doc}`user_manual/talk/chat_index`
-- {nc-doc}`user_manual/talk/conversation_index`
-- {nc-doc}`user_manual/talk/call_index`
-- {nc-doc}`user_manual/talk/federation_index`
-- {nc-doc}`user_manual/talk/integrations_index`
-- {nc-doc}`user_manual/talk/moderator_index`
-- {nc-doc}`user_manual/talk/guest`
-````
-
 ## En APS Conecta Gestión
 
 (como-se-conectan-las-llamadas)=
@@ -58,6 +43,23 @@ Para abrir la conversación de un equipo del establecimiento:
 5. Hacer clic en **Crear conversación**.
 
 Las conversaciones abiertas a todo el personal se encuentran con **Unirse a conversaciones abiertas**, como explica {doc}`/usuario/conversacion/open-conversations`.
+
+## Manual de la plataforma base
+
+````{upstream} user_manual/talk/index.rst@3ad91587229242efe4502ce61aed9c0f1154bd5e
+Nextcloud Talk ofrece audio/video y chat de texto integrados en Nextcloud. Está disponible como interfaz web, cliente de escritorio y aplicaciones móviles para Android e iOS.
+
+Hay más información sobre Nextcloud Talk [en su sitio web](https://nextcloud.com/talk/).
+Los clientes de escritorio y móviles se descargan desde [nextcloud.com/install](https://nextcloud.com/install/).
+
+- {nc-doc}`user_manual/talk/chat_index`
+- {nc-doc}`user_manual/talk/conversation_index`
+- {nc-doc}`user_manual/talk/call_index`
+- {nc-doc}`user_manual/talk/federation_index`
+- {nc-doc}`user_manual/talk/integrations_index`
+- {nc-doc}`user_manual/talk/moderator_index`
+- {nc-doc}`user_manual/talk/guest`
+````
 
 ```{toctree}
 :maxdepth: 1

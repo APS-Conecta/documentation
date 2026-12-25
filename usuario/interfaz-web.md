@@ -11,6 +11,38 @@ resumen: "Cómo entrar a la plataforma desde el navegador y orientarse en la int
 
 El acceso a la plataforma se hace por navegador web, con la cuenta y la contraseña que entrega la administración del centro. Esta página describe la interfaz web y la accesibilidad que ofrece y, al final, lo que la suite fija en ella para el establecimiento: la pantalla de inicio, el idioma y la apariencia.
 
+## En APS Conecta Gestión
+
+APS Conecta Gestión configura la interfaz igual para todo el personal del establecimiento. Las diferencias con la descripción anterior son estas:
+
+- **Pantalla de inicio.** Después de iniciar sesión se abre «Inicio», la pantalla de bienvenida de la intranet (IntraVox). El logotipo de la barra superior vuelve a esa pantalla. Si la intranet no está instalada, se abre **Archivos**.
+- **Nombre del centro.** La barra superior y la página de inicio de sesión muestran el nombre corto del establecimiento junto a la marca de APS Conecta. En la pantalla de un teléfono, la barra superior muestra solo el logotipo.
+- **Idioma.** La interfaz está siempre en español, con fechas y números en el formato de Chile. El idioma del navegador no la cambia.
+- **Apariencia.** La suite fija el tema claro con los colores de APS Conecta. El tema oscuro, el de alto contraste y los fondos o colores personales que describe la sección «Acceso universal» no están disponibles.
+- **Aplicaciones.** Además de las aplicaciones de la plataforma base, la suite instala las suyas, como Inicio, Epidemiología y Territorio, y las opcionales que se eligieron en su asistente de instalación, como Farmacia o «IA».
+- **Archivos de una cuenta nueva.** Una cuenta nueva empieza con su carpeta personal vacía, sin archivos ni carpetas de ejemplo; el trabajo del centro está en las carpetas de equipo. Por la misma razón, la cuenta no recibe plantillas para crear documentos nuevos.
+
+Para entrar por primera vez:
+
+1. Abrir en el navegador la dirección del servidor que entrega la administración del centro.
+2. Escribir el nombre de cuenta y la contraseña inicial entregados.
+3. Iniciar sesión.
+4. Leer la pantalla de bienvenida de la intranet, que se abre sola.
+
+:::{figure} ../capturas/inicio-de-sesion.png
+:alt: Página de inicio de sesión de APS Conecta Gestión: los campos de cuenta y contraseña, «Iniciar sesión» y «¿Contraseña olvidada?».
+
+La página de inicio de sesión, con el nombre corto del establecimiento sobre el formulario y el lema de la suite al pie.
+:::
+
+:::{figure} ../capturas/inicio.png
+:alt: «Inicio», la pantalla de bienvenida de la intranet, con el nombre corto del establecimiento en la barra superior, el botón «Editar página» y cuatro accesos: «Las carpetas del establecimiento», «La agenda del equipo», «Teléfonos y correos» y «Mensajes y videollamadas».
+
+«Inicio», la pantalla que se abre después de iniciar sesión.
+:::
+
+## Manual de la plataforma base
+
 ### La interfaz web de Nextcloud
 
 ````{upstream} user_manual/webinterface.rst@3ad91587229242efe4502ce61aed9c0f1154bd5e
@@ -147,34 +179,4 @@ El contraste de los elementos puede variar dependiendo del tema personalizado. P
 
 :::{note}
 Los problemas de APS Conecta Gestión, de sus aplicaciones y de su instalación se informan en los issues de la suite APS-Conecta: {doc}`/proyecto/errores-conocidos` reúne los de todos sus repositorios. El centro de incidencias citado arriba es el de {vendor}`Nextcloud`, para fallos del software original.
-:::
-
-## En APS Conecta Gestión
-
-APS Conecta Gestión configura la interfaz igual para todo el personal del establecimiento. Las diferencias con la descripción anterior son estas:
-
-- **Pantalla de inicio.** Después de iniciar sesión se abre «Inicio», la pantalla de bienvenida de la intranet (IntraVox). El logotipo de la barra superior vuelve a esa pantalla. Si la intranet no está instalada, se abre **Archivos**.
-- **Nombre del centro.** La barra superior y la página de inicio de sesión muestran el nombre corto del establecimiento junto a la marca de APS Conecta. En la pantalla de un teléfono, la barra superior muestra solo el logotipo.
-- **Idioma.** La interfaz está siempre en español, con fechas y números en el formato de Chile. El idioma del navegador no la cambia.
-- **Apariencia.** La suite fija el tema claro con los colores de APS Conecta. El tema oscuro, el de alto contraste y los fondos o colores personales que describe la sección «Acceso universal» no están disponibles.
-- **Aplicaciones.** Además de las aplicaciones de la plataforma base, la suite instala las suyas, como Inicio, Epidemiología y Territorio, y las opcionales que se eligieron en su asistente de instalación, como Farmacia o «IA».
-- **Archivos de una cuenta nueva.** Una cuenta nueva empieza con su carpeta personal vacía, sin archivos ni carpetas de ejemplo; el trabajo del centro está en las carpetas de equipo. Por la misma razón, la cuenta no recibe plantillas para crear documentos nuevos.
-
-Para entrar por primera vez:
-
-1. Abrir en el navegador la dirección del servidor que entrega la administración del centro.
-2. Escribir el nombre de cuenta y la contraseña inicial entregados.
-3. Iniciar sesión.
-4. Leer la pantalla de bienvenida de la intranet, que se abre sola.
-
-:::{figure} ../capturas/inicio-de-sesion.png
-:alt: Página de inicio de sesión de APS Conecta Gestión: los campos de cuenta y contraseña, «Iniciar sesión» y «¿Contraseña olvidada?».
-
-La página de inicio de sesión, con el nombre corto del establecimiento sobre el formulario y el lema de la suite al pie.
-:::
-
-:::{figure} ../capturas/inicio.png
-:alt: «Inicio», la pantalla de bienvenida de la intranet, con el nombre corto del establecimiento en la barra superior, el botón «Editar página» y cuatro accesos: «Las carpetas del establecimiento», «La agenda del equipo», «Teléfonos y correos» y «Mensajes y videollamadas».
-
-«Inicio», la pantalla que se abre después de iniciar sesión.
 :::

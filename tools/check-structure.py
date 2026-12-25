@@ -8,8 +8,9 @@ always runs. What one page owes: front matter (`tipo`, `audiencia`, `apps`,
 `resumen`), `audiencia` equal to its directory, `apps` naming catalog rows, a
 `resumen` of at most 160 characters, and the H2 skeleton of its `tipo` — or of
 its `esqueleto` override — in order, required ones present, nothing beside them.
-index.md pages owe the front matter only; headings inside fences are examples or
-a woven block's own structure, never the page's.
+index.md pages owe no skeleton; headings inside fences are examples or a woven block's own
+structure, never the page's. On every page with «En APS Conecta Gestión», Nextcloud's text comes
+after it, under «Manual de la plataforma base».
 
 Imprime `ERROR <archivo>: <mensaje>` por hallazgo y sale 1 con cualquiera. The shapes live
 in SITE_STRUCTURE (the profile constant); the craft that reads them lives here.
@@ -34,6 +35,10 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
+# The two parts of a page that holds Nextcloud's text and the suite's own, in this order.
+APS_PART = "En APS Conecta Gestión"
+NEXTCLOUD_PART = "Manual de la plataforma base"
+
 # The site_structure shapes of .github/profiles/aps-conecta.json, as a constant: the
 # profile is part of the retired repo-docs footprint, and this port owns the shapes.
 # '?'-prefixed H2s are optional; the rest are required, in order, nothing else beside.
@@ -51,7 +56,7 @@ SITE_STRUCTURE = {
         "explicacion": ["Contexto", "Diseño", "Compromisos y límites"],
     },
     "overrides": {
-        "plataforma": ["Resumen", "?En APS Conecta Gestión"],
+        "plataforma": ["Resumen", f"?{APS_PART}", f"?{NEXTCLOUD_PART}"],
         "borrador": ["Resumen", "?Secciones previstas"],
         "contratos": [
             "Propósito y diseño",
@@ -115,13 +120,22 @@ def _fence_walk(lines):
                 any(info.startswith("{upstream}") for _, info in stack)
 
 
-def _h2s(body: str) -> list:
-    """H2 headings outside fenced blocks: a heading inside a code block is an example, and one
-    inside a directive fence (a woven `{upstream}` block) is that block's own structure. Fences
+def _sections(body: str) -> list:
+    """[H2, whether it holds an `{upstream}` block] per section; the text above the first H2 is
+    the section `""`. Only an H2 outside fenced blocks opens one: a heading inside a code block
+    is an example, and one inside a directive fence (a woven `{upstream}` block) is that block's own structure. Fences
     nest the CommonMark way — a fence closes only on the same character, at least as long,
     with nothing after it — so a 4-backtick directive may hold 3-backtick code."""
-    return [hm.group(1) for ln, fenced, _, _ in _fence_walk(body.split("\n"))
-            if not fenced and (hm := H2.match(ln))]
+    out = [["", False]]
+    for ln, fenced, _, quoted in _fence_walk(body.split("\n")):
+        if not fenced and (hm := H2.match(ln)):
+            out.append([hm.group(1), False])
+        out[-1][1] |= quoted
+    return out
+
+
+def _h2s(body: str) -> list:
+    return [h for h, _ in _sections(body)[1:]]
 
 
 def catalog_repos() -> list:
@@ -159,6 +173,12 @@ def problems(rel: str, text: str, catalog: list) -> list:
         out.append("version exige perfil")
     if len(fm["resumen"]) > cfg["resumen_max"]:
         out.append(f"resumen de {len(fm['resumen'])} caracteres (máximo {cfg['resumen_max']})")
+    sections = _sections(text[m.end():])
+    folded = [_fold(h) for h, _ in sections]
+    aps, nextcloud = _fold(APS_PART), _fold(NEXTCLOUD_PART)
+    if aps in folded and any(quoted and (folded[i] != nextcloud or i < folded.index(aps))
+                             for i, (_, quoted) in enumerate(sections)):
+        out.append(f"el texto de Nextcloud va bajo «{NEXTCLOUD_PART}», después de «{APS_PART}»")
     if rel.rsplit("/", 1)[-1] in cfg["skeleton_exempt"]:
         return out
     if "esqueleto" in fm:
@@ -170,7 +190,7 @@ def problems(rel: str, text: str, catalog: list) -> list:
     else:
         return out
     names = [h.lstrip("?") for h in shape]
-    got = _h2s(text[m.end():])
+    got = [h for h, _ in sections[1:]]
     out += _order_problems(got, names, name)
     have = {_fold(h) for h in got}
     out += [f"esqueleto H2 de {name}: falta '{n}'"

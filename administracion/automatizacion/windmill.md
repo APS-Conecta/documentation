@@ -12,6 +12,12 @@ resumen: "Integrar el motor de flujos de trabajo Windmill: instalación, conexi�
 
 Esta página explica, para quienes administran el servidor, cómo integrar el motor de flujos de trabajo Windmill con la plataforma base: instalarlo, conectar un espacio de trabajo, crear flujos que reaccionan a eventos de webhook y escribir scripts contra la API OCS. En APS Conecta Gestión esto difiere, como indica el aviso al inicio del texto traducido.
 
+## En APS Conecta Gestión
+
+APS Conecta Gestión no instala Windmill, y la app de integración (`integration_windmill`) no está en el manifiesto de la suite (`aps/provisionador/apps.json`, en gestion-aio).
+
+## Manual de la plataforma base
+
 ````{upstream} admin_manual/windmill_workflows/index.rst@3ad91587229242efe4502ce61aed9c0f1154bd5e
 :difiere: administracion/automatizacion/windmill
 Nextcloud integra el [motor de flujos de trabajo Windmill](https://www.windmill.dev/) para permitir flujos de trabajo personalizados avanzados que interactúan con la instancia de Nextcloud.
@@ -182,7 +188,3 @@ puede tomarse como ejemplo un script de Nextcloud existente y crear uno propio.
 Los scripts personalizados pueden hacer solicitudes a cualquier endpoint de la
 [API OCS de Nextcloud](https://docs.nextcloud.com/server/latest/developer_manual/_static/openapi.html).
 ````
-
-## En APS Conecta Gestión
-
-APS Conecta Gestión no instala Windmill, y la app de integración (`integration_windmill`) no está en el manifiesto de la suite (`aps/provisionador/apps.json`, en gestion-aio).
