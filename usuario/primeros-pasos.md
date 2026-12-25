@@ -119,7 +119,7 @@ Los calendarios que un equipo compartió contigo aparecen bajo «Calendarios com
 1. Presiona el círculo con tus iniciales.
 2. Selecciona {guilabel}`Cerrar sesión`.
 
-La sesión también termina sola después de 15 minutos sin uso, aunque la página quede abierta. Talk es la excepción: mientras esté abierto, la mantiene activa.
+La sesión también termina sola después de 15 minutos sin uso, aunque la página quede abierta. Algunas pantallas la mantienen activa mientras están abiertas, como Talk.
 En un computador compartido, ciérrala siempre al irte: mientras siga activa, otra persona podría usar tu cuenta.
 
 ### Pedir ayuda
