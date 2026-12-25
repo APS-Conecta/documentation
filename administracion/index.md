@@ -94,6 +94,10 @@ Aprovisionamiento <aprovisionamiento>
 Usuarios y grupos <usuarios-y-grupos/index>
 Oficina <oficina/index>
 Menú, búsqueda en archivos y protección de cargas <componentes-de-fondo>
+Territorio <territorio>
+Epidemiología <epidemiologia>
+Tótem <totem>
+Farmacia <farmacia>
 Mapas base <mapas-base>
 Seguridad <seguridad>
 Operaciones <operaciones/index>
