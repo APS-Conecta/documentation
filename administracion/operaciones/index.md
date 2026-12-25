@@ -9,7 +9,7 @@ resumen: "Mantenimiento de la plataforma base y su forma en APS Conecta Gestión
 
 ## Resumen
 
-Esta sección reúne, para quienes administran el servidor, las páginas de la plataforma base sobre mantenimiento: copia de seguridad y restauración, actualización por sus distintas vías y migración a otro servidor. La sección «En APS Conecta Gestión», al final, describe cómo se mantiene una instalación de la suite en un centro.
+Esta sección reúne, para quienes administran el servidor, las páginas de la plataforma base sobre mantenimiento: copia de seguridad y restauración, actualización por sus distintas vías y migración a otro servidor. La sección «En APS Conecta Gestión» describe cómo se mantiene una instalación de la suite en un centro.
 
 ## En APS Conecta Gestión
 

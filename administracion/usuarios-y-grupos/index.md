@@ -9,7 +9,7 @@ resumen: "Cuentas y grupos de la plataforma base y el modelo de APS Conecta Gest
 
 ## Resumen
 
-Esta sección reúne, para quienes administran el servidor, las páginas de la plataforma base sobre cuentas y acceso: la gestión de usuarios, las contraseñas, la autenticación de dos factores, LDAP, OpenID Connect, los perfiles y la API de aprovisionamiento. La sección «En APS Conecta Gestión», al final, describe el modelo de acceso que provisiona la suite y el ciclo de vida de sus cuentas.
+Esta sección reúne, para quienes administran el servidor, las páginas de la plataforma base sobre cuentas y acceso: la gestión de usuarios, las contraseñas, la autenticación de dos factores, LDAP, OpenID Connect, los perfiles y la API de aprovisionamiento. La sección «En APS Conecta Gestión» describe el modelo de acceso que provisiona la suite y el ciclo de vida de sus cuentas.
 
 ## En APS Conecta Gestión
 
