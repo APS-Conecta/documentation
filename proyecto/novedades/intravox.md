@@ -27,5 +27,5 @@ Esta página registra los cambios de IntraVox que ve una persona usuaria o admin
 | 3.3.0 | 2026-12-19 | El bloque de calendario muestra un calendario publicado por la misma suite, también a quien no lo tiene en su cuenta. |
 | 3.3.0 | 2026-12-19 | El enlace a una página abre esa página y no la portada. |
 | 3.2.2 | 2026-11-12 | Una actualización ya no cambia los permisos de los grupos en la carpeta de Inicio ni vuelve a agregar un grupo que la administración quitó. |
-| 3.2.1 | 2026-11-11 | Inicio se lee en español: la versión 3.2.0 lo mostraba en inglés. |
-| 3.2.0 | 2026-10-24 | Inicio muestra en español «Páginas», «En esta página», «Escribir texto…» y los avisos de página bloqueada o modificada por otra persona, y el botón «Desbloquear» aparece solo a quien tiene permisos completos sobre Inicio. |
+| 3.2.1 | 2026-11-11 | Inicio se lee en español, con «Páginas», «En esta página», «Escribir texto…» y los avisos de página bloqueada o modificada por otra persona: la versión 3.2.0 lo mostraba en inglés. |
+| 3.2.0 | 2026-10-24 | El botón «Desbloquear» aparece solo a quien tiene permisos completos sobre Inicio. |
