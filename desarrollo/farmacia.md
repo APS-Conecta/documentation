@@ -3,34 +3,83 @@ tipo: referencia
 esqueleto: contratos
 audiencia: desarrollo
 apps: [farmacia]
-resumen: "Contratos de farmacia: diseño, permisos, superficie OCS, importación Excel o CSV por etapas, errores, invariantes, fallos y deuda técnica."
+perfil: Desarrolladores
+version: Farmacia 0.17.1
+resumen: "Desarrollo de Farmacia: su diseño en breve y cómo preparar el entorno, cambiar, probar, publicar y corregir una falla."
 ---
 # farmacia
 
+Farmacia es la lista de medicamentos del centro: qué hay, qué cobertura tiene y con qué precauciones se usa.
+No guarda datos de pacientes, cantidades ni vencimientos.
+
+Esta página describe la versión 0.17.1; al escribirla, la rama `main` estaba en ese mismo commit.
+
 ## Propósito y diseño
 
-Farmacia es la aplicación del vademécum del CESFAM: la lista de medicamentos con su cobertura y su información de seguridad clínica, sin datos de pacientes y sin stock. Es una app de Nextcloud 34 para PHP 8.2 a 8.5, con licencia AGPL-3.0-or-later. El uso diario está en {doc}`/usuario/farmacia`.
+Es una aplicación de {vendor}`Nextcloud` 34 para PHP 8.2 a 8.5, bajo AGPL-3.0-or-later. En la suite es opcional y está desactivada por omisión. El glosario del dominio es [`CONTEXT.md`](https://github.com/APS-Conecta/farmacia/blob/main/CONTEXT.md); en el código, un medicamento se llama `Medication`.
 
-APS Conecta Gestión la ofrece como aplicación opcional del asistente, desactivada por omisión: quien la elige recibe la versión que trae la imagen de la suite, sin contactar la tienda de aplicaciones; `main` sigue siendo el tronco de desarrollo (ADR-0005). La fase de aplicaciones la habilita sin restricción de grupos: toda cuenta del establecimiento la ve. La aplicación no tiene ajustes; sus datos de instancia editables son tres vocabularios (categorías, canales de abastece y niveles de lactancia), que se editan en la propia aplicación.
+### Las partes
 
-| Decisión | Registro en el repositorio | Consecuencia de diseño |
+| Parte | Código | Qué hace |
 |---|---|---|
-| La planilla es una proyección, no el dato | `docs/adr/0001-the-planilla-is-a-projection-not-the-data.md` | La base de datos es la fuente de verdad. La exportación es la lista activa completa y la importación etapa y juzga cada fila antes de escribir. Una importación retira o restaura solo lo que una persona marca. |
-| Desplegables sobre un solo conjunto | `docs/adr/0007-dropdown-filters-over-one-dataset-replace-the-lentes.md` | Los filtros son funciones puras en el navegador sobre una sola lista, uno por desplegable y combinables; vacío significa «sin dato». La API OCS filtra por su cuenta en el servidor. |
-| Farmacia edita, todos leen | `docs/adr/0006-pharmacy-edits-everyone-reads.md` | Un solo middleware, `EditorsOnly`, protege cada escritura, la importación completa y la exportación: integrantes de `role-jefe-farmacia` y `role-quimico-farmaceutico` y administradores. |
-| Retirar y restaurar son lógicos | `docs/adr/0003-retirar-and-restaurar-are-logical-nothing-is-deleted.md` | `DELETE /medications/{id}` marca `retired`; nada se borra, y una importación restaura un registro retirado solo si una persona lo marca. |
-| La lista es un vademécum, no un stock | `docs/adr/0004-the-arsenal-is-a-vademecum-not-a-stock.md` | `farmacia_medication` no tiene columnas de cantidad ni vencimiento; «Sin disponibilidad» es una marca con su fecha. Convertirla en un sistema de stock exige una migración con su propio ADR. |
-| Una acción auditada deja una línea en `nextcloud.log` | `docs/adr/0005-an-audited-action-leaves-one-line-in-nextcloud-log.md` | Alta, edición, retiro, restauración y marca de disponibilidad desde la aplicación; alta, edición y lectura de un medicamento por OCS; y aplicación y reversión de un lote: cada una escribe una línea `FARMACIA_AUDIT` por el logger de la aplicación, en nivel `warning`, el más bajo que conserva una instancia con el `loglevel` 2 predeterminado. |
+| Interfaz | `src/` | Una sola página en Vue. Recibe la lista completa al abrirse y filtra en el navegador, en `src/filters.js`. |
+| Rutas de la interfaz | `appinfo/routes.php`, `lib/Controller/` | Reciben cada solicitud de la página. |
+| API OCS | `lib/Controller/ApiController.php` | Atiende a otras aplicaciones. Su contrato es [`openapi.json`](https://github.com/APS-Conecta/farmacia/blob/main/openapi.json). |
+| Permisos | `lib/Access/` | Deciden quién edita, antes de llegar a cualquier controlador. |
+| Reglas | `lib/Service/` | `MedicationService` guarda medicamentos, `ImportService` revisa una planilla, `ApplyService` la aplica o la deshace, y `VocabularyService` cuida las categorías, los niveles de lactancia y los canales de abastece. |
+| Base de datos | `lib/Db/`, `lib/Migration/` | Leen y escriben las tablas, las crean y siembran las categorías y los niveles. |
+| Comando `occ` | `lib/Command/Import.php` | Importa una planilla desde la terminal con los mismos servicios que la página. |
 
-Hay una sola vía de escritura: el formulario, la API OCS y un lote aplicado escriben a través de `MedicationService`, de modo que ninguna puerta puede discrepar sobre qué es un registro. La carga desde el navegador y el comando occ `farmacia:import` terminan en el mismo `ImportService`; un `.xlsx` y un CSV dan las mismas filas de celdas, y el `.xlsx` se lee y escribe con `XlsxReader` y `XlsxWriter` de {doc}`aps-common <aps-common>`. La impresión la arma el navegador, con las hojas a tamaño real y sin biblioteca PDF. La planilla lleva etiquetas que se pliegan a slugs con `Text` de aps-common, y el contrato OCS lleva ids. El servidor, en `Access`, decide quién edita, y la página recibe ese dato para no ofrecer lo que rechazaría; a quien solo lee no le llegan registros retirados. Las categorías y los canales se direccionan por slug, porque el slug sobrevive a un cambio de nombre; los niveles de lactancia, por su id.
+El formulario, la API y las importaciones guardan un medicamento por el mismo camino, `MedicationService`. Una regla nueva sobre un medicamento va ahí.
 
-Las 16 categorías terapéuticas se siembran en el paso de reparación `EnsureSeedData`, registrado para la instalación y para después de cada migración: el `postSchemaChange` de una migración no corre en la primera habilitación. El paso solo escribe en una tabla vacía, así que una categoría renombrada o quitada no reaparece. Los niveles «Evitar», «Precaución» y «Compatible» se siembran en el mismo paso, una sola vez y solo en una tabla vacía. `farmacia_abastece` empieza vacía, porque los canales de abastece son configuración de cada establecimiento (ADR-0009).
+Una importación tiene dos pasos. Al cargar la planilla, `ImportService` guarda un lote en revisión y no toca los medicamentos. Al aplicar, `ApplyService` deja fuera las filas con problemas y escribe las demás en una transacción: si una falla, no entra ninguna.
 
-El esquema son nueve tablas: `farmacia_medication`, `farmacia_category`, `farmacia_breastfeeding`, `farmacia_abastece`, `farmacia_medication_abastece`, `farmacia_medication_ges`, `farmacia_medication_restriction`, `farmacia_import` y `farmacia_import_row`.
+### Dónde están los datos
 
-## Contratos de componentes y API
+Todo está en la base de datos, en nueve tablas `farmacia_*`. {doc}`/administracion/farmacia` dice qué contiene cada una. Quién hizo cada cambio queda en `nextcloud.log`, en líneas que empiezan con `FARMACIA_AUDIT`.
 
-Las rutas internas de `appinfo/routes.php`, el comando occ, los ajustes y los trabajos en segundo plano se generan al compilar desde `appinfo/`:
+### Quién puede hacer qué
+
+| Quién | Qué puede hacer |
+|---|---|
+| Toda cuenta | Abrir la página y leer por la API, también un medicamento retirado si conoce su id. |
+| Integrantes de `role-jefe-farmacia` y `role-quimico-farmaceutico`, y administradores | Además, todo cambio, la importación completa, la exportación y la lista de retirados. |
+| Quien tiene acceso a la terminal del servidor | Importar con `occ farmacia:import`. |
+
+`EditorsOnly` protege todas las rutas. Una ruta nueva nace cerrada para quien solo lee; para abrirla, agrégala a su lista `EVERYONE`.
+
+### Antes de cambiar un área, lee su decisión
+
+| Si cambias | Lee |
+|---|---|
+| La importación, la exportación o «Deshacer» | [ADR-0001](https://github.com/APS-Conecta/farmacia/blob/main/docs/adr/0001-the-planilla-is-a-projection-not-the-data.md) |
+| Cómo se retira o se restaura | [ADR-0003](https://github.com/APS-Conecta/farmacia/blob/main/docs/adr/0003-retirar-and-restaurar-are-logical-nothing-is-deleted.md) |
+| Los datos que se guardan de un medicamento | [ADR-0004](https://github.com/APS-Conecta/farmacia/blob/main/docs/adr/0004-the-arsenal-is-a-vademecum-not-a-stock.md) |
+| Una acción que debe quedar registrada | [ADR-0005](https://github.com/APS-Conecta/farmacia/blob/main/docs/adr/0005-an-audited-action-leaves-one-line-in-nextcloud-log.md) |
+| Los permisos | [ADR-0006](https://github.com/APS-Conecta/farmacia/blob/main/docs/adr/0006-pharmacy-edits-everyone-reads.md) y el [modelo de amenazas](https://github.com/APS-Conecta/farmacia/blob/main/docs/threat-model.md) |
+| Los filtros de la lista | [ADR-0007](https://github.com/APS-Conecta/farmacia/blob/main/docs/adr/0007-dropdown-filters-over-one-dataset-replace-the-lentes.md) |
+
+### Lo que se rompe con facilidad
+
+- **Un campo nuevo en el medicamento.** Pasa por muchas partes: la migración, `lib/Db/Medication.php`, `MedicationService`, las columnas de `CsvReader` y `CsvWriter`, `ImportService`, el `@return` de `ApiController` (y después `make openapi`), la lista `SERVED` de `ApiContractTest` y, en `src/`, `payload.js`, `import.js`, `print.js`, `MedicationList.vue`, `MedicationDetail.vue` e `ImportPage.vue`, que nombra las columnas de la planilla. Un campo sin columna no viaja en la planilla, y la importación deja su valor guardado como está.
+- **La revisión y la aplicación de una planilla.** Las dos calculan lo que se guardará con `ImportService::derivedInput()`. Si una deja de usarlo, la revisión promete algo distinto de lo que se escribe.
+- **La hora del último cambio.** `MedicationMapper` hace que cada escritura suba `updated_at` al menos un segundo. El formulario lo compara para no pisar el cambio de otra persona. Una escritura directa en la tabla rompe esa protección.
+- **El lote que escribió por última vez.** «Deshacer» deja como está un medicamento cuyo `last_batch_id` ya no es el del lote. También lo mantiene `MedicationMapper`.
+- **Las transacciones anidadas.** Un `rollBack()` interior revierte también la exterior. `ApplyRollbackTest` lo comprueba.
+- **Los nombres de categorías y canales.** El `slug` no cambia al renombrarlos, y la planilla se compara con el `slug`. Tras un cambio de nombre, una planilla exportada vuelve con problemas en esas filas.
+
+Los cambios visibles de cada versión están en {doc}`/proyecto/novedades/farmacia`.
+
+## Deuda técnica y límites
+
+- Un cambio en el formulario o por la API rige de inmediato, sin una segunda revisión ([modelo de amenazas](https://github.com/APS-Conecta/farmacia/blob/main/docs/threat-model.md)).
+- Los dos grupos que editan están fijos en el código ([ADR-0006](https://github.com/APS-Conecta/farmacia/blob/main/docs/adr/0006-pharmacy-edits-everyone-reads.md)).
+- La API no detecta que otra persona cambió el medicamento entre la lectura y el `PUT`: queda la última escritura.
+- El historial de cambios dura lo que dura `nextcloud.log` ([ADR-0005](https://github.com/APS-Conecta/farmacia/blob/main/docs/adr/0005-an-audited-action-leaves-one-line-in-nextcloud-log.md)), y una importación aplicada con `occ` no deja línea en él.
+- La página carga la lista completa: está pensada para cientos de medicamentos.
+- Una restricción que contiene «|» no sobrevive a exportar e importar: su fila vuelve con problemas.
+
+Su comando `occ` y sus rutas:
 
 ```{include} ../_generated/attach/farmacia.md
 ```
@@ -41,129 +90,116 @@ Las rutas internas de `appinfo/routes.php`, el comando occ, los ajustes y los tr
 Mapa de módulos <../_generated/mapa/farmacia>
 ```
 
-**Rutas internas.** Responden JSON. Toda ruta salvo `GET /` es para editores: a otra cuenta responden 403 con `{"message": "<frase en español>"}`. Una solicitud entendida y rechazada responde 422 con `{"message": …}`, y un registro inexistente, 404 con `{"message": "no existe"}`. Las escrituras llevan protección CSRF; `GET /export` y `GET /export/template` la omiten, porque una descarga por navegación no envía el token. Cada escritura de vocabulario responde con la lista completa, no con la fila cambiada. `POST /import` recibe el archivo `.xlsx` o CSV en el campo `file` y rechaza más de 8 MiB antes de leerlo; el lector de Excel tiene además los topes que describe {doc}`aps-common <aps-common>`. `PUT /import/rows/{id}` corrige una fila entera, y `POST /import/{id}/apply` recibe los medicamentos por retirar (`retire`, con los que la revisión mostró en `shown`), las filas por restaurar (`restore`) y, por cada fila que cambia o restaura un medicamento, la marca `mark` que entregó la revisión (`marks`).
+## Preparar el entorno
 
-**Superficie OCS.** Se registra por atributo en `ApiController`, no en `appinfo/routes.php`. Su contrato es el archivo `openapi.json` del repositorio, que `scripts/openapi.sh` genera desde el controlador; no se edita a mano.
+Necesitas Git, Docker con Compose, GNU Make y Node.js en una versión de `engines` en `package.json`. PHP corre dentro de los contenedores.
 
-| Verbo | Ruta bajo `/ocs/v2.php/apps/farmacia` | Parámetros | Respuestas | Límite por usuario |
-|---|---|---|---|---|
-| `GET` | `/api/v1/medicamentos` | `search`, `categoria` (slug), `gestacion` (`A`–`X`), `renal_ajuste` (`1` o `0`) | 200, 400, 404 | 120 por minuto |
-| `GET` | `/api/v1/medicamentos/{id}` | — | 200, 404 | 120 por minuto |
-| `POST` | `/api/v1/medicamentos` | payload completo | 201, 403, 422 | 20 por minuto |
-| `PUT` | `/api/v1/medicamentos/{id}` | payload parcial | 200, 403, 404, 422 | 20 por minuto |
+1. Crea una carpeta para el repositorio y su vecino `aps-common`, y entra en ella: `mkdir aps && cd aps`.
+2. Clona el repositorio: `git clone https://github.com/APS-Conecta/farmacia.git`.
+3. Entra en su carpeta: `cd farmacia`.
+4. Activa la revisión que impide subir archivos secretos: `git config core.hooksPath .githooks`.
+5. Sigue los pasos de {doc}`/_generated/inicio-rapido/farmacia`, que vienen del `README`.
 
-- **Encabezado.** `OCS-APIRequest: true` es obligatorio: sin él, Nextcloud responde 412 antes de que corra el controlador. El encabezado es la protección CSRF de la API, así que `POST` y `PUT` no llevan `#[NoCSRFRequired]`.
-- **Filtros.** Un parámetro omitido y uno vacío significan lo mismo: no se preguntó. `search` compara el texto plegado contra producto, fármaco (DCI), código, la etiqueta de la categoría, indicación y programa, igual que la búsqueda de la interfaz. Un slug de `categoria` desconocido responde 404.
-- **Lectura de un retirado.** `GET /api/v1/medicamentos/{id}` responde un registro retirado con `retired: true`, no con 404.
-- **Codificación de escrituras.** Los parámetros viajan como formulario o en la cadena de consulta; las listas viajan como claves repetidas (`ges[]=…`).
-- **Escritura parcial.** En `PUT`, una clave ausente deja el campo como está. En `POST`, `codigo`, `producto` y `categoryId` son obligatorios. `mg` y `unit` van juntos: uno sin el otro responde 422, y «µg» y «cc» se guardan como «mcg» y «mL».
-- **Permisos.** Las lecturas están abiertas a toda cuenta, registros retirados por id incluidos; las escrituras son de editores.
-- **Idempotencia.** El contrato no define claves de idempotencia. El índice único `farm_med_codigo_idx` hace que un `POST` repetido con el mismo código responda 422 con «El código «…» ya existe.».
-- **Sin revisión.** Las escrituras OCS cambian el medicamento directamente, sin la revisión por etapas de la importación.
+La instancia de desarrollo empieza sin medicamentos. Para tener datos de ejemplo, levántala con `make instance-up` e importa la planilla de las pruebas:
 
-El payload es el mismo que renderiza la interfaz: las 25 claves de `Medication::toClient()` más las tres listas hijas.
-
-| Claves | Tipo |
-|---|---|
-| `id`, `categoryId` | entero |
-| `breastfeedingLevelId` | entero o `null` |
-| `codigo`, `producto` | texto, obligatorio |
-| `farmaco`, `mg`, `unit`, `presentacion`, `programa`, `indicacion`, `dosificacion`, `precauciones`, `observaciones`, `ajusteRenal`, `pregnancyNote`, `breastfeedingLevel`, `breastfeedingNote`, `updatedBy` | texto o `null`; `breastfeedingLevel` es el nombre del nivel y `updatedBy` el nombre visible de la cuenta |
-| `trazador`, `riesgoColinergicoAm`, `retired` | booleano |
-| `fdaEmbarazo` | `A`, `B`, `C`, `D`, `X` o `null` (sin dato, no lo mismo que segura) |
-| `updatedAt`, `unavailableSince` | `Y-m-d H:i:s` o `null` |
-| `ges`, `restricciones`, `abastece` | listas: números de problema GES, textos libres e ids de canal |
-
-## Transiciones de estado
-
-**Lote de importación** (`farmacia_import`). Tiene tres estados; una reversión es un lote nuevo que nace aplicado.
-
-```text
-POST /import · occ farmacia:import
-            │
-            ▼
-         staged ◀── PUT /import/rows/{id} (corregir una fila)
-          │   │
-          │   └── POST /import/{id}/discard ──▶ discarded
-          │
-          │  POST /import/{id}/apply · --apply
-          ▼
-        applied ── POST /import/{id}/revert ──▶ lote nuevo: applied, reverts_id = id
+```console
+make instance-occ CMD="farmacia:import custom_apps/farmacia/tests/fixtures/planilla.csv --apply"
 ```
 
-| Transición | Guarda | Efectos |
-|---|---|---|
-| → `staged` | El archivo tiene encabezado con la columna «Código» y al menos una fila. | El lote y sus filas se insertan en una transacción, con el SHA-256 del archivo, el actor y los contadores por disposición. Ninguna tabla de medicamentos cambia. |
-| `staged`, corrección de fila | Lote `staged`. | Reemplaza las celdas de la fila y la juzga de nuevo, igual que a una carga, junto con las filas que comparten su código. |
-| `staged` → `applied` | Lote `staged`; alguna fila crea o actualiza, o hay algo marcado para retirar o restaurar. | Cada fila `create` o `update` sin problemas escribe por `MedicationService` dentro de una transacción; las filas con problemas quedan fuera. Los marcados se retiran o se restauran con los valores de la planilla y quedan registrados en el lote; si un marcado cambió desde la revisión, o si hay marcados para retirar y otro medicamento pasó a faltar en la planilla, no se aplica nada. Tampoco se aplica nada si el medicamento de una fila que lo cambia o lo restaura se editó después de la revisión, o si falta su `mark`; `occ farmacia:import --apply` revisa y aplica en una sola ejecución y no compara marcas. Cada escritura sobre un registro existente guarda su imagen previa; los contadores se recalculan desde las filas recorridas; se marca `applied_at`. |
-| `staged` → `discarded` | Lote `staged`. | El lote se cierra. Las filas quedan como registro de lo rechazado, y `correct()` y `apply()` rechazan un lote que ya no está en revisión. |
-| `applied` → lote de reversión | Lote `applied`; no es una reversión; ningún lote lo revirtió antes. | Crea un lote `applied` con `reverts_id`. Lo creado se retira, lo actualizado recibe su imagen previa completa, lo retirado se restaura y lo restaurado vuelve a sus valores y se retira de nuevo; un medicamento cuya última escritura no es de ese lote (`last_batch_id`) queda como está y se cuenta como omitido. |
+Entra una fila. Las otras cuatro quedan con problemas, porque nombran canales de abastece que aún no existen, y el lote se puede abrir en «Lotes recientes».
 
-**Fila de importación** (`farmacia_import_row`). Lleva dos ejes. `status` es el triaje de la revisión (`staged`, `unresolved-vocabulary`, `invalid`) y `disposition` es lo que haría la aplicación hoy; una fila con `status` distinto de `staged` no entra. `before_values` queda en `null` mientras el lote está en revisión y se captura al aplicar.
+## Cambiar
 
-| `disposition` | Condición |
+1. Crea una rama desde `main`: `git switch -c <tipo>/<incidencia>-<tema>`.
+2. Escribe primero la prueba que falla (ve «Probar»).
+3. Haz el cambio más pequeño que la pone en verde.
+4. Lleva el cambio a la instancia, según la tabla que sigue.
+5. Corrige el estilo de JavaScript y PHP: `make format`. También completa comentarios en archivos que no tocaste: déjalos fuera de tu commit.
+6. Anota el cambio en `changelog.d/<incidencia>.md`, en inglés, bajo su título: `### Added`, `### Changed`, `### Fixed` o `### Removed`.
+
+La instancia lee los archivos de tu clon:
+
+| Si cambiaste | Haz |
 |---|---|
-| `create` | Ningún medicamento almacenado tiene el código. |
-| `update` | Un medicamento activo tiene el código y la fila lo cambiaría; es provisional mientras la fila tenga problemas. |
-| `unchanged` | Un medicamento activo tiene el código y la fila derivada coincide con él. |
-| `skipped` | El medicamento con ese código está retirado: solo se restaura si la persona marca la fila. |
-| `restore` | La fila de un retirado que la aplicación restauró; solo existe en un lote aplicado. |
-| `duplicate` | La planilla repite el código; la primera fila es la dueña y la nota nombra su línea. |
-| `unsupported` | La fila no se puede leer como medicamento; su `status` es `invalid` y la nota nombra la celda. |
+| `src/` | `npm run build` y recarga la página. Con `npm run watch` se compila al guardar. |
+| `appinfo/routes.php` | `make instance-up` otra vez. Reinicia los procesos web, que guardan las rutas durante una hora. |
+| `lib/Migration/` | `make instance-clean` y `make instance-up`. Borra los datos de la instancia y la crea con la migración nueva. |
+| `lib/Controller/ApiController.php` | `make openapi`, con la instancia levantada, para regenerar `openapi.json`. |
 
-**Medicamento.** Tiene dos estados, activo y retirado. `retire()` rechaza un registro ya retirado, `restore()` rechaza uno activo y `update()` rechaza uno retirado con «El registro está retirado. …», que pide restaurarlo antes de editarlo.
+Tres partes del repositorio se generan y se cambian solo con su orden:
 
-## Taxonomía de errores
+| Archivos | Orden |
+|---|---|
+| `vendor/aps/common/src/`, `src/aps/` y `tests/stubs/OC/Hooks/Emitter.php`, copias de aps-common | `make aps-sync` |
+| `openapi.json` | `make openapi` |
+| `js/`, los bundles, que no se versionan | `npm run build` |
 
-| Código | Significado | Reintento | Remedio del cliente |
-|---|---|---|---|
-| 403 `{message}` | La cuenta no edita. | No. | Pedir un grupo de cargo de farmacia. |
-| 422 `{message}` | Solicitud entendida y rechazada: validación, guarda de estado o guarda de uso de un vocabulario. | Repetirla igual devuelve lo mismo. | Corregir lo que nombra la frase. |
-| 404 | El medicamento, el lote, la fila o el slug no existe. | No. | Releer la lista. |
-| 400 (OCS) | Consulta ininteligible: `search` que no es UTF-8 válido, `gestacion` fuera de `A`–`X`, o `renal_ajuste` distinto de `0` y `1`. | No. | Corregir el parámetro. |
-| 412 (OCS) | Falta el encabezado `OCS-APIRequest: true`. | Sí, con el encabezado. | Enviar el encabezado. |
+Los textos que lee una persona se escriben en español y en «tú», directamente en el código, sin `t()` ni `$l->t()`.
 
-- **Rechazo al aplicar.** Nombra la línea de la planilla («La línea N no se pudo aplicar: …»); la transacción se revierte entera y el lote sigue `staged`. Si un medicamento que el lote cambia, o uno marcado para retirar o restaurar, cambió desde la revisión, o si hay marcados para retirar y otro medicamento pasó a faltar en la planilla, tampoco se aplica nada y el mensaje dice cuáles.
-- **Código desaparecido.** Si el código de una fila `update` dejó de existir entre la revisión y la aplicación, la aplicación se rechaza con la instrucción de importar la planilla de nuevo.
-- **Reversión parcial.** La reversión no aborta por un registro que no puede restaurar (por ejemplo, una categoría quitada después de aplicar): lo deja como está y lo cuenta.
-- **Frases en la interfaz.** Cuando el servidor responde con `message`, la interfaz muestra esa frase; sin respuesta, muestra una frase propia que termina en «Revisa la conexión e inténtalo de nuevo.». La consola registra una etiqueta estable, el mensaje y el estado HTTP, nunca el cuerpo de la solicitud.
+Los datos iniciales van en `lib/Migration/EnsureSeedData.php`, no en el `postSchemaChange` de una migración, que no corre en la primera instalación. Ese paso solo escribe en una tabla vacía.
 
-## Concurrencia e invariantes
+## Probar
 
-- **Etapa atómica.** El lote y sus filas se insertan en una sola transacción: no existe un lote sin filas ni filas sin lote.
-- **Aplicación atómica.** Una transacción cubre todo el recorrido: si la fila 300 falla, no entra ninguna. Las transacciones anidadas de `MedicationService` no abren puntos de guardado en Nextcloud 34 (DBAL 3, con los puntos de guardado desactivados): el `commit()` anidado no hace nada y el `rollBack()` anidado marca la conexión para revertir, de modo que gana el `rollBack()` externo. `ApplyRollbackTest` fija este comportamiento.
-- **Imagen previa.** Se lee dentro de la misma transacción que va a escribir: el guardado de un colega entre medio queda en la imagen y no debajo de ella.
-- **Predicción igual a escritura.** `ImportService::derivedInput()` se declara una vez y la usan las dos fases: una fila `unchanged` se aplica sin escribir el medicamento, que conserva el `last_batch_id` de un lote anterior, y la reversión de ese lote no lo omite.
-- **Disposición viva.** Cada corrección recalcula la disposición contra el registro tal como está en ese momento: un medicamento retirado entre la carga y la corrección se lee `skipped`.
-- **Integridad referencial en el servicio.** El esquema no tiene claves foráneas. Quitar una palabra de vocabulario cuenta sus usos, retirados incluidos, y borra dentro de una sola transacción.
-- **Unicidad por índice.** Los slugs, `codigo`, los pares medicamento–GES y medicamento–canal, y el par lote–línea tienen índices únicos. Una colisión de slug o de código se traduce a una frase que nombra lo que escribió la persona; las listas hijas se deduplican antes de insertar. Solo los vocabularios agregan una comprobación previa, porque la importación encuentra una palabra por el plegado de su etiqueta: al agregar y al renombrar, `VocabularyService::refuseIfNameTaken()` rechaza una etiqueta cuyo plegado coincide con el slug de otra palabra o con el plegado de su etiqueta, algo que el índice no ve. La comprobación corre después de `lockVocabulary()`, que bloquea las filas del vocabulario: un agregado o un renombre concurrente espera al anterior y ve su palabra. Dos agregados sobre un vocabulario vacío no tienen fila que bloquear, y ahí solo queda el índice.
-- **Última escritura.** El formulario envía en `openedAt` el `updatedAt` con que se abrió, y `MedicationService::update()` rechaza el guardado con 422 si el registro tiene otro. Dos escrituras de un medicamento no comparten hora: `MedicationMapper` sube `updated_at` al menos un segundo sobre el valor guardado. El `PUT` de la API OCS no envía `openedAt`: dos escrituras concurrentes por OCS se resuelven por orden de llegada.
-- **Sincronización entre pestañas.** Es una recarga completa al volver a la ventana, sin sondeo ni rutas nuevas. No se recarga mientras hay una ficha, la página de importación, una exportación, una vista de impresión o una página de configuración abierta, ni mientras falta una respuesta. Después de aplicar o deshacer un lote, la página vuelve a pedir las listas sin recargarse.
-- **Orden de rutas.** `/import/batches` se declara antes de `/import/{id}`, y ninguna ruta `GET` de medicamentos recibe un `{id}`: `/medications/retired` no se confunde con un id.
+| Qué cambias | Dónde va su prueba |
+|---|---|
+| La interfaz | `src/*.test.js` y `src/components/*.test.js`, con Vitest |
+| Una regla de PHP que no necesita la base de datos | `tests/unit/` |
+| La base de datos, la importación, los permisos o dos escrituras a la vez | `tests/integration/`, contra la instancia |
+| Una respuesta de la API | `scripts/smoke.sh`, contra la instancia |
 
-## Dominios de fallo
+1. Corre las pruebas de la interfaz: `npm test -- --exclude 'vendor/**'`. La opción deja fuera las pruebas de aps-common que `make test` y `make deps` copian en `vendor/`. Para un solo archivo: `npx vitest run src/filters.test.js`.
+2. Corre el estilo y las pruebas unitarias de PHP: `make test`.
+3. Compila la interfaz: `npm run build`.
+4. Levanta la instancia: `make instance-up`.
+5. Revisa el cableado y que `openapi.json` esté al día: `make smoke`.
+6. Corre la integración: `make integration`.
+7. Elimina la instancia y sus datos: `make instance-clean`.
 
-- **La instancia.** Farmacia corre dentro de la instancia de Nextcloud y guarda sus tablas en su base de datos: cae con ella. La plataforma es dueña de la autenticación, las sesiones y los tokens CSRF.
-- **Sin dependencias propias.** La instalación no necesita red, y la aplicación no declara trabajos en segundo plano ({doc}`referencia generada </_generated/referencia/farmacia>`): no hay cola ni servicio aparte que pueda fallar solo.
-- **Caché de rutas.** Después de `occ app:enable`, los procesos del servidor web guardan en APCu las rutas y el estado de la app durante una hora: todas las rutas responden 404 hasta reiniciarlos.
-- **Importación.** El radio de un fallo es un lote: un fallo al aplicar no deja filas escritas, y un fallo al revertir una fila no detiene las demás.
-- **Integridad clínica.** El activo que protege la aplicación es la integridad de los datos de seguridad clínica: una categoría FDA, un ajuste renal o una restricción alterados que un clínico luego confía. Solo los editores los cambian (ADR-0006). Los textos almacenados se muestran con el escape de Vue; `src/` no usa `v-html`.
-- **Exportación.** Es solo para editores y no deja registro de descargas, porque la aplicación no guarda datos de pacientes.
+El paso 2 instala las dependencias de PHP en `vendor/`, que también usa la integración. Si corres solo la integración, instálalas antes con `make deps`.
 
-## Deuda técnica y límites
+La integración necesita una lista sin medicamentos. Si cargaste datos de ejemplo, corre antes `make instance-clean` y `make instance-up`.
 
-- **Sin segunda revisión.** Un cambio de un editor en el formulario o por OCS rige de inmediato; queda solo la línea de auditoría.
-- **Sin ajuste de permisos.** Los dos grupos están fijos en el código: no hay ajuste ni delegación; quien administra esos grupos decide quién edita.
-- **Escrituras directas.** El formulario y la API OCS cambian un medicamento sin paso de revisión.
-- **Auditoría en el registro de la plataforma.** El lote existe para reabrir y deshacer una revisión. El registro guarda la cuenta del último cambio, pero no un historial: quién cambió qué y cuándo queda solo en la línea `FARMACIA_AUDIT` de `nextcloud.log`: la acción, el uid de quien la hizo, el `medication_id` y el código (o el `batch_id`), la IP remota y la hora UTC. Hasta v0.16.0 la etiqueta era `HIPAA_AUDIT`, y esas líneas siguen en el registro: una búsqueda o una alerta debe buscar las dos. Esa línea dura lo que dura `nextcloud.log`, que rota a los 10 MiB (`log_rotate_size`, que fija la suite) en un único archivo `.1`: una carga sostenida de lecturas OCS puede sacar las líneas antiguas en días, y conservarlas más exige enviar el registro de la plataforma a otro sistema. Estas acciones rutinarias aparecen como advertencias en el registro que ve la administración y en cualquier alerta que dependa de ellas.
-- **Cómo distingue la reversión un medicamento editado.** `last_batch_id` guarda el lote cuya aplicación hizo la última escritura del medicamento, o 0 si la hizo otra cosa: el formulario, la API OCS o una reversión. `ApplyService::touchedSince()` omite el medicamento cuyo `last_batch_id` no es el lote que se revierte, sin mirar la hora. Queda un límite: un medicamento sin escrituras desde la actualización a la 0.17.1, que agregó la columna, la tiene en `null` y se distingue por sus fechas. Se omite si `updated_at` es posterior al `applied_at` del lote; como las columnas guardan segundos enteros, una edición hecha en el mismo segundo que esa aplicación se lee como intacta.
-- **Deshacer un deshacer.** Se rechaza; la salida es importar la planilla de nuevo.
-- **Lotes recientes.** `ImportBatchMapper::findRecent()` devuelve los 25 lotes más recientes; es el camino de vuelta a un lote, no un historial.
-- **Escala.** La búsqueda es una subcadena sobre texto plegado, sin ranking, y la lista completa viaja como estado inicial de la página: el techo asumido es un vademécum de cientos de filas.
-- **Separadores.** El lector CSV distingue solo punto y coma y coma; un archivo separado por tabuladores se rechaza por no tener la columna Código.
-- **Límites de Excel.** Se lee la primera hoja y una celda con error cuenta como vacía. El lector no dice si una celda es número, así que un «Mg» con la forma de «3.125» queda con problemas hasta que se escriba cuál es, salvo que coincida con el valor ya guardado.
-- **Ida y vuelta.** Una celda que empieza de verdad con «'=» no sobrevive a la exportación y la reimportación. Una restricción guardada que contiene «|» tampoco: la etapa marca esa fila con problemas. Una categoría o un canal renombrado tampoco: la exportación escribe el nombre nuevo, que ya no coincide con el slug conservado, y la fila queda con problemas.
-- **Idioma.** La interfaz escribe sus textos como literales en español, sin `t()` ni catálogo de traducción.
-- **Nombre de ruta.** `farmacia.medication.destroy` retira, no destruye; el nombre se conserva porque la ruta es contrato público.
-- **Semilla.** Las 16 categorías sembradas tienen huecos conocidos, como la falta de una categoría oftálmica; se corrigen editando el vocabulario, no el código.
-- **Versión instalada.** La suite trae la release firmada que fija `aps/pins.json` de gestion-aio. Los cambios visibles se registran en {doc}`/proyecto/novedades/farmacia`.
+Para una sola clase de integración:
+
+```console
+docker compose -f compose.dev.yaml exec --user www-data -w /var/www/html/custom_apps/farmacia nextcloud php vendor/bin/phpunit --configuration phpunit.integration.xml --filter ApplyRollbackTest
+```
+
+Con `--configuration phpunit.xml`, la misma orden corre una clase de `tests/unit/`.
+
+Cada pull request repite estas suites y las comprobaciones de estilo en [`ci.yml`](https://github.com/APS-Conecta/farmacia/blob/main/.github/workflows/ci.yml), y empaqueta la aplicación en [`release.yml`](https://github.com/APS-Conecta/farmacia/blob/main/.github/workflows/release.yml). Las reglas para agentes y el uso del «tú» se comprueban en [`aps-agent-rules.yml`](https://github.com/APS-Conecta/farmacia/blob/main/.github/workflows/aps-agent-rules.yml) y [`aps-voice-check.yml`](https://github.com/APS-Conecta/farmacia/blob/main/.github/workflows/aps-voice-check.yml).
+
+## Publicar
+
+Los comandos exactos y lo que firma el flujo están en la sección [«Publicación de versiones»](https://github.com/APS-Conecta/farmacia#publicaci%C3%B3n-de-versiones) del `README`. Solo una persona administradora de la organización puede crear la etiqueta.
+
+1. Pasa las notas de `changelog.d/` a la sección de la versión nueva en `CHANGELOG.md`, y borra esos archivos.
+2. Escribe la versión nueva en `appinfo/info.xml`.
+3. Escribe la misma versión en `package.json` y `package-lock.json`: `npm version <versión> --no-git-tag-version`.
+4. Con la instancia levantada, regenera `openapi.json`: `make openapi`.
+5. Fusiona el pull request con esos cambios.
+6. Actualiza tu copia de `main`: `git switch main && git pull --ff-only`.
+7. Crea la etiqueta: `git tag v<versión>`.
+8. Súbela: `git push origin v<versión>`.
+9. Aprueba el despliegue al entorno `release` en la ejecución del flujo «Release».
+10. Comprueba los archivos publicados: `gh release view -R APS-Conecta/farmacia`. Son `farmacia.tar.gz`, `info.xml`, `SHA256SUMS` y `SHA256SUMS.minisig`.
+11. Agrega la versión a {doc}`/proyecto/novedades/farmacia`, en este sitio.
+
+## Corregir una falla
+
+1. Reproduce la falla en la instancia de desarrollo.
+2. Lee sus últimos registros: `make instance-occ CMD="log:tail 20"`.
+3. Escribe una prueba que falle por esa causa. La tabla de «Probar» dice dónde.
+4. Corrige la causa.
+5. Corre todas las suites de «Probar».
+6. Anota la corrección en `changelog.d/<incidencia>.md`, bajo `### Fixed`.
+7. Abre un pull request que cierre la incidencia.
+
+| Lo que ves | Qué hacer |
+|---|---|
+| Una ruta de Farmacia que existe en `appinfo/routes.php` responde 404 | Los procesos web guardan las rutas anteriores. Corre `make instance-up` otra vez. |
+| «aps-common not found at …» | Falta el repositorio vecino. Clónalo junto a `farmacia`, como dice «Preparar el entorno». |
+| «Si este mensaje no desaparece, la aplicación no pudo cargar: avisa al administrador.» | Falta la interfaz compilada. Corre `npm run build`. |
+| La instancia quedó en mal estado | Corre `make instance-clean` y `make instance-up`. |
+
+Para consultar la instancia con `occ`, usa `make instance-occ CMD="app:list"`.
