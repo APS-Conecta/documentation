@@ -81,7 +81,7 @@ El servidor de la suite envía el ticket a la impresora.
 Los dos deben estar en la misma red.
 
 1. En la impresora o en el router, fija una dirección que no cambie. Debe empezar con `10.`, con `192.168.` o estar entre `172.16.` y `172.31.`.
-2. En el tótem, escríbela en {guilabel}`Dirección de la impresora`.
+2. En {guilabel}`Tótems`, abre el tótem y escríbela en {guilabel}`Dirección de la impresora`.
 3. Deja {guilabel}`Puerto` en `9100`, salvo que la impresora use otro.
 4. Presiona {guilabel}`Guardar tótem`.
 5. Presiona {guilabel}`Probar impresión`. Sale un ticket de prueba.
@@ -117,8 +117,8 @@ El turno de prueba queda en las estadísticas del día.
 3. Escribe el {guilabel}`Nombre`.
 4. En {guilabel}`Unidades que muestra (ninguna marcada = todas)`, marca las suyas.
 5. Ajusta el volumen y elige la {guilabel}`Voz del aviso`.
-6. Presiona {guilabel}`Probar aviso`.
-7. Presiona {guilabel}`Guardar pantalla`. Aparece {guilabel}`Dirección de la pantalla`: es la página que abre el equipo de la sala, sin iniciar sesión.
+6. Presiona {guilabel}`Guardar pantalla`. Aparece {guilabel}`Dirección de la pantalla`: es la página que abre el equipo de la sala, sin iniciar sesión.
+7. Presiona {guilabel}`Probar aviso` para escucharlo.
 
 ### Conocer los permisos
 

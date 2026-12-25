@@ -101,7 +101,7 @@ Territorio recibe solo las de tu comuna.
    curl -fsSLO https://raw.githubusercontent.com/APS-Conecta/territorio/v0.84.2/tools/comuna-cut.php
    ```
 
-4. Separa tu comuna, con su código CUT. La orden dice cuántas unidades vecinales encontró.
+4. Separa tu comuna, con su código CUT. Si el archivo `.shp` tiene otro nombre, usa el suyo. La orden dice cuántas unidades vecinales encontró.
 
    ```console
    php comuna-cut.php --file=UnidadesVecinales_2024v4.shp --comuna=<CUT> > unidades-vecinales.geojson
