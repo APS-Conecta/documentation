@@ -17,7 +17,7 @@ La sección se administra en la página de «IA», que se puede delegar a un gru
 ## Requisitos
 
 - Nextcloud 34 con PHP 8.2 a 8.5, como pide «IA» en su `appinfo/info.xml`. «IA» es una aplicación opcional de la suite: el asistente de instalación de APS Conecta Gestión la ofrece desactivada por omisión.
-- El modelo de voz: la transcripción la hace el Parakeet TDT 0.6B v3 (int8) de NVIDIA, cuya licencia CC-BY 4.0 pide acreditarlo. La suite lo sirve en un contenedor propio y lo instala con el paso «IA local», solo en servidores con 14 GiB de memoria o más; en los más chicos lo salta, con la razón en el resumen de la instalación o de la actualización, y «IA» sigue funcionando sin él. Cada pieza de grabación se le pide como tarea `core:audio2text` a través del conector estándar y su dirección de voz; «IA» nunca llama al contenedor directamente.
+- El modelo de voz: la transcripción la hace el Parakeet TDT 0.6B v3 (int8) de NVIDIA, cuya licencia CC-BY 4.0 pide acreditarlo. La suite lo sirve en un contenedor propio y lo instala con el paso «IA», solo en servidores con 14 GiB de memoria o más; en los más chicos lo salta, con la razón en el resumen de la instalación o de la actualización, y «IA» sigue funcionando sin él. Cada pieza de grabación se le pide como tarea `core:audio2text` a través del conector estándar y su dirección de voz; «IA» nunca llama al contenedor directamente.
 - El modelo de texto: el acta la redacta el modelo con que «IA» revisa documentos (`core:text2text`), como dice {doc}`ia`.
 - Un disco con espacio para las grabaciones: no se puede comenzar una reunión con menos de 1 GB libres, y los administradores reciben un aviso cuando quedan menos de 5 GB.
 
@@ -99,7 +99,7 @@ En **Vista general** de **Configuraciones de administración**, la comprobación
 - Si la sección está encendida y ningún proveedor responde `core:audio2text`, una advertencia lo dice y señala el conector.
 - Si la sección está apagada, lo dice como información, sin más.
 
-En un servidor con menos de 14 GiB de memoria, donde «IA local» no instaló el modelo de voz, la advertencia es lo esperado mientras «IA» sigue funcionando con lo demás.
+En un servidor con menos de 14 GiB de memoria, donde el paso «IA» no instaló el modelo de voz, la advertencia es lo esperado mientras «IA» sigue funcionando con lo demás.
 
 ## Verificación
 
@@ -112,9 +112,9 @@ En un servidor con menos de 14 GiB de memoria, donde «IA local» no instaló el
 
 | Lo que se ve | Qué significa | Qué hacer |
 |---|---|---|
-| «Ningún proveedor responde core:audio2text, así que «Escriba Virtual» no puede transcribir reuniones. Revisa la dirección de voz del conector.» | La plataforma no tiene un proveedor de voz que responda | Revisar la dirección de voz del conector en la sección **Inteligencia artificial** de **Configuraciones de administración**; en la suite, comprobar que «IA local» instaló el modelo de voz |
+| «Ningún proveedor responde core:audio2text, así que «Escriba Virtual» no puede transcribir reuniones. Revisa la dirección de voz del conector.» | La plataforma no tiene un proveedor de voz que responda | Revisar la dirección de voz del conector en la sección **Inteligencia artificial** de **Configuraciones de administración**; en la suite, comprobar que el paso «IA» instaló el modelo de voz |
 | «El modelo de voz no responde desde …» | El modelo de voz está caído o lento | Revisar el contenedor del modelo de voz; las piezas que fallen mientras tanto quedan sin texto, y su Secretario de actas las escucha en la transcripción |
 | La notificación «Quedan menos de 5 GB libres para las grabaciones de «Escriba Virtual»» | El disco de las grabaciones se está llenando | Liberar espacio: borrar grabaciones de reuniones interrumpidas viejas o dejar que las finalizadas se borren solas |
 | «Escriba Virtual» no aparece en «IA» para nadie | La sección está apagada, la persona no está en sus grupos, o no hay proveedor de voz | Revisar el interruptor y los grupos, y la comprobación de **Vista general** |
 | Una reunión interrumpida «Lleva más de un día interrumpida» | Su Secretario no la ha retomado | Recordárselo, o terminarla o borrarla desde «Estado» |
-| El servidor tiene menos de 14 GiB de memoria | «IA local» no instala el modelo de voz, y «Escriba Virtual» queda sin transcripción | Instalar más memoria para que la suite lo instale, o mantener la sección apagada |
+| El servidor tiene menos de 14 GiB de memoria | El paso «IA» no instala el modelo de voz, y «Escriba Virtual» queda sin transcripción | Instalar más memoria para que la suite lo instale, o mantener la sección apagada |

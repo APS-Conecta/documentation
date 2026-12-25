@@ -24,7 +24,7 @@ El repositorio [side_menu](https://github.com/APS-Conecta/side_menu) continúa C
 
 ## Notas
 
-Custom Menu es un fork del manifiesto de la suite (`aps/provisionador/apps.json`, en gestion-aio): llega de la publicación firmada de su repositorio y se mueve solo con una versión de la suite, como toda aplicación propia o fork. El temporizador `aps-apps.timer` actualiza cada noche solo las aplicaciones de la tienda del manifiesto, y el paso «Menú personalizado» del Provisionador le aplica el color de la marca.
+Custom Menu es un fork del manifiesto de la suite (`aps/provisionador/apps.json`, en gestion-aio): llega de la publicación firmada de su repositorio y se mueve solo con una versión de la suite, como toda aplicación propia o fork. El temporizador `aps-apps.timer` actualiza cada noche solo las aplicaciones de la tienda del manifiesto, y el paso «Pasos de la suite» del Provisionador le aplica el color de la marca.
 
 ```{toctree}
 :maxdepth: 1

@@ -28,7 +28,7 @@ Las personas sin tramo de edad se cuentan y se informan al importar, pero no se 
 
 **Invariante: el establecimiento es configuración de la instancia**.
 La aplicación lee tres claves de configuración y no tiene un método que las escriba.
-En una instalación con el {doc}`asistente </administracion/instalar-gestion-aio>`, las escribe su paso «Establecimiento en las aplicaciones» desde el centro elegido, aunque no se haya marcado Estadística, para que la encuentre quien la active después; si Nextcloud ya no las tiene, la comparación del final de la instalación vuelve a poner el paso en rojo y «Reintentar» las escribe de nuevo.
+En una instalación con el {doc}`asistente </administracion/instalar-gestion-aio>`, las escribe su paso «Pasos de la suite» desde el centro elegido, aunque no se haya marcado Estadística, para que la encuentre quien la active después; si quien administra las cambia, la suite conserva el cambio.
 Un `deis_code` que no tenga seis dígitos se lee como ausencia de establecimiento, y el paso se detiene antes de escribir un valor así.
 Ninguna pantalla de la aplicación elige otro establecimiento como propio.
 

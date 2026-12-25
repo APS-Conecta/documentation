@@ -131,7 +131,7 @@ El comando de instalación desempaca el paquete de la versión en `/opt/aps-cone
 
 ### Antivirus de archivos
 
-AIO instala la aplicación del antivirus con el interruptor del componente ClamAV, y el paso «Antivirus» del Provisionador la configura. Cada carga se analiza antes de aceptarse; ClamAV analiza como máximo 2000 MiB de cada archivo, como lo configura AIO. La suite conserva el límite de AIO para las cargas sin fragmentar, `NEXTCLOUD_UPLOAD_LIMIT`, en su valor predeterminado, `1G` (1 GiB): rige para las cargas públicas, y una sesión iniciada carga archivos mayores por fragmentos desde el navegador y los clientes.
+AIO instala la aplicación del antivirus con el interruptor del componente ClamAV, y el paso «Pasos de la suite» del Provisionador hace que borre lo que encuentre infectado. Cada carga se analiza antes de aceptarse; ClamAV analiza como máximo 2000 MiB de cada archivo, como lo configura AIO. La suite conserva el límite de AIO para las cargas sin fragmentar, `NEXTCLOUD_UPLOAD_LIMIT`, en su valor predeterminado, `1G` (1 GiB): rige para las cargas públicas, y una sesión iniciada carga archivos mayores por fragmentos desde el navegador y los clientes.
 
 El analizador rechaza los archivos infectados; ante un rechazo de contenido, revisa el archivo. Si ClamAV no responde dentro de 90 segundos cuando se inicia Nextcloud, AIO desactiva la aplicación del antivirus y lo notifica a la administración con «¡ClamAV no se inició a tiempo!». Revisa los registros en el servidor con `sudo docker logs --tail 100 nextcloud-aio-clamav`; con ClamAV en marcha, el siguiente inicio de Nextcloud vuelve a activar la aplicación.
 
@@ -139,7 +139,7 @@ La protección de cargas se instala desde una publicación firmada y conserva el
 
 ### Búsqueda en documentos
 
-AIO instala la búsqueda de texto completo con el interruptor de su componente: el contenedor de Elasticsearch y las aplicaciones `fulltextsearch`, `fulltextsearch_elasticsearch` y `files_fulltextsearch`. El proveedor de archivos, `files_fulltextsearch`, es el fork del manifiesto de la suite, que reemplaza la copia de la tienda que instala AIO: llega de una publicación firmada de APS Conecta con la corrección para identificadores de usuario que contienen puntos. El paso «Índice de búsqueda de texto completo» construye el índice con el comando de Nextcloud, y el trabajo de índice que ejecuta el cron de AIO lo mantiene al día.
+AIO instala la búsqueda de texto completo con el interruptor de su componente: el contenedor de Elasticsearch y las aplicaciones `fulltextsearch`, `fulltextsearch_elasticsearch` y `files_fulltextsearch`. El proveedor de archivos, `files_fulltextsearch`, es el fork del manifiesto de la suite, que reemplaza la copia de la tienda que instala AIO: llega de una publicación firmada de APS Conecta con la corrección para identificadores de usuario que contienen puntos. El paso «Pasos de la suite» construye el índice con el comando de Nextcloud, y el trabajo de índice que ejecuta el cron de AIO lo mantiene al día.
 
 ### Configuración y revisión de llamadas
 

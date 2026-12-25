@@ -8,7 +8,7 @@ resumen: "Fork propio del conector de Euro-Office para Nextcloud: procedencia, c
 
 ## Resumen
 
-[eurooffice](https://github.com/APS-Conecta/eurooffice) es el fork propio del [conector de Euro-Office](https://github.com/Euro-Office/eurooffice-nextcloud), publicado en v11.0.11. APS Conecta Gestión lo instala en lugar de la copia de la tienda, desde la publicación firmada más reciente compatible con la versión de Nextcloud en marcha, y el paso «Office con Euro-Office» del Provisionador lo configura. El servidor utiliza [Euro-Office DocumentServer](https://github.com/Euro-Office/DocumentServer) oficial.
+[eurooffice](https://github.com/APS-Conecta/eurooffice) es el fork propio del [conector de Euro-Office](https://github.com/Euro-Office/eurooffice-nextcloud), publicado en v11.0.11. APS Conecta Gestión lo instala en lugar de la copia de la tienda, desde la publicación firmada más reciente compatible con la versión de Nextcloud en marcha, y el paso «Pasos de la suite» del Provisionador lo configura. El servidor utiliza [Euro-Office DocumentServer](https://github.com/Euro-Office/DocumentServer) oficial.
 
 APS Conecta configura las direcciones pública e interna, la autenticación JWT y la conexión con Nextcloud.
 
