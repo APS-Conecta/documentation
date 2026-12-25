@@ -9,12 +9,12 @@
 
 source:
   repo: nextcloud/documentation
-  # La rama sigue a la suite: el mayor sale del servidor que empaqueta la suite
-  # (Containers/nextcloud, upstreamlib).
+  # La rama sigue a la suite: el mayor sale de la versión del servidor que distribuye la imagen
+  # de la suite, la misma que nombra la tabla de componentes (server_version, upstreamlib).
   branch: "stable{major}"
-  major_from:
-    file: gestion-aio/Containers/nextcloud/Dockerfile
-    pattern: 'ENV NEXTCLOUD_VERSION=(\d+)'
+  version_from:
+    file: gestion-aio/aps/images/nextcloud/Dockerfile
+    pattern: '(?m)^ENV NEXTCLOUD_VERSION=(\S+)'
   manuals: [user_manual, admin_manual, developer_manual]
   # Cada manual es un proyecto Sphinx propio: una etiqueta es única solo dentro de él. El de
   # desarrollo comparte tres con los otros (critical-changes, contents, unified-search), así que

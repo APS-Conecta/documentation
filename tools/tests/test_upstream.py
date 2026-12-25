@@ -34,6 +34,12 @@ def load(name):
     return mod
 
 
+# The Dockerfile, under APS_ORG_ROOT, of the image that ships the suite's Nextcloud.
+SUITE_DOCKERFILE = "gestion-aio/aps/images/nextcloud/Dockerfile"
+# A suite checkout for a build whose links name the major: a fixture, not this box's suite repo.
+SUITE_ORG = {SUITE_DOCKERFILE: "ENV NEXTCLOUD_VERSION=34.0.7\n"}
+
+
 @contextlib.contextmanager
 def fixture_org(files):
     """A temporary APS_ORG_ROOT holding `files` (path under the root → text), set for the block."""
@@ -101,7 +107,7 @@ CFG = {
             "user_manual": "https://docs.example/{major}/u/{path}.html",
             "admin_manual": "https://docs.example/{major}/a/{path}.html",
         },
-        "major_from": {"file": "x", "pattern": "x"},
+        "version_from": {"file": "x", "pattern": "x"},
     },
     "rename": {
         "from": "Nextcloud",
@@ -987,23 +993,13 @@ class RenderTest(unittest.TestCase):
         import tempfile
         from sphinx.application import Sphinx
 
-        import os
-        from unittest import mock
-
-        with tempfile.TemporaryDirectory() as tmp:
+        with tempfile.TemporaryDirectory() as tmp, fixture_org(SUITE_ORG):
             src = Path(tmp)
-            # the unwoven link's fallback URL names the major: a fixture org, not this box's suite repo
-            (src / "org" / "gestion-aio" / "Containers" / "nextcloud").mkdir(parents=True)
-            (src / "org" / "gestion-aio" / "Containers" / "nextcloud" / "Dockerfile").write_text(
-                "ENV NEXTCLOUD_VERSION=34\n", encoding="utf-8")
-            env = mock.patch.dict(os.environ, {"APS_ORG_ROOT": str(src / "org")})
-            env.start()
-            self.addCleanup(env.stop)
             (src / "conf.py").write_text(
                 "import sys\n"
                 f"sys.path.insert(0, {str(TOOLS.parent / '_ext')!r})\n"
                 "extensions = ['myst_parser', 'upstream']\n"
-                "exclude_patterns = ['org', '_out', '_dt']\n",
+                "exclude_patterns = ['_out', '_dt']\n",
                 encoding="utf-8",
             )
             block = "````{{upstream}} user_manual/{d}.rst@3ad9158\nTexto.\n````\n"
@@ -1159,24 +1155,16 @@ class BareRefTitleTest(unittest.TestCase):
     """configuration_server audit: a bare :ref: showed its raw label, so translators invented text."""
 
     def test_a_bare_ref_link_takes_its_sections_title(self):
-        import os
         import tempfile
-        from unittest import mock
         from sphinx.application import Sphinx
 
-        with tempfile.TemporaryDirectory() as tmp:
+        with tempfile.TemporaryDirectory() as tmp, fixture_org(SUITE_ORG):
             src = Path(tmp)
-            (src / "org" / "gestion-aio" / "Containers" / "nextcloud").mkdir(parents=True)
-            (src / "org" / "gestion-aio" / "Containers" / "nextcloud" / "Dockerfile").write_text(
-                "ENV NEXTCLOUD_VERSION=34\n", encoding="utf-8")
-            env = mock.patch.dict(os.environ, {"APS_ORG_ROOT": str(src / "org")})
-            env.start()
-            self.addCleanup(env.stop)
             (src / "conf.py").write_text(
                 "import sys\n"
                 f"sys.path.insert(0, {str(TOOLS.parent / '_ext')!r})\n"
                 "extensions = ['myst_parser', 'upstream']\n"
-                "exclude_patterns = ['org', '_out', '_dt']\n",
+                "exclude_patterns = ['_out', '_dt']\n",
                 encoding="utf-8",
             )
             (src / "index.md").write_text(
@@ -1227,24 +1215,16 @@ class LabelScopeTest(unittest.TestCase):
         self.assertEqual(u.label_collisions(texts, self.cfg({"developer_manual": "dev-"})), [])
 
     def test_a_ref_resolves_inside_its_blocks_manual(self):
-        import os
         import tempfile
-        from unittest import mock
         from sphinx.application import Sphinx
 
-        with tempfile.TemporaryDirectory() as tmp:
+        with tempfile.TemporaryDirectory() as tmp, fixture_org(SUITE_ORG):
             src = Path(tmp)
-            (src / "org" / "gestion-aio" / "Containers" / "nextcloud").mkdir(parents=True)
-            (src / "org" / "gestion-aio" / "Containers" / "nextcloud" / "Dockerfile").write_text(
-                "ENV NEXTCLOUD_VERSION=34\n", encoding="utf-8")
-            env = mock.patch.dict(os.environ, {"APS_ORG_ROOT": str(src / "org")})
-            env.start()
-            self.addCleanup(env.stop)
             (src / "conf.py").write_text(
                 "import sys\n"
                 f"sys.path.insert(0, {str(TOOLS.parent / '_ext')!r})\n"
                 "extensions = ['myst_parser', 'upstream']\n"
-                "exclude_patterns = ['org', '_out', '_dt']\n",
+                "exclude_patterns = ['_out', '_dt']\n",
                 encoding="utf-8",
             )
             (src / "index.md").write_text("# Inicio\n\n```{toctree}\nadmin\ndev\n```\n", encoding="utf-8")
@@ -1265,24 +1245,16 @@ class LabelScopeTest(unittest.TestCase):
 class DifiereLinkTest(unittest.TestCase):
     def test_the_difiere_notice_links_to_the_aps_section(self):
         # admin collectives: the notice said «Ver la página de APS Conecta Gestión» and linked to its own page
-        import os
         import tempfile
-        from unittest import mock
         from sphinx.application import Sphinx
 
-        with tempfile.TemporaryDirectory() as tmp:
+        with tempfile.TemporaryDirectory() as tmp, fixture_org(SUITE_ORG):
             src = Path(tmp)
-            (src / "org" / "gestion-aio" / "Containers" / "nextcloud").mkdir(parents=True)
-            (src / "org" / "gestion-aio" / "Containers" / "nextcloud" / "Dockerfile").write_text(
-                "ENV NEXTCLOUD_VERSION=34\n", encoding="utf-8")
-            env = mock.patch.dict(os.environ, {"APS_ORG_ROOT": str(src / "org")})
-            env.start()
-            self.addCleanup(env.stop)
             (src / "conf.py").write_text(
                 "import sys\n"
                 f"sys.path.insert(0, {str(TOOLS.parent / '_ext')!r})\n"
                 "extensions = ['myst_parser', 'upstream']\n"
-                "exclude_patterns = ['org', '_out', '_dt']\n",
+                "exclude_patterns = ['_out', '_dt']\n",
                 encoding="utf-8",
             )
             (src / "index.md").write_text("# Inicio\n\n```{toctree}\nuno\ndos\n```\n", encoding="utf-8")
@@ -1321,24 +1293,16 @@ class W9GateTest(unittest.TestCase):
                          "Nextcloud-AIO y Nextcloud Mail en APS Conecta Gestión.")
 
     def test_a_ref_to_a_label_before_a_paragraph_stays_on_the_site(self):
-        import os
         import tempfile
-        from unittest import mock
         from sphinx.application import Sphinx
 
-        with tempfile.TemporaryDirectory() as tmp:
+        with tempfile.TemporaryDirectory() as tmp, fixture_org(SUITE_ORG):
             src = Path(tmp)
-            (src / "org" / "gestion-aio" / "Containers" / "nextcloud").mkdir(parents=True)
-            (src / "org" / "gestion-aio" / "Containers" / "nextcloud" / "Dockerfile").write_text(
-                "ENV NEXTCLOUD_VERSION=34\n", encoding="utf-8")
-            env = mock.patch.dict(os.environ, {"APS_ORG_ROOT": str(src / "org")})
-            env.start()
-            self.addCleanup(env.stop)
             (src / "conf.py").write_text(
                 "import sys\n"
                 f"sys.path.insert(0, {str(TOOLS.parent / '_ext')!r})\n"
                 "extensions = ['myst_parser', 'upstream']\n"
-                "exclude_patterns = ['org', '_out', '_dt']\n",
+                "exclude_patterns = ['_out', '_dt']\n",
                 encoding="utf-8",
             )
             (src / "index.md").write_text("# Inicio\n\n```{toctree}\nuno\n```\n\nVer {nc-ref}`las apps <t2s-consumer-apps>`.\n",
@@ -1413,11 +1377,18 @@ class LinkTargetTest(unittest.TestCase):
         import copy
         with fixture_org({"compose.yaml": "image: nextcloud:34\n"}):
             cfg = copy.deepcopy(CFG)
-            cfg["source"]["major_from"] = {"file": "compose.yaml", "pattern": r"image:\s*nextcloud:(\d+)"}
+            cfg["source"]["version_from"] = {"file": "compose.yaml", "pattern": r"image:\s*nextcloud:(\d+)"}
             cfg["source"]["external"]["developer_manual"] = "https://docs.example/{major}/d/{path}.html"
             got = u.rst_links("Read it `here <../../_static/openapi.html>`_.\n",
                               "developer_manual/client_apis/OCS/index", cfg)
         self.assertEqual(got, {"https://docs.example/34/d/_static/openapi.html"})
+
+
+class SuiteVersionTest(unittest.TestCase):
+    def test_the_branch_follows_the_suites_image_not_the_image_it_builds_on(self):
+        with fixture_org({"gestion-aio/Containers/nextcloud/Dockerfile": "ENV NEXTCLOUD_VERSION=34.0.5\n",
+                          SUITE_DOCKERFILE: "ENV NEXTCLOUD_VERSION=35.0.1\n"}):
+            self.assertEqual(u.branch(), "stable35")
 
 
 class ToctreeUrlTest(unittest.TestCase):

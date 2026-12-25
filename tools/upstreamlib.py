@@ -155,16 +155,21 @@ def store_apps() -> tuple[tuple[str, str], ...]:
     return tuple(out)
 
 
-def major(cfg: dict | None = None) -> str:
+def server_version(cfg: dict | None = None) -> str:
+    """The Nextcloud version the suite ships."""
     cfg = cfg or config()
-    spec = cfg["source"]["major_from"]
+    spec = cfg["source"]["version_from"]
     path = org_root() / spec["file"]
     m = re.search(spec["pattern"], path.read_text(encoding="utf-8"))
     if not m:
         raise SystemExit(
-            f"upstreamlib: no Nextcloud major in {path} (pattern {spec['pattern']!r})"
+            f"upstreamlib: no Nextcloud version in {path} (pattern {spec['pattern']!r})"
         )
     return m.group(1)
+
+
+def major(cfg: dict | None = None) -> str:
+    return server_version(cfg).split(".")[0]
 
 
 def branch(cfg: dict | None = None) -> str:
