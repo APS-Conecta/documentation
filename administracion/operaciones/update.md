@@ -11,6 +11,12 @@ resumen: "El actualizador integrado de Nextcloud: qué hace, cómo usarlo desde 
 
 Esta página describe las operaciones que realiza el actualizador integrado de Nextcloud y cómo usarlo paso a paso desde la web o desde la línea de comandos, incluido el modo por lotes no interactivo y la solución de problemas. Está dirigida a quienes administran el servidor.
 
+## En APS Conecta Gestión
+
+El actualizador que describe esta página no se usa, porque la suite se actualiza completa (consulta {ref}`Qué cambia en APS Conecta <que-cambia-servidor>`).
+
+## Manual de la plataforma base
+
 ````{upstream} admin_manual/maintenance/update.rst@3ad91587229242efe4502ce61aed9c0f1154bd5e
 El actualizador integrado automatiza muchos de los pasos de la actualización de una instalación de Nextcloud. Es útil para instalaciones sin acceso root, como el alojamiento compartido, y para instalaciones con un número menor de usuarios y datos, y automatiza la actualización de las {nc-doc}`instalaciones manuales <admin_manual/installation/source_installation>`.
 

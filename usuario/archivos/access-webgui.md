@@ -11,6 +11,12 @@ resumen: "La aplicación Archivos en el navegador: navegar, ver detalles y activ
 
 Esta página recorre la aplicación Archivos en el navegador: las vistas de la barra lateral, el menú de acciones, la barra lateral de detalles, la búsqueda, la vista de cuadrícula, la subida y creación de archivos, la selección múltiple, los iconos de estado de compartición, y cómo mover y previsualizar archivos. Está dirigida a todos los usuarios.
 
+## En APS Conecta Gestión
+
+El editor de documentos ya viene instalado, y las carpetas del centro aparecen desde el primer día (consulta {ref}`Qué cambia en APS Conecta <que-cambia-documentos>`).
+
+## Manual de la plataforma base
+
 ````{upstream} user_manual/files/access_webgui.rst@3ad91587229242efe4502ce61aed9c0f1154bd5e
 Puedes acceder a tus archivos en Nextcloud con la interfaz web de Nextcloud, y crear, previsualizar, editar, borrar, compartir y volver a compartir archivos. Tu administrador de Nextcloud tiene la opción de deshabilitar estas características, así que consulta con tu administrador de sistemas si echas en falta alguna de ellas.
 

@@ -11,6 +11,12 @@ resumen: "Ajustes de la app Correo: alertas de abuso, adjuntos, sincronización,
 
 Esta página reúne las opciones de configuración de la app Correo: alertas contra el abuso, límite de adjuntos, sincronización en segundo plano, verificación TLS, OAuth de Google, servidores locales, tiempos de espera, delegación de cuentas, autenticación XOAUTH2 con Microsoft Azure AD, preferencias predeterminadas y funciones con LLM. Está dirigida a quienes administran el servidor.
 
+## En APS Conecta Gestión
+
+La suite no instala Correo (consulta {ref}`Qué cambia en APS Conecta <que-cambia-aplicaciones>`).
+
+## Manual de la plataforma base
+
 ````{upstream} admin_manual/groupware/mail.rst@3ad91587229242efe4502ce61aed9c0f1154bd5e
 ### Configuración
 

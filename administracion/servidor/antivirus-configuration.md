@@ -11,6 +11,12 @@ resumen: "Instalar ClamAV, activar y configurar la app Antivirus para archivos, 
 
 Esta página explica cómo instalar ClamAV en distintas distribuciones y con Docker, activar y configurar la app Antivirus para archivos en sus tres modos, comprobar que funciona, conocer sus límites con archivos cifrados y gestionar el analizador en segundo plano. Está dirigida a quienes administran el servidor.
 
+## En APS Conecta Gestión
+
+El antivirus ya viene encendido, y elimina los archivos infectados en vez de solo anotarlos (consulta {ref}`Qué cambia en APS Conecta <que-cambia-antivirus>`).
+
+## Manual de la plataforma base
+
 ````{upstream} admin_manual/configuration_server/antivirus_configuration.rst@3ad91587229242efe4502ce61aed9c0f1154bd5e
 El servidor Nextcloud puede configurarse para analizar automáticamente en busca de virus los archivos recién subidos con la app Antivirus para archivos. La app Antivirus para archivos integra con Nextcloud el motor antivirus de código abierto [ClamAV](https://www.clamav.net/index.html). ClamAV detecta todo tipo de malware, incluidos troyanos, virus y gusanos, y funciona con todos los tipos de archivo principales, incluidos archivos de Windows, Linux y Mac, archivos comprimidos, ejecutables, archivos de imagen, Flash, PDF y muchos otros. El demonio Freshclam de ClamAV actualiza automáticamente su base de datos de firmas de malware a intervalos programados.
 

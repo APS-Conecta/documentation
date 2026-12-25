@@ -12,6 +12,12 @@ resumen: "Conectar Nextcloud a un servidor de correo: asistente, SMTP, Sendmail 
 
 Esta página explica, para quienes administran el servidor, cómo conectar Nextcloud a un servidor de correo con el asistente o con los parámetros de `config.php` (SMTP, Sendmail y qmail), cómo personalizar las plantillas de correo y cómo diagnosticar los problemas de envío.
 
+## En APS Conecta Gestión
+
+La instalación no configura el correo, y una contraseña olvidada se recupera en persona (consulta {ref}`Qué cambia en APS Conecta <que-cambia-entrar>`).
+
+## Manual de la plataforma base
+
 ````{upstream} admin_manual/configuration_server/email_configuration.rst@3ad91587229242efe4502ce61aed9c0f1154bd5e
 Nextcloud puede enviar correos de restablecimiento de contraseña y avisar a los usuarios de nuevos archivos compartidos, de cambios en archivos y de notificaciones de actividad. Los usuarios configuran en sus páginas personales qué notificaciones quieren recibir.
 

@@ -11,6 +11,12 @@ resumen: "Cómo recuperar una contraseña de administrador perdida: el enlace de
 
 Esta página describe las formas de recuperar la contraseña perdida de una cuenta de administración, incluido el restablecimiento con el comando `occ`. Está dirigida a quienes administran el servidor.
 
+## En APS Conecta Gestión
+
+El enlace de la página de entrada no envía un correo, sino que explica cómo pedir una contraseña temporal en persona (consulta {ref}`Qué cambia en APS Conecta <que-cambia-entrar>`).
+
+## Manual de la plataforma base
+
 ````{upstream} admin_manual/configuration_user/reset_admin_password.rst@3ad91587229242efe4502ce61aed9c0f1154bd5e
 Las formas habituales de recuperar una contraseña perdida son:
 

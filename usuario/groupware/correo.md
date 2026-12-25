@@ -13,6 +13,8 @@ Esta página describe la aplicación Correo: la gestión de cuentas y sus ajuste
 
 ## En APS Conecta Gestión
 
+{ref}`Qué cambia en APS Conecta <que-cambia-aplicaciones>` compara este tema con {vendor}`Nextcloud`.
+
 APS Conecta Gestión no instala Correo.
 
 ## Manual de la plataforma base

@@ -13,6 +13,8 @@ Esta sección reúne, para quienes administran el servidor, las páginas de la p
 
 ## En APS Conecta Gestión
 
+{ref}`Qué cambia en APS Conecta <que-cambia-entrar>` compara este tema con {vendor}`Nextcloud`.
+
 La autorización de la suite es solo por grupos. Toda concesión toma un id de grupo y nada más —el acceso a una carpeta, a una aplicación o la pertenencia de una persona—, así que lo que alcanza una cuenta se responde entero con los grupos a los que pertenece. De ahí la regla de la suite: conceder en el grupo más amplio que siga siendo correcto, para que un cargo nuevo herede las concesiones existentes sin editar ninguna.
 
 ### El registro de grupos
@@ -93,7 +95,7 @@ La instalación nunca elimina una cuenta. Una persona retirada con «Retirar», 
 
 ### Compromisos y límites
 
-- **Segundo factor y contraseñas.** Ningún proveedor de autenticación de dos factores está activado ni se exige, y queda diferido. De la política de contraseñas, la suite fija solo la comprobación de contraseñas filtradas, y la apaga: ningún prefijo de hash sale del servidor, a costa de que una contraseña filtrada ya no se rechace. El cambio de la contraseña inicial se pide a cada persona; el sistema no lo exige.
+- **Segundo factor y contraseñas.** La autenticación de dos factores con una aplicación de códigos (TOTP) está activada y no se exige. La suite no cambia la política de contraseñas de la plataforma: el servidor rechaza una contraseña filtrada, y para comprobarlo envía a haveibeenpwned.com los primeros 5 caracteres de su hash. El cambio de la contraseña inicial se pide a cada persona; el sistema no lo exige.
 
 ## Manual de la plataforma base
 

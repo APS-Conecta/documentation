@@ -11,6 +11,12 @@ resumen: "Actualización manual de Nextcloud Server desde el archivo comprimido,
 
 Esta página explica cuándo conviene actualizar Nextcloud Server a mano y detalla, paso a paso, cómo sustituir los archivos de la instalación conservando los datos y la configuración, dónde encontrar versiones anteriores y cómo resolver los problemas habituales. Está dirigida a quienes administran el servidor.
 
+## En APS Conecta Gestión
+
+La suite se actualiza completa y nunca a mano (consulta {ref}`Qué cambia en APS Conecta <que-cambia-servidor>`).
+
+## Manual de la plataforma base
+
 ````{upstream} admin_manual/maintenance/manual_upgrade.rst@3ad91587229242efe4502ce61aed9c0f1154bd5e
 ### Descripción general
 

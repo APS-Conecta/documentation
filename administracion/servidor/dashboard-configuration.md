@@ -11,6 +11,12 @@ resumen: "Activar la app Dashboard y fijar con occ la disposición de widgets de
 
 Esta página explica cómo activar la app Dashboard y cómo leer y establecer con `occ` la disposición de sus widgets, por usuario o para todos, además de cómo sustituir la app predeterminada. Está dirigida a quienes administran el servidor.
 
+## En APS Conecta Gestión
+
+El Dashboard está apagado, y al entrar se abre «Inicio» (consulta {ref}`Qué cambia en APS Conecta <que-cambia-inicio>`).
+
+## Manual de la plataforma base
+
 ````{upstream} admin_manual/configuration_server/dashboard_configuration.rst@3ad91587229242efe4502ce61aed9c0f1154bd5e
 El Dashboard de Nextcloud es el punto de partida del día: ofrece a los usuarios una vista general de sus próximas citas, correos urgentes, mensajes de chat, tickets entrantes, últimos tweets ¡y mucho más! Los usuarios pueden agregar los widgets que prefieran y cambiar el fondo a su gusto.
 

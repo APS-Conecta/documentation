@@ -12,6 +12,12 @@ resumen: "Las cookies que establece el servidor: nombre, finalidad, datos person
 
 Esta página enumera las cookies que establece el servidor, con su finalidad, si contienen datos personales y su duración, y explica las cookies de «Recordarme» y cómo acortar su duración. Está dirigida a quienes administran el servidor.
 
+## En APS Conecta Gestión
+
+La página de entrada no ofrece «Recordarme», así que la suite no guarda sus cookies (consulta {ref}`Qué cambia en APS Conecta <que-cambia-entrar>`).
+
+## Manual de la plataforma base
+
 ````{upstream} admin_manual/gdpr/cookies.rst@3ad91587229242efe4502ce61aed9c0f1154bd5e
 Nextcloud solo almacena las cookies necesarias para funcionar. Todas las cookies las establece directamente el servidor de Nextcloud: no interviene ninguna cookie de terceros.
 

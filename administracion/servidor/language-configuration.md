@@ -11,6 +11,12 @@ resumen: "Parámetros de config.php para fijar o forzar el idioma y la configura
 
 Esta página describe, para quienes administran el servidor, los parámetros de `config.php` que fijan el idioma y la configuración regional predeterminados de Nextcloud o que los fuerzan para todos los usuarios.
 
+## En APS Conecta Gestión
+
+La instalación fija el español para todas las cuentas; los formatos de Chile son el valor inicial, y cada persona puede cambiarlos (consulta {ref}`Qué cambia en APS Conecta <que-cambia-aspecto>`).
+
+## Manual de la plataforma base
+
 ````{upstream} admin_manual/configuration_server/language_configuration.rst@3ad91587229242efe4502ce61aed9c0f1154bd5e
 ### Idioma predeterminado
 

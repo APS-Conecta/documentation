@@ -13,6 +13,8 @@ Esta sección reúne, para quienes administran el servidor, las páginas de la p
 
 ## En APS Conecta Gestión
 
+{ref}`Qué cambia en APS Conecta <que-cambia-servidor>` compara este tema con {vendor}`Nextcloud`.
+
 Un centro corre la suite sobre APS Conecta Gestión AIO. El contenedor maestro de AIO es dueño de los contenedores, un conjunto de imágenes versionadas que avanza junto, y el Provisionador de gestion-aio ejecuta los pasos de instalación sobre la instancia en marcha. Por eso el mantenimiento que describen las páginas de esta sección toma en la suite la forma que sigue.
 
 ### Calendario

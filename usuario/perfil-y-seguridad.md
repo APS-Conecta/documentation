@@ -13,6 +13,8 @@ Cada persona gestiona su cuenta desde sus ajustes personales: el perfil, las pre
 
 ## En APS Conecta Gestión
 
+{ref}`Qué cambia en APS Conecta <que-cambia-entrar>` compara este tema con {vendor}`Nextcloud`.
+
 ### Idioma, región y teléfono
 
 - **Idioma**: la suite fija el español para todas las cuentas, así que el idioma no se cambia en **Información personal**.
@@ -45,11 +47,11 @@ Para cambiar la contraseña:
 5. Escribir la contraseña nueva en **Nueva contraseña**.
 6. Hacer clic en **Cambiar contraseña**.
 
-La suite no envía ninguna parte de las contraseñas a servicios externos, así que el servidor no comprueba si una contraseña nueva aparece en filtraciones conocidas. Elegir una contraseña propia que no se use en otros servicios. El largo mínimo y las demás reglas de contraseña son las de la plataforma base.
+Elige una contraseña que no uses en otros servicios. Las reglas son las de la plataforma base: al menos 10 caracteres, y ninguna contraseña común ni una que aparezca en filtraciones conocidas. Para comprobar esto último, el servidor consulta un servicio externo, que recibe solo una parte de la huella de la contraseña y nunca la contraseña.
 
 ### Verificación en dos pasos
 
-La suite todavía no habilita ningún proveedor de verificación en dos pasos ni la exige; la hoja de ruta deja la exigencia de la verificación en dos pasos para la puesta en producción. Mientras la administración no habilite un proveedor, la sección «Usar la verificación en dos pasos» no se aplica.
+La suite permite usar los códigos de una aplicación en el teléfono, y no los exige. Para activarlos, sigue «Usar la verificación en dos pasos», más abajo.
 
 ### Accesibilidad
 

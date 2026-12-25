@@ -11,6 +11,12 @@ resumen: "Transcripción en directo de las llamadas de Talk y su traducción en 
 
 Esta página explica a las personas usuarias de Talk qué es la transcripción en directo de las llamadas, qué requiere y cómo se activa, y cómo recibirla traducida a otro idioma.
 
+## En APS Conecta Gestión
+
+La suite no instala la aplicación que transcribe las llamadas en directo (consulta {ref}`Qué cambia en APS Conecta <que-cambia-aplicaciones>`).
+
+## Manual de la plataforma base
+
 ````{upstream} user_manual/talk/call_transcription.rst@3ad91587229242efe4502ce61aed9c0f1154bd5e
 ### Transcripción en directo de llamadas
 

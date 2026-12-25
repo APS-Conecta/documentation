@@ -13,6 +13,8 @@ La aplicación **Archivos** guarda los documentos del establecimiento. Esta secc
 
 ## En APS Conecta Gestión
 
+{ref}`Qué cambia en APS Conecta <que-cambia-archivos>` compara este tema con {vendor}`Nextcloud`.
+
 ### Su carpeta personal
 
 Una cuenta nueva comienza con su carpeta personal sin documentos de ejemplo. Guarda los documentos del establecimiento en las carpetas de equipo que corresponden a tus funciones.
@@ -27,7 +29,7 @@ Si se rechaza una sustitución, el archivo anterior se conserva. Ante un error d
 
 ### Buscar en el contenido
 
-La búsqueda de la plataforma encuentra palabras dentro de los documentos indexados. Abre la búsqueda, escribe una palabra del contenido y selecciona el documento entre los resultados. La indexación puede tardar después de una carga. Si un documento reciente todavía no aparece, espera y repite la búsqueda.
+La búsqueda de la plataforma encuentra palabras dentro de los documentos indexados. Abre la búsqueda, escribe una palabra del contenido y selecciona el documento entre los resultados. La indexación puede tardar después de una carga. Si un documento reciente todavía no aparece, espera y repite la búsqueda. Los documentos de las carpetas de equipo aparecen solo por su nombre: es una [falla conocida](https://github.com/APS-Conecta/gestion-aio/issues/282).
 
 ### Las áreas de carpetas
 

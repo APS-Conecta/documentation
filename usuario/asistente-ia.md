@@ -14,6 +14,8 @@ Esta página describe el asistente de IA de la plataforma base: sus ajustes pers
 
 ## En APS Conecta Gestión
 
+{ref}`Qué cambia en APS Conecta <que-cambia-aplicaciones>` compara este tema con {vendor}`Nextcloud`.
+
 APS Conecta Gestión no instala el Asistente. Para revisar documentos y leer boletines con el modelo local está {doc}`ia`, una aplicación opcional de la suite que no es un chat.
 
 ## Manual de la plataforma base

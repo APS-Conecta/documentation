@@ -11,6 +11,12 @@ resumen: "Distribuir archivos y carpetas predeterminados a los usuarios nuevos c
 
 Esta página explica cómo entregar un conjunto de archivos y carpetas predeterminados a cada usuario nuevo mediante un directorio skeleton propio y cómo cambiar la ruta predeterminada de las plantillas de usuario. Está dirigida a quienes administran el servidor.
 
+## En APS Conecta Gestión
+
+Una cuenta nueva empieza vacía, sin los archivos de ejemplo de {vendor}`Nextcloud` (consulta {ref}`Qué cambia en APS Conecta <que-cambia-archivos>`).
+
+## Manual de la plataforma base
+
 ````{upstream} admin_manual/configuration_files/default_files_configuration.rst@3ad91587229242efe4502ce61aed9c0f1154bd5e
 Es posible distribuir un conjunto de archivos y carpetas predeterminados a todos los usuarios colocándolos en un directorio que el usuario del servidor web pueda leer. Esto permite sustituir los archivos que Nextcloud incluye de forma predeterminada en `core/skeleton`. Ese directorio personalizado debe configurarse después en el `config.php` mediante la opción de configuración `skeletondirectory` (consultar {nc-doc}`admin_manual/configuration_server/config_sample_php_parameters`). Dejarla vacía para no copiar ningún archivo skeleton.
 

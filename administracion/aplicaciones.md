@@ -13,6 +13,7 @@ Esta página explica cómo activar, desactivar, actualizar y restringir por grup
 
 ## En APS Conecta Gestión
 
+{ref}`Qué cambia en APS Conecta <que-cambia-aplicaciones>` compara este tema con {vendor}`Nextcloud`.
 
 En APS Conecta Gestión, el manifiesto de la suite (`aps/provisionador/apps.json`, en gestion-aio) lista las aplicaciones que la instalación agrega, y el campo `source` de cada fila nombra su canal: las propias y los forks, en la imagen de la suite; las de la tienda, desde la tienda de aplicaciones de Nextcloud, como en una instalación de Nextcloud sin cambios. Las aplicaciones de los componentes las instala AIO con el interruptor de cada componente.
 

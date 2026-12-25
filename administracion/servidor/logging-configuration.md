@@ -11,6 +11,12 @@ resumen: "Registro de Nextcloud: niveles y tipos de registro, parámetros de con
 
 Esta página describe, para quienes administran el servidor, los niveles y tipos de registro de Nextcloud, sus parámetros en `config.php`, el registro condicional, los campos de cada entrada y la configuración de los registros de auditoría y de flujos.
 
+## En APS Conecta Gestión
+
+El registro de auditoría ya viene encendido (consulta {ref}`Qué cambia en APS Conecta <que-cambia-servidor>`).
+
+## Manual de la plataforma base
+
 ````{upstream} admin_manual/configuration_server/logging_configuration.rst@3ad91587229242efe4502ce61aed9c0f1154bd5e
 El registro de Nextcloud sirve para revisar el estado del sistema o para ayudar a depurar problemas. Pueden ajustarse los niveles de registro y elegirse cómo y dónde se almacenan los datos de registro. Si se necesita un registro de eventos adicional, puede activarse opcionalmente la app **admin_audit**.
 

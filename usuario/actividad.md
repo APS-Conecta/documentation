@@ -12,6 +12,12 @@ resumen: "Ver y filtrar el flujo de actividad, la actividad de un archivo, la fu
 
 Esta página explica cómo ver y filtrar el flujo de actividad, consultar la actividad de un archivo o carpeta desde la barra lateral de Archivos, habilitar la fuente RSS y configurar las notificaciones de actividad. Está dirigida a usuarios que quieren seguir lo que ocurre en su cuenta.
 
+## En APS Conecta Gestión
+
+El icono de Actividad está en el menú de aplicaciones, a la izquierda, y no en la barra superior (consulta {ref}`Qué cambia en APS Conecta <que-cambia-inicio>`).
+
+## Manual de la plataforma base
+
 ````{upstream} user_manual/activity.rst@3ad91587229242efe4502ce61aed9c0f1154bd5e
 La aplicación Actividad lleva un registro de todo lo que ocurre en Nextcloud. Registra eventos como cambios en archivos, recursos compartidos, actualizaciones del calendario y más, y ofrece una vista cronológica de lo que ocurrió y cuándo.
 

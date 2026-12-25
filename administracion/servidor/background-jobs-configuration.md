@@ -11,6 +11,12 @@ resumen: "Trabajos en segundo plano de Nextcloud: la ventana de mantenimiento y 
 
 Esta página explica qué son los trabajos en segundo plano de Nextcloud, cómo acotarlos con `maintenance_window_start` y cómo programarlos con AJAX, Webcron, el cron del sistema o un temporizador de systemd, con las ventajas y límites de cada modo. Está dirigida a quienes administran el servidor.
 
+## En APS Conecta Gestión
+
+La instalación ya deja fijado cómo y cuándo corren estas tareas (consulta {ref}`Qué cambia en APS Conecta <que-cambia-servidor>`).
+
+## Manual de la plataforma base
+
 ````{upstream} admin_manual/configuration_server/background_jobs_configuration.rst@3ad91587229242efe4502ce61aed9c0f1154bd5e
 Un sistema como Nextcloud a veces necesita realizar tareas de forma periódica sin requerir la interacción del usuario y sin afectar al rendimiento de Nextcloud. Para ello, el administrador del sistema puede definir trabajos en segundo plano (por ejemplo, limpiezas de la base de datos) que se ejecutan sin necesidad de interacción del usuario.
 

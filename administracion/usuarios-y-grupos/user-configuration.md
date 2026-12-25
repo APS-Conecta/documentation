@@ -11,6 +11,12 @@ resumen: "La página de gestión de usuarios: crear, deshabilitar y eliminar cue
 
 Esta página explica la página de gestión de usuarios de la interfaz web: las propiedades de una cuenta, cómo crear usuarios, restablecer contraseñas, cambiar nombres mostrados, conceder privilegios de administrador, gestionar grupos y cuotas, y deshabilitar o eliminar cuentas. Está dirigida a quienes administran el servidor.
 
+## En APS Conecta Gestión
+
+La instalación ya crea las cuentas y los grupos del centro (consulta {ref}`Qué cambia en APS Conecta <que-cambia-entrar>`).
+
+## Manual de la plataforma base
+
 ````{upstream} admin_manual/configuration_user/user_configuration.rst@3ad91587229242efe4502ce61aed9c0f1154bd5e
 En la página de gestión de usuarios de la interfaz web de Nextcloud se puede:
 

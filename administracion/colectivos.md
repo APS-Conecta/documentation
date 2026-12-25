@@ -13,6 +13,8 @@ Esta página reúne lo que la administración del servidor necesita para Collect
 
 ## En APS Conecta Gestión
 
+{ref}`Qué cambia en APS Conecta <que-cambia-aplicaciones>` compara este tema con {vendor}`Nextcloud`.
+
 APS Conecta Gestión no instala Cuadernos (Collectives): la app `collectives` no está en el manifiesto de la suite (`aps/provisionador/apps.json`, en gestion-aio). Los documentos de cada equipo viven en las carpetas de grupo de su área ([Archivos](../usuario/archivos/index.md)), y la información institucional, en la intranet ([Inicio](../usuario/inicio.md)).
 
 ## Manual de la plataforma base

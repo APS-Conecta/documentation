@@ -11,6 +11,12 @@ resumen: "Personalizar la apariencia de Nextcloud con la app theming: nombre, co
 
 Esta página explica, para quienes administran el servidor, cómo personalizar la apariencia de la instancia con la app `theming`, desde la interfaz o con `occ theming:config`, qué requiere la generación automática de iconos y cómo cambiar los enlaces a las apps móviles.
 
+## En APS Conecta Gestión
+
+La instalación fija el nombre, el logotipo, los colores y el tema claro, y nadie puede cambiar los suyos (consulta {ref}`Qué cambia en APS Conecta <que-cambia-aspecto>`).
+
+## Manual de la plataforma base
+
 ````{upstream} admin_manual/configuration_server/theming.rst@3ad91587229242efe4502ce61aed9c0f1154bd5e
 La función de temas permite personalizar la apariencia de la instancia de Nextcloud para que se ajuste al diseño de la organización (o, si es para uso personal, al estilo propio). Pueden sustituirse el logo y las imágenes de fondo de Nextcloud por recursos propios, personalizar colores y eslóganes, y añadir enlaces específicos al aviso legal y a la política de privacidad.
 
