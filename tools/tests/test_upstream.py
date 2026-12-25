@@ -1485,11 +1485,12 @@ class StoreUiStringsTest(unittest.TestCase):
         # carries the upstream repo its l10n comes from (a fork ships its own Spanish)
         apps = dict(u.store_apps())
         self.assertEqual(apps["groupfolders"], "https://github.com/nextcloud/groupfolders")
-        self.assertEqual(apps["eurooffice"], "https://github.com/Euro-Office/eurooffice-nextcloud")
         self.assertEqual(apps["spreed"], "https://github.com/nextcloud/spreed")
-        # The custom menu left the store set for the manifest's fork (gestion-aio #199): its
-        # Spanish ships from the organization's checkout, as every own or fork app's does.
+        # The custom menu and Euro-Office's connector left the store set for the manifest's forks
+        # (APS-Conecta/gestion-aio#199, APS-Conecta/gestion-aio#286): their Spanish ships from the
+        # organization's checkout, as every own or fork app's does.
         self.assertNotIn("side_menu", apps)
+        self.assertNotIn("eurooffice", apps)
 
     def test_a_malformed_l10n_file_degrades_to_a_note_not_a_crash(self):
         """A roster repo can push a broken l10n/es.json; the site's vocabulary degrades
