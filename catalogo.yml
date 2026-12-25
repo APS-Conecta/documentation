@@ -8,7 +8,8 @@
 # the developer page (the first `desarrollo/` entry of `manuals`), topics by `kind`.
 # `screen: true` marks an app with a screen; a row without one omits the key.
 org: APS-Conecta
-out_of_scope: [aps-conecta-web, calculadora-ecicep]
+# `out_of_scope`: sitio is the public site apsconecta.cl, not part of the suite.
+out_of_scope: [aps-conecta-web, calculadora-ecicep, sitio]
 repos:
   - repo: gestion-aio
     kind: distribution-fork

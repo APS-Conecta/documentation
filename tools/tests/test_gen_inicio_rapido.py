@@ -64,7 +64,7 @@ class SectionReportTest(unittest.TestCase):
 
     def test_a_page_renders_the_section_and_stops_before_the_next_h2(self):
         # after the page's own H1, the README gives its section's heading alone and keeps the section's
-        # last line; docutils reads the include's :end-line: as a 0-based exclusive index (#366)
+        # last line (#366)
         for after in ("## Licencia\n\nAGPL-3.0-or-later.\n", ""):
             with self.subTest(after=after), self.generated({"totem/README.md": WITH + after}) as (_, out):
                 page = out / "totem.md"
