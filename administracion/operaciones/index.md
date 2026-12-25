@@ -11,17 +11,6 @@ resumen: "Mantenimiento de la plataforma base y su forma en APS Conecta Gestión
 
 Esta sección reúne, para quienes administran el servidor, las páginas de la plataforma base sobre mantenimiento: copia de seguridad y restauración, actualización por sus distintas vías y migración a otro servidor. La sección «En APS Conecta Gestión», al final, describe cómo se mantiene una instalación de la suite en un centro.
 
-````{upstream} admin_manual/maintenance/index.rst@3ad91587229242efe4502ce61aed9c0f1154bd5e
-- {nc-doc}`admin_manual/maintenance/backup`
-- {nc-doc}`admin_manual/maintenance/restore`
-- {nc-doc}`admin_manual/maintenance/upgrade`
-- {nc-doc}`admin_manual/maintenance/update`
-- {nc-doc}`admin_manual/maintenance/manual_upgrade`
-- {nc-doc}`admin_manual/maintenance/package_upgrade`
-- {nc-doc}`admin_manual/maintenance/migrating`
-- {nc-doc}`admin_manual/maintenance/migrating_owncloud`
-````
-
 ## En APS Conecta Gestión
 
 Un centro corre la suite sobre APS Conecta Gestión AIO. El contenedor maestro de AIO es dueño de los contenedores, un conjunto de imágenes versionadas que avanza junto, y el Provisionador de gestion-aio ejecuta los pasos de instalación sobre la instancia en marcha. Por eso el mantenimiento que describen las páginas de esta sección toma en la suite la forma que sigue.
@@ -69,6 +58,19 @@ Cada versión pasa a «Latest» solo después de que la corrida de aceptación e
 - **Hora de la copia.** AIO corre en UTC, y el paso «Copias de seguridad» fija las 06:00, que son las 02:00 o las 03:00 en Chile continental según el horario. La sección «Copias de seguridad y restauración» de la página de AIO acepta otra hora en UTC, pero una actualización de la suite vuelve a fijar las 06:00.
 - **Centros sin conexión.** Al arrancar con una imagen nueva, un centro sin red queda esperando la consulta a la tienda de aplicaciones, que es comportamiento de la plataforma base y termina cuando la consulta vence o vuelve la red.
 - **Otras instalaciones de Nextcloud All-in-One.** El comando de instalación no actualiza un servidor con otra instalación de Nextcloud All-in-One ni con el volumen `nextcloud_aio_mastercontainer` que una dejó: se detiene sin modificar nada.
+
+## Manual de la plataforma base
+
+````{upstream} admin_manual/maintenance/index.rst@3ad91587229242efe4502ce61aed9c0f1154bd5e
+- {nc-doc}`admin_manual/maintenance/backup`
+- {nc-doc}`admin_manual/maintenance/restore`
+- {nc-doc}`admin_manual/maintenance/upgrade`
+- {nc-doc}`admin_manual/maintenance/update`
+- {nc-doc}`admin_manual/maintenance/manual_upgrade`
+- {nc-doc}`admin_manual/maintenance/package_upgrade`
+- {nc-doc}`admin_manual/maintenance/migrating`
+- {nc-doc}`admin_manual/maintenance/migrating_owncloud`
+````
 
 ```{toctree}
 :maxdepth: 1

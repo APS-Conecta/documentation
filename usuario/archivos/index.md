@@ -11,14 +11,6 @@ resumen: "Las cuatro áreas de carpetas de equipo del establecimiento, quién le
 
 La aplicación **Archivos** guarda los documentos del establecimiento. Esta sección reúne el manual de Archivos de la plataforma base: el acceso, la gestión, la colaboración y la seguridad. Al final, la sección «En APS Conecta Gestión» describe cómo la suite organiza los documentos de un centro de salud: cuatro áreas de carpetas de equipo, sus permisos y las convenciones de trabajo.
 
-````{upstream} user_manual/files/index.rst@3ad91587229242efe4502ce61aed9c0f1154bd5e
-
-- {nc-doc}`user_manual/files/accessing`
-- {nc-doc}`user_manual/files/managing`
-- {nc-doc}`user_manual/files/collaboration`
-- {nc-doc}`user_manual/files/security`
-````
-
 ## En APS Conecta Gestión
 
 ### Su carpeta personal
@@ -97,6 +89,16 @@ Cada carpeta de equipo conserva su propia papelera, así que un archivo eliminad
 - Las convenciones se cumplen a mano: ningún proceso clasifica, mueve ni renombra archivos de forma automática.
 - La matriz de acceso es un primer corte. La matriz validada se acuerda después con cada establecimiento.
 - La plataforma es una intranet operativa, no una ficha clínica. Los registros de pacientes se llevan en la ficha clínica del establecimiento, no en estas carpetas.
+
+## Manual de la plataforma base
+
+````{upstream} user_manual/files/index.rst@3ad91587229242efe4502ce61aed9c0f1154bd5e
+
+- {nc-doc}`user_manual/files/accessing`
+- {nc-doc}`user_manual/files/managing`
+- {nc-doc}`user_manual/files/collaboration`
+- {nc-doc}`user_manual/files/security`
+````
 
 ```{toctree}
 :maxdepth: 1

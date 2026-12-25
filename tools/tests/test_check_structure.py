@@ -101,7 +101,8 @@ class CheckStructureTest(unittest.TestCase):
         expected = "el texto de Nextcloud va bajo «Manual de la plataforma base», después de «En APS Conecta Gestión»"
         passes = {"in order": resumen + aps + manual + block, "two blocks": resumen + aps + manual + block + block,
                   "Nextcloud's text alone": resumen + block, "the APS part alone": resumen + aps}
-        fails = {"APS part below": resumen + block + aps, "no title": resumen + aps + block,
+        fails = {"APS part below": resumen + block + aps, "APS part below, no accents": resumen + block + aps.replace("ó", "o"),
+                 "no title": resumen + aps + block,
                  "title and block above": resumen + manual + block + aps,
                  "one block outside": resumen + block + aps + manual + block}
         for rel in ("administracion/x.md", "administracion/index.md"):

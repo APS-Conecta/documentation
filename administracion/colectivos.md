@@ -11,6 +11,12 @@ resumen: "Collectives en el servidor: apps necesarias, group_everyone, invitados
 
 Esta página reúne lo que la administración del servidor necesita para Collectives: las apps de las que depende, su uso con group_everyone, con usuarios invitados y con recursos compartidos públicos, el contenido inicial de los colectivos nuevos, los grupos en los colectivos y la importación de archivos Markdown, también desde Dokuwiki. Está dirigida a quienes administran el servidor.
 
+## En APS Conecta Gestión
+
+APS Conecta Gestión no instala Cuadernos (Collectives): la app `collectives` no está en el manifiesto de la suite (`aps/provisionador/apps.json`, en gestion-aio). Los documentos de cada equipo viven en las carpetas de grupo de su área ([Archivos](../usuario/archivos/index.md)), y la información institucional, en la intranet ([Inicio](../usuario/inicio.md)).
+
+## Manual de la plataforma base
+
 ````{upstream} admin_manual/collectives/index.rst@3ad91587229242efe4502ce61aed9c0f1154bd5e
 :difiere: administracion/colectivos
 
@@ -84,7 +90,3 @@ php -d memory_limit=2G ./occ collectives:import:markdown -c 123 -u alice /path/t
 [guests app]: https://github.com/nextcloud/guests/
 [Dokuwiki2Markdown]: https://github.com/mm503/Dokuwiki2Markdown
 ````
-
-## En APS Conecta Gestión
-
-APS Conecta Gestión no instala Cuadernos (Collectives): la app `collectives` no está en el manifiesto de la suite (`aps/provisionador/apps.json`, en gestion-aio). Los documentos de cada equipo viven en las carpetas de grupo de su área ([Archivos](../usuario/archivos/index.md)), y la información institucional, en la intranet ([Inicio](../usuario/inicio.md)).

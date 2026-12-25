@@ -11,6 +11,30 @@ resumen: "Activar, desactivar, actualizar y restringir apps desde la página de 
 
 Esta página explica cómo activar, desactivar, actualizar y restringir por grupos las apps del servidor, desde la página de apps o con `occ`, y cómo configurar directorios de apps personalizados, el tiempo de espera de la tienda de apps y una tienda de apps autoalojada. Está dirigida a quienes administran el servidor.
 
+## En APS Conecta Gestión
+
+
+En APS Conecta Gestión, el manifiesto de la suite (`aps/provisionador/apps.json`, en gestion-aio) lista las aplicaciones que la instalación agrega, y el campo `source` de cada fila nombra su canal: las propias y los forks, desde la publicación firmada de su repositorio; las de la tienda, desde la tienda de aplicaciones de Nextcloud, como en una instalación de Nextcloud sin cambios. Las aplicaciones de los componentes las instala AIO con el interruptor de cada componente.
+
+| Canal | Aplicaciones | Cómo llegan |
+|---|---|---|
+| Publicación firmada (`own` y `fork`) | Inicio (IntraVox), Epidemiología, Territorio, Protección de cargas de archivos, Búsqueda en archivos, Euro-Office y Menú personalizado (Custom Menu) | La publicación más reciente del repositorio de cada aplicación que admite la versión de Nextcloud en marcha, comprobada antes de desempacarla: la clave de aplicaciones de la suite firmó su `SHA256SUMS`, que lleva la suma del paquete, y el paquete contiene solo la carpeta de la aplicación, en la versión que nombra su etiqueta |
+| Tienda (`store`) | Carpetas de equipo, Calendario y Contactos | La tienda de aplicaciones de Nextcloud, de la que `occ app:enable` las descarga |
+| Componentes | Talk: `spreed`; Euro-Office: `eurooffice`; ClamAV (antivirus): `files_antivirus`; Búsqueda de texto completo: `fulltextsearch` y `fulltextsearch_elasticsearch` | AIO las instala desde la tienda con el interruptor de cada componente. El proveedor de archivos de la búsqueda, `files_fulltextsearch`, y el conector `eurooffice` son las filas Búsqueda en archivos y Euro-Office del manifiesto: cada fork reemplaza la copia de la tienda que instala AIO |
+| Opcionales (`optional`) | Farmacia, Estadística, Tótem, Recursos Humanos e «IA» | Por la publicación firmada, cuando el operador las marca en la lista «Aplicaciones opcionales» de la pantalla «Revisar»; una aplicación no marcada no se instala, salvo «IA» cuando el operador marca «IA local» |
+
+Los interruptores de Imaginary y del grabador de Talk no instalan aplicaciones. «IA local», marcada en «Revisar», agrega además el conector compatible con OpenAI (`integration_openai`), una aplicación de la tienda que no está en el manifiesto.
+
+El candado de aplicaciones (`apps.lock.json`, en la carpeta del Provisionador, `/var/lib/aps-conecta/provisionador`) registra la etiqueta de cada aplicación propia o fork instalada. Una aplicación que el candado nombra se instala de nuevo en esa etiqueta; solo una actualización de la suite mueve una aplicación propia o un fork instalado a su publicación más reciente que admite el servidor en marcha, cuando la etiqueta de esa publicación es más nueva que la del candado, y el candado la registra.
+
+Un temporizador del servidor, `aps-apps.timer`, ejecuta cada noche a las 06:15 UTC la actualización de las aplicaciones de la tienda con el comando de Nextcloud, `occ app:update --all`; las propias y los forks se quedan en la publicación que registra el candado hasta una actualización de la suite. Para actualizar la suite, el administrador ejecuta de nuevo el comando de instalación ({doc}`AIO </administracion/aio>`): el paso «Aplicaciones» se ejecuta otra vez, instala las aplicaciones que faltan y mueve cada aplicación propia o fork instalado a su publicación más reciente que admite el servidor, cuando esa es más nueva que la que registra el candado.
+
+Cuando una aplicación no se instala, el paso «Aplicaciones» la nombra con su motivo mientras las demás se instalan. «Reintentar» instala las que fallaron.
+
+La instalación deshabilita además `nextcloud_announcements`, `firstrunwizard`, `survey_client` y `support` (paso «Tema y marca») y `dashboard` (paso «Página de bienvenida»); {doc}`/administracion/aprovisionamiento` describe cada paso.
+
+## Manual de la plataforma base
+
 ````{upstream} admin_manual/apps_management.rst@3ad91587229242efe4502ce61aed9c0f1154bd5e
 :difiere: administracion/aplicaciones
 Las apps de Nextcloud pueden ampliar, personalizar o restringir las funciones y la experiencia disponibles en el servidor Nextcloud para quien lo administra y para sus usuarios. Además de las apps integradas, como Archivos, Actividad y Fotos, otras apps como Calendario, Contactos y Talk pueden ampliar aún más su funcionalidad.
@@ -173,25 +197,3 @@ De forma predeterminada, la tienda de apps está activada y configurada para usa
 
 Ejemplo: si `categories.json` está disponible en `https://apps.nextcloud.com/api/v1/categories.json`, la URL de la tienda de apps es `https://apps.nextcloud.com/api/v1`.
 ````
-
-## En APS Conecta Gestión
-
-
-En APS Conecta Gestión, el manifiesto de la suite (`aps/provisionador/apps.json`, en gestion-aio) lista las aplicaciones que la instalación agrega, y el campo `source` de cada fila nombra su canal: las propias y los forks, desde la publicación firmada de su repositorio; las de la tienda, desde la tienda de aplicaciones de Nextcloud, como en una instalación de Nextcloud sin cambios. Las aplicaciones de los componentes las instala AIO con el interruptor de cada componente.
-
-| Canal | Aplicaciones | Cómo llegan |
-|---|---|---|
-| Publicación firmada (`own` y `fork`) | Inicio (IntraVox), Epidemiología, Territorio, Protección de cargas de archivos, Búsqueda en archivos, Euro-Office y Menú personalizado (Custom Menu) | La publicación más reciente del repositorio de cada aplicación que admite la versión de Nextcloud en marcha, comprobada antes de desempacarla: la clave de aplicaciones de la suite firmó su `SHA256SUMS`, que lleva la suma del paquete, y el paquete contiene solo la carpeta de la aplicación, en la versión que nombra su etiqueta |
-| Tienda (`store`) | Carpetas de equipo, Calendario y Contactos | La tienda de aplicaciones de Nextcloud, de la que `occ app:enable` las descarga |
-| Componentes | Talk: `spreed`; Euro-Office: `eurooffice`; ClamAV (antivirus): `files_antivirus`; Búsqueda de texto completo: `fulltextsearch` y `fulltextsearch_elasticsearch` | AIO las instala desde la tienda con el interruptor de cada componente. El proveedor de archivos de la búsqueda, `files_fulltextsearch`, y el conector `eurooffice` son las filas Búsqueda en archivos y Euro-Office del manifiesto: cada fork reemplaza la copia de la tienda que instala AIO |
-| Opcionales (`optional`) | Farmacia, Estadística, Tótem, Recursos Humanos e «IA» | Por la publicación firmada, cuando el operador las marca en la lista «Aplicaciones opcionales» de la pantalla «Revisar»; una aplicación no marcada no se instala, salvo «IA» cuando el operador marca «IA local» |
-
-Los interruptores de Imaginary y del grabador de Talk no instalan aplicaciones. «IA local», marcada en «Revisar», agrega además el conector compatible con OpenAI (`integration_openai`), una aplicación de la tienda que no está en el manifiesto.
-
-El candado de aplicaciones (`apps.lock.json`, en la carpeta del Provisionador, `/var/lib/aps-conecta/provisionador`) registra la etiqueta de cada aplicación propia o fork instalada. Una aplicación que el candado nombra se instala de nuevo en esa etiqueta; solo una actualización de la suite mueve una aplicación propia o un fork instalado a su publicación más reciente que admite el servidor en marcha, cuando la etiqueta de esa publicación es más nueva que la del candado, y el candado la registra.
-
-Un temporizador del servidor, `aps-apps.timer`, ejecuta cada noche a las 06:15 UTC la actualización de las aplicaciones de la tienda con el comando de Nextcloud, `occ app:update --all`; las propias y los forks se quedan en la publicación que registra el candado hasta una actualización de la suite. Para actualizar la suite, el administrador ejecuta de nuevo el comando de instalación ({doc}`AIO </administracion/aio>`): el paso «Aplicaciones» se ejecuta otra vez, instala las aplicaciones que faltan y mueve cada aplicación propia o fork instalado a su publicación más reciente que admite el servidor, cuando esa es más nueva que la que registra el candado.
-
-Cuando una aplicación no se instala, el paso «Aplicaciones» la nombra con su motivo mientras las demás se instalan. «Reintentar» instala las que fallaron.
-
-La instalación deshabilita además `nextcloud_announcements`, `firstrunwizard`, `survey_client` y `support` (paso «Tema y marca») y `dashboard` (paso «Página de bienvenida»); {doc}`/administracion/aprovisionamiento` describe cada paso.

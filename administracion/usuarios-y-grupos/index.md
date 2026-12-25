@@ -11,22 +11,6 @@ resumen: "Cuentas y grupos de la plataforma base y el modelo de APS Conecta Gest
 
 Esta sección reúne, para quienes administran el servidor, las páginas de la plataforma base sobre cuentas y acceso: la gestión de usuarios, las contraseñas, la autenticación de dos factores, LDAP, OpenID Connect, los perfiles y la API de aprovisionamiento. La sección «En APS Conecta Gestión», al final, describe el modelo de acceso que provisiona la suite y el ciclo de vida de sus cuentas.
 
-````{upstream} admin_manual/configuration_user/index.rst@3ad91587229242efe4502ce61aed9c0f1154bd5e
-
-- {nc-doc}`admin_manual/configuration_user/user_configuration`
-- {nc-doc}`admin_manual/configuration_user/reset_admin_password`
-- {nc-doc}`admin_manual/configuration_user/reset_user_password`
-- {nc-doc}`admin_manual/configuration_user/user_password_policy`
-- {nc-doc}`admin_manual/configuration_user/authentication`
-- {nc-doc}`admin_manual/configuration_user/two_factor-auth`
-- {nc-doc}`admin_manual/configuration_user/user_auth_ldap`
-- {nc-doc}`admin_manual/configuration_user/user_auth_ldap_cleanup`
-- {nc-doc}`admin_manual/configuration_user/user_auth_ldap_api`
-- {nc-doc}`admin_manual/configuration_user/user_provisioning_api`
-- {nc-doc}`admin_manual/configuration_user/profile_configuration`
-- {nc-doc}`admin_manual/configuration_user/user_auth_oidc`
-````
-
 ## En APS Conecta Gestión
 
 La autorización de la suite es solo por grupos. Toda concesión toma un id de grupo y nada más —el acceso a una carpeta, a una aplicación o la pertenencia de una persona—, así que lo que alcanza una cuenta se responde entero con los grupos a los que pertenece. De ahí la regla de la suite: conceder en el grupo más amplio que siga siendo correcto, para que un cargo nuevo herede las concesiones existentes sin editar ninguna.
@@ -91,6 +75,24 @@ La instalación nunca elimina una cuenta. Una persona retirada con «Retirar», 
 ### Compromisos y límites
 
 - **Segundo factor y contraseñas.** Ningún proveedor de autenticación de dos factores está activado ni se exige, y queda diferido. De la política de contraseñas, la suite fija solo la comprobación de contraseñas filtradas, y la apaga: ningún prefijo de hash sale del servidor, a costa de que una contraseña filtrada ya no se rechace. El cambio de la contraseña inicial se pide a cada persona; el sistema no lo exige.
+
+## Manual de la plataforma base
+
+````{upstream} admin_manual/configuration_user/index.rst@3ad91587229242efe4502ce61aed9c0f1154bd5e
+
+- {nc-doc}`admin_manual/configuration_user/user_configuration`
+- {nc-doc}`admin_manual/configuration_user/reset_admin_password`
+- {nc-doc}`admin_manual/configuration_user/reset_user_password`
+- {nc-doc}`admin_manual/configuration_user/user_password_policy`
+- {nc-doc}`admin_manual/configuration_user/authentication`
+- {nc-doc}`admin_manual/configuration_user/two_factor-auth`
+- {nc-doc}`admin_manual/configuration_user/user_auth_ldap`
+- {nc-doc}`admin_manual/configuration_user/user_auth_ldap_cleanup`
+- {nc-doc}`admin_manual/configuration_user/user_auth_ldap_api`
+- {nc-doc}`admin_manual/configuration_user/user_provisioning_api`
+- {nc-doc}`admin_manual/configuration_user/profile_configuration`
+- {nc-doc}`admin_manual/configuration_user/user_auth_oidc`
+````
 
 ```{toctree}
 :maxdepth: 1

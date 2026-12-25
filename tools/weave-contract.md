@@ -41,7 +41,9 @@ Gestión beyond what the :difiere: notice points to.>
   commands `referencia`, background `explicacion`.
 - A folder `index.md` ends with the toctree block the brief gives.
 - An **existing** page keeps its front matter and its APS sections. The block goes at the end,
-  before any toctree.
+  before any toctree. On a page with an «En APS Conecta Gestión» section, the order is «Resumen»,
+  «En APS Conecta Gestión», `## Manual de la plataforma base`, and every block goes under that last
+  title; `make structure` requires it.
 - A page holding **several** documents gives each one a `### <title in Spanish>` heading right
   before its block. Inside each block the body starts one level lower (`####`).
 - A page whose blocks carry `:difiere:` gets its «En APS Conecta Gestión» section from the
