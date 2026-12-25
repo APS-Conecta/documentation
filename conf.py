@@ -152,6 +152,12 @@ linkcheck_ignore += [r'https://gitnet\.fr/']
 # (p. ej. github.com/42wim/matterbridge#features) y deben conservar la URL byte a byte.
 linkcheck_anchors_ignore_for_url = [r'https://github\.com/.+']
 
+# linkcheck: on a 429 Sphinx waits 60 s and doubles the wait at each further 429 in a row from the host, whichever
+# worker meets it; past the last wait the link is broken. Over 480 s that is five waits, one per worker, and then
+# two more tries at once (run 51694864134 failed at the fifth 429 with the default of 300 s).
+linkcheck_rate_limit_timeout = 500
+linkcheck_retries = 3
+
 # Sin comillas tipográficas automáticas: con language='es' docutils cambia "…" por «…» también en
 # texto técnico que no es código (QT_LOGGING_RULES="qt.*=true" en un texto tejido de Nextcloud),
 # y un valor de configuración debe leerse tal cual. La prosa de APS escribe «…» a mano.
