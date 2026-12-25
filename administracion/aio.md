@@ -2,7 +2,7 @@
 tipo: explicacion
 audiencia: administracion
 apps: [gestion-aio, files-upload-guard, files-fulltextsearch]
-resumen: "El instalador de la suite: el arranque de una línea, el contenedor maestro, las aplicaciones desde sus publicaciones firmadas, el candado y la actualización."
+resumen: "El instalador de la suite: el arranque de una línea, el contenedor maestro, las aplicaciones y la actualización."
 ---
 # AIO
 
@@ -68,15 +68,15 @@ La dirección de la suite es el nombre del establecimiento, `<slug>.gestion.apsc
 
 El contenedor maestro publica los puertos 80, 8080 y 8443; {doc}`/administracion/instalar-gestion-aio` lista los puertos que la instalación necesita libres.
 
-### Las aplicaciones, desde sus publicaciones
+### Las aplicaciones
 
-Las aplicaciones propias y los forks llegan de la publicación firmada de cada repositorio; las de tienda, de la tienda de aplicaciones de {vendor}`Nextcloud`. El manifiesto de la suite (`aps/provisionador/apps.json`, en gestion-aio) es la única lista de las aplicaciones que la suite agrega, y cada fila nombra su propio canal.
+Las aplicaciones propias y los forks vienen en la imagen de Nextcloud de la suite; las de tienda llegan de la tienda de aplicaciones de {vendor}`Nextcloud`. El manifiesto de la suite (`aps/provisionador/apps.json`, en gestion-aio) es la única lista de las aplicaciones que la suite agrega, y cada fila nombra su propio canal.
 
-- **Propias y forks** — Inicio (IntraVox), Epidemiología, Territorio, Protección de cargas de archivos, Búsqueda en archivos, Euro-Office y Menú personalizado (Custom Menu) se instalan sin pregunta. Cada una llega de la publicación más reciente de su repositorio que admite la versión de Nextcloud en marcha, y se comprueba antes de desempacarla: la clave de aplicaciones de la suite firmó su `SHA256SUMS`, que lleva la suma del paquete, y el paquete contiene solo la carpeta de la aplicación, en la versión que nombra su etiqueta.
+- **Propias y forks** — Inicio (IntraVox), Epidemiología, Territorio, Protección de cargas de archivos, Búsqueda en archivos, Euro-Office y Menú personalizado (Custom Menu) se instalan sin pregunta. Cada una viene en la versión que fija `aps/pins.json`, en gestion-aio. Su publicación se comprueba al construir la imagen, antes de desempacarla: la clave de aplicaciones de la suite firmó su `SHA256SUMS`, que lleva la suma del paquete, y el paquete contiene solo la carpeta de la aplicación, en la versión que nombra su etiqueta.
 - **De tienda** — Carpetas de equipo, Calendario y Contactos llegan de la tienda de aplicaciones abierta de Nextcloud, como en Nextcloud sin modificar. Las aplicaciones de los componentes (Talk, Euro-Office, el antivirus y la búsqueda de texto completo) las instala AIO con el interruptor de cada componente, salvo el proveedor de archivos de la búsqueda y el conector de Euro-Office, que los forks del manifiesto reemplazan.
-- **Opcionales** — La lista «Aplicaciones opcionales» de la pantalla «Revisar» ofrece, del manifiesto, Farmacia, Estadística, Tótem, Recursos Humanos e «IA», todas desmarcadas. Una aplicación no marcada no se instala.
+- **Opcionales** — La lista «Aplicaciones opcionales» de la pantalla «Revisar» ofrece, del manifiesto, Farmacia, Estadística, Tótem y Recursos Humanos, todas desmarcadas. También vienen en la imagen, y una aplicación no marcada queda sin activar. «IA» se activa con «IA local».
 
-El **candado de aplicaciones** (`apps.lock.json`, en la carpeta del Provisionador, `/var/lib/aps-conecta/provisionador`) registra la etiqueta de cada aplicación propia o fork instalada. Una aplicación que el candado nombra se instala de nuevo en esa etiqueta; solo una actualización de la suite mueve una aplicación propia o un fork instalado a su publicación más reciente que admite el servidor en marcha, cuando la etiqueta de esa publicación es más nueva que la del candado, y el candado la registra.
+Cada vez que inicia, el contenedor de Nextcloud copia las aplicaciones propias y los forks de la imagen a su carpeta de aplicaciones y actualiza las que ya están instaladas; el paso «Aplicaciones» del Provisionador las activa. Para cambiar de versión una aplicación propia o un fork, actualiza la suite.
 
 ### Credenciales y cuentas
 
@@ -127,7 +127,7 @@ sudo docker exec --user www-data nextcloud-aio-nextcloud php /var/www/html/occ f
 
 ### Carpeta de instalación
 
-El comando de instalación desempaca el paquete de la versión en `/opt/aps-conecta/gestion`. El Provisionador guarda su estado y el candado de aplicaciones en `/var/lib/aps-conecta/provisionador`.
+El comando de instalación desempaca el paquete de la versión en `/opt/aps-conecta/gestion`. El Provisionador guarda su estado en `/var/lib/aps-conecta/provisionador`.
 
 ### Antivirus de archivos
 
@@ -135,11 +135,11 @@ AIO instala la aplicación del antivirus con el interruptor del componente ClamA
 
 El analizador rechaza los archivos infectados; ante un rechazo de contenido, revisa el archivo. Si ClamAV no responde dentro de 90 segundos cuando se inicia Nextcloud, AIO desactiva la aplicación del antivirus y lo notifica a la administración con «¡ClamAV no se inició a tiempo!». Revisa los registros en el servidor con `sudo docker logs --tail 100 nextcloud-aio-clamav`; con ClamAV en marcha, el siguiente inicio de Nextcloud vuelve a activar la aplicación.
 
-La protección de cargas se instala desde una publicación firmada y conserva el archivo anterior cuando una sustitución se rechaza. La carga requiere una ubicación temporal con permiso de creación; revisa ese permiso si una carpeta compartida permite actualizar archivos y rechaza la operación. Ante un error HTTP 500, comprueba el resultado en Archivos antes de repetir la carga.
+La protección de cargas viene en la imagen de Nextcloud de la suite y conserva el archivo anterior cuando una sustitución se rechaza. La carga requiere una ubicación temporal con permiso de creación; revisa ese permiso si una carpeta compartida permite actualizar archivos y rechaza la operación. Ante un error HTTP 500, comprueba el resultado en Archivos antes de repetir la carga.
 
 ### Búsqueda en documentos
 
-AIO instala la búsqueda de texto completo con el interruptor de su componente: el contenedor de Elasticsearch y las aplicaciones `fulltextsearch`, `fulltextsearch_elasticsearch` y `files_fulltextsearch`. El proveedor de archivos, `files_fulltextsearch`, es el fork del manifiesto de la suite, que reemplaza la copia de la tienda que instala AIO: llega de una publicación firmada de APS Conecta con la corrección para identificadores de usuario que contienen puntos. El paso «Pasos de la suite» construye el índice con el comando de Nextcloud, y el trabajo de índice que ejecuta el cron de AIO lo mantiene al día.
+AIO instala la búsqueda de texto completo con el interruptor de su componente: el contenedor de Elasticsearch y las aplicaciones `fulltextsearch`, `fulltextsearch_elasticsearch` y `files_fulltextsearch`. El proveedor de archivos, `files_fulltextsearch`, es el fork del manifiesto de la suite, que reemplaza la copia de la tienda que instala AIO: viene en la imagen de Nextcloud de la suite, con la corrección para identificadores de usuario que contienen puntos. El paso «Pasos de la suite» construye el índice con el comando de Nextcloud, y el trabajo de índice que ejecuta el cron de AIO lo mantiene al día.
 
 ### Configuración y revisión de llamadas
 
