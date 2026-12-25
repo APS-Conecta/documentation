@@ -80,7 +80,14 @@ Según el permiso:
 - **Sin goce de remuneraciones:** se cuenta en días corridos, hasta 90 en el año.
 - **Pedir acumulación del feriado legal:** guarda para el año siguiente el feriado sin usar; escribe la firma y envía.
 
-Si estás a honorarios, {guilabel}`Nueva solicitud` ofrece el {guilabel}`Aviso de ausencia`: marca las fechas, escribe tus nombres y apellidos y presiona {guilabel}`Enviar aviso`.
+Si estás a honorarios, informas un {guilabel}`Aviso de ausencia`:
+
+1. Presiona {guilabel}`Nueva solicitud`.
+2. Marca el primer día en {guilabel}`Desde`.
+3. Marca el último día en {guilabel}`Hasta`.
+4. Escribe tus {guilabel}`Nombres`.
+5. Escribe tus {guilabel}`Apellidos`.
+6. Presiona {guilabel}`Enviar aviso`.
 
 ### Seguir una solicitud
 
@@ -127,12 +134,12 @@ Para rechazar:
 Para una anulación pedida, presiona {guilabel}`Confirmar anulación`. Para no confirmarla:
 
 1. Presiona {guilabel}`No confirmar`.
-2. Escribe el motivo.
+2. Escribe el {guilabel}`Motivo (obligatorio)`.
 3. Presiona {guilabel}`No confirmar anulación`.
 
 En un aviso de ausencia, presiona {guilabel}`Tomar conocimiento`.
 
-Sin jefatura directa, o mientras Recursos Humanos no registre la delegación, decide el Director/a; si está ausente, el Subdirector/a.
+Sin jefatura directa, si la jefatura está ausente sin subrogante, o mientras Recursos Humanos no registre la delegación, decide el Director/a; si está ausente, el Subdirector/a.
 Las solicitudes del Director/a se deciden fuera de la aplicación.
 
 ### Ver a tu equipo
@@ -184,11 +191,16 @@ Una respuesta que tú pongas no se cambia mientras dure.
 Para el personal de turno, antes de registrar:
 
 1. Presiona {guilabel}`Ajustar días`.
-2. Escribe los días del turno.
-3. Escribe el motivo.
+2. Escribe los {guilabel}`Días del turno`.
+3. Escribe el {guilabel}`Motivo del ajuste (obligatorio)`.
 4. Presiona {guilabel}`Guardar ajuste`.
 
-En una solicitud del Director/a, escribe el {guilabel}`N° del documento externo` y la {guilabel}`Fecha del documento` antes de {guilabel}`Registrar`.
+En una solicitud del Director/a:
+
+1. Escribe el {guilabel}`N° del documento externo`.
+2. Elige la {guilabel}`Fecha del documento`.
+3. Presiona {guilabel}`Registrar`.
+
 En una anulación confirmada, presiona {guilabel}`Registrar anulación`.
 
 ### Mantener las fichas (Recursos Humanos)
@@ -236,15 +248,17 @@ Para registrar la delegación del Director/a:
 Para agregar un permiso local:
 
 1. Escribe su {guilabel}`Nombre`.
-2. Elige cómo se cuenta.
-3. Escribe los {guilabel}`Días por año`.
-4. Presiona {guilabel}`Agregar permiso local`.
+2. Elige {guilabel}`Días` u {guilabel}`Horas` en {guilabel}`Se cuenta en`.
+3. Elige {guilabel}`Días hábiles` o {guilabel}`Días corridos` en {guilabel}`Días que toma`.
+4. Escribe los {guilabel}`Días por año` (u {guilabel}`Horas por año`).
+5. Activa o desactiva {guilabel}`Se puede tomar por medios días`, {guilabel}`Lo no usado caduca al cierre del año` y {guilabel}`Requiere aprobación de la jefatura`, que viene activado.
+6. Presiona {guilabel}`Agregar permiso local`.
 
 Para cambiar sus días por año:
 
 1. Presiona {guilabel}`Cambiar días por año`.
 2. Escribe la cantidad.
-3. Elige la fecha «Vigente desde».
+3. Elige la fecha en {guilabel}`Vigente desde`.
 4. Presiona {guilabel}`Guardar versión`.
 
 Para agregar un día feriado:
@@ -263,7 +277,12 @@ Para agregar un día feriado:
 5. Presiona {guilabel}`Guardar`.
 
 La aplicación reescribe «Planilla de respaldo.xlsx» en Unidades/Recursos Humanos después de cada cambio.
-Para corregir desde una copia, súbela en «Planilla de respaldo» con {guilabel}`Subir planilla`, revisa las filas y presiona {guilabel}`Guardar`.
+Para corregir desde una copia:
+
+1. En {guilabel}`Ajustes`, en «Planilla de respaldo», presiona {guilabel}`Subir planilla`.
+2. Elige la copia corregida.
+3. Revisa las filas aceptadas y las rechazadas con su motivo.
+4. Presiona {guilabel}`Guardar`.
 
 ## Problemas frecuentes
 
