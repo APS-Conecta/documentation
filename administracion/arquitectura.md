@@ -27,7 +27,7 @@ Todavía no existe una instancia de producción: ningún centro corre una versi�
 
 Un centro corre en un solo servidor Linux x86_64, con Docker de API 1.44 o superior.
 Si Docker falta, el comando de instalación lo instala, y solo en Ubuntu, Debian o un sistema basado en ellos; con Docker ya instalado, acepta cualquier sistema Linux x86_64.
-El contenedor maestro, `nextcloud-aio-mastercontainer`, sirve la página de AIO en el puerto 8080 y administra los demás contenedores con las imágenes que fija la versión de la suite: las oficiales, por su resumen en `php/containers.json`; la de Ollama, del paso «IA local», por su resumen en `community-containers/ollama/ollama.json`, y las propias de la suite, bajo `ghcr.io/aps-conecta/`, en el `images.lock` del paquete; solo una versión de la suite las mueve.
+El contenedor maestro, `nextcloud-aio-mastercontainer`, sirve la página de AIO en el puerto 8080 y administra los demás contenedores con las imágenes que fija la versión de la suite: las oficiales, por su resumen en `php/containers.json`; la de Ollama, del paso «IA», por su resumen en `community-containers/ollama/ollama.json`, y las propias de la suite, bajo `ghcr.io/aps-conecta/`, en el `images.lock` del paquete; solo una versión de la suite las mueve.
 Los contenedores de la suite se llaman `nextcloud-aio-*`.
 
 | Contenedor | Función que la suite usa |
