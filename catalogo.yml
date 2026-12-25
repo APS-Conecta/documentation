@@ -70,6 +70,7 @@ repos:
     role: "Turnos para CESFAM, CECOSF y SAPU: el paciente saca su turno en el tótem, la ventanilla lo llama y la pantalla de sala lo anuncia con voz en español."
     manuals:
       - usuario/totem.md
+      - administracion/totem.md
       - desarrollo/totem.md
       - proyecto/novedades/totem.md
     depends_on: [aps-common]
@@ -80,6 +81,7 @@ repos:
     role: "Vademécum y lista de medicamentos del CESFAM con importación por etapas y exportación, ambas en Excel o CSV — app Nextcloud 34."
     manuals:
       - usuario/farmacia.md
+      - administracion/farmacia.md
       - desarrollo/farmacia.md
       - proyecto/novedades/farmacia.md
     depends_on: [aps-common]
@@ -101,6 +103,7 @@ repos:
     role: "Información epidemiológica que publican el MINSAL, el ISP y la OPS/OMS — app Nextcloud 34 para el personal del CESFAM."
     manuals:
       - usuario/epidemiologia.md
+      - administracion/epidemiologia.md
       - desarrollo/epidemiologia.md
       - proyecto/novedades/epidemiologia.md
     depends_on: [aps-common]
@@ -111,6 +114,7 @@ repos:
     role: "Cartografía territorial y asignación de sectores (OpenStreetMap) — app Nextcloud 34 para el CESFAM."
     manuals:
       - usuario/territorio.md
+      - administracion/territorio.md
       - desarrollo/territorio.md
       - proyecto/novedades/territorio.md
     depends_on: [aps-common]

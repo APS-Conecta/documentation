@@ -10,14 +10,13 @@ resumen: "Consultar e imprimir la lista de medicamentos del CESFAM y, para farma
 
 Farmacia es el vademécum digital del CESFAM: la lista de medicamentos que el centro receta y despacha, con su cobertura (GES, canales de abastece) y su seguridad clínica (categoría FDA en embarazo, nivel de lactancia, ajuste renal, riesgo colinérgico en adulto mayor). No contiene información de pacientes y no gestiona stock ni vencimientos.
 
-APS Conecta Gestión ofrece Farmacia como aplicación opcional: se instala solo cuando el operador la marca en «Aplicaciones opcionales» y queda habilitada para todas las cuentas, de modo que todo el equipo consulta la misma lista. Editan y exportan solo los integrantes de los grupos `role-jefe-farmacia` (Jefe/a de Farmacia) y `role-quimico-farmaceutico` (Químico/a Farmacéutico/a) y los administradores de la plataforma. Los demás, TENS de Farmacia incluidos, leen. Los grupos de cargo los crea la suite. La aplicación llega con 16 categorías terapéuticas y sin canales de abastece: cada CESFAM declara los suyos.
+Todo el equipo consulta la misma lista. Editan y exportan solo Jefe/a de Farmacia, Químico/a Farmacéutico/a y los administradores de la plataforma. Los demás, TENS de Farmacia incluidos, leen. {doc}`/administracion/farmacia` explica cómo activar la aplicación, dar esos permisos e importar desde el servidor. La aplicación llega con 16 categorías terapéuticas y sin canales de abastece: cada CESFAM declara los suyos.
 
 ## Requisitos
 
 - Una cuenta en la plataforma del establecimiento. Para leer no se necesita grupo ni rol.
-- Para editar, importar o exportar, pertenecer a uno de los dos grupos de cargo de farmacia o ser administrador.
+- Para editar, importar o exportar, tener uno de los dos cargos de farmacia o ser administrador.
 - Para importar, un archivo Excel (.xlsx) o CSV con una fila de encabezado que tenga la columna «Código», de 8 MB como máximo.
-- Para importar sin el navegador, acceso a la línea de comandos `occ` de la instalación.
 
 ## Pasos
 
@@ -219,29 +218,12 @@ Un lote en revisión sobrevive al cierre de la página, con las correcciones gua
 
 El archivo `farmacia-AAAA-MM-DD.xlsx` o `.csv` lleva todos los medicamentos activos, con todas las columnas; el CSV va separado por punto y coma. Los retirados no van. {guilabel}`Cancelar` cierra el diálogo sin descargar. Ambos se pueden volver a importar y, sin cambios en el archivo, todas las filas quedan en {guilabel}`Sin cambios`. En el CSV, una celda que empieza con «=», «+», «-» o «@» sale con un apóstrofo delante, para que la hoja de cálculo no la ejecute como fórmula; la importación quita ese apóstrofo.
 
-### Importar sin el navegador
-
-La línea de comandos importa la misma planilla, Excel o CSV, con las mismas reglas que la pantalla {guilabel}`Importar planilla`, sin abrir el navegador. La ejecuta quien administra la instalación, desde el servidor.
-
-1. Ejecutar el comando con la ruta del archivo y el nombre de quien lo corre:
-
-   ```text
-   occ farmacia:import /ruta/a/la/planilla.xlsx --actor="quien la corre"
-   ```
-
-2. Leer el número de lote («Lote #N») que informa el comando.
-3. Abrir la aplicación {guilabel}`Farmacia`, presionar {guilabel}`Importar planilla` y abrir el lote desde {guilabel}`Lotes recientes`.
-4. Revisar las filas y presionar {guilabel}`Aplicar`.
-
-Sin `--apply`, el archivo queda en revisión. Con `--apply`, el lote se aplica de inmediato y las filas con problemas quedan fuera; el comando dice cuántas. El comando nunca retira ni restaura. `--actor` registra quién corrió la importación y, si se omite, vale «occ».
-
 ## Verificación
 
 - Después de {guilabel}`Guardar`, la ficha termina con «Actualizado el …» con la fecha y el nombre de la cuenta.
 - Un medicamento retirado aparece bajo los resultados al buscarlo, para quien edita.
 - Después de {guilabel}`Aplicar`, la página dice «Lote aplicado.», la lista queda al día y {guilabel}`Lotes recientes` muestra el lote como «aplicado».
 - Después de {guilabel}`Deshacer` un lote, {guilabel}`Lotes recientes` muestra un lote nuevo que «deshace el lote #N», con cuántos medicamentos deshizo («N deshechos») y, si dejó alguno como estaba, cuántos y por qué.
-- Después de importar con `occ farmacia:import`, {guilabel}`Lotes recientes` muestra el lote con el número que informó el comando.
 - Después de {guilabel}`Excel` o {guilabel}`CSV`, el navegador guarda el archivo `farmacia-AAAA-MM-DD` con la fecha del día.
 
 ## Problemas frecuentes
@@ -249,7 +231,7 @@ Sin `--apply`, el archivo queda en revisión. Con `--apply`, el lote se aplica d
 | Mensaje o síntoma | Qué hacer |
 |---|---|
 | «No se pudieron cargar los datos de la aplicación…» | Recargar la página; si persiste, avisar a la administración de la plataforma. |
-| No aparece el menú izquierdo ni el botón {guilabel}`Editar` | La cuenta solo lee. Pedir a la administración que la agregue a `role-jefe-farmacia` o `role-quimico-farmaceutico` si corresponde. |
+| No aparece el menú izquierdo ni el botón {guilabel}`Editar` | La cuenta solo lee. Si la persona trabaja en la farmacia, pedir a la administración que revise su cargo ({doc}`/administracion/farmacia`). |
 | «Todavía no hay medicamentos» | La lista está vacía: importar la planilla o agregar el primer medicamento. |
 | «Nada coincide con lo que buscas» | Probar con menos palabras o quitar un filtro. |
 | «Escribe la concentración o borra la unidad.» o «Elige la unidad.» | Completar los dos campos o dejar ambos vacíos. |

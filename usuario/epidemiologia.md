@@ -111,7 +111,7 @@ Los informes de virus respiratorios no aparecen en esta búsqueda.
 | «Problemas técnicos. No hemos podido contactar con …, así que esta lista puede estar incompleta.» | Presiona {guilabel}`Ver en el sitio oficial` y revisa allí la lista. |
 | «Problemas técnicos. No hemos podido contactar con …. Mostramos la última copia: puede faltar lo más reciente.» | Usa la copia, y revisa lo más nuevo en {guilabel}`Ver en el sitio oficial`. |
 | «Sitios oficiales:» con varios enlaces | Falta el contacto con más de una institución. En lugar de {guilabel}`Ver en el sitio oficial`, el aviso muestra un enlace con el nombre de cada una: presiona el que necesites. |
-| «Depto. de Epidemiología» siempre «sin contacto» | El sitio epi.minsal.cl rechaza algunos servidores. En {guilabel}`Alertas`, revisa esa lista con {guilabel}`Ver en el sitio oficial`; las demás alertas se leen igual. |
+| «Depto. de Epidemiología» siempre «sin contacto» | El sitio epi.minsal.cl rechaza algunos servidores. En {guilabel}`Alertas`, revisa esa lista con {guilabel}`Ver en el sitio oficial`; las demás alertas se leen igual. Quien administra la suite encuentra más en {doc}`/administracion/epidemiologia`. |
 | «sin fecha» en «Última lectura» | Vuelve a abrir la aplicación más tarde: la hora aparece con la lectura siguiente. |
 | «Sin coincidencias» | Quita un filtro o cambia la palabra. |
 | «Sin alertas» | Nada que corregir: la institución respondió y no tiene alertas. |

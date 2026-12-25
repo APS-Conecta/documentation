@@ -16,7 +16,7 @@ Es un registro único: lo que una persona cambia, cambia para todas; las capas y
 - Una cuenta de la suite. Quien abre Territorio puede agregar, consultar, editar y retirar registros.
 - Internet para ver el mapa de fondo. Sin ella, los registros siguen sobre un fondo liso.
 - Para usar tu ubicación: una conexión HTTPS y el permiso del navegador.
-- Para buscar calles: que la administración haya cargado las calles de la comuna.
+- Para buscar calles: que la administración haya cargado las calles de la comuna ({doc}`/administracion/territorio`).
 
 Territorio no guarda información de pacientes.
 El mapa de fondo es de OpenStreetMap: {doc}`/administracion/mapas-base` explica qué datos recibe.
@@ -240,7 +240,7 @@ La lista también muestra las filas «Reasignación automática», que aparecen 
 |---|---|
 | «No se pudo cargar el fondo de mapa. El mapa sigue disponible; solo falta la imagen de fondo.» | Revisa tu conexión a internet. Puedes seguir trabajando; {guilabel}`Ocultar` cierra el aviso. |
 | El mapa muestra una imagen de acceso bloqueado en lugar de calles | Avisa a quien administra la suite; {doc}`/administracion/mapas-base` explica el caso. |
-| «No hay calles cargadas en este mapa.» | Pide a la administración que cargue las calles de la comuna. |
+| «No hay calles cargadas en este mapa.» | Pide a la administración que cargue las calles de la comuna; {doc}`/administracion/territorio` explica cómo. |
 | «No tenemos permiso para usar tu ubicación. Puedes activarlo en el candado de la barra de direcciones y volver a intentar.» | Da el permiso y presiona otra vez {guilabel}`¿Dónde estoy?`. |
 | «Tu ubicación es aproximada (±… m). Puede no coincidir con el sector que se muestra.» | Comprueba el sector en el mapa antes de usarlo. |
 | «ODS admite solo Lugares y Sectores. Filtra antes de exportar; usa GeoJSON para las demás áreas.» | Oculta las rutas y las demás áreas en {guilabel}`Capas`, o elige GeoJSON. |
