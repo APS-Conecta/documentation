@@ -77,7 +77,7 @@ Si el motivo dice que AIO desactivó la búsqueda de texto completo, o si el pas
 
 - `maintenance_window_start` y `av_infected_action` vuelven al valor de la tabla cada vez que se inicia el contenedor de Nextcloud.
 - `0005-antivirus` y `0008-security` escriben su valor la única vez que se ejecutan, aunque alguien lo haya cambiado antes. Un cambio posterior en los ajustes de `0008-security` se conserva.
-- Un grupo de `0011-groups` que eliminas vuelve en la próxima actualización, vacío y con el nombre que le da la suite.
+- Un grupo de `0011-groups` que eliminas vuelve en la próxima actualización, vacío y con el nombre que le da la suite; al ejecutar de nuevo el comando de instalación, el Provisionador vuelve a agregar solo las cuentas de cargo y de servicio que le corresponden.
 
 ## Notas
 

@@ -32,7 +32,7 @@ La aplicación «Administración de la suite» (`aps_suite`) crea los grupos con
 - **Un grupo de equipo no abre carpetas.** Dice quién trabaja en el sector o la unidad y a quién puede dar su jefatura una contraseña temporal ({ref}`La jefatura <instalar-gestion-aio-jefatura>`). Un programa no tiene grupo: trabaja en él personal de cualquier sector o unidad.
 - **Sin «Pasos de la suite», lo demás espera.** Cuando ese paso falla, las cuentas, las carpetas de equipo, la página «Inicio», la delegación de Estadística e «IA» esperan hasta que «Reintentar» lo completa.
 - **El nombre de un grupo se puede cambiar.** Una actualización conserva el nombre que puso la administración, y el id sigue siendo el mismo.
-- **Un grupo de la suite que se elimina vuelve.** La próxima actualización lo crea de nuevo, vacío y con el nombre que le da la suite; a las personas hay que agregarlas otra vez.
+- **Un grupo de la suite que se elimina vuelve.** La próxima actualización lo crea de nuevo, vacío y con el nombre que le da la suite. Al ejecutar de nuevo el comando de instalación, el Provisionador vuelve a agregar las cuentas de cargo y de servicio que le corresponden; a las personas hay que agregarlas otra vez.
 
 ### Carpetas de equipo y permisos
 
