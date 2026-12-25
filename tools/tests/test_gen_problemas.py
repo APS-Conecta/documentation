@@ -88,7 +88,7 @@ class ProblemasTest(unittest.TestCase):
             usuario__chat=guide(woven),
         )
         self.assertIn("Propio", page)
-        for absent in ("calendario", "chat", "Tejido", "Ajeno"):
+        for absent in ("calendario", "chat", "Tejido", "Ajeno", "Si la administras"):
             self.assertNotIn(absent, page)
 
     def test_a_table_of_another_shape_fails_with_the_page_name(self):
