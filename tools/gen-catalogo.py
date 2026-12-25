@@ -59,7 +59,6 @@ KINDS = {
     "data-corpus",
     "agent-prompts",
     "laboratory-app",
-    "app-in-design",
     "org-defaults",
     "docs-site",
 }
@@ -73,7 +72,6 @@ KIND_ES = {
     "data-corpus": "Corpus de datos",
     "agent-prompts": "Prompts de agentes",
     "laboratory-app": "Aplicación de laboratorio",
-    "app-in-design": "Aplicación sin publicar",
     "org-defaults": "Valores por defecto de la organización",
     "docs-site": "Sitio de documentación",
 }

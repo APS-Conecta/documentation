@@ -326,13 +326,11 @@ class ClientNameTest(unittest.TestCase):
 
     def test_a_renamed_image_is_reported(self):
         text = ("Vienen en la imagen de APS Conecta Gestión de la suite. La imagen propia de APS Conecta Gestión. "
-                "Las imágenes propias de APS Conecta Gestión.")
-        self.assertEqual(len(rebrand_check.name_problems(text, CFG)), 3)
+                "Las imágenes propias de APS Conecta Gestión. En la imagen de APS Conecta Gestión 34.")
+        self.assertEqual(len(rebrand_check.name_problems(text, CFG)), 4)
 
     def test_other_images_pass(self):
-        # a README the site quotes names the vendor's image by its version (gen-inicio-rapido)
-        text = ("Vienen en la imagen de la suite. Las imágenes de fondo de APS Conecta Gestión. "
-                "Ejecutar las pruebas en la imagen de APS Conecta Gestión 34.")
+        text = "Vienen en la imagen de la suite. Las imágenes de fondo de APS Conecta Gestión."
         self.assertEqual(rebrand_check.name_problems(text, CFG), [])
 
 
