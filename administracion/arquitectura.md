@@ -41,7 +41,7 @@ Los contenedores de la suite se llaman `nextcloud-aio-*`.
 | `nextcloud-aio-notify-push` | Servidor de push de la aplicación `notify_push`. |
 
 La copia de seguridad nocturna la hace el contenedor de Borg de AIO, `nextcloud-aio-borgbackup`, con la imagen propia de la suite.
-Las aplicaciones del manifiesto de la suite las instala el paso «Aplicaciones» del Provisionador; las de los componentes (Talk, Euro-Office, el antivirus y la búsqueda de texto completo), AIO con el interruptor de cada componente, salvo el proveedor de archivos de la búsqueda y el conector de Euro-Office, que los forks del manifiesto reemplazan; y el tema, el paso «Tema y marca», que lo copia en la carpeta de temas de Nextcloud.
+Las aplicaciones del manifiesto de la suite las instala el paso «Aplicaciones» del Provisionador; las de los componentes (Talk, Euro-Office, el antivirus y la búsqueda de texto completo), AIO con el interruptor de cada componente, salvo el proveedor de archivos de la búsqueda y el conector de Euro-Office, que los forks del manifiesto reemplazan. El tema viene en la imagen de la suite, y el contenedor de Nextcloud lo copia en su carpeta de temas cada vez que se inicia.
 
 ### Datos y su único dueño
 
