@@ -44,7 +44,9 @@ La suite no avisa si el servidor de documentos deja de responder mientras está 
    sudo docker exec --user www-data nextcloud-aio-nextcloud php occ eurooffice:documentserver --check
    ```
 
-   Si funciona, la respuesta termina en `is successfully connected` y nombra la versión del servidor de documentos. Si no, empieza con `Error connection:` y sigue el motivo.
+   Si funciona, la respuesta termina en `is successfully connected` y nombra la versión del servidor de documentos. Si no, empieza con `Error connection:` y sigue el motivo. Si dice que no hay órdenes `eurooffice`, el conector está desactivado: {ref}`reinicia la suite <oficina-reiniciar>`.
+
+   Esta comprobación usa la dirección interna; no prueba la que usa el navegador.
 
 3. Si hay un error, {ref}`compara los ajustes <oficina-ajustes>` con los de la suite.
 4. Si los ajustes son los de la suite, {ref}`reiníciala <oficina-reiniciar>`.
@@ -79,7 +81,7 @@ La página del conector, con la clave secreta borrada de la imagen.
 1. En {guilabel}`Configuraciones de administración`, selecciona {guilabel}`Euro-Office`.
 2. Compara cada ajuste con la tabla.
 
-No presiones {guilabel}`Guardar` en «Ajustes de servidor»: un valor equivocado deja a todo el personal sin editor.
+En «Ajustes de servidor», presiona {guilabel}`Guardar` solo para volver a un valor de la tabla: un valor equivocado deja a todo el personal sin editor.
 
 | Ajuste | Clave | Valor de la suite | Si lo cambias |
 |---|---|---|---|
@@ -92,11 +94,11 @@ No presiones {guilabel}`Guardar` en «Ajustes de servidor»: un valor equivocado
 | {guilabel}`Habilitar el uso compartido`, oculto mientras el anterior está activado | `enableSharing` | Desactivado | Queda tu cambio |
 | `odt`, `ods` y `odp`, en los formatos que se abren y en los que se editan | `defFormats`, `editFormats` | Activados | Queda tu cambio |
 
-- Un cambio que queda se conserva también al actualizar la suite. Para deshacerlo, escribe de nuevo el valor de la tabla.
+- Un cambio que queda se conserva también al actualizar la suite. Para deshacerlo, escribe de nuevo el valor de la tabla y presiona el {guilabel}`Guardar` que sigue a ese ajuste.
 - Los archivos `.odt`, `.ods` y `.odp` pueden perder parte de su formato al guardarse.
 - {guilabel}`Activar la comprobación de conexión en segundo plano con los editores` aparece marcado, pero la suite deja esa comprobación apagada en cada inicio (`editors_check_interval` en `0`).
 
-{ref}`aprovisionamiento-suite` describe los demás ajustes que escribe la suite.
+Los demás ajustes que escribe la suite están en {ref}`aprovisionamiento-suite`.
 
 ## Qué datos guarda
 
@@ -118,7 +120,7 @@ No presiones {guilabel}`Guardar` en «Ajustes de servidor»: un valor equivocado
 | Lo que ves | Qué hacer |
 |---|---|
 | {guilabel}`Nuevo` no ofrece {guilabel}`Nuevo documento`, o los documentos no se abren en el editor | {ref}`Revisa la conexión <oficina-revisar>`. |
-| «No se puede acceder a Office. Por favor, contacta con admin» | El navegador no llega al servidor de documentos. {ref}`Revisa la conexión <oficina-revisar>`. |
+| «No se puede acceder a Office. Por favor, contacta con admin» | El navegador no llega al servidor de documentos. {ref}`Revisa la conexión <oficina-revisar>`. Si no hay error, compara {guilabel}`Dirección de Office` con {ref}`la tabla <oficina-ajustes>`: si es distinta, {ref}`reinicia la suite <oficina-reiniciar>`, que vuelve a escribirla; si es la misma, contacta a APS Conecta. |
 | La notificación «¡EuroOffice no se inició a tiempo!» | El servidor de documentos tardó más de 90 segundos en responder y la suite desactivó el conector. {ref}`Reinicia la suite <oficina-reiniciar>`. |
 | «El 'token' de seguridad del documento tiene un formato incorrecto.» | La clave secreta del conector no es la del servidor de documentos. {ref}`Reinicia la suite <oficina-reiniciar>`. |
 | En un computador, los documentos se abren en otra pestaña | Activa {guilabel}`Abrir archivo en la misma pestaña`, en «Ajustes comunes», y presiona {guilabel}`Guardar` al final de esa sección. |
