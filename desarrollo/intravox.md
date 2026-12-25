@@ -32,7 +32,7 @@ El repositorio se mantiene como fork con funciones locales ([ADR-0001](https://g
 
 La suite instala el fork así:
 
-1. El manifiesto de la suite declara el fork (`source: fork`): viene en la imagen de Nextcloud de la suite, en la versión que fija `aps/pins.json`. Al construir la imagen, su publicación se verifica contra la clave de aplicaciones.
+1. El manifiesto de la suite declara el fork (`source: fork`): viene en la imagen de la suite, en la versión que fija `aps/pins.json`. Al construir la imagen, su publicación se verifica contra la clave de aplicaciones.
 2. El paso «Página de bienvenida» del Provisionador fija `defaultapp` en `intravox`, de modo que un inicio de sesión aterriza en la intranet, y `groupfolder_name` en «Intranet» antes de `occ intravox:setup --skip-demo`.
 3. El mismo paso concede la carpeta Intranet a todo el personal y a los administradores de Nextcloud, retira en ella los permisos de los grupos propios de IntraVox y escribe la portada, que nombra el establecimiento. La guía de la portada vive en {doc}`/usuario/inicio`.
 

@@ -11,7 +11,7 @@ resumen: "Contratos de farmacia: diseño, permisos, superficie OCS, importación
 
 Farmacia es la aplicación del vademécum del CESFAM: la lista de medicamentos con su cobertura y su información de seguridad clínica, sin datos de pacientes y sin stock. Es una app de Nextcloud 34 para PHP 8.2 a 8.5, con licencia AGPL-3.0-or-later. El uso diario está en {doc}`/usuario/farmacia`.
 
-APS Conecta Gestión la ofrece como aplicación opcional del asistente, desactivada por omisión: quien la elige recibe la versión que trae la imagen de Nextcloud de la suite, sin contactar la tienda de aplicaciones; `main` sigue siendo el tronco de desarrollo (ADR-0005). La fase de aplicaciones la habilita sin restricción de grupos: toda cuenta del establecimiento la ve. La aplicación no tiene ajustes; sus datos de instancia editables son tres vocabularios (categorías, canales de abastece y niveles de lactancia), que se editan en la propia aplicación.
+APS Conecta Gestión la ofrece como aplicación opcional del asistente, desactivada por omisión: quien la elige recibe la versión que trae la imagen de la suite, sin contactar la tienda de aplicaciones; `main` sigue siendo el tronco de desarrollo (ADR-0005). La fase de aplicaciones la habilita sin restricción de grupos: toda cuenta del establecimiento la ve. La aplicación no tiene ajustes; sus datos de instancia editables son tres vocabularios (categorías, canales de abastece y niveles de lactancia), que se editan en la propia aplicación.
 
 | Decisión | Registro en el repositorio | Consecuencia de diseño |
 |---|---|---|

@@ -36,7 +36,7 @@ Otra instalación de Nextcloud All-in-One, o el volumen `nextcloud_aio_mastercon
 
 Nextcloud AIO administra Docker hablando directamente con su socket: un solo contenedor, iniciado con un solo comando, crea y administra todos los contenedores de la instalación.
 
-En la suite ese contenedor es `nextcloud-aio-mastercontainer`, el contenedor maestro. Sirve en el puerto 8080 su interfaz web, la página de AIO, y administra los demás contenedores con las imágenes que fija la versión: las oficiales de `php/containers.json`, por su resumen; las propias de la suite para Nextcloud, Borg y el proxy Caddy; y las de los contenedores comunitarios «ollama» y «speech» de la IA local. Conserva el nombre de upstream, como los contenedores que crea, `nextcloud-aio-*`.
+En la suite ese contenedor es `nextcloud-aio-mastercontainer`, el contenedor maestro. Sirve en el puerto 8080 su interfaz web, la página de AIO, y administra los demás contenedores con las imágenes que fija la versión: las oficiales de `php/containers.json`, por su resumen; las propias de la suite para el servidor de aplicaciones, Borg y el proxy Caddy; y las de los contenedores comunitarios «ollama» y «speech» de la IA local. Conserva el nombre de upstream, como los contenedores que crea, `nextcloud-aio-*`.
 
 La orden `docker run` del contenedor maestro está en `aps/bootstrap/mastercontainer.sh`, el único código que lo inicia, y no se escribe a mano. Usa la imagen `ghcr.io/aps-conecta/gestion-mastercontainer`, fijada por su resumen en el paquete de la versión, en lugar de `ghcr.io/nextcloud-releases/all-in-one:latest`, y publica los puertos 80, 8080 y 8443, como upstream.
 
@@ -53,7 +53,7 @@ Si el Provisionador se reinicia durante el inicio, AIO continúa el inicio que r
 (una-etiqueta-veinte-imagenes)=
 ### Imágenes de una versión
 
-La publicación de una versión construye desde su commit las cinco imágenes propias de la suite —el contenedor maestro, Nextcloud, Borg, el proxy Caddy y «speech»— y comprueba que cada imagen oficial de `php/containers.json` esté fijada por su resumen al conjunto de upstream v14.4.3. El paquete de la versión lista esas imágenes en `images.lock`, cada una por su resumen.
+La publicación de una versión construye desde su commit las cinco imágenes propias de la suite —el contenedor maestro, el servidor de aplicaciones, Borg, el proxy Caddy y «speech»— y comprueba que cada imagen oficial de `php/containers.json` esté fijada por su resumen al conjunto de upstream v14.4.3. El paquete de la versión lista esas imágenes en `images.lock`, cada una por su resumen.
 
 El contenedor maestro descarga cada imagen de su `php/containers.json` por el resumen que la versión fija en ese archivo.
 
@@ -70,7 +70,7 @@ El contenedor maestro publica los puertos 80, 8080 y 8443; {doc}`/administracion
 
 ### Las aplicaciones
 
-Las aplicaciones propias y los forks vienen en la imagen de Nextcloud de la suite; las de tienda llegan de la tienda de aplicaciones de {vendor}`Nextcloud`. El manifiesto de la suite (`aps/provisionador/apps.json`, en gestion-aio) es la única lista de las aplicaciones que la suite agrega, y cada fila nombra su propio canal.
+Las aplicaciones propias y los forks vienen en la imagen de la suite; las de tienda llegan de la tienda de aplicaciones de {vendor}`Nextcloud`. El manifiesto de la suite (`aps/provisionador/apps.json`, en gestion-aio) es la única lista de las aplicaciones que la suite agrega, y cada fila nombra su propio canal.
 
 - **Propias y forks** — Inicio (IntraVox), Epidemiología, Territorio, Protección de cargas de archivos, Búsqueda en archivos, Euro-Office y Menú personalizado (Custom Menu) se instalan sin pregunta. Cada una viene en la versión que fija `aps/pins.json`, en gestion-aio. Su publicación se comprueba al construir la imagen, antes de desempacarla: la clave de aplicaciones de la suite firmó su `SHA256SUMS`, que lleva la suma del paquete, y el paquete contiene solo la carpeta de la aplicación, en la versión que nombra su etiqueta.
 - **De tienda** — Carpetas de equipo, Calendario y Contactos llegan de la tienda de aplicaciones abierta de Nextcloud, como en Nextcloud sin modificar. Las aplicaciones de los componentes (Talk, Euro-Office, el antivirus y la búsqueda de texto completo) las instala AIO con el interruptor de cada componente, salvo el proveedor de archivos de la búsqueda y el conector de Euro-Office, que los forks del manifiesto reemplazan.
@@ -135,11 +135,11 @@ AIO instala la aplicación del antivirus con el interruptor del componente ClamA
 
 El analizador rechaza los archivos infectados; ante un rechazo de contenido, revisa el archivo. Si ClamAV no responde dentro de 90 segundos cuando se inicia Nextcloud, AIO desactiva la aplicación del antivirus y lo notifica a la administración con «¡ClamAV no se inició a tiempo!». Revisa los registros en el servidor con `sudo docker logs --tail 100 nextcloud-aio-clamav`; con ClamAV en marcha, el siguiente inicio de Nextcloud vuelve a activar la aplicación.
 
-La protección de cargas viene en la imagen de Nextcloud de la suite y conserva el archivo anterior cuando una sustitución se rechaza. La carga requiere una ubicación temporal con permiso de creación; revisa ese permiso si una carpeta compartida permite actualizar archivos y rechaza la operación. Ante un error HTTP 500, comprueba el resultado en Archivos antes de repetir la carga.
+La protección de cargas viene en la imagen de la suite y conserva el archivo anterior cuando una sustitución se rechaza. La carga requiere una ubicación temporal con permiso de creación; revisa ese permiso si una carpeta compartida permite actualizar archivos y rechaza la operación. Ante un error HTTP 500, comprueba el resultado en Archivos antes de repetir la carga.
 
 ### Búsqueda en documentos
 
-AIO instala la búsqueda de texto completo con el interruptor de su componente: el contenedor de Elasticsearch y las aplicaciones `fulltextsearch`, `fulltextsearch_elasticsearch` y `files_fulltextsearch`. El proveedor de archivos, `files_fulltextsearch`, es el fork del manifiesto de la suite, que reemplaza la copia de la tienda que instala AIO: viene en la imagen de Nextcloud de la suite, con la corrección para identificadores de usuario que contienen puntos. El paso «Pasos de la suite» construye el índice con el comando de Nextcloud, y el trabajo de índice que ejecuta el cron de AIO lo mantiene al día.
+AIO instala la búsqueda de texto completo con el interruptor de su componente: el contenedor de Elasticsearch y las aplicaciones `fulltextsearch`, `fulltextsearch_elasticsearch` y `files_fulltextsearch`. El proveedor de archivos, `files_fulltextsearch`, es el fork del manifiesto de la suite, que reemplaza la copia de la tienda que instala AIO: viene en la imagen de la suite, con la corrección para identificadores de usuario que contienen puntos. El paso «Pasos de la suite» construye el índice con el comando de Nextcloud, y el trabajo de índice que ejecuta el cron de AIO lo mantiene al día.
 
 ### Configuración y revisión de llamadas
 
