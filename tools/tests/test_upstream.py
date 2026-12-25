@@ -34,6 +34,10 @@ def load(name):
     return mod
 
 
+# The Dockerfile, under APS_ORG_ROOT, of the image that ships the suite's Nextcloud.
+SUITE_DOCKERFILE = "gestion-aio/aps/images/nextcloud/Dockerfile"
+
+
 @contextlib.contextmanager
 def fixture_org(files):
     """A temporary APS_ORG_ROOT holding `files` (path under the root → text), set for the block."""
@@ -1418,6 +1422,13 @@ class LinkTargetTest(unittest.TestCase):
             got = u.rst_links("Read it `here <../../_static/openapi.html>`_.\n",
                               "developer_manual/client_apis/OCS/index", cfg)
         self.assertEqual(got, {"https://docs.example/34/d/_static/openapi.html"})
+
+
+class SuiteVersionTest(unittest.TestCase):
+    def test_the_branch_follows_the_suites_image_not_the_image_it_builds_on(self):
+        with fixture_org({"gestion-aio/Containers/nextcloud/Dockerfile": "ENV NEXTCLOUD_VERSION=34.0.5\n",
+                          SUITE_DOCKERFILE: "ENV NEXTCLOUD_VERSION=35.0.1\n"}):
+            self.assertEqual(u.branch(), "stable35")
 
 
 class ToctreeUrlTest(unittest.TestCase):
