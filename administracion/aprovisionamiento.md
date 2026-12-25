@@ -97,7 +97,7 @@ Un equipo es un sector o un programa escrito en «Equipos»: «Norte», «Sector
 
 «Copias de seguridad» es el único paso con cierre (`finish`).
 Al ejecutar de nuevo el comando de instalación, una actualización vuelve a ejecutar cada paso salvo «Cuentas del personal»: después de «Listo», el personal es de la página de usuarios, y ese paso queda completo sin ejecutarse de nuevo, ni su comprobación.
-«Pasos de la suite» ejecuta entonces solo los pasos de la aplicación que ese servidor todavía no ejecutó.
+En un servidor que ya tenía la aplicación de la suite, el inicio del contenedor de Nextcloud ejecuta con `occ upgrade` los pasos de la aplicación pendientes; «Pasos de la suite» ejecuta después solo los que quedan.
 «Cuentas de cargo», «Carpetas de equipo y permisos» y «Página de bienvenida» guardan en `record.json`, en la carpeta del Provisionador, lo que fijaron con la comprobación limpia; en una actualización conservan los administradores de grupo y los permisos de carpeta que los administradores agregaron después de «Listo».
 
 ### Registro de la instalación
