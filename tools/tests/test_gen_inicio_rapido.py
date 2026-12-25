@@ -73,6 +73,13 @@ class SectionReportTest(unittest.TestCase):
                 self.assertEqual([t.astext() for t in doc.findall(nodes.title)][1:], ["Inicio rápido de desarrollo"])
                 self.assertIn("Ejecutar make.", doc.astext())
 
+    def test_a_vendor_image_named_by_its_version_carries_the_vendor_role(self):
+        # epidemiologia's and files-upload-guard's READMEs, which cannot carry the role (#649)
+        step = "2. Ejecutar las pruebas en la imagen de Nextcloud 34: `make`. Abrir Nextcloud 34.\n"
+        with self.generated({"totem/README.md": WITH + step}) as (_, out):
+            self.assertIn("la imagen de {vendor}`Nextcloud` 34: `make`. Abrir Nextcloud 34.\n",
+                          (out / "totem.md").read_text(encoding="utf-8"))
+
 
 if __name__ == "__main__":
     unittest.main()
