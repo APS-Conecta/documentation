@@ -60,7 +60,7 @@ Para desarrolladores.
 :::{container} aps-atajos
 - [Novedades](proyecto/novedades/index.md): qué trae cada versión.
 - [Errores conocidos](proyecto/errores-conocidos.md): qué pasa y qué hacer mientras tanto.
-- [Resolver un problema](administracion/problemas/index.md): busca por síntoma o pide ayuda.
+- [Resolver un problema](proyecto/resolver-un-problema.md): busca por síntoma o pide ayuda.
 :::
 
 ```{toctree}

@@ -236,11 +236,13 @@ La lista también muestra las filas «Reasignación automática», que aparecen 
 
 ## Problemas frecuentes
 
-- **«No se pudo cargar el fondo de mapa. El mapa sigue disponible; solo falta la imagen de fondo.»**: revisa tu conexión a internet. Puedes seguir trabajando; {guilabel}`Ocultar` cierra el aviso.
-- **El mapa muestra una imagen de acceso bloqueado en lugar de calles**: avisa a quien administra la suite; {doc}`/administracion/mapas-base` explica el caso.
-- **«No hay calles cargadas en este mapa.»**: pide a la administración que cargue las calles de la comuna.
-- **«No tenemos permiso para usar tu ubicación. Puedes activarlo en el candado de la barra de direcciones y volver a intentar.»**: da el permiso y presiona otra vez {guilabel}`¿Dónde estoy?`.
-- **«Tu ubicación es aproximada (±… m). Puede no coincidir con el sector que se muestra.»**: comprueba el sector en el mapa antes de usarlo.
-- **«ODS admite solo Lugares y Sectores. Filtra antes de exportar; usa GeoJSON para las demás áreas.»**: oculta las rutas y las demás áreas en {guilabel}`Capas`, o elige GeoJSON.
-- **«Categoría o subcategoría no reconocida. Consulta la hoja Clasificación.»**: corrige la fila en la pantalla de revisión o usa un nombre de la hoja «Clasificación».
-- **«No se puede quitar «…»: hay … ahí, incluidos los retirados.»**: cambia la subcategoría de esos registros y vuelve a intentarlo. El mensaje dice cómo encontrarlos.
+| Lo que ves | Qué hacer |
+|---|---|
+| «No se pudo cargar el fondo de mapa. El mapa sigue disponible; solo falta la imagen de fondo.» | Revisa tu conexión a internet. Puedes seguir trabajando; {guilabel}`Ocultar` cierra el aviso. |
+| El mapa muestra una imagen de acceso bloqueado en lugar de calles | Avisa a quien administra la suite; {doc}`/administracion/mapas-base` explica el caso. |
+| «No hay calles cargadas en este mapa.» | Pide a la administración que cargue las calles de la comuna. |
+| «No tenemos permiso para usar tu ubicación. Puedes activarlo en el candado de la barra de direcciones y volver a intentar.» | Da el permiso y presiona otra vez {guilabel}`¿Dónde estoy?`. |
+| «Tu ubicación es aproximada (±… m). Puede no coincidir con el sector que se muestra.» | Comprueba el sector en el mapa antes de usarlo. |
+| «ODS admite solo Lugares y Sectores. Filtra antes de exportar; usa GeoJSON para las demás áreas.» | Oculta las rutas y las demás áreas en {guilabel}`Capas`, o elige GeoJSON. |
+| «Categoría o subcategoría no reconocida. Consulta la hoja Clasificación.» | Corrige la fila en la pantalla de revisión o usa un nombre de la hoja «Clasificación». |
+| «No se puede quitar «…»: hay … ahí, incluidos los retirados.» | Cambia la subcategoría de esos registros y vuelve a intentarlo. El mensaje dice cómo encontrarlos. |

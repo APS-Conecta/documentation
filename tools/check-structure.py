@@ -72,6 +72,7 @@ SITE_STRUCTURE = {
             "?Publicar",
             "?Corregir una falla",
         ],
+        "problemas": ["Pedir ayuda", "Buscar por síntoma"],
     },
 }
 
