@@ -14,6 +14,8 @@ La aplicación **Calendario** organiza calendarios, eventos, invitaciones y cita
 
 ## En APS Conecta Gestión
 
+{ref}`Qué cambia en APS Conecta <que-cambia-aplicaciones>` compara este tema con {vendor}`Nextcloud`.
+
 APS Conecta Gestión instala la aplicación **Calendario** en todas sus instalaciones. La instalación no crea calendarios: cada persona recibe su calendario inicial y cada equipo crea y comparte los suyos.
 
 ### Zona horaria
@@ -43,7 +45,7 @@ Para compartir un calendario con un equipo:
 
 ### Conversaciones de Talk
 
-La opción **Añadir una conversación de Talk** del editor de eventos depende de Talk, que cada instalación incluye o no según lo que decidió la administración al instalarla. {doc}`/usuario/conversacion/index` explica esa decisión.
+La opción **Añadir una conversación de Talk** del editor de eventos usa Talk, que viene en todas las instalaciones. {doc}`/usuario/conversacion/index` explica cómo se usa en el establecimiento.
 
 ### Avisos y correo electrónico
 

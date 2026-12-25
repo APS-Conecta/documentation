@@ -11,6 +11,12 @@ resumen: "Qué respaldar en una instalación de Nextcloud y cómo: modo de mante
 
 Esta página enumera los cinco elementos que hay que conservar para respaldar una instalación de Nextcloud y da los comandos para activar el modo de mantenimiento, copiar las carpetas y volcar la base de datos según su motor. Está dirigida a quienes administran el servidor.
 
+## En APS Conecta Gestión
+
+La suite hace su propia copia cada noche, y no se usan los comandos de esta página (consulta {ref}`Qué cambia en APS Conecta <que-cambia-servidor>`).
+
+## Manual de la plataforma base
+
 ````{upstream} admin_manual/maintenance/backup.rst@3ad91587229242efe4502ce61aed9c0f1154bd5e
 Para hacer una copia de seguridad de una instalación de Nextcloud hay cinco elementos principales que conservar:
 

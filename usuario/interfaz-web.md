@@ -13,6 +13,8 @@ El acceso a la plataforma se hace por navegador web, con la cuenta y la contrase
 
 ## En APS Conecta Gestión
 
+{ref}`Qué cambia en APS Conecta <que-cambia-inicio>` compara este tema con {vendor}`Nextcloud`.
+
 APS Conecta Gestión configura la interfaz igual para todo el personal del establecimiento. Las diferencias con el manual de la plataforma base son estas:
 
 - **Pantalla de inicio.** Después de iniciar sesión se abre «Inicio», la pantalla de bienvenida de la intranet (IntraVox). El logotipo de la barra superior vuelve a esa pantalla. Si la intranet no está instalada, se abre **Archivos**.

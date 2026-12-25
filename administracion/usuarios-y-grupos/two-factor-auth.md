@@ -12,6 +12,12 @@ resumen: "Activar proveedores de autenticación de dos factores, imponerla a tod
 
 Esta página explica cómo activar los proveedores de autenticación de dos factores, cómo imponer su uso a todo el sistema o a grupos concretos y cómo limpiar, desactivar o consultar la 2FA de los usuarios con `occ`. Está dirigida a quienes administran el servidor.
 
+## En APS Conecta Gestión
+
+Los códigos de una aplicación en el teléfono ya vienen disponibles, y cada persona decide si los usa (consulta {ref}`Qué cambia en APS Conecta <que-cambia-entrar>`).
+
+## Manual de la plataforma base
+
 ````{upstream} admin_manual/configuration_user/two_factor-auth.rst@3ad91587229242efe4502ce61aed9c0f1154bd5e
 La autenticación de dos factores añade una capa adicional de seguridad a las cuentas de usuario. Para iniciar sesión en una cuenta que tiene activada la autenticación de dos factores (2FA), hay que proporcionar tanto la contraseña de inicio de sesión como otro factor.
 

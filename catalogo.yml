@@ -27,6 +27,7 @@ repos:
       - desarrollo/gestion-aio.md
       - desarrollo/aio.md
       - proyecto/novedades/gestion-aio.md
+      - proyecto/que-cambia.md
     depends_on: [IntraVox, farmacia, estadistica, epidemiologia, territorio]
     status: "Activa"
     readme: .github/README.md

@@ -13,6 +13,8 @@ La aplicación **Contactos** guarda libretas de direcciones, contactos y equipos
 
 ## En APS Conecta Gestión
 
+{ref}`Qué cambia en APS Conecta <que-cambia-aplicaciones>` compara este tema con {vendor}`Nextcloud`.
+
 APS Conecta Gestión instala la aplicación **Contactos** en todas sus instalaciones, así que no hace falta instalarla.
 
 ### El directorio del personal

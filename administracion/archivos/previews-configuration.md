@@ -11,6 +11,12 @@ resumen: "Parámetros de las vistas previas en config.php: desactivarlas, tamañ
 
 Esta página describe el sistema de vistas previas de archivos y los parámetros de `config/config.php` que lo controlan: desactivar las vistas previas, su tamaño máximo, el factor de escala máximo, la calidad JPEG y la memoria máxima para generarlas. Está dirigida a quienes administran el servidor.
 
+## En APS Conecta Gestión
+
+Los PDF y los archivos de Word, Excel y PowerPoint ya muestran miniatura (consulta {ref}`Qué cambia en APS Conecta <que-cambia-archivos>`).
+
+## Manual de la plataforma base
+
 ````{upstream} admin_manual/configuration_files/previews_configuration.rst@3ad91587229242efe4502ce61aed9c0f1154bd5e
 El sistema de miniaturas de Nextcloud genera vistas previas de los archivos para todas las apps de Nextcloud que muestran archivos, como Archivos y Gallery.
 

@@ -11,6 +11,12 @@ resumen: "Cómo restaurar una copia de seguridad de Nextcloud: carpetas, base de
 
 Esta página explica cómo restaurar una instalación de Nextcloud desde una copia de seguridad: las carpetas, la eliminación y recreación de la base de datos, la importación del volcado según el motor y la sincronización con los clientes tras recuperar los datos. Está dirigida a quienes administran el servidor.
 
+## En APS Conecta Gestión
+
+La suite restaura las copias que hace cada noche desde la página de AIO, y no con los comandos de esta página (consulta {ref}`Qué cambia en APS Conecta <que-cambia-servidor>`).
+
+## Manual de la plataforma base
+
 ````{upstream} admin_manual/maintenance/restore.rst@3ad91587229242efe4502ce61aed9c0f1154bd5e
 Para restaurar una instalación de Nextcloud hay cuatro elementos principales que restaurar:
 

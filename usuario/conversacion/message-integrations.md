@@ -11,6 +11,12 @@ resumen: "Aplicaciones que se integran con los mensajes de Talk: convertir un me
 
 Esta página explica a las personas usuarias cómo las aplicaciones se integran con los mensajes de Talk, con el caso de Deck: crear una tarjeta a partir de un mensaje del chat y compartir una tarjeta en un chat.
 
+## En APS Conecta Gestión
+
+La suite no instala Deck, así que sus tarjetas no aparecen en Talk (consulta {ref}`Qué cambia en APS Conecta <que-cambia-aplicaciones>`).
+
+## Manual de la plataforma base
+
 ````{upstream} user_manual/talk/message_integrations.rst@3ad91587229242efe4502ce61aed9c0f1154bd5e
 Varias aplicaciones se integran con los mensajes de Talk y permiten convertir mensajes en elementos accionables o compartir contenido directamente en las conversaciones.
 

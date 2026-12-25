@@ -13,16 +13,18 @@ resumen: "Talk, la mensajería y las llamadas del establecimiento: cuándo está
 
 ## En APS Conecta Gestión
 
+{ref}`Qué cambia en APS Conecta <que-cambia-aplicaciones>` compara este tema con {vendor}`Nextcloud`.
+
 (como-se-conectan-las-llamadas)=
 ### Disponibilidad
 
-En la próxima versión, Talk se incluye en el conjunto fijo de la suite y la instalación prepara la conexión de llamadas durante el aprovisionamiento. La administración confirma la disponibilidad en la versión instalada.
+Talk viene en todas las instalaciones de la suite, con la conexión de llamadas preparada.
 
 Si una llamada presenta un problema, indica a la administración la hora, si afectó al audio o al video y si ocurrió dentro o fuera de la red del establecimiento. Esa información permite revisar la conexión correspondiente.
 
 Ante un error al enviar un mensaje, revisa el historial antes de repetirlo. Informa a la administración la hora y el nombre de la conversación si el problema continúa.
 
-La grabación permanece desactivada en APS Conecta Gestión.
+Las llamadas se pueden grabar si el servidor tiene al menos 4 núcleos y 8 GB de memoria.
 
 ### Uso en el establecimiento
 

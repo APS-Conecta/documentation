@@ -12,6 +12,12 @@ resumen: "Periodos de conservación configurables (papelera, versiones, activida
 
 Esta página describe los periodos de conservación configurables de la papelera, las versiones de archivos, el registro de actividad, los tokens de «Recordarme» y las sesiones, junto con la rotación de registros y las copias de seguridad, y cómo ajustarlos a las obligaciones del RGPD. Está dirigida a quienes administran el servidor.
 
+## En APS Conecta Gestión
+
+La página de entrada no ofrece «Recordarme», así que la suite no guarda sus tokens (consulta {ref}`Qué cambia en APS Conecta <que-cambia-entrar>`).
+
+## Manual de la plataforma base
+
 ````{upstream} admin_manual/gdpr/data_retention.rst@3ad91587229242efe4502ce61aed9c0f1154bd5e
 Nextcloud conserva varias categorías de datos más allá del momento en que un usuario los considera «eliminados». Esta página describe los periodos de conservación configurables y cómo ajustarlos a las obligaciones de minimización de datos según el artículo 5(1)(e) del RGPD.
 

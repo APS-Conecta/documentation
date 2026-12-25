@@ -14,7 +14,9 @@ Esta página explica cómo un moderador inicia y detiene la grabación de una ll
 
 ## En APS Conecta Gestión
 
-La grabación permanece desactivada en APS Conecta Gestión. Esta página conserva la referencia de uso de la función oficial de Talk.
+{ref}`Qué cambia en APS Conecta <que-cambia-aplicaciones>` compara este tema con {vendor}`Nextcloud`.
+
+La grabación está disponible si el servidor tiene al menos 4 núcleos y 8 GB de memoria: la instalación la activa sola.
 
 ## Manual de la plataforma base
 

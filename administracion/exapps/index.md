@@ -13,6 +13,8 @@ Esta página agrupa, para quienes administran el servidor, los temas de la gesti
 
 ## En APS Conecta Gestión
 
+{ref}`Qué cambia en APS Conecta <que-cambia-aplicaciones>` compara este tema con {vendor}`Nextcloud`.
+
 APS Conecta Gestión no ejecuta aplicaciones externas (ExApps): ninguna aplicación que agrega la suite es una ExApp, el Provisionador de gestion-aio no registra ningún daemon de despliegue de AppAPI y su paso «Componentes» deja apagado el contenedor opcional HaRP de AIO.
 
 ## Manual de la plataforma base

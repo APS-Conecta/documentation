@@ -11,6 +11,12 @@ resumen: "El snap de Nextcloud: instalación, primer inicio de sesión y actuali
 
 Esta página presenta el snap no oficial de Nextcloud: cómo instalarlo, el primer inicio de sesión y cómo actualizarlo manualmente o volver a la última versión que funcionaba. Está dirigida a quienes administran el servidor.
 
+## En APS Conecta Gestión
+
+La suite no se instala con snap ni con paquetes, y se actualiza completa (consulta {ref}`Qué cambia en APS Conecta <que-cambia-servidor>`).
+
+## Manual de la plataforma base
+
 ````{upstream} admin_manual/maintenance/package_upgrade.rst@3ad91587229242efe4502ce61aed9c0f1154bd5e
 ### Inicio rápido de la actualización
 

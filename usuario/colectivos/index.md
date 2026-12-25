@@ -13,6 +13,8 @@ Esta página presenta la app Collectives, pensada para que grupos y comunidades 
 
 ## En APS Conecta Gestión
 
+{ref}`Qué cambia en APS Conecta <que-cambia-aplicaciones>` compara este tema con {vendor}`Nextcloud`.
+
 APS Conecta Gestión no instala Cuadernos (Collectives). Los documentos de cada equipo viven en las carpetas de grupo de su área ([Archivos](../archivos/index.md)), y la información institucional, en la intranet ([Inicio](../inicio.md)).
 
 ## Manual de la plataforma base

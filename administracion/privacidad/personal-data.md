@@ -12,6 +12,12 @@ resumen: "Categorías de datos personales que almacena el servidor: cuenta, perf
 
 Esta página resume las categorías de datos personales que almacena el servidor, desde la cuenta y el perfil hasta los registros, las sesiones y los datos que se transmiten a servicios de terceros, como apoyo para preparar el registro de actividades de tratamiento y los avisos de privacidad. Está dirigida a quienes administran el servidor.
 
+## En APS Conecta Gestión
+
+La página de entrada no ofrece «Recordarme», así que la suite no guarda sus tokens (consulta {ref}`Qué cambia en APS Conecta <que-cambia-entrar>`).
+
+## Manual de la plataforma base
+
 ````{upstream} admin_manual/gdpr/personal_data.rst@3ad91587229242efe4502ce61aed9c0f1154bd5e
 Esta página ofrece una visión general de las categorías de datos personales que almacena Nextcloud, para ayudar a preparar los registros de actividades de tratamiento (RoPA) y los avisos de privacidad que exige el artículo 30 del RGPD.
 

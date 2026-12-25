@@ -11,6 +11,12 @@ resumen: "Cómo actualizar Nextcloud: los dos métodos, el paso a paso entre ver
 
 Esta página presenta los métodos para actualizar un servidor Nextcloud, las reglas para avanzar paso a paso entre versiones mayores, las notificaciones de actualización, los requisitos previos, el modo de mantenimiento y los pasos de migración que se ejecutan a mano tras la actualización. Está dirigida a quienes administran el servidor.
 
+## En APS Conecta Gestión
+
+La suite se actualiza completa y no por las vías que describe esta página (consulta {ref}`Qué cambia en APS Conecta <que-cambia-servidor>`).
+
+## Manual de la plataforma base
+
 ````{upstream} admin_manual/maintenance/upgrade.rst@3ad91587229242efe4502ce61aed9c0f1154bd5e
 ### Descripción general
 
