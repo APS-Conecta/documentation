@@ -10,12 +10,12 @@ resumen: "Consultar e imprimir la lista de medicamentos del CESFAM y, para farma
 
 Farmacia es el vademécum digital del CESFAM: la lista de medicamentos que el centro receta y despacha, con su cobertura (GES, canales de abastece) y su seguridad clínica (categoría FDA en embarazo, nivel de lactancia, ajuste renal, riesgo colinérgico en adulto mayor). No contiene información de pacientes y no gestiona stock ni vencimientos.
 
-Todo el equipo consulta la misma lista. Editan y exportan solo Jefe/a de Farmacia, Químico/a Farmacéutico/a y los administradores de la plataforma. Los demás, TENS de Farmacia incluidos, leen. {doc}`/administracion/farmacia` explica cómo activar la aplicación, dar esos permisos e importar desde el servidor. La aplicación llega con 16 categorías terapéuticas y sin canales de abastece: cada CESFAM declara los suyos.
+Todo el equipo consulta la misma lista; {ref}`Quién puede hacer qué <permisos-farmacia>` dice qué cargos la editan y la exportan. {doc}`/administracion/farmacia` explica cómo activar la aplicación, dar esos permisos e importar desde el servidor. La aplicación llega con 16 categorías terapéuticas y sin canales de abastece: cada CESFAM declara los suyos.
 
 ## Requisitos
 
 - Una cuenta en la plataforma del establecimiento. Para leer no se necesita grupo ni rol.
-- Para editar, importar o exportar, tener uno de los dos cargos de farmacia o ser administrador.
+- Para editar, importar o exportar, un cargo {ref}`que lo permita <permisos-farmacia>`.
 - Para importar, un archivo Excel (.xlsx) o CSV con una fila de encabezado que tenga la columna «Código», de 8 MB como máximo.
 
 ## Pasos

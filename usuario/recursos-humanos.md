@@ -18,7 +18,7 @@ Una solicitud pasa por tres manos: la persona la pide, su jefatura directa la de
 - Para decidir: ser jefatura directa, su subrogante en las fechas nombradas, o el Director/a.
 - Para registrar y mantener las fichas: tener el cargo Recursos Humanos.
 
-Ves tu ficha y tus solicitudes. Tu jefatura directa y su subrogante ven las de su equipo. Recursos Humanos y los grupos con vista general ven a todas las personas; solo Recursos Humanos cambia el registro.
+Qué ve, qué edita y qué aprueba cada cargo está en {ref}`Quién puede hacer qué <permisos-recursos-humanos>`.
 De una licencia médica se guardan solo las fechas; fuera de la persona y de Recursos Humanos, todos la ven como «Ausente».
 «IA» no lee los datos de Recursos Humanos ni la carpeta Unidades/Recursos Humanos.
 

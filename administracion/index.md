@@ -92,6 +92,7 @@ AIO <aio>
 Arquitectura <arquitectura>
 Aprovisionamiento <aprovisionamiento>
 Usuarios y grupos <usuarios-y-grupos/index>
+Quién puede hacer qué <permisos>
 Oficina <oficina/index>
 Menú, búsqueda en archivos y protección de cargas <componentes-de-fondo>
 Territorio <territorio>
