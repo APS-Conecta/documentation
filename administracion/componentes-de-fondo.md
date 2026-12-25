@@ -22,6 +22,7 @@ La suite los instala, configura y actualiza. La búsqueda usa además un contene
 
 - Una cuenta de administración de la suite.
 - Para las órdenes, acceso con `sudo` al servidor.
+- Para reiniciar, la frase de contraseña de la página de AIO. Está en el archivo de contraseñas de la {doc}`instalación </administracion/instalar-gestion-aio>`.
 - Para comprobar la protección de cargas, la ayuda de otra persona con cuenta.
 
 ## Pasos
@@ -165,7 +166,7 @@ La copia de seguridad de cada noche incluye todos estos datos, también el índi
 | Nadie ve el menú de aplicaciones | {ref}`Comprueba que está activo <componentes-activos>`. |
 | Una persona no ve el menú | {ref}`Lo enciende en sus ajustes <componentes-menu>`. |
 | Un documento no aparece al buscar una palabra de su contenido | Si es reciente, espera 15 minutos. Si está en una carpeta de equipo, búscalo por su nombre. Si no, {ref}`revisa el motor <componentes-busqueda>`. |
-| No aparece «Búsqueda de texto completo» en ninguna búsqueda | El motor tardó más de 90 segundos en responder al iniciar y la suite desactivó la búsqueda, sin avisar. {ref}`Reinicia la suite <oficina-reiniciar>`. |
+| No aparece «Búsqueda de texto completo» en ninguna búsqueda | El motor está detenido o falla, o tardó más de 90 segundos en responder al iniciar y la suite desactivó la búsqueda, sin avisar. {ref}`Revisa el motor <componentes-busqueda>`. |
 | `There are no commands defined in the "fulltextsearch" namespace.` | La búsqueda está desactivada. {ref}`Reinicia la suite <oficina-reiniciar>`. |
 | `Index is already running` | La tarea o una orden anterior está en curso. Espera a que termine y repite la orden. |
 | «No se pudo preparar la carga. Contacta a la administración.» | El archivo anterior se conserva. La persona puede editar en esa carpeta, pero no crear: quien la comparte debe marcar {guilabel}`Crear`. |
