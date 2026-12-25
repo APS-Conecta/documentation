@@ -14,6 +14,12 @@ Esta página registra los cambios de farmacia que ve una persona usuaria o admin
 
 | Versión | Fecha | Cambio |
 |---|---|---|
+| 0.17.1 | 2026-12-25 | «Guardar» ya no pisa el cambio de otra persona: si el medicamento cambió después de abrir el formulario, no se guarda nada, el formulario lo dice y conserva lo que escribiste. |
+| 0.17.1 | 2026-12-25 | Una edición guardada mientras se aplica o se deshace una planilla ya no se pierde. Si la planilla retira ese medicamento, la edición se rechaza. |
+| 0.17.1 | 2026-12-25 | «Deshacer» un lote respeta un medicamento que alguien editó en el mismo segundo en que se aplicó. En los lotes aplicados antes de esta versión, una edición anterior a la actualización todavía se reconoce por su hora. |
+| 0.17.1 | 2026-12-25 | «Actualizado el … por …» nombra siempre a quien guardó el último cambio, también si tuvo que esperar a que terminara una importación. |
+| 0.17.1 | 2026-12-25 | Los nombres largos de categorías, niveles de lactancia y canales de abastece se leen completos. |
+| 0.17.1 | 2026-12-25 | Para scripts: `?search=` busca `%`, `_` y `?` tal como se escriben, y responde 400 a un texto que no es UTF-8. |
 | 0.17.0 | 2026-12-24 | **Antes de actualizar:** la etiqueta de auditoría en `nextcloud.log` pasa de `HIPAA_AUDIT` a `FARMACIA_AUDIT`: una búsqueda o una alerta debe buscar las dos. |
 | 0.17.0 | 2026-12-24 | **Antes de actualizar:** una revisión de importación abierta en el navegador durante la actualización se recarga: sin recargar, «Aplicar» no aplica nada si el lote cambia o restaura un medicamento. Después se abre el lote desde «Lotes recientes» y se marca de nuevo. |
 | 0.17.0 | 2026-12-24 | **Antes de actualizar:** para scripts: `POST /import/{id}/apply` no aplica nada cuando el lote cambia o restaura un medicamento y `marks` no devuelve el `mark` que la revisión entregó con esa fila. `occ farmacia:import --apply` no lo necesita. |

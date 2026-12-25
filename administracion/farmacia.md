@@ -4,7 +4,7 @@ audiencia: administracion
 apps: [farmacia, gestion-aio]
 resumen: "Activar Farmacia, dar permiso para editar la lista de medicamentos, importar una planilla desde el servidor y saber qué guarda la aplicación."
 perfil: Administradores de la suite en el establecimiento
-version: Farmacia 0.17.0
+version: Farmacia 0.17.1
 ---
 # Administrar Farmacia
 
@@ -105,7 +105,7 @@ No guarda datos de pacientes, stock ni vencimientos.
 
 | Dónde | Qué contiene | Datos de una persona |
 |---|---|---|
-| Tabla `oc_farmacia_medication` | Los medicamentos: identificación, seguridad, uso clínico, comentarios, disponibilidad y si están retirados. | Sí: la cuenta que hizo el último cambio. |
+| Tabla `oc_farmacia_medication` | Los medicamentos: identificación, seguridad, uso clínico, comentarios, disponibilidad, si están retirados y, cuando el último cambio vino de una importación, cuál fue. | Sí: la cuenta que hizo el último cambio. |
 | Tablas `oc_farmacia_category`, `oc_farmacia_breastfeeding` y `oc_farmacia_abastece` | Las categorías, los niveles de lactancia y los canales. | No |
 | Tablas `oc_farmacia_medication_ges`, `oc_farmacia_medication_restriction` y `oc_farmacia_medication_abastece` | Los números GES, las restricciones y los canales de cada medicamento. | No |
 | Tabla `oc_farmacia_import` | Cada importación: archivo, fechas y cantidades. | Sí: la cuenta o el nombre de quien importó. |

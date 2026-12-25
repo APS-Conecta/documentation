@@ -14,6 +14,17 @@ Esta página registra los cambios de territorio que ve una persona usuaria o adm
 
 | Versión | Fecha | Cambio |
 |---|---|---|
+| 0.84.2 | 2026-12-25 | «Deshacer» una importación alcanza también a los registros que nadie editó, aunque después se haya redibujado un sector a su alrededor, y «Importaciones recientes» llama «Reasignación automática» a cada redibujo. |
+| 0.84.2 | 2026-12-25 | La hoja que sale con «Imprimir» lleva el nombre del establecimiento. |
+| 0.84.2 | 2026-12-25 | Al revisar una planilla ODS se puede elegir «Sector» para corregir la clasificación de un sector exportado. |
+| 0.84.2 | 2026-12-25 | Al medir o dibujar, un clic sobre el pin de un lugar agrega ese punto y no cierra la figura. |
+| 0.84.2 | 2026-12-25 | Esc cancela lo elegido en «Agregar» antes del primer clic. |
+| 0.84.2 | 2026-12-25 | En un teléfono se ven completos «Cancelar» y los demás botones al agregar, dibujar o medir. |
+| 0.84.2 | 2026-12-25 | Un lector de pantalla anuncia un grupo de pines como «3 lugares». |
+| 0.84.1 | 2026-12-23 | Al dibujar una línea o un área, o al medir, un clic sobre un pin o un grupo de pines agrega un punto y no acerca el mapa. |
+| 0.84.1 | 2026-12-23 | La hoja «Clasificación» de la planilla ODS y sus listas incluyen «Sector». |
+| 0.84.1 | 2026-12-23 | El formulario de un registro sin coordenadas dice que se encuentra con el cuadro de búsqueda y en «Tabla». |
+| 0.84.1 | 2026-12-23 | Si no se puede quitar una subcategoría, el mensaje dice cómo encontrar los registros que la usan. |
 | 0.84.0 | 2026-12-22 | «Agregar» dibuja líneas y áreas punto por punto, con la longitud o la superficie a la vista, «Deshacer último punto», «Terminar» y «Cancelar»; un área puede ser un sector o un área personalizada. |
 | 0.84.0 | 2026-12-22 | Un sector registra su población inscrita y la fecha del conteo, que aparecen en su ficha, en «Análisis» y en las exportaciones ODS, GeoJSON y CSV. |
 | 0.83.0 | 2026-12-19 | La aplicación usa la disposición de Nextcloud: navegación con «Mapa», «Tabla» y «Análisis», lista «En esta vista» por categoría y un cuadro de búsqueda flotante que filtra la tabla. |
