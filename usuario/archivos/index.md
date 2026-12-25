@@ -9,7 +9,7 @@ resumen: "Las cuatro áreas de carpetas de equipo del establecimiento, quién le
 
 ## Resumen
 
-La aplicación **Archivos** guarda los documentos del establecimiento. Esta sección reúne el manual de Archivos de la plataforma base: el acceso, la gestión, la colaboración y la seguridad. Al final, la sección «En APS Conecta Gestión» describe cómo la suite organiza los documentos de un centro de salud: cuatro áreas de carpetas de equipo, sus permisos y las convenciones de trabajo.
+La aplicación **Archivos** guarda los documentos del establecimiento. Esta sección reúne el manual de Archivos de la plataforma base: el acceso, la gestión, la colaboración y la seguridad. La sección «En APS Conecta Gestión» describe cómo la suite organiza los documentos de un centro de salud: cuatro áreas de carpetas de equipo, sus permisos y las convenciones de trabajo.
 
 ## En APS Conecta Gestión
 

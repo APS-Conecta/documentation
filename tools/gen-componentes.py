@@ -7,7 +7,7 @@ script adds what the code knows, at build time, from the suite checkout under AP
 
   version    app release version (the roster checkout of the app's own repo); "—" for store apps,
              whose version the installer resolves at install time; image tag (the FROM base of the
-             suite image, or the server ENV for the Nextcloud row)
+             suite image); the Nextcloud row names the version the suite ships (upstreamlib)
   drift      every app of the suite manifest (aps/provisionador/apps.json), of the «IA» step
              (IA_APP in aps/provisionador/steps/local_ai.py, which installs it off the manifest)
              or of a shipped AIO container's switch, every base image of the suite's shipped
@@ -33,10 +33,11 @@ from typing import NoReturn
 
 import yaml
 
+import upstreamlib as u
+
 ROOT = Path(__file__).resolve().parent.parent
 KINDS = {"image", "app", "own-app", "fork", "asset", "data"}
 FROM_RE = re.compile(r"^FROM\s+(\S+)", re.M)
-NC_ENV_RE = re.compile(r"^ENV NEXTCLOUD_VERSION=(\S+)", re.M)
 
 
 def org() -> Path:
@@ -71,11 +72,6 @@ def base_images(containers_dir: Path, shipped: set[str]) -> dict[str, str]:
                 name, tag = ref, "latest"
             out.setdefault(name, tag)
     return out
-
-
-def nc_server_version(nextcloud_dockerfile: str) -> str:
-    m = NC_ENV_RE.search(nextcloud_dockerfile)
-    return m.group(1) if m else ""
 
 
 def manifest_apps(apps_json: str) -> set[str]:
@@ -234,8 +230,6 @@ def gather():
         fail(f"checkout de gestion-aio ausente: {suite} (clonar la nómina bajo APS_ORG_ROOT)")
     shipped = shipped_images((suite / "php" / "containers.json").read_text(encoding="utf-8"))
     imgs = base_images(suite / "Containers", shipped)
-    nc_version = nc_server_version(
-        (suite / "Containers" / "nextcloud" / "Dockerfile").read_text(encoding="utf-8"))
     apps = suite_apps(suite, rows, shipped)
     catalog_rows = yaml.safe_load((ROOT / "catalogo.yml").read_text(encoding="utf-8"))[
         "repos"
@@ -247,7 +241,7 @@ def gather():
         # transfer (AIO → the suite repository), not a second patch queue to track.
         and not str(r.get("status", "")).startswith("Absorbido")
     }
-    return rows, imgs, nc_version, apps, forks, catalog_rows
+    return rows, imgs, u.server_version(), apps, forks, catalog_rows
 
 
 def main() -> int:
@@ -316,7 +310,7 @@ def selftest() -> int:
     assert drift(rows, imgs, apps | {"totem"}, set()) == [
         "manifest app totem ships but has no componentes.yml row"
     ]
-    assert drift(rows[1:], imgs, apps, set()) == []  # the nextcloud row reads the ENV, not drift
+    assert drift(rows[1:], imgs, apps, set()) == []  # the nextcloud row reads the suite's image, not drift
     gone = rows + [{"name": "G", "kind": "image", "id": "gone", "upstream": "https://x", "licence": "MIT"}]
     assert drift(gone, dict(imgs, php="x"), apps, set()) == [
         "componentes.yml lists base image gone, which no longer ships"
@@ -338,7 +332,6 @@ def selftest() -> int:
     switched = [{"kind": "app", "id": "spreed", "container": "talk"}, {"kind": "app", "id": "calendar"}]
     assert aio_apps(switched, {"talk", "redis"}) == {"spreed"}
     assert aio_apps(switched, {"redis"}) == set()
-    assert base_images.__doc__ and nc_server_version("ENV NEXTCLOUD_VERSION=34.0.5\n") == "34.0.5"
     assert manifest_apps('[{"id": "intravox", "source": "fork"}, {"id": "calendar", "source": "store"}]') == {"intravox", "calendar"}
     # «IA»'s app ships with its step, off the manifest: its id, a literal or a module constant
     assert ia_step_apps('IA = "ia"\nIA_APP = {\n    "id": IA,\n    "name": "IA",\n    "source": "own",\n}\n') == {"ia"}

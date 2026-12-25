@@ -9,7 +9,7 @@ resumen: "La aplicación Contactos como directorio del personal: las cuentas del
 
 ## Resumen
 
-La aplicación **Contactos** guarda libretas de direcciones, contactos y equipos. Esta página reúne su manual en la plataforma base y, al final, cómo sirve en APS Conecta Gestión de directorio del personal del establecimiento.
+La aplicación **Contactos** guarda libretas de direcciones, contactos y equipos. Esta página reúne su manual en la plataforma base y explica cómo sirve en APS Conecta Gestión de directorio del personal del establecimiento.
 
 ## En APS Conecta Gestión
 
