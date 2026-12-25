@@ -39,7 +39,7 @@ Para el equipo de informática municipal.
 Para quien administra la suite en el centro.
 
 - [Personas, equipos y permisos](administracion/usuarios-y-grupos/index.md)
-- [Quién puede hacer qué](administracion/seguridad.md)
+- [Quién puede hacer qué](administracion/permisos.md)
 - [Configurar cada aplicación](administracion/aplicaciones.md)
 :::
 

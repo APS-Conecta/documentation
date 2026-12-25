@@ -16,6 +16,7 @@ repos:
     manuals:
       - administracion/arquitectura.md
       - administracion/usuarios-y-grupos/index.md
+      - administracion/permisos.md
       - administracion/oficina/index.md
       - administracion/seguridad.md
       - administracion/aio.md
