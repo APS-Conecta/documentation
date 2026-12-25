@@ -64,9 +64,13 @@ Cada uno es un archivo de `aps/suite/lib/Steps/`, y se ejecutan en el orden de s
 
 Un paso ya ejecutado no se repite en ese servidor.
 Un paso al que le falta algo queda pendiente y los siguientes continúan: `0003-menu` espera el color del menú, `0009-establishment`, el centro, y `0010-search`, que `fulltextsearch` esté habilitada.
-Un paso que falla detiene los que vienen después.
+Un paso que falla también queda pendiente y los siguientes continúan; en cambio, un paso del Provisionador que falla deja en espera a los que lo necesitan.
 
-**Si «Pasos de la suite» queda en rojo**, presiona «Reintentar»: ejecuta solo los pasos pendientes.
+**Si uno de estos pasos falla**, la comprobación «Pasos de la suite» de «Configuraciones de administración → Vista general» muestra un error con el nombre del paso y su motivo.
+El paso se ejecuta de nuevo al presionar «Reintentar» en el asistente o, si la instalación ya terminó, en la próxima actualización de la suite, y el error desaparece cuando se ejecuta sin fallar.
+Si sigue después de esa actualización, contacta a APS Conecta.
+
+**Si «Pasos de la suite» queda en rojo en el asistente**, presiona «Reintentar»: ejecuta solo los pasos pendientes.
 Si el motivo dice que AIO desactivó la búsqueda de texto completo, o si el paso vuelve a fallar, contacta a APS Conecta.
 
 **Si cambias uno de estos ajustes**, la suite conserva tu cambio, también al actualizarse, con estas excepciones:
