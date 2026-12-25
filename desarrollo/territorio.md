@@ -43,7 +43,7 @@ El paso es idempotente, porque cada escritura tiene su propia guarda: el cursor 
 
 ### En APS Conecta Gestión
 
-APS Conecta Gestión instala Territorio entre sus aplicaciones propias: viene en la imagen de Nextcloud de la suite, en la versión que fija `aps/pins.json` de gestion-aio.
+APS Conecta Gestión instala Territorio entre sus aplicaciones propias: viene en la imagen de la suite, en la versión que fija `aps/pins.json` de gestion-aio.
 La instalación no elige la comuna: la administración la elige en los ajustes de Territorio, que guardan `comuna_cut` y `comuna_name`; un `comuna_cut` vacío se lee como «sin elegir» y desarma el rechazo de archivos de otra comuna.
 El mapa base no se configura: Territorio carga las teselas de OpenStreetMap directamente y deriva la vista inicial del código CUT de la comuna elegida.
 {doc}`/administracion/aprovisionamiento` describe los pasos de instalación del Provisionador.

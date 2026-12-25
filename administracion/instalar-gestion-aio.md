@@ -290,8 +290,8 @@ Un servicio de copias con Borg ya tiene Borg y el usuario: pide solo la clave p�
 :::
 
 1. Revisar el resumen.
-2. En «Aplicaciones opcionales», marcar las que usará el establecimiento: Farmacia, Estadística, Tótem, Recursos Humanos o «IA». La elección del primer «Instalar» queda fija.
-3. En «IA local», marcarla si el establecimiento la usará. Sin marcar, queda desactivada.
+2. En «Aplicaciones opcionales», marcar las que usará el establecimiento: Farmacia, Estadística, Tótem o Recursos Humanos. La elección del primer «Instalar» queda fija.
+3. En «IA local», marcarla si el establecimiento la usará: activa también la aplicación «IA». Sin marcar, queda desactivada.
 4. Presionar «Instalar».
 
 Los componentes se instalan siempre: «Talk», «Euro-Office», «Imaginary» (vistas previas de imágenes), «ClamAV (antivirus)» y «Búsqueda de texto completo». Si el servidor alcanza el mínimo de grabación de Requisitos, la lista incluye además el «Grabador de Talk», sin que haya que elegirlo. Los demás componentes opcionales de AIO, HaRP entre ellos, quedan desactivados.

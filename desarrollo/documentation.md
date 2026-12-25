@@ -101,7 +101,7 @@ Un bloque tejido es la directiva `{upstream}`, que actúa a la vez como marcador
 
 ### El nombre del producto
 
-`_ext/rebrand.py` reemplaza `Nextcloud` por «APS Conecta Gestión» en cada página al leerla, antes de que Sphinx reúna los títulos, así que el texto, los encabezados, la navegación y el índice de búsqueda llevan el nombre del producto. No reemplaza el código, el HTML crudo, el texto de las URL, las líneas de atribución, el rol `{vendor}`, el texto de los enlaces al sitio del fabricante, los nombres legales y de producto de `rename.keep` ni las páginas de `rename.exempt_pages`, que hoy son solo el aviso legal. Los clientes de escritorio, Android e iOS conservan su nombre de tienda mediante `{vendor}`. `tools/rebrand-check.py` prueba la regla desde fuera sobre `_build/html`, de modo que también detecta una plantilla o un generador que se salte la transformación.
+`_ext/rebrand.py` reemplaza `Nextcloud` por «APS Conecta Gestión» en cada página al leerla, antes de que Sphinx reúna los títulos, así que el texto, los encabezados, la navegación y el índice de búsqueda llevan el nombre del producto. No reemplaza el código, el HTML crudo, el texto de las URL, las líneas de atribución, el rol `{vendor}`, el texto de los enlaces al sitio del fabricante, los nombres legales y de producto de `rename.keep` ni las páginas de `rename.exempt_pages`, que hoy son solo el aviso legal. Los clientes de escritorio, Android e iOS conservan su nombre de tienda mediante `{vendor}`, y también la imagen de contenedor del fabricante; la propia es «la imagen de la suite». `tools/rebrand-check.py` prueba la regla desde fuera sobre `_build/html`, de modo que también detecta una plantilla o un generador que se salte la transformación.
 
 ### Generadores
 

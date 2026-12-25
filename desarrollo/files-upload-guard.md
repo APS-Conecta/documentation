@@ -8,7 +8,7 @@ resumen: "Protección de cargas WebDAV para Nextcloud 34: preparación temporal,
 
 ## Resumen
 
-[files-upload-guard](https://github.com/APS-Conecta/files-upload-guard) es el componente interno que conserva el archivo anterior cuando una carga WebDAV se rechaza y prepara el primer acceso a las carpetas de equipo. [gestion-aio](https://github.com/APS-Conecta/gestion-aio) lo instala entre las aplicaciones por defecto de APS Conecta Gestión: viene en la imagen de Nextcloud de la suite, en la versión que fija `aps/pins.json`.
+[files-upload-guard](https://github.com/APS-Conecta/files-upload-guard) es el componente interno que conserva el archivo anterior cuando una carga WebDAV se rechaza y prepara el primer acceso a las carpetas de equipo. [gestion-aio](https://github.com/APS-Conecta/gestion-aio) lo instala entre las aplicaciones por defecto de APS Conecta Gestión: viene en la imagen de la suite, en la versión que fija `aps/pins.json`.
 
 ## Tabla
 

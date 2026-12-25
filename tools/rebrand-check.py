@@ -5,7 +5,8 @@ Reads every page of _build/html as a reader sees it and fails on any «Nextcloud
 places the rename rule leaves alone: code (<code>, <pre>), scripts and styles, attribution lines
 (class `atribucion`), the vendor ({vendor} role, links to `rename.keep_hosts`), the legal and
 product names upstream.yml `rename.keep` lists, and the pages `rename.exempt_pages` names. Also
-fails on a store client (desktop, Android, iOS) named as the product: name_problems.
+fails on a store client (desktop, Android, iOS) or a container image named as the product:
+name_problems.
 Proves _ext/rebrand.py from the outside, so a page that bypasses the transform (a template, a
 generator writing raw HTML) is caught too.
 
@@ -85,12 +86,16 @@ def name_problems(text: str, cfg: dict) -> list[str]:
     """A store client named as the product: «el cliente de escritorio de APS Conecta Gestión». The
     desktop, Android and iOS clients ship as «Nextcloud», so the source writes {vendor}`Nextcloud`
     (owner, 2026-10-10, documentation#136). HTTP and web clients, accounts and platform libraries
-    are the product itself and keep the rename."""
+    are the product itself and keep the rename. A container image named as the product («la imagen de
+    APS Conecta Gestión de la suite») fails too: our own is «la imagen de la suite», the vendor's names
+    {vendor}`Nextcloud`. One followed by a version («… Gestión 34») comes from an app's README, which
+    has no role to mark it, and passes."""
     product = re.escape(cfg["rename"]["to"])
     gap = r"((?:\s+(?!cuenta\b|web\b|HTTP\b)[^\s.;:]+){0,4}?)"
     client = re.compile(r"\b(?:clientes?|aplicaci[oó]n(?:es)? m[oó]vil(?:es)?)\b(?!\s+(?:HTTP|web)\b)" + gap + r"\s+de " + product)
     library = re.compile(r"\bbibliotecas? de (?:Android|iOS) de " + product)
-    return [m.group(0) for pat in (client, library) for m in pat.finditer(text)]
+    image = re.compile(r"\bim[aá]gen(?:es)?(?:\s+propias?)?\s+de\s+" + product + r"(?!\s+\d)", re.I)
+    return [m.group(0) for pat in (client, library, image) for m in pat.finditer(text)]
 
 
 def main(argv: list[str]) -> int:
@@ -111,7 +116,7 @@ def main(argv: list[str]) -> int:
             print(f"ERROR {rel}: «…{' '.join(hit.split())}…»")
             found += 1
         for hit in name_problems(text, cfg):
-            print(f"ERROR {rel}: «{hit}» — a store client keeps {{vendor}}`Nextcloud`")
+            print(f"ERROR {rel}: «{hit}» — a store client or the vendor's image keeps {{vendor}}`Nextcloud`; ours is «la imagen de la suite»")
             found += 1
     print(f"[rebrand-check] {found} leftover(s)")
     return 1 if found else 0
