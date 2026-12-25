@@ -61,13 +61,12 @@ Todo está en la base de datos, en nueve tablas `farmacia_*`. {doc}`/administrac
 
 ### Lo que se rompe con facilidad
 
-- **Un campo nuevo en el medicamento.** Pasa por muchas partes: la migración, `lib/Db/Medication.php`, `MedicationService`, las columnas de `CsvReader` y `CsvWriter`, `ImportService` y, en `src/`, `payload.js`, `import.js`, `print.js`, `MedicationList.vue` y `MedicationDetail.vue`. Un campo sin columna no viaja en la planilla, y la importación deja su valor guardado como está.
+- **Un campo nuevo en el medicamento.** Pasa por muchas partes: la migración, `lib/Db/Medication.php`, `MedicationService`, las columnas de `CsvReader` y `CsvWriter`, `ImportService`, el `@return` de `ApiController` (y después `make openapi`), la lista `SERVED` de `ApiContractTest` y, en `src/`, `payload.js`, `import.js`, `print.js`, `MedicationList.vue`, `MedicationDetail.vue` e `ImportPage.vue`, que nombra las columnas de la planilla. Un campo sin columna no viaja en la planilla, y la importación deja su valor guardado como está.
 - **La revisión y la aplicación de una planilla.** Las dos calculan lo que se guardará con `ImportService::derivedInput()`. Si una deja de usarlo, la revisión promete algo distinto de lo que se escribe.
 - **La hora del último cambio.** `MedicationMapper` hace que cada escritura suba `updated_at` al menos un segundo. El formulario lo compara para no pisar el cambio de otra persona. Una escritura directa en la tabla rompe esa protección.
 - **El lote que escribió por última vez.** «Deshacer» deja como está un medicamento cuyo `last_batch_id` ya no es el del lote. También lo mantiene `MedicationMapper`.
 - **Las transacciones anidadas.** Un `rollBack()` interior revierte también la exterior. `ApplyRollbackTest` lo comprueba.
 - **Los nombres de categorías y canales.** El `slug` no cambia al renombrarlos, y la planilla se compara con el `slug`. Tras un cambio de nombre, una planilla exportada vuelve con problemas en esas filas.
-- **El orden de las rutas.** `/import/batches` va antes que `/import/{id}` en `appinfo/routes.php`.
 
 Los cambios visibles de cada versión están en {doc}`/proyecto/novedades/farmacia`.
 
@@ -148,7 +147,7 @@ Los datos iniciales van en `lib/Migration/EnsureSeedData.php`, no en el `postSch
 | La base de datos, la importación, los permisos o dos escrituras a la vez | `tests/integration/`, contra la instancia |
 | Una respuesta de la API | `scripts/smoke.sh`, contra la instancia |
 
-1. Corre las pruebas de la interfaz: `npm test`. Para un solo archivo: `npx vitest run src/filters.test.js`.
+1. Corre las pruebas de la interfaz: `npm test -- --exclude 'vendor/**'`. La opción deja fuera las pruebas de aps-common que `make test` y `make deps` copian en `vendor/`. Para un solo archivo: `npx vitest run src/filters.test.js`.
 2. Corre el estilo y las pruebas unitarias de PHP: `make test`.
 3. Compila la interfaz: `npm run build`.
 4. Levanta la instancia: `make instance-up`.
@@ -156,7 +155,7 @@ Los datos iniciales van en `lib/Migration/EnsureSeedData.php`, no en el `postSch
 6. Corre la integración: `make integration`.
 7. Elimina la instancia y sus datos: `make instance-clean`.
 
-El paso 2 instala las dependencias de PHP en `vendor/`, que también usa la integración. Si corres solo la integración, instálalas antes con `make deps`. Desde ese momento `npm test` falla, porque encuentra ahí las pruebas de aps-common. Exclúyelas: `npm test -- --exclude 'vendor/**'`.
+El paso 2 instala las dependencias de PHP en `vendor/`, que también usa la integración. Si corres solo la integración, instálalas antes con `make deps`.
 
 La integración necesita una lista sin medicamentos. Si cargaste datos de ejemplo, corre antes `make instance-clean` y `make instance-up`.
 
