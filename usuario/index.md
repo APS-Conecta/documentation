@@ -21,11 +21,12 @@ Se pueden compartir uno o más archivos y carpetas del equipo y sincronizarlos c
 [Ayuda a traducir](https://explore.transifex.com/nextcloud/nextcloud-user-documentation/).
 ````
 
-Las páginas se agrupan por lo que haces con ellas: usar las aplicaciones del centro, trabajar con archivos y documentos, comunicarte y organizar tu agenda, y cuidar tu cuenta.
+Si es tu primer día, empieza por {doc}`primeros-pasos`. Las demás páginas se agrupan por lo que haces con ellas: usar las aplicaciones del centro, trabajar con archivos y documentos, comunicarte y organizar tu agenda, y cuidar tu cuenta.
 
 ```{toctree}
 :maxdepth: 1
 
+Primeros pasos <primeros-pasos>
 Aplicaciones del centro <aplicaciones>
 Archivos y documentos <archivos-y-documentos>
 Comunicación y agenda <comunicacion-y-agenda>

@@ -14,7 +14,7 @@ tipo: explicacion
 
 Para el personal clínico y administrativo.
 
-- [Primeros pasos](usuario/interfaz-web.md)
+- [Primeros pasos](usuario/primeros-pasos.md)
 - [Guías de cada aplicación](usuario/index.md)
 - [Archivos, mensajes y calendario](usuario/archivos/index.md)
 :::

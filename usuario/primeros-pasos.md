@@ -1,0 +1,143 @@
+---
+tipo: guia
+audiencia: usuario
+apps: [gestion-aio]
+resumen: "El primer día en la suite: iniciar sesión, cambiar la contraseña, abrir las aplicaciones, encontrar tus archivos, escribir en Talk y ver el calendario."
+perfil: Personal clínico y administrativo
+version: Nextcloud 34.0.5
+---
+# Primeros pasos
+
+Esta página te acompaña en tu primer día en APS Conecta Gestión, la suite de tu centro.
+Al terminar habrás cambiado tu contraseña, encontrado tus archivos, escrito a un colega y revisado el calendario.
+
+## Requisitos
+
+- La dirección de la suite, tu nombre de cuenta y tu primera contraseña. Te los entrega la administración del centro.
+- Un navegador actualizado: Chrome, Edge, Firefox o Safari.
+
+La suite no es una ficha clínica: no guardes ni escribas en ella datos de pacientes.
+
+## Pasos
+
+### Iniciar sesión
+
+:::{figure} ../capturas/inicio-de-sesion.png
+:alt: Página de inicio de sesión con el nombre del centro, los campos de cuenta y contraseña, «Iniciar sesión» y «¿Contraseña olvidada?».
+
+La página de inicio de sesión, con el nombre de un centro de ejemplo.
+:::
+
+1. Abre en el navegador la dirección de la suite.
+2. Escribe tu cuenta en {guilabel}`Nombre de cuenta o correo electrónico`.
+3. Escribe tu {guilabel}`Contraseña`.
+4. Presiona {guilabel}`Iniciar sesión`. Se abre «Inicio», la portada de la intranet del centro.
+
+### Cambiar la contraseña
+
+:::{figure} ../capturas/primeros-pasos-contrasena.png
+:alt: «Seguridad», en los ajustes personales, con los campos «Contraseña actual» y «Nueva contraseña» y el botón «Cambiar contraseña».
+
+{guilabel}`Seguridad`, dentro de los ajustes de tu cuenta.
+:::
+
+Cambia la contraseña que recibiste antes de seguir: la suite no te obliga, y otra persona la conoce.
+
+1. Presiona el círculo con tus iniciales, arriba a la derecha.
+2. Selecciona {guilabel}`Ajustes`.
+3. Selecciona {guilabel}`Seguridad`.
+4. Escribe la contraseña que recibiste en {guilabel}`Contraseña actual`.
+5. Escribe una de al menos 10 caracteres en {guilabel}`Nueva contraseña`.
+6. Presiona {guilabel}`Cambiar contraseña`. Aparece «Guardado».
+
+En un teléfono, la columna de la izquierda puede estar cerrada, aquí y en las aplicaciones: ábrela con {guilabel}`Abrir navegación`, el botón bajo el menú de aplicaciones.
+
+### Abrir una aplicación
+
+:::{figure} ../capturas/primeros-pasos-menu.png
+:alt: El menú de aplicaciones abierto a la izquierda, con Archivos, Territorio, Epidemiología, Calendario, Contactos, Recursos Humanos y Talk, entre otras.
+
+El menú de aplicaciones de un centro de ejemplo.
+:::
+
+1. Abre el menú de aplicaciones, arriba a la izquierda.
+2. Selecciona la aplicación.
+
+Cada centro elige parte de sus aplicaciones, así que tu menú puede ser distinto del de la imagen.
+Para volver a «Inicio», presiona el logotipo de la barra superior.
+{doc}`/usuario/aplicaciones` reúne la guía de cada aplicación del centro.
+
+### Encontrar tus archivos
+
+:::{figure} ../capturas/primeros-pasos-archivos.png
+:alt: «Todos los archivos» con las carpetas Intranet, Protocolos y normativa, REM, Sectores y Unidades.
+
+{guilabel}`Archivos` en una cuenta nueva.
+:::
+
+1. En el menú de aplicaciones, selecciona {guilabel}`Archivos`.
+2. Abre {guilabel}`Unidades` o {guilabel}`Sectores`.
+3. Abre la carpeta de tu unidad o de tu sector.
+4. Presiona un documento para abrirlo.
+
+Los documentos del centro están en las carpetas de equipo, que comparte el personal. Un archivo que guardas fuera de ellas solo lo ves tú.
+{doc}`/usuario/archivos/index` explica qué va en cada carpeta.
+
+### Escribir en Talk
+
+:::{figure} ../capturas/primeros-pasos-talk.png
+:alt: Una conversación de Talk entre dos personas de ejemplo, con la lista de conversaciones a la izquierda y el campo para escribir al pie.
+
+Una conversación de ejemplo en Talk.
+:::
+
+1. En el menú de aplicaciones, selecciona {guilabel}`Talk`.
+2. En {guilabel}`Buscar …`, escribe el nombre de la persona.
+3. Selecciona a la persona bajo «Usuarios».
+4. Escribe tu mensaje en el campo al pie de la conversación.
+5. Presiona {guilabel}`Enviar mensaje`, la flecha al lado del campo.
+
+La respuesta llega a la misma conversación, que queda en la lista de la izquierda.
+
+### Ver el calendario
+
+:::{figure} ../capturas/primeros-pasos-calendario.png
+:alt: El calendario de diciembre de 2026 con reuniones, un taller y visitas de ejemplo, y a la izquierda el calendario compartido «Sector Sol».
+
+El mes en {guilabel}`Calendario`, con un calendario compartido de ejemplo.
+:::
+
+1. En el menú de aplicaciones, selecciona {guilabel}`Calendario`. Se abre en el mes actual.
+2. Presiona un evento para ver su hora y su lugar.
+3. Presiona la flecha a la derecha del mes para ver el siguiente.
+4. Presiona {guilabel}`Hoy` para volver.
+
+Los calendarios que un equipo compartió contigo aparecen bajo «Calendarios compartidos».
+
+### Cerrar sesión
+
+1. Presiona el círculo con tus iniciales.
+2. Selecciona {guilabel}`Cerrar sesión`.
+
+La sesión también termina sola después de 15 minutos sin uso, aunque la página quede abierta. Talk es la excepción: mientras esté abierto, la mantiene activa.
+En un computador compartido, ciérrala siempre al irte: mientras siga activa, otra persona podría usar tu cuenta.
+
+### Pedir ayuda
+
+1. Anota la aplicación, la hora y el mensaje que viste.
+2. Pide ayuda a la administración del centro con esos datos.
+
+Si perdiste la contraseña, también puede ayudarte tu jefatura.
+
+## Problemas frecuentes
+
+| Lo que ves | Qué hacer |
+|---|---|
+| «Nombre de usuario o contraseña incorrecto.» | Escribe otra vez los dos datos. El ojo del campo muestra la contraseña que escribiste. |
+| Olvidaste la contraseña | Pide en persona una temporal a tu jefatura o a la administración del centro, y cámbiala al entrar. La suite no envía correos para recuperarla. |
+| «Contraseña incorrecta» al cambiarla | Lo que escribiste en {guilabel}`Contraseña actual` no es la contraseña con que entraste. Escríbela otra vez. |
+| El navegador pide más caracteres en {guilabel}`Nueva contraseña` | Usa al menos 10. |
+| «Esta contraseña está entre las 1,000,000 más comunes. …» | Elige otra, que no sea una palabra o una serie conocida. |
+| La suite pide iniciar sesión otra vez | Pasaron 15 minutos sin uso. Inicia sesión de nuevo. |
+| No ves la carpeta de tu unidad o de tu sector | Pide a la administración del centro que revise los permisos de tu cuenta. |
+| Una aplicación no está en tu menú | Pregunta a la administración del centro si está instalada. |
