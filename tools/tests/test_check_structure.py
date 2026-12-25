@@ -94,6 +94,25 @@ class CheckStructureTest(unittest.TestCase):
             self.problems("desarrollo/x.md", page("referencia", "desarrollo", "[territorio]", "Corta.", "", esqueleto="x")),
         )
 
+    def test_the_aps_part_comes_before_nextclouds_text_under_its_own_title(self):
+        resumen, aps = "## Resumen\n\nUno.\n\n", "## En APS Conecta Gestión\n\nDos.\n\n"
+        manual = "## Manual de la plataforma base\n\n"
+        block = "````{upstream} admin_manual/x.rst@sha\n### Instalación\n\nTres.\n````\n\n"
+        expected = "el texto de Nextcloud va bajo «Manual de la plataforma base», después de «En APS Conecta Gestión»"
+        passes = {"in order": resumen + aps + manual + block, "two blocks": resumen + aps + manual + block + block,
+                  "Nextcloud's text alone": resumen + block, "the APS part alone": resumen + aps}
+        fails = {"APS part below": resumen + block + aps, "no title": resumen + aps + block,
+                 "title and block above": resumen + manual + block + aps,
+                 "one block outside": resumen + block + aps + manual + block}
+        for rel in ("administracion/x.md", "administracion/index.md"):
+            for case, body in {**passes, **fails}.items():
+                with self.subTest(rel=rel, case=case):
+                    found = self.problems(rel, page("guia", "administracion", "[gestion-aio]", "Corta.", body, esqueleto="plataforma"))
+                    if case in fails:
+                        self.assertIn(expected, found)
+                    else:
+                        self.assertEqual(found, [])
+
 
 class GuideRulesTest(unittest.TestCase):
     """The guide rules of desarrollo/documentation.md: perfil and version, optional sections, own words."""
