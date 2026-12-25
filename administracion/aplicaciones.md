@@ -32,7 +32,7 @@ Un temporizador del servidor, `aps-apps.timer`, ejecuta cada noche a las 06:15 U
 
 Cuando una aplicación no se instala, el paso «Aplicaciones» la nombra con su motivo mientras las demás se instalan. «Reintentar» instala las que fallaron.
 
-La instalación deshabilita además `nextcloud_announcements`, `firstrunwizard`, `survey_client` y `support` (paso «Tema y marca») y `dashboard` (paso «Página de bienvenida»); {doc}`/administracion/aprovisionamiento` describe cada paso.
+La instalación deshabilita además `nextcloud_announcements`, `firstrunwizard`, `survey_client` y `support` (paso «Pasos de la suite») y `dashboard` (paso «Página de bienvenida»); {doc}`/administracion/aprovisionamiento` describe cada paso. Cada actualización de la suite vuelve a deshabilitar las cuatro primeras.
 
 ## Manual de la plataforma base
 

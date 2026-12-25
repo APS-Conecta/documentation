@@ -20,32 +20,23 @@ Lo que un atacante busca es una cuenta del personal, un enlace público sin cont
 |---|---|---|
 | TLS en el nombre de la suite | La imagen Caddy de gestion-aio y el paso «Dirección de la suite» | La imagen Caddy, el proxy inverso de la suite, obtiene el certificado del nombre de la suite por el desafío DNS del servicio de nombres, sin abrir ningún puerto; la comprobación del paso espera a que la suite responda en ese nombre. |
 | `trusted_domains` | Entrypoint del contenedor `nextcloud-aio-nextcloud` | La plataforma rechaza un host no declarado; en cada arranque, el entrypoint de AIO escribe el dominio de la instalación. |
-| `remember_login_cookie_lifetime` en `0`, `session_lifetime` en `900` y `session_keepalive` en `false` | Paso «Pasos de la suite» | El formulario de inicio de sesión no ofrece recordar la sesión y el servidor la rechaza aunque se pida; una sesión termina tras 15 minutos sin uso, salvo con una de las pantallas de «La sesión en un computador compartido» abierta. |
+| `remember_login_cookie_lifetime` en `0` | Paso «Pasos de la suite» | El formulario de inicio de sesión no ofrece recordar la sesión y el servidor la rechaza aunque se pida. |
 | Tareas de fondo por `cron` | Paso «Pasos de la suite» | Las tareas de fondo corren desde el `cron` de AIO; las diarias más pesadas, en una ventana nocturna de cuatro horas que se cierra una hora antes de la copia de seguridad nocturna de AIO. |
 | `admin_audit` habilitada | Paso «Pasos de la suite» | Las acciones de administración quedan en el registro de auditoría. |
-| `survey_client` y `nextcloud_announcements` deshabilitadas | Paso «Tema y marca» | Quedan apagadas la encuesta de uso y los anuncios de {vendor}`Nextcloud`. |
+| `survey_client` y `nextcloud_announcements` deshabilitadas | Paso «Pasos de la suite» | Quedan apagadas la encuesta de uso y los anuncios de {vendor}`Nextcloud`; cada actualización de la suite las vuelve a deshabilitar. |
 | Sin firma de la tienda en aplicaciones propias y forks | La publicación de cada aplicación | Las publicaciones de la organización no llevan `appinfo/signature.json`: la {doc}`verificación de integridad </administracion/problemas/code-signing>` no puede verificarlas y no queda en rojo. El núcleo y las aplicaciones de tienda conservan su verificación. |
 | Aplicaciones propias y forks verificadas | La imagen de la suite | Una aplicación propia o fork viene en la imagen, en la versión que fija la suite. Su publicación se verifica al construir la imagen, antes de desempaquetarla: la clave de aplicaciones firmó sus sumas SHA256, que incluyen la del tarball. Una aplicación de tienda llega de la tienda abierta de {vendor}`Nextcloud`, como en {vendor}`Nextcloud` sin modificar. |
 | Archivo de contraseñas | Paso «Archivo de contraseñas» | La primera contraseña del administrador de la suite, la frase de paso de AIO, la contraseña de cifrado de su copia de seguridad y la primera contraseña de cada cuenta que crea la instalación quedan en `/var/lib/aps-conecta/provisionador/contrasenas.txt`, que solo `root` lee; el asistente lo entrega en «Listo». |
 
 ### La sesión en un computador compartido
 
-El servidor cuenta los 15 minutos desde la última consulta del navegador.
-Estas pantallas consultan por su cuenta, y la sesión no termina mientras una siga abierta, aunque no haya nadie frente al computador:
-
-- **Talk**: cualquiera de sus pantallas.
-- **Archivos**: un archivo de texto abierto, o una carpeta que muestra su descripción (`Readme.md`).
-- **Inicio**: una página en edición. Una página con el widget «Fuente» también puede mantenerla.
-- **Actividad** y **Territorio**: mientras su pestaña está a la vista.
-- **Tótem**: la ventanilla elegida, y la pantalla de la sala de espera si se abre en un navegador con la sesión iniciada.
-- **«IA»**: una reunión de «Escriba Virtual» abierta o en grabación, y una revisión en curso.
-- **Configuraciones de administración**: «Sistema» y «Registros».
+La suite no cierra ninguna sesión por tiempo. Mientras una de sus páginas siga abierta, la sesión sigue activa, aunque no haya nadie frente al computador.
+Solo rige el límite propio de {vendor}`Nextcloud`: una sesión termina tras 24 horas sin ninguna consulta del navegador, por ejemplo con el computador apagado o suspendido.
 
 En un box de atención, quien llega después puede usar esa cuenta.
-Además, una sesión que termina no borra la pantalla: lo que quedó abierto sigue a la vista.
 Por eso, en cada computador compartido:
 
-- Al irte, cierra la sesión de la suite con «Cerrar sesión», en el menú de tu cuenta. Cerrar solo la pestaña detiene las consultas, pero no cierra la sesión.
+- Al irte, cierra la sesión de la suite con «Cerrar sesión», en el menú de tu cuenta. Cerrar solo la pestaña no la cierra.
 - Si te alejas un momento, bloquea la pantalla del computador.
 - Configura el bloqueo automático de la pantalla en el sistema operativo: la suite no lo hace.
 
@@ -79,13 +70,13 @@ Estas medidas quedan en el valor por defecto de la imagen fijada, y cada una es 
 
 En la salida del paso 1:
 
-- en `system`, `remember_login_cookie_lifetime` vale `0`, `session_lifetime` vale `900`, `session_keepalive` vale `false` y `maintenance_window_start` vale `1`;
+- en `system`, `remember_login_cookie_lifetime` vale `0`, `maintenance_window_start` vale `1`, y `session_lifetime` y `session_keepalive` no aparecen;
 - en `apps`, `admin_audit` tiene `enabled` en `yes`, `nextcloud_announcements` y `survey_client` lo tienen en `no`, y `core` tiene `backgroundjobs_mode` en `cron`.
 
-La instalación fija todos estos valores; antes de «Listo» compara con la suite en marcha solo los de `nextcloud_announcements` y `survey_client`.
+La instalación deja todo así, pero su comprobación final no revisa estos valores.
 
 ## Problemas frecuentes
 
 | Lo que se ve | Qué significa | Qué hacer |
 |---|---|---|
-| Un valor de la salida difiere del que indica la verificación | Alguien lo cambió después de «Listo» | Volver a escribir el valor con `occ`, con el mismo comienzo del comando del paso 1, porque una actualización conserva el cambio: `config:system:set <clave> --type=integer --value=<valor>` para `remember_login_cookie_lifetime` y `session_lifetime` (`--type=boolean` en `session_keepalive`), `app:enable admin_audit` y `config:app:set core backgroundjobs_mode --value=cron`. `maintenance_window_start` vuelve solo a `1` cada vez que se inicia el contenedor de Nextcloud. Para `nextcloud_announcements` y `survey_client`, actualizar con el {doc}`comando único </administracion/instalar-gestion-aio>`: vuelve a ejecutar «Tema y marca», que las deshabilita. |
+| Un valor de la salida difiere del que indica la verificación | Alguien lo cambió después de «Listo» | Volver a escribir el valor con `occ`, con el mismo comienzo del comando del paso 1, porque una actualización conserva el cambio: `config:system:set remember_login_cookie_lifetime --type=integer --value=0`, `config:system:delete <clave>` para `session_lifetime` y `session_keepalive`, `app:enable admin_audit` y `config:app:set core backgroundjobs_mode --value=cron`. `maintenance_window_start` vuelve solo a `1` cada vez que se inicia el contenedor de Nextcloud. La próxima actualización de la suite deshabilita de nuevo `nextcloud_announcements` y `survey_client`; para no esperarla, `app:disable <aplicación>`. |

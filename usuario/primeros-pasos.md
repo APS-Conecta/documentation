@@ -119,8 +119,8 @@ Los calendarios que un equipo compartió contigo aparecen bajo «Calendarios com
 1. Presiona el círculo con tus iniciales.
 2. Selecciona {guilabel}`Cerrar sesión`.
 
-La sesión también termina sola después de 15 minutos sin uso, aunque la página quede abierta. Algunas pantallas la mantienen activa mientras están abiertas, como Talk.
-En un computador compartido, ciérrala siempre al irte: mientras siga activa, otra persona podría usar tu cuenta.
+La suite no cierra tu sesión por tiempo: mientras una página siga abierta, la sesión sigue activa.
+En un computador compartido, ciérrala siempre al irte: si queda abierta, otra persona podría usar tu cuenta.
 
 ### Pedir ayuda
 
@@ -138,7 +138,7 @@ Si perdiste la contraseña, también puede ayudarte tu jefatura.
 | «Contraseña incorrecta» al cambiarla | Lo que escribiste en {guilabel}`Contraseña actual` no es la contraseña con que entraste. Escríbela otra vez. |
 | El navegador pide más caracteres en {guilabel}`Nueva contraseña` | Usa al menos 10. |
 | «Esta contraseña está entre las 1,000,000 más comunes. …» | Elige otra, que no sea una palabra o una serie conocida. |
-| La suite pide iniciar sesión otra vez | Pasaron 15 minutos sin uso. Inicia sesión de nuevo. |
+| La suite pide iniciar sesión otra vez | Alguien cerró la sesión o el navegador, o el computador estuvo mucho tiempo apagado o suspendido. Inicia sesión de nuevo. |
 | La búsqueda de la barra superior se queda en «Buscando …», sin resultados | Escribiste antes de que la ventana terminara de abrirse. Escribe una letra más, o borra una, y la búsqueda se hace. |
 | No ves la carpeta de tu unidad o de tu sector | Pide a la administración del centro que revise los permisos de tu cuenta. |
 | Una aplicación no está en tu menú | Pregunta a la administración del centro si está instalada. |
