@@ -5,7 +5,7 @@ Reads every page of _build/html as a reader sees it and fails on any «Nextcloud
 places the rename rule leaves alone: code (<code>, <pre>), scripts and styles, attribution lines
 (class `atribucion`), the vendor ({vendor} role, links to `rename.keep_hosts`), the legal and
 product names upstream.yml `rename.keep` lists, and the pages `rename.exempt_pages` names. Also
-fails on a store client (desktop, Android, iOS) named as the product: client_problems.
+fails on a store client (desktop, Android, iOS) named as the product: name_problems.
 Proves _ext/rebrand.py from the outside, so a page that bypasses the transform (a template, a
 generator writing raw HTML) is caught too.
 
@@ -81,7 +81,7 @@ def vendor_titles(pages: list[str]) -> set[str]:
 
 
 
-def client_problems(text: str, cfg: dict) -> list[str]:
+def name_problems(text: str, cfg: dict) -> list[str]:
     """A store client named as the product: «el cliente de escritorio de APS Conecta Gestión». The
     desktop, Android and iOS clients ship as «Nextcloud», so the source writes {vendor}`Nextcloud`
     (owner, 2026-10-10, documentation#136). HTTP and web clients, accounts and platform libraries
@@ -110,7 +110,7 @@ def main(argv: list[str]) -> int:
         for hit in u.leftovers(text, cfg):
             print(f"ERROR {rel}: «…{' '.join(hit.split())}…»")
             found += 1
-        for hit in client_problems(text, cfg):
+        for hit in name_problems(text, cfg):
             print(f"ERROR {rel}: «{hit}» — a store client keeps {{vendor}}`Nextcloud`")
             found += 1
     print(f"[rebrand-check] {found} leftover(s)")

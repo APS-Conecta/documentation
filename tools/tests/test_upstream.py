@@ -309,17 +309,28 @@ class ClientNameTest(unittest.TestCase):
                 "El cliente de sincronización de escritorio de APS Conecta Gestión sube los cambios. "
                 "Sin la aplicación móvil de APS Conecta Gestión, siga estos pasos. "
                 "Los clientes oficiales de APS Conecta Gestión. La biblioteca de Android de APS Conecta Gestión.")
-        self.assertEqual(len(rebrand_check.client_problems(text, CFG)), 5)
+        self.assertEqual(len(rebrand_check.name_problems(text, CFG)), 5)
 
     def test_the_platform_keeps_the_product_name(self):
         text = ("Los clientes HTTP de APS Conecta Gestión. Varias aplicaciones cliente contra su cuenta de "
                 "APS Conecta Gestión. La biblioteca de Vue de APS Conecta Gestión. Las bibliotecas de "
                 "terceros de APS Conecta Gestión. El cliente web de APS Conecta Gestión.")
-        self.assertEqual(rebrand_check.client_problems(text, CFG), [])
+        self.assertEqual(rebrand_check.name_problems(text, CFG), [])
 
     def test_a_vendor_marked_client_passes(self):
         html = '<p>El cliente de escritorio de <span class="vendor">Nextcloud</span> sincroniza.</p>'
-        self.assertEqual(rebrand_check.client_problems(rebrand_check.visible_text(html), CFG), [])
+        self.assertEqual(rebrand_check.name_problems(rebrand_check.visible_text(html), CFG), [])
+
+    def test_a_renamed_image_is_reported(self):
+        text = ("Vienen en la imagen de APS Conecta Gestión de la suite. La imagen propia de APS Conecta Gestión. "
+                "Las imágenes propias de APS Conecta Gestión.")
+        self.assertEqual(len(rebrand_check.name_problems(text, CFG)), 3)
+
+    def test_other_images_pass(self):
+        # a README the site quotes names the vendor's image by its version (gen-inicio-rapido)
+        text = ("Vienen en la imagen de la suite. Las imágenes de fondo de APS Conecta Gestión. "
+                "Ejecutar las pruebas en la imagen de APS Conecta Gestión 34.")
+        self.assertEqual(rebrand_check.name_problems(text, CFG), [])
 
 
 class RstTest(unittest.TestCase):
