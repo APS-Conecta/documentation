@@ -4,7 +4,7 @@ audiencia: usuario
 apps: [territorio, gestion-aio]
 resumen: "Recorrer el territorio del CESFAM: mapa, lugares, líneas y áreas, capas, sectores, tabla, análisis, impresión e importación."
 perfil: Personal clínico y administrativo
-version: Territorio 0.84.1
+version: Territorio 0.84.2
 ---
 # Territorio
 
@@ -170,7 +170,7 @@ Para cambiar las categorías, que son de todo el establecimiento:
 5. Elige la {guilabel}`Orientación`.
 6. Presiona {guilabel}`Imprimir`.
 
-La hoja lleva el título, el nombre de la plataforma, la leyenda, la escala, el norte y la fecha.
+La hoja lleva el título, el nombre del establecimiento que muestra la barra superior, la leyenda, la escala, el norte y la fecha.
 
 ### Exportar
 
@@ -230,8 +230,9 @@ No cambies las columnas «ID (no modificar)» y «Revisión (no modificar)».
 3. En {guilabel}`Importaciones recientes`, busca el nombre de tu conjunto de datos.
 4. Presiona {guilabel}`Deshacer` en esa fila.
 
-El resultado dice cuántos registros se deshicieron y cuántos quedaron intactos porque cambiaron después.
-La lista también muestra las filas «reasignación de límite», que aparecen al cambiar los sectores.
+El resultado dice cuántos registros se deshicieron y cuántos quedaron intactos porque alguien los cambió después.
+Redibujar un sector no impide deshacer una importación anterior.
+La lista también muestra las filas «Reasignación automática», que aparecen cuando un cambio en los sectores reasigna lugares.
 
 ## Problemas frecuentes
 
