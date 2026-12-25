@@ -96,7 +96,7 @@ El enlace sirve una sola vez. Si cierras el navegador, ejecuta otra vez el coman
 3. Si el marcador no está sobre el establecimiento, arrástralo hasta el lugar correcto.
 4. Presiona {guilabel}`Confirmar centro`.
 
-Después de confirmar no puedes cambiarlo.
+Cuando la dirección queda asignada, ya no puedes cambiarlo.
 
 ### 4. Dirección
 
@@ -173,7 +173,7 @@ El asistente no formatea ni borra ningún disco.
 :::
 
 1. Revisa el resumen. «Grupos de equipo» cuenta a las personas de cada sector y unidad, con su jefatura.
-2. En «Aplicaciones opcionales», marca las que usará el establecimiento: Farmacia, Estadística, Tótem o Recursos Humanos.
+2. En «Aplicaciones opcionales», marca las que usará el establecimiento: Farmacia, Estadística, Tótem o Recursos Humanos. Después de {guilabel}`Instalar` no puedes cambiar esta elección.
 3. Si usará «IA», márcala.
 4. Presiona {guilabel}`Instalar`.
 
@@ -203,10 +203,10 @@ Al terminar, {guilabel}`Registro de la instalación` dice si corre en la tarjeta
 
 La pantalla se titula «Falta la hoja de recuperación» hasta que la descargas.
 
-1. Presiona {guilabel}`Descargar la hoja de recuperación`.
-2. Imprímela o guárdala fuera del servidor. Dice dónde quedan las copias y la clave que las abre.
-3. Comprueba que diga «Este equipo abre https://… correctamente.».
-4. Presiona {guilabel}`Descargar el archivo de contraseñas`. Con eso el asistente se cierra y su enlace deja de servir.
+1. Presiona {guilabel}`Descargar la hoja de recuperación`. Al descargarla, el asistente se cierra y su enlace deja de servir: no cierres esta página hasta tener también el archivo de contraseñas.
+2. Presiona {guilabel}`Descargar el archivo de contraseñas`.
+3. Imprime la hoja o guárdala fuera del servidor. Dice dónde quedan las copias y la clave que las abre.
+4. Comprueba que la página diga «Este equipo abre https://… correctamente.».
 
 (instalar-gestion-aio-router)=
 Si dice «Este equipo no logra abrir https://…», la suite funciona, pero la red no deja llegar a ella:

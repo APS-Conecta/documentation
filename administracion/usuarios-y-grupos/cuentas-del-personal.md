@@ -19,6 +19,12 @@ Después de la instalación, el personal se administra en {guilabel}`Cuentas`, d
 
 ### Agrega a una persona
 
+:::{figure} ../../capturas/cuentas.png
+:alt: «Cuentas», con el botón «Cuenta nueva», los grupos a la izquierda y las cuatro personas del grupo «Clínicos», cada una con el lápiz de «Editar» y su menú de acciones.
+
+{guilabel}`Cuentas`, con el grupo «Clínicos» abierto.
+:::
+
 1. En el menú de tu cuenta, selecciona {guilabel}`Cuentas`.
 2. Presiona {guilabel}`Cuenta nueva`.
 3. Escribe su usuario, su nombre y una contraseña temporal.
@@ -102,6 +108,13 @@ El registro de auditoría anota cada cambio, con la cuenta que lo hizo en el cam
 ```console
 sudo docker exec --user www-data nextcloud-aio-nextcloud grep 'Password of user' /var/www/html/data/audit.log
 ```
+
+## Qué datos guarda
+
+| Dato | Dónde queda | Hasta cuándo |
+|---|---|---|
+| La cuenta: usuario, nombre, correo y grupos | En la base de datos de la suite. | Hasta que alguien elimina la cuenta. Deshabilitarla conserva todo. |
+| Cada cambio de contraseña: de quién, quién lo hizo y cuándo, nunca la contraseña | En el registro de auditoría, `/var/www/html/data/audit.log`. | Cuando el archivo llega a 10 MiB, pasa a `audit.log.1` y reemplaza al que tenía ese nombre. |
 
 ## Problemas frecuentes
 

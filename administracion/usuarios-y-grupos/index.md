@@ -77,7 +77,7 @@ En «Equipos», el asistente entrega un libro de Excel hecho para el establecimi
 | «Sector o unidad» | Uno de la lista: donde trabaja la persona. Vacío si no trabaja en ninguno. Los programas no aparecen. |
 | «Primer administrador» | «sí» en una sola persona. |
 
-**Las filas grises.** La hoja comienza con una fila gris por cada cuenta de cargo, con su usuario y su cargo. No se cambian. Cada puesto tiene un solo titular, su cuenta, así que ninguna persona puede llevar esos cargos: Director/a, Subdirector/a Médico o Jefe Técnico, Jefe/a de Sector (Gestión MAIS), Jefe/a de SOME, Jefe/a de Farmacia, Jefe/a de Unidad y Jefe/a de Programa. Quien ocupa el puesto va en su propia fila, con el cargo de su profesión.
+**Las filas grises.** La hoja comienza con una fila gris por cada cuenta de cargo, con su usuario y su cargo. No se cambian. Cada puesto tiene un solo titular, su cuenta, así que ninguna persona puede llevar esos cargos: «Director/a de» más el tipo de establecimiento, como «Director/a de CESFAM», Subdirector/a Médico o Jefe Técnico, Jefe/a de Sector (Gestión MAIS), Jefe/a de SOME, Jefe/a de Farmacia (Director/a Técnico/a), Jefe/a de Unidad y Jefe/a de Programa. Quien ocupa el puesto va en su propia fila, con el cargo de su profesión.
 
 La lista de «Cargo» ofrece los demás:
 

@@ -59,7 +59,7 @@ Con la suite instalada, un comando prepara el disco y cambia el destino.
 3. Lee lo que contiene. Si tiene un formato compatible, se usa sin borrar nada. Si no, el comando te pide escribir otra vez su nombre para **borrarlo entero**.
 4. Responde «s» a «¿Guardar las copias de seguridad en este disco desde la próxima noche?».
 
-Las copias anteriores quedan donde estaban, y la clave no cambia.
+Las copias anteriores quedan donde estaban. Anota el lugar nuevo en tu hoja de recuperación. La clave es la misma.
 
 (copias-abrir-aio)=
 ### Abre la página de AIO
@@ -90,7 +90,9 @@ La página se cierra sola a los 30 minutos. Para cerrarla antes, ejecuta `sudo a
 5. En {guilabel}`Repositorio borg remoto`, escribe `ssh://usuario@computador:puerto/carpeta` y presiona {guilabel}`Enviar la ubicación de la copia de seguridad`.
 6. Presiona {guilabel}`Crear copia de seguridad` y confirma. La suite se detiene mientras dura.
 7. Si aparece «Puede que aún debas autorizar esta clave pública en tu repositorio borg remoto:», autoriza esa clave en el otro computador y crea la copia de nuevo.
-8. Al terminar, presiona {guilabel}`Iniciar contenedores`.
+8. Al terminar, presiona {guilabel}`Iniciar contenedores`. Si la página se cerró mientras tanto, ábrela de nuevo con `sudo aps-conecta abrir`.
+
+Anota el lugar nuevo en tu hoja de recuperación. La clave es la misma.
 
 (copias-restaurar)=
 ### Restaura una copia en un servidor nuevo
