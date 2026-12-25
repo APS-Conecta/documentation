@@ -21,4 +21,5 @@ IA <ia>
 Inicio (IntraVox) <inicio>
 Recursos Humanos <recursos-humanos>
 Territorio <territorio>
+Tótem <totem>
 ```
