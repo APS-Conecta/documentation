@@ -56,7 +56,7 @@ Si se planifica una instalación para una organización y se depende de consulto
     - **8.5** (*recomendado*)
 :::
 
-Consultar {nc-doc}`admin_manual/installation/source_installation` para conocer los módulos de PHP mínimos y el software adicional para instalar Nextcloud.
+Consultar {nc-doc}`Instalación en Linux <admin_manual/installation/source_installation>` para conocer los módulos de PHP mínimos y el software adicional para instalar Nextcloud.
 
 Para garantizar la funcionalidad completa de Nextcloud, asegurarse de que el servidor pueda llegar a los {nc-ref}`sistemas remotos necesarios <connections_to_remote_servers>`.
 
@@ -87,9 +87,9 @@ Para usar el actualizador integrado se necesitan al menos 256MB.
 Actualmente se requiere lo siguiente si se ejecuta Nextcloud junto con una base de datos MySQL / MariaDB:
 
 - Motor de almacenamiento InnoDB (MyISAM no es compatible)
-- Nivel de aislamiento de transacciones «READ COMMITTED» (consultar: {nc-ref}`db-transaction-label`)
+- Nivel de aislamiento de transacciones «READ COMMITTED» (consultar: {nc-ref}`Nivel de aislamiento de transacciones "READ COMMITTED" de la base de datos <db-transaction-label>`)
 - Registro binario desactivado o configurado con BINLOG_FORMAT = ROW (consultar: <https://dev.mysql.com/doc/refman/5.7/en/binary-log-formats.html>)
-- Para la **compatibilidad con emojis (UTF8 de 4 bytes)**, consultar {nc-doc}`admin_manual/configuration_database/mysql_4byte_support`
+- Para la **compatibilidad con emojis (UTF8 de 4 bytes)**, consultar {nc-doc}`Habilitar la compatibilidad con 4 bytes en MySQL <admin_manual/configuration_database/mysql_4byte_support>`
 
 #### Por qué dejamos de admitir versiones antiguas de PHP
 

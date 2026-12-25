@@ -44,7 +44,7 @@ Consultar {nc-doc}`admin_manual/configuration_files/files_locking_transactional`
 
 {nc-ref}`Usar HTTPS <use_https_label>`
 
-{nc-doc}`admin_manual/installation/nginx`
+{nc-doc}`Configuración de NGINX <admin_manual/installation/nginx>`
 
 ### La prueba con getenv("PATH") solo devuelve una respuesta vacía
 

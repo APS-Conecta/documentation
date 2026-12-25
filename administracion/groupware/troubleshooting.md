@@ -57,7 +57,7 @@ Si falla la configuración automática del dominio, se puede crear un archivo de
 
 Si la app de correo no consigue insertar filas nuevas de mensajes (*oc_mail_messages*), destinatarios (*oc_mail_recipients*) o tablas similares, es posible que no se esté usando la compatibilidad con 4 bytes.
 
-Consultar {nc-doc}`admin_manual/configuration_database/mysql_4byte_support` para saber cómo actualizar la configuración de la base de datos.
+Consultar {nc-doc}`Habilitar la compatibilidad con 4 bytes en MySQL <admin_manual/configuration_database/mysql_4byte_support>` para saber cómo actualizar la configuración de la base de datos.
 
 #### Exportar los datos de hilos
 

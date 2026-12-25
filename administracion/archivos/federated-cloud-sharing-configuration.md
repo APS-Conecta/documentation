@@ -63,7 +63,7 @@ La sección Compartir de la página de administración permite controlar cómo g
 - Marcar {guilabel}`Permitir subidas públicas` para permitir la compartición de archivos en ambos sentidos.
 - Si se producen tiempos de espera agotados al descargar o subir archivos grandes, puede usarse la opción `davstorage.request_timeout` del `config.php` para aumentar el tiempo de espera. El valor predeterminado es de 30 segundos.
 
-El servidor web Apache debe tener activado `mod_rewrite`, y `trusted_domains` debe estar correctamente configurado en `config.php` para permitir conexiones externas (consultar {nc-doc}`admin_manual/installation/installation_wizard`). Conviene también activar SSL para cifrar todo el tráfico entre los servidores.
+El servidor web Apache debe tener activado `mod_rewrite`, y `trusted_domains` debe estar correctamente configurado en `config.php` para permitir conexiones externas (consultar {nc-doc}`Asistente de instalación <admin_manual/installation/installation_wizard>`). Conviene también activar SSL para cifrar todo el tráfico entre los servidores.
 
 El servidor Nextcloud crea el enlace de recurso compartido a partir de la URL que se usó para iniciar sesión en el servidor, así que hay que asegurarse de iniciar sesión en el servidor con una URL accesible para los usuarios. Por ejemplo, si se inicia sesión mediante la dirección IP del servidor en la LAN, como `http://192.168.10.50`, la URL del recurso compartido será algo parecido a `http://192.168.10.50/nextcloud/index.php/s/jWfCfTVztGlWTJe`, que no es accesible fuera de la LAN. Lo mismo ocurre con el nombre del servidor: para el acceso desde fuera de la LAN hay que usar un nombre de dominio completo como `http://myserver.example.com`, en lugar de `http://myserver`.
 

@@ -26,7 +26,7 @@ Para el personal clínico y administrativo.
 
 Para el equipo de informática municipal.
 
-- [Requisitos del servidor](administracion/instalacion/deployment-recommendations.md)
+- [Requisitos del servidor](administracion/instalacion/system-requirements.md)
 - [Instalar la suite](administracion/instalar-gestion-aio.md)
 - [Respaldar, restaurar, actualizar y trasladar](administracion/operaciones/index.md)
 :::

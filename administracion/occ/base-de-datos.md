@@ -479,5 +479,5 @@ Este ejemplo convierte de SQLite a MySQL/MariaDB:
 sudo -E -u www-data php occ db:convert-type mysql oc_dbuser 127.0.0.1 oc_database
 ```
 
-Para un recorrido detallado, consultar {nc-doc}`admin_manual/configuration_database/db_conversion`.
+Para un recorrido detallado, consultar {nc-doc}`Conversión del tipo de base de datos <admin_manual/configuration_database/db_conversion>`.
 ````

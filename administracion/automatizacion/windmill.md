@@ -30,7 +30,7 @@ occ app:enable webhook_listeners
 
 - Instalar la [integración de Windmill](https://apps.nextcloud.com/apps/integration_windmill)
 
-- Activar {nc-ref}`pretty_urls_label` en la instancia de Nextcloud
+- Activar {nc-ref}`URL amigables <pretty_urls_label>` en la instancia de Nextcloud
 
 - *Recomendado pero opcional:* iniciar {nc-ref}`workers de trabajos en segundo plano para los receptores de webhooks <webhook_dispatch>`
 
