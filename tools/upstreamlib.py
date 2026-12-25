@@ -20,8 +20,10 @@ import string
 import subprocess
 import sys
 import textwrap
+import time
 import urllib.request
 from functools import lru_cache
+from http.client import HTTPException
 from pathlib import Path
 
 import yaml
@@ -1128,14 +1130,20 @@ VOICE_CHECK_CALLER = ROOT / ".github" / "workflows" / "aps-voice-check.yml"
 def usted_imperative() -> re.Pattern:
     """The formal imperatives of the shared voice check, accents folded: an IMPERATIVES or ENGLISH_FORMS word alone or
     with pronouns joined, a NOUN_FORMS word only with them, read from APS-Conecta/.github scripts/voice-check.sh at
-    the commit VOICE_CHECK_CALLER pins. A build that cannot fetch that script stops: no copy stands in for it."""
+    the commit VOICE_CHECK_CALLER pins. A build that cannot fetch that script, after a few tries, stops: no copy
+    stands in for it."""
     sha = yaml.safe_load(VOICE_CHECK_CALLER.read_text(encoding="utf-8"))["jobs"]["voice"]["uses"].rsplit("@", 1)[1]
     url = f"https://raw.githubusercontent.com/APS-Conecta/.github/{sha}/scripts/voice-check.sh"
-    try:
-        with urllib.request.urlopen(url, timeout=60) as response:
-            script = response.read().decode("utf-8")
-    except OSError as error:
-        raise SystemExit(f"upstreamlib: cannot read the shared voice check at {url}: {error}")
+    for wait in (1, 3, 9, None):  # seconds before the next try; None: the last one
+        try:
+            with urllib.request.urlopen(url, timeout=60) as response:
+                script = response.read().decode("utf-8")
+            break
+        except (OSError, HTTPException) as error:  # HTTPException: the connection dropped inside the file
+            # a refused or dropped request has no code and can pass, as a 5xx can; any other answer is final
+            if wait is None or getattr(error, "code", 500) < 500:
+                raise SystemExit(f"upstreamlib: cannot read the shared voice check at {url}: {error}")
+            time.sleep(wait)
     forms = {k: v.translate(_FOLD).lower().split() for k, v in re.findall(r'^([A-Z_]+)="([^"]*)"', script, re.M)}
     verbs, nouns = "|".join(forms["IMPERATIVES"] + forms["ENGLISH_FORMS"]), "|".join(forms["NOUN_FORMS"])
     return re.compile(rf"\b(?:(?:{verbs}){_PRONOUNS}*|(?:{nouns}){_PRONOUNS}+)\b", re.I)

@@ -12,7 +12,10 @@ import sys
 import tempfile
 import unittest
 import urllib.error
+import urllib.request
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from threading import Thread
 from unittest import mock
 
 import re
@@ -481,10 +484,69 @@ class FidelityTest(unittest.TestCase):
         # off_register reads the shared voice check's forms and nothing else: offline, the check stops
         u.usted_imperative.cache_clear()
         self.addCleanup(u.usted_imperative.cache_clear)
-        with mock.patch("urllib.request.urlopen", side_effect=urllib.error.URLError("offline")):
+        with (mock.patch("urllib.request.urlopen", side_effect=urllib.error.URLError("offline")),
+              mock.patch("time.sleep")):
             with self.assertRaises(SystemExit) as stop:
                 u.off_register("Escriba su nombre.")
         self.assertIn("cannot read the shared voice check", str(stop.exception))
+
+    def off_register_from(self, *answers):
+        """off_register("Zarpe.") with the shared voice check on a local host that gives `answers` in turn, the last
+        one from then on: a status, "drop" (no answer) or "cut" (half the file). Returns the result, or the message
+        of the stop, with the paths requested and the waits between them."""
+        script, paths = b'IMPERATIVES="zarpe"\nENGLISH_FORMS="complete"\nNOUN_FORMS="cierre"\n', []
+
+        class Host(BaseHTTPRequestHandler):
+            def do_GET(self):
+                answer = answers[min(len(paths), len(answers) - 1)]
+                paths.append(self.path)
+                if answer == "drop":
+                    return
+                self.send_response(200 if answer == "cut" else answer)
+                self.send_header("Content-Length", str(len(script)))
+                self.end_headers()
+                self.wfile.write(script[:len(script) // 2] if answer == "cut" else script)
+
+            def log_message(self, *args):
+                pass
+
+        u.usted_imperative.cache_clear()
+        self.addCleanup(u.usted_imperative.cache_clear)
+        urlopen = urllib.request.urlopen
+        with ThreadingHTTPServer(("127.0.0.1", 0), Host) as server:
+            Thread(target=server.serve_forever, daemon=True).start()
+            local = f"http://127.0.0.1:{server.server_port}"
+            with (mock.patch("urllib.request.urlopen", lambda url, **kw: urlopen(
+                    url.replace("https://raw.githubusercontent.com", local), **kw)),
+                  mock.patch("time.sleep") as sleep):
+                try:
+                    result = u.off_register("Zarpe.")
+                except SystemExit as stop:
+                    result = str(stop)
+            server.shutdown()
+        return result, paths, [call.args[0] for call in sleep.call_args_list]
+
+    def test_a_voice_check_download_that_fails_once_is_tried_again(self):
+        for failure in (500, 503, "drop", "cut"):
+            with self.subTest(failure):
+                result, paths, waits = self.off_register_from(failure, 200)
+                self.assertIs(result, True)
+                self.assertEqual(len(paths), 2)
+                self.assertEqual([wait > 0 for wait in waits], [True])
+
+    def test_a_voice_check_that_is_gone_stops_at_the_first_answer(self):
+        for status in (404, 403, 499):
+            with self.subTest(status):
+                result, paths, waits = self.off_register_from(status, 200)
+                self.assertRegex(str(result), rf"https://raw\.githubusercontent\.com{re.escape(paths[0])}: .*{status}")
+                self.assertEqual((len(paths), waits), (1, []))
+
+    def test_a_voice_check_that_keeps_failing_stops_after_a_few_tries(self):
+        for failure, reason in ((503, "503"), ("cut", "IncompleteRead")):
+            with self.subTest(failure):
+                result, paths, waits = self.off_register_from(failure)
+                self.assertRegex(str(result), rf"https://raw\.githubusercontent\.com{re.escape(paths[0])}: .*{reason}")
+                self.assertEqual((len(paths), len(waits)), (4, 3))
 
     def test_an_official_msgstr_in_tu_is_copied_verbatim(self):
         # a msgstr in «tú» is demanded verbatim, the noun «cierre» and words that only begin like a formal imperative
