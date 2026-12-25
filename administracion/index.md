@@ -93,6 +93,7 @@ Arquitectura <arquitectura>
 Aprovisionamiento <aprovisionamiento>
 Usuarios y grupos <usuarios-y-grupos/index>
 Oficina <oficina/index>
+Menú, búsqueda en archivos y protección de cargas <componentes-de-fondo>
 Mapas base <mapas-base>
 Seguridad <seguridad>
 Operaciones <operaciones/index>
