@@ -48,7 +48,8 @@ La revisión de estilo compartida, en el job `style` de `.github/workflows/ci.ym
 `make test-browser` abre cada vista con el tema claro y con el oscuro, que fija como ajuste de usuario de Theming del administrador.
 
 La sección **Estadística** de las configuraciones de administración implementa `IDelegatedSettings`: un administrador la delega a cualquier grupo ({doc}`/administracion/servidor/admin-delegation-configuration`).
-El paso «Grupos y equipos» del Provisionador de gestion-aio crea el grupo «Encargado/a de Estadística (REM)»; la delegación de la sección la otorga un administrador.
+Si se marcó Estadística en «Revisar», el paso «Estadística para SOME» del Provisionador de gestion-aio la delega a `role-jefe-some`.
+La aplicación «Administración de la suite» crea el grupo «Encargado/a de Estadística (REM)»; la delegación a ese grupo la otorga un administrador.
 
 Las decisiones están en los ADR del repositorio, en `docs/adr/`:
 
