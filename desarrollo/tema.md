@@ -12,12 +12,12 @@ Cambiar la apariencia de la suite sin editar el núcleo de Nextcloud ni una apli
 
 1. El manual de marca, la página {doc}`marca`, fija las reglas: la paleta por roles y dónde se usa cada color, la tipografía y el logotipo. Donde el manual y el código difieren, gana el manual.
 2. La ficha de tokens de marca, [`aps/brand/tokens.css`](https://github.com/APS-Conecta/gestion-aio/blob/main/aps/brand/tokens.css), guarda los valores por rol y el par de fuentes. Es el único archivo que escribe un color de la marca.
-3. El paso «Tema y marca» del Provisionador, [`aps/provisionador/steps/theme.py`](https://github.com/APS-Conecta/gestion-aio/blob/main/aps/provisionador/steps/theme.py), le da a la app Theming el color primario (el violeta), el color de fondo (el violeta oscuro), el nombre «APS Conecta Gestión», el lema y las imágenes, y deja el tema claro como único tema (`enforce_theme` en `light`). Copia además la carpeta del tema, `apsconecta`, a la carpeta `themes` de Nextcloud, con la ficha y sus fuentes, el arte SVG dibujado con los valores de la ficha y el nombre corto del establecimiento en `core/css/site.css`.
+3. El paso `0012-theme` de la aplicación de la suite, [`aps/suite/lib/Steps/0012-theme.php`](https://github.com/APS-Conecta/gestion-aio/blob/main/aps/suite/lib/Steps/0012-theme.php), le da a la app Theming el color primario (el violeta), el color de fondo (el violeta oscuro), el nombre «APS Conecta Gestión», el lema y las imágenes, y deja el tema claro como único tema (`enforce_theme` en `light`). El nombre, el lema y los colores son los que el Provisionador le entregó la última vez que se ejecutó el comando de instalación ([`aps/provisionador/steps/suite_steps.py`](https://github.com/APS-Conecta/gestion-aio/blob/main/aps/provisionador/steps/suite_steps.py)). La carpeta del tema, `apsconecta`, viene en la imagen de la suite ([`aps/images/nextcloud/Dockerfile`](https://github.com/APS-Conecta/gestion-aio/blob/main/aps/images/nextcloud/Dockerfile)) con la ficha y sus fuentes y el arte SVG dibujado con los valores de la ficha, y el contenedor la copia a la carpeta `themes` de Nextcloud cada vez que se inicia. El paso escribe en ella el nombre corto del establecimiento, en `core/css/site.css`.
 4. El mapa de variables del tema, [`aps/theme/apsconecta/core/css/variable-map.css`](https://github.com/APS-Conecta/gestion-aio/blob/main/aps/theme/apsconecta/core/css/variable-map.css), da a las demás variables de Nextcloud 34 el rol que les toca. Las declara en `body` con `!important`, porque Nextcloud declara las suyas en `body` para el tema activo. Esta página enlaza el mapa y no lo copia: el mapa es la fuente.
 
 La hoja principal del tema, [`aps/theme/apsconecta/core/css/server.css`](https://github.com/APS-Conecta/gestion-aio/blob/main/aps/theme/apsconecta/core/css/server.css), importa la ficha, el mapa y `site.css`, y agrega las reglas propias del tema. El menú personalizado toma el violeta oscuro de la ficha, que el Provisionador entrega a la aplicación de la suite, en el paso [`aps/suite/lib/Steps/0003-menu.php`](https://github.com/APS-Conecta/gestion-aio/blob/main/aps/suite/lib/Steps/0003-menu.php). Así, un cambio de token llega al tema, al Provisionador, a la página de AIO y a cada aplicación, sin publicar una aplicación nueva.
 
-La página {doc}`/administracion/servidor/theming` describe la app Theming de la plataforma. En la suite nadie la configura a mano: el paso «Tema y marca» escribe sus claves.
+La página {doc}`/administracion/servidor/theming` describe la app Theming de la plataforma. En la suite nadie la configura a mano: el paso `0012-theme` vuelve a escribir sus claves en cada actualización.
 
 ### La regla de las aplicaciones
 
@@ -48,9 +48,9 @@ El mapa fija solo las variables cuyo valor de Nextcloud difiere del rol. No repi
 Las pantallas de mantenimiento, de actualización y de error no pasan por la app Theming. El tema las cubre con dos archivos:
 
 - La hoja de invitados del tema, [`aps/theme/apsconecta/core/css/guest.css`](https://github.com/APS-Conecta/gestion-aio/blob/main/aps/theme/apsconecta/core/css/guest.css), que esas pantallas cargan junto a la de Nextcloud, importa la hoja principal, y con ella la ficha, el mapa y las fuentes: no tiene reglas propias que puedan separarse del tema.
-- [`aps/theme/apsconecta/defaults.php`](https://github.com/APS-Conecta/gestion-aio/blob/main/aps/theme/apsconecta/defaults.php) da el nombre, el título, el nombre HTML, la dirección base, el lema y el pie. El paso del tema lo escribe con las constantes que ya tiene: `SUITE`, `SITE` y el lema `MOTTO` de [`aps/provisionador/brand.py`](https://github.com/APS-Conecta/gestion-aio/blob/main/aps/provisionador/brand.py). El pie no enlaza al sitio de Nextcloud.
+- [`aps/theme/apsconecta/defaults.php`](https://github.com/APS-Conecta/gestion-aio/blob/main/aps/theme/apsconecta/defaults.php) da el nombre, el título, el nombre HTML, la dirección base, el lema y el pie. La compilación de la versión escribe en él las constantes `SUITE`, `SITE` y el lema `MOTTO` de [`aps/provisionador/brand.py`](https://github.com/APS-Conecta/gestion-aio/blob/main/aps/provisionador/brand.py). El pie no enlaza al sitio de {vendor}`Nextcloud`.
 
-Un cambio de `defaults.php` rige en 60 s, sin reinicio: la imagen de {vendor}`Nextcloud` para AIO revalida los archivos PHP cada 60 s (`opcache.revalidate_freq=60` en [`Containers/nextcloud/Dockerfile`](https://github.com/APS-Conecta/gestion-aio/blob/main/Containers/nextcloud/Dockerfile)). El control de fin de instalación compara el `defaults.php` colocado con el que dibuja el paso, y si difieren el paso «Tema y marca» queda fallido; «Reintentar» lo vuelve a colocar.
+Un cambio de `defaults.php` rige en 60 s, sin reinicio: la imagen de {vendor}`Nextcloud` para AIO revalida los archivos PHP cada 60 s (`opcache.revalidate_freq=60` en [`Containers/nextcloud/Dockerfile`](https://github.com/APS-Conecta/gestion-aio/blob/main/Containers/nextcloud/Dockerfile)). Un cambio hecho a mano en el servidor dura hasta que el contenedor se inicia otra vez y copia el de la imagen.
 
 ### Las guardas
 
@@ -65,7 +65,7 @@ Un cambio de `defaults.php` rige en 60 s, sin reinicio: la imagen de {vendor}`Ne
 3. **`--color-error` y `--color-warning` son fondos.** El texto de error usa `--color-text-error` o `--color-error-text`, y el de advertencia, `--color-warning-text`.
 4. **El fondo es un color, no una imagen.** El paso del tema fija `background` en `backgroundColor`, y `background_color` es el violeta oscuro. El control de aceptación mide que el texto sobre el fondo, `--color-background-plain-text`, quede blanco.
 5. **Hay un solo tema.** Con `enforce_theme` en `light`, el alto contraste de la suite es el que pide el sistema, no una opción de la cuenta.
-6. **El arte SVG nombra tokens.** Un SVG del tema o de la ficha escribe un color como `var(--aps-…)`, y la función `render` de `brand.py` escribe el valor al colocarlo. Un token que la ficha no declara hace fallar el paso del tema.
+6. **El arte SVG nombra tokens.** Un SVG del tema o de la ficha escribe un color como `var(--aps-…)`, y la función `render` de `brand.py` escribe el valor al compilar la versión. Un token que la ficha no declara hace fallar esa compilación.
 
 ## Requisitos
 
@@ -93,6 +93,6 @@ Un cambio de `defaults.php` rige en 60 s, sin reinicio: la imagen de {vendor}`Ne
 |---|---|
 | Una variable nueva del mapa no cambia nada | Está declarada en `:root` o sin `!important`: corrígela como dice la regla 1 de la guía. |
 | Un texto de error se lee mal sobre blanco | El texto toma `--color-error`, que es un fondo pálido: usa `--color-text-error`, como dice la regla 3 de la guía. |
-| El paso «Tema y marca» queda fallido al final de la instalación | El `defaults.php` colocado difiere del que dibuja el paso: presiona «Reintentar». |
+| El paso `0012-theme` falla | El motivo nombra el archivo o la clave: corrígelo y presiona «Reintentar», o espera la próxima actualización. |
 | Tras una versión mayor de Nextcloud, el control del tema falla en una variable | El mapa nombra las variables de Nextcloud 34: busca el nombre que tiene en la versión nueva y actualiza el mapa y su expectativa. |
 | La revisión de estilo falla sin reportar ninguna línea | No encontró ninguna hoja `.css`, `.scss` ni `.vue` en la ruta que recibió: corrige la ruta. |
