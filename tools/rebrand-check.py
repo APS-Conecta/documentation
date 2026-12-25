@@ -88,13 +88,12 @@ def name_problems(text: str, cfg: dict) -> list[str]:
     (owner, 2026-10-10, documentation#136). HTTP and web clients, accounts and platform libraries
     are the product itself and keep the rename. A container image named as the product («la imagen de
     APS Conecta Gestión de la suite») fails too: our own is «la imagen de la suite», the vendor's names
-    {vendor}`Nextcloud`. One followed by a version («… Gestión 34») comes from an app's README, which
-    has no role to mark it, and passes."""
+    {vendor}`Nextcloud` (gen-inicio-rapido adds the role to a README's «imagen de Nextcloud 34»)."""
     product = re.escape(cfg["rename"]["to"])
     gap = r"((?:\s+(?!cuenta\b|web\b|HTTP\b)[^\s.;:]+){0,4}?)"
     client = re.compile(r"\b(?:clientes?|aplicaci[oó]n(?:es)? m[oó]vil(?:es)?)\b(?!\s+(?:HTTP|web)\b)" + gap + r"\s+de " + product)
     library = re.compile(r"\bbibliotecas? de (?:Android|iOS) de " + product)
-    image = re.compile(r"\bim[aá]gen(?:es)?(?:\s+propias?)?\s+de\s+" + product + r"(?!\s+\d)", re.I)
+    image = re.compile(r"\bim[aá]gen(?:es)?(?:\s+propias?)?\s+de\s+" + product, re.I)
     return [m.group(0) for pat in (client, library, image) for m in pat.finditer(text)]
 
 

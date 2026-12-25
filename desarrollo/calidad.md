@@ -16,7 +16,7 @@ Correr las compuertas de un repositorio antes de abrir un pull request y saber q
 | Pruebas, paquete y deriva de aps-common | Cada aplicación propia | Que el código pasa sus pruebas, que la compilación produce el paquete y que las copias de aps-common están al día |
 | Humo de la aplicación | farmacia y estadistica, contra una instancia desechable | El cableado real: cabeceras OCS, escrituras, rechazos, paquete y contrato |
 | Compuertas estáticas de gestion-aio | Todo pull request y cada push a `main` de gestion-aio | Que el fork y la capa APS cumplen sus reglas sin levantar nada |
-| Aceptación en una máquina limpia | Pull requests de gestion-aio que tocan la instalación, y cada publicación | Que el comando único instala la suite en una máquina nueva y la actualiza desde la versión anterior |
+| Aceptación en una máquina limpia | Pull requests de gestion-aio que tocan la instalación, probados en grupo; cada noche, sobre `main`; cada compilación a pedido y cada publicación | Que el comando único instala la suite en una máquina nueva; en una publicación, también que la actualiza desde la versión anterior |
 | Compilación del sitio | Este repositorio | Que el sitio compila sin advertencias, fiel a sus fuentes y con el nombre del producto |
 
 ## Requisitos
@@ -89,7 +89,7 @@ El `aps-drift` de cada aplicación prueba que su copia coincide con el paquete; 
 | Flujo | Cuándo | Qué prueba |
 |---|---|---|
 | [`aps-gates.yml`](https://github.com/APS-Conecta/gestion-aio/blob/main/.github/workflows/aps-gates.yml) | Todo pull request y cada push a `main` | Que el título del pull request es un Conventional Commit en inglés, las compuertas estáticas de `aps/gates/run.sh` ({doc}`/desarrollo/aio`) y que solo estén activos los flujos que admite el `AGENTS.md` del repositorio |
-| [`aps-release.yml`](https://github.com/APS-Conecta/gestion-aio/blob/main/.github/workflows/aps-release.yml) | Pull requests que cambian una ruta de su filtro `paths`, y a pedido: sin versión, una compilación de prueba; con versión, una publicación | Las imágenes propias, el paquete y una prepublicación; el comando único en ejecutores nuevos y la aceptación en una máquina limpia, también como actualización desde la versión anterior. Su encabezado describe el recorrido |
+| [`aps-release.yml`](https://github.com/APS-Conecta/gestion-aio/blob/main/.github/workflows/aps-release.yml) | Pull requests que cambian una ruta de su filtro `paths`; cada noche, sobre `main`, y a pedido: sin versión, una compilación de prueba; con versión, una publicación | En cada corrida, las imágenes propias, entre ellas la del modelo de voz. Solo en un pull request de una rama `group/`, que reúne pull requests ya revisados, en la corrida nocturna y a pedido, también: el paquete y una prepublicación, el comando único en ejecutores nuevos y la aceptación en una máquina limpia. De esas corridas, las que no publican una versión restauran también un respaldo en un servidor nuevo; la que publica una versión se instala también como actualización desde la versión anterior. Su encabezado describe el recorrido |
 
 ### En este sitio de documentación
 
