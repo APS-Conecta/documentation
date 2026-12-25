@@ -8,7 +8,7 @@ resumen: "Cambios de la protección de cargas, agrupados por versión."
 
 ## Resumen
 
-Esta página registra los cambios de la protección de cargas para Nextcloud 34. APS Conecta Gestión la instala desde la publicación firmada más reciente compatible con la versión de Nextcloud en marcha.
+Esta página registra los cambios de la protección de cargas para Nextcloud 34. En APS Conecta Gestión, viene en la imagen de Nextcloud de la suite.
 
 ## Tabla
 
