@@ -9,7 +9,7 @@ version: Recursos Humanos 0.4.0
 # Administrar Recursos Humanos
 
 Recursos Humanos es el registro oficial del feriado legal, los días administrativos y los demás permisos del personal.
-Esta guía explica cómo activarla, quién ve los datos de todas las personas y cómo revisar lo que hace sola.
+Esta guía explica cómo activarla, quién ve los datos del personal y qué hace sola.
 El uso diario está en {doc}`/usuario/recursos-humanos`.
 
 ## Requisitos
@@ -106,7 +106,7 @@ sudo docker exec --user www-data nextcloud-aio-nextcloud php occ recursos_humano
 ```
 
 `holidays` acepta otro año con `--year=AAAA`; las demás, otro día con `--date=AAAA-MM-DD`.
-Ninguna es una prueba: `lapse-warnings` avisa a todas las personas, y `year-close --date=2027-01-01` cierra 2026, que no se vuelve a abrir.
+Ninguna es una prueba: `lapse-warnings` avisa a quien va a perder días, y `year-close --date=2027-01-01` cierra 2026, que no se vuelve a abrir.
 
 El cierre de año borra los días administrativos, la capacitación y los permisos locales que caducan sin usar.
 También el feriado legal, salvo que Recursos Humanos haya registrado su acumulación, que guarda dos períodos como máximo.
@@ -171,17 +171,17 @@ La suite guarda además un registro de auditoría de las decisiones, las correcc
 
 2. Lee en cada línea la cuenta (`user`), la hora (`time`), la dirección IP (`remoteAddr`) y la acción (`message`).
 
-La acción está en inglés y lleva el número de la solicitud, la ficha o el movimiento, nunca un nombre ni un motivo.
+La acción está en inglés, con el número de la solicitud, la ficha o el movimiento, sin nombre ni motivo.
 Por ejemplo, `Request 12 approved`, `Jefatura assigned in record 7`, `Balance corrected by Movement 40` u `Overview groups set`.
-Pedir días, desistir y tomar conocimiento de un aviso no dejan línea.
+Pedir días o una anulación, desistir y tomar conocimiento de un aviso no dejan línea.
 
 ## Qué datos guarda
 
 Recursos Humanos guarda sus datos en la suite, y la copia de seguridad los incluye.
 No guarda RUT, diagnósticos ni el documento de una licencia médica, de la que anota solo las fechas.
 
-La aplicación no borra nada por su cuenta y no tiene un botón para hacerlo.
-Si eliminas la cuenta de una persona, su ficha, sus saldos, sus solicitudes y sus comprobantes se conservan con su nombre.
+La aplicación no borra fichas, saldos, solicitudes ni comprobantes.
+Si eliminas la cuenta de una persona, se conservan con su nombre.
 
 | Dónde | Qué contiene de una persona |
 |---|---|
@@ -191,11 +191,11 @@ Si eliminas la cuenta de una persona, su ficha, sus saldos, sus solicitudes y su
 | Tabla `oc_rh_requests` | Las solicitudes y las licencias médicas: tipo, fechas, días, estado, comentario, firma escrita, parentesco en un fallecimiento y quién la ingresó. |
 | Tabla `oc_rh_request_steps` | Quién pidió, decidió y registró cada solicitud, cuándo y con qué motivo. |
 | Tablas `oc_rh_stand_ins`, `oc_rh_delegations`, `oc_rh_holidays` y `oc_rh_recount_offers` | Los subrogantes y sus fechas; la cuenta que registró cada delegación, día feriado y recálculo. |
-| Tabla `oc_rh_out_of_office`, y las respuestas de ausencia y los avisos de la suite | Las fechas de su ausencia y su subrogante. Los avisos nombran a la persona, el permiso y el motivo de un rechazo. |
+| Tabla `oc_rh_out_of_office`, y las respuestas de ausencia y los avisos de la suite | Las fechas de su ausencia y su subrogante. En la tabla se borran cuando la ausencia termina o se anula. Los avisos nombran a la persona, el permiso y el motivo de un rechazo. |
 | Tablas `oc_rh_folios`, `oc_rh_reminders`, `oc_rh_rule_versions` y `oc_rh_year_close_runs` | Nada: folios, recordatorios enviados, normas y cierres de año. |
 | Comprobantes en PDF, uno por solicitud registrada, en los datos de la aplicación y en Unidades/Recursos Humanos | Nombre, firma escrita, cargo, tipo de permiso, fechas, saldo, quién decidió y el motivo de un ajuste. |
 | «Planilla de respaldo.xlsx», en Unidades/Recursos Humanos | Las fichas, los saldos, las solicitudes y los movimientos de todo el personal. |
-| Registro de auditoría de la suite | La cuenta que hizo el cambio y su dirección IP. Se reemplaza al llegar a 10 MB, y se conserva solo el anterior. La copia de seguridad no incluye el archivo en uso. |
+| Registro de auditoría de la suite | La cuenta que hizo el cambio y su dirección IP. Se reemplaza al llegar a 10 MB; queda solo el anterior. La copia de seguridad no incluye el archivo en uso. |
 
 La cartola se genera al descargarla y no se guarda.
 
@@ -205,7 +205,7 @@ Los saldos y las solicitudes son datos sensibles. Los leen:
 |---|---|
 | Cada persona | Lo suyo, incluidas sus licencias médicas. |
 | Su jefatura directa, y el subrogante mientras la reemplaza | Su ficha, sus saldos, sus movimientos y sus solicitudes, con comentarios y motivos. |
-| Director/a y Subdirector/a | Las solicitudes que deciden y, en la carpeta que crea la instalación, la planilla y los comprobantes de todo el personal. |
+| Director/a y Subdirector/a | Las solicitudes que deciden, con las ausencias del equipo en esos días; en la carpeta que crea la instalación, la planilla y los comprobantes de todo el personal. |
 | Secretario/a de Dirección | En esa carpeta, lo mismo. |
 | Recursos Humanos | Todo, incluidas las licencias médicas. |
 | Grupos con vista general | Las fichas, los saldos, las solicitudes y la carpeta de todo el personal. |
