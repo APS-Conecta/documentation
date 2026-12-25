@@ -20,13 +20,34 @@ Lo que un atacante busca es una cuenta del personal, un enlace público sin cont
 |---|---|---|
 | TLS en el nombre de la suite | La imagen Caddy de gestion-aio y el paso «Dirección de la suite» | La imagen Caddy, el proxy inverso de la suite, obtiene el certificado del nombre de la suite por el desafío DNS del servicio de nombres, sin abrir ningún puerto; la comprobación del paso espera a que la suite responda en ese nombre. |
 | `trusted_domains` | Entrypoint del contenedor `nextcloud-aio-nextcloud` | La plataforma rechaza un host no declarado; en cada arranque, el entrypoint de AIO escribe el dominio de la instalación. |
-| `remember_login_cookie_lifetime` en `0`, `session_lifetime` en `900` y `session_keepalive` en `false` | Paso «Pasos de la suite» | El formulario de inicio de sesión no ofrece recordar la sesión y el servidor la rechaza aunque se pida; una sesión termina tras 15 minutos sin uso, y una pestaña abierta no la renueva, salvo en las pantallas que consultan al servidor por su cuenta, como Talk. |
+| `remember_login_cookie_lifetime` en `0`, `session_lifetime` en `900` y `session_keepalive` en `false` | Paso «Pasos de la suite» | El formulario de inicio de sesión no ofrece recordar la sesión y el servidor la rechaza aunque se pida; una sesión termina tras 15 minutos sin uso, salvo con una de las pantallas de «La sesión en un computador compartido» abierta. |
 | Tareas de fondo por `cron` | Paso «Pasos de la suite» | Las tareas de fondo corren desde el `cron` de AIO; las diarias más pesadas, en una ventana nocturna de cuatro horas que se cierra una hora antes de la copia de seguridad nocturna de AIO. |
 | `admin_audit` habilitada | Paso «Pasos de la suite» | Las acciones de administración quedan en el registro de auditoría. |
 | `survey_client` y `nextcloud_announcements` deshabilitadas | Paso «Tema y marca» | Quedan apagadas la encuesta de uso y los anuncios de {vendor}`Nextcloud`. |
 | Sin firma de la tienda en aplicaciones propias y forks | La publicación de cada aplicación | Las publicaciones de la organización no llevan `appinfo/signature.json`: la {doc}`verificación de integridad </administracion/problemas/code-signing>` no puede verificarlas y no queda en rojo. El núcleo y las aplicaciones de tienda conservan su verificación. |
 | Aplicaciones propias y forks verificadas | La imagen de Nextcloud de la suite | Una aplicación propia o fork viene en la imagen, en la versión que fija la suite. Su publicación se verifica al construir la imagen, antes de desempaquetarla: la clave de aplicaciones firmó sus sumas SHA256, que incluyen la del tarball. Una aplicación de tienda llega de la tienda abierta de {vendor}`Nextcloud`, como en {vendor}`Nextcloud` sin modificar. |
 | Archivo de contraseñas | Paso «Archivo de contraseñas» | La primera contraseña del administrador de la suite, la frase de paso de AIO, la contraseña de cifrado de su copia de seguridad y la primera contraseña de cada cuenta que crea la instalación quedan en `/var/lib/aps-conecta/provisionador/contrasenas.txt`, que solo `root` lee; el asistente lo entrega en «Listo». |
+
+### La sesión en un computador compartido
+
+El servidor cuenta los 15 minutos desde la última consulta del navegador.
+Estas pantallas consultan por su cuenta, y la sesión no termina mientras una siga abierta, aunque no haya nadie frente al computador:
+
+- **Talk**: cualquiera de sus pantallas.
+- **Archivos**: un archivo de texto abierto, o una carpeta que muestra su descripción (`Readme.md`).
+- **Inicio**: una página en edición. Una página con el widget «Fuente» también puede mantenerla.
+- **Actividad** y **Territorio**: mientras su pestaña está a la vista.
+- **Tótem**: la ventanilla elegida, y la pantalla de la sala de espera si se abre en un navegador con la sesión iniciada.
+- **«IA»**: una reunión de «Escriba Virtual» abierta o en grabación, y una revisión en curso.
+- **Configuraciones de administración**: «Sistema» y «Registros».
+
+En un box de atención, quien llega después puede usar esa cuenta.
+Además, una sesión que termina no borra la pantalla: lo que quedó abierto sigue a la vista.
+Por eso, en cada computador compartido:
+
+- Al irte, cierra la sesión de la suite con «Cerrar sesión», en el menú de tu cuenta. Cerrar solo la pestaña detiene las consultas, pero no cierra la sesión.
+- Si te alejas un momento, bloquea la pantalla del computador.
+- Configura el bloqueo automático de la pantalla en el sistema operativo: la suite no lo hace.
 
 ### Lo que la suite no fija
 
