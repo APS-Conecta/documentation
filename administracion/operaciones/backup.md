@@ -60,7 +60,7 @@ MariaDB es el motor de base de datos recomendado. Para hacer una copia de seguri
 mariadb-dump --single-transaction -h [server] -u [username] -p[password] [db_name] > nextcloud-sqlbkp_`date +"%Y%m%d"`.bak
 ```
 
-Si se ha activado la compatibilidad de MariaDB con 4 bytes ({nc-doc}`admin_manual/configuration_database/mysql_4byte_support`, necesaria para los emoji), añadir `--default-character-set=utf8mb4`:
+Si se ha activado la compatibilidad de MariaDB con 4 bytes ({nc-doc}`Habilitar la compatibilidad con 4 bytes en MySQL <admin_manual/configuration_database/mysql_4byte_support>`, necesaria para los emoji), añadir `--default-character-set=utf8mb4`:
 
 ```
 mariadb-dump --single-transaction --default-character-set=utf8mb4 -h [server] -u [username] -p[password] [db_name] > nextcloud-sqlbkp_`date +"%Y%m%d"`.bak
@@ -74,7 +74,7 @@ Para hacer una copia de seguridad de MySQL:
 mysqldump --single-transaction -h [server] -u [username] -p[password] [db_name] > nextcloud-sqlbkp_`date +"%Y%m%d"`.bak
 ```
 
-Si se ha activado la compatibilidad de MySQL con 4 bytes ({nc-doc}`admin_manual/configuration_database/mysql_4byte_support`, necesaria para los emoji), añadir `--default-character-set=utf8mb4`:
+Si se ha activado la compatibilidad de MySQL con 4 bytes ({nc-doc}`Habilitar la compatibilidad con 4 bytes en MySQL <admin_manual/configuration_database/mysql_4byte_support>`, necesaria para los emoji), añadir `--default-character-set=utf8mb4`:
 
 ```
 mysqldump --single-transaction --default-character-set=utf8mb4 -h [server] -u [username] -p[password] [db_name] > nextcloud-sqlbkp_`date +"%Y%m%d"`.bak

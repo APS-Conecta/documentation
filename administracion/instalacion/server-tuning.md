@@ -49,9 +49,9 @@ Si no se selecciona una base de datos en el momento de la instalación, se usa S
 
 Sin embargo, en general se recomiendan MySQL/MariaDB o PostgreSQL para Nextcloud, debido a las [limitaciones de rendimiento de SQLite con aplicaciones de alta concurrencia](https://www.sqlite.org/whentouse.html), como Nextcloud.
 
-Si la instalación ya funciona sobre SQLite, se puede convertir a MySQL o MariaDB con los pasos que se indican en {nc-doc}`admin_manual/configuration_database/db_conversion`.
+Si la instalación ya funciona sobre SQLite, se puede convertir a MySQL o MariaDB con los pasos que se indican en {nc-doc}`Conversión del tipo de base de datos <admin_manual/configuration_database/db_conversion>`.
 
-Consultar la sección {nc-doc}`admin_manual/configuration_database/linux_database_configuration` para obtener instrucciones sobre cómo configurar Nextcloud para MySQL o MariaDB.
+Consultar la sección {nc-doc}`Configuración de MySQL, MariaDB y PostgreSQL <admin_manual/configuration_database/linux_database_configuration>` para obtener instrucciones sobre cómo configurar Nextcloud para MySQL o MariaDB.
 
 ### Ajustar la base de datos
 
@@ -175,7 +175,7 @@ sudo systemctl reload php8.3-fpm   # Debian/Ubuntu — adjust version as needed
 sudo systemctl reload php-fpm      # RHEL/Fedora
 ```
 
-Para los detalles de configuración del pool (variables de entorno, tamaños de subida, socket Unix frente a TCP), consultar {nc-ref}`php_fpm_tips_label` en la guía de instalación.
+Para los detalles de configuración del pool (variables de entorno, tamaños de subida, socket Unix frente a TCP), consultar {nc-ref}`Configuración de PHP-FPM <php_fpm_tips_label>` en la guía de instalación.
 
 ### Activar OPcache de PHP
 

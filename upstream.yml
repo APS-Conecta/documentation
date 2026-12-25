@@ -61,6 +61,35 @@ exclude:
   - user_manual/contents
   - admin_manual/contents
   - admin_manual/ai/app_context_agent
+  # Métodos que la suite no usa: instalar a mano, notas de actualización de 26 a 33 y otras
+  # bases de datos (APS-Conecta/documentation#583). Un {nc-doc} a uno de ellos abre el de Nextcloud.
+  - admin_manual/installation/automatic_configuration
+  - admin_manual/installation/command_line_installation
+  - admin_manual/installation/deployment_recommendations
+  - admin_manual/installation/example_centos
+  - admin_manual/installation/example_openbsd
+  - admin_manual/installation/example_ubuntu
+  - admin_manual/installation/installation_wizard
+  - admin_manual/installation/nginx
+  - admin_manual/installation/php_configuration
+  - admin_manual/installation/selinux_configuration
+  - admin_manual/installation/source_installation
+  - admin_manual/installation/uninstallation
+  - admin_manual/release_notes
+  - admin_manual/release_notes/upgrade_to_26
+  - admin_manual/release_notes/upgrade_to_27
+  - admin_manual/release_notes/upgrade_to_28
+  - admin_manual/release_notes/upgrade_to_30
+  - admin_manual/release_notes/upgrade_to_31
+  - admin_manual/release_notes/upgrade_to_32
+  - admin_manual/release_notes/upgrade_to_33
+  - admin_manual/configuration_database/index
+  - admin_manual/configuration_database/bigint_identifiers
+  - admin_manual/configuration_database/db_conversion
+  - admin_manual/configuration_database/linux_database_configuration
+  - admin_manual/configuration_database/mysql_4byte_support
+  - admin_manual/configuration_database/replication
+  - admin_manual/configuration_database/splitting
 
 # Reglas en orden; gana la primera que coincide. `from` es un docname o un prefijo con `/*`
 # (todo el subárbol). `to` admite {path}: la ruta bajo el prefijo, en minúsculas y con `_`
@@ -94,7 +123,6 @@ map:
   - {from: admin_manual/configuration_monitoring/index, to: administracion/servidor/monitoreo.md}
   - {from: admin_manual/configuration_user/*, to: "administracion/usuarios-y-grupos/{path}.md"}
   - {from: admin_manual/configuration_files/*, to: "administracion/archivos/{path}.md"}
-  - {from: admin_manual/configuration_database/*, to: "administracion/base-de-datos/{path}.md"}
   - {from: admin_manual/maintenance/*, to: "administracion/operaciones/{path}.md"}
   - {from: admin_manual/office/*, to: "administracion/oficina/{path}.md", difiere: administracion/oficina/index}
   - {from: admin_manual/groupware/*, to: "administracion/groupware/{path}.md"}
@@ -103,7 +131,6 @@ map:
   - {from: admin_manual/gdpr/*, to: "administracion/privacidad/{path}.md"}
   - {from: admin_manual/file_workflows/*, to: "administracion/flujos-de-archivos/{path}.md"}
   - {from: admin_manual/issues/*, to: "administracion/problemas/{path}.md"}
-  - {from: admin_manual/release_notes, to: administracion/notas-de-version/resumen.md}
   - {from: admin_manual/release_schedule, to: administracion/notas-de-version/calendario.md}
   - {from: admin_manual/release_notes/*, to: "administracion/notas-de-version/{path}.md"}
   - {from: admin_manual/reference/*, to: "administracion/referencia/{path}.md"}

@@ -89,7 +89,7 @@ Si hay un `open_basedir` configurado en el archivo `php.ini`, asegurarse de incl
 
 #### Activar módulos de endurecimiento como SELinux
 
-Se recomienda encarecidamente activar módulos de endurecimiento como SELinux siempre que sea posible. Ver {nc-doc}`admin_manual/installation/selinux_configuration` para saber más sobre SELinux.
+Se recomienda encarecidamente activar módulos de endurecimiento como SELinux siempre que sea posible. Ver {nc-doc}`Configuración de SELinux <admin_manual/installation/selinux_configuration>` para saber más sobre SELinux.
 
 ### Despliegue
 
