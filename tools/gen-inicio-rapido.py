@@ -6,10 +6,9 @@ Recorre la nómina de catalogo.yml y busca en el README de registro de cada
 repositorio la sección H2
 «Inicio rápido de desarrollo» (H2 solamente, tolerante a tilde). Cada acierto
 se emite como `_generated/inicio-rapido/<slug>.md`: una página MyST cuyo
-cuerpo es un `{include}` del tramo `[línea del título .. línea del siguiente
-H2)` con `:start-line:`/`:end-line:` — los límites derivan de números de
-línea recalculados en cada compilación, así que la deriva del README de
-origen no rompe la página. El índice
+cuerpo es el tramo `[línea del título .. línea del siguiente H2)`, leído en
+cada compilación, con el rol `{vendor}` en «imagen de Nextcloud <versión>»,
+que un README no puede llevar. El índice
 `_generated/inicio-rapido/index.md` se emite SIEMPRE: toctree sobre los
 acierto cuando hay al menos uno; sin directiva toctree (un toctree vacío es
 fatal con -W) y con la frase de degradación cuando no hay ninguno.
@@ -30,7 +29,6 @@ repository (upstreamlib.report_readme) and fails the build.
 """
 from __future__ import annotations
 
-import os
 import re
 import shutil
 import sys
@@ -46,6 +44,8 @@ OUT_DIR = REPO_ROOT / "_generated" / "inicio-rapido"
 # H2 solamente: dos almohadillas exactas, «rápido» con o sin tilde.
 HEADING_RE = re.compile(r"^##\s+Inicio r[áa]pido de desarrollo\s*$")
 NEXT_H2_RE = re.compile(r"^##\s")
+# The vendor's image, named by its version: the site's rename leaves it alone (_ext/rebrand.py).
+VENDOR_IMAGE_RE = re.compile(r"(\b[Ii]m[aá]gen(?:es)?\s+de\s+)Nextcloud(?=\s+\d)")
 
 # The front matter of every page the generator writes: a guide.
 FRONT_MATTER = "---\ntipo: guia\n---\n\n"
@@ -83,8 +83,7 @@ def load_roster() -> list[dict]:
 
 
 def scan(repo: str, readme: Path) -> tuple[int, int] | None:
-    """The section's [heading .. next H2) as 0-based line indices, read alike by the include's
-    `:start-line:`/`:end-line:` and by a Python slice; None without the heading."""
+    """The section's [heading .. next H2) as 0-based line indices; None without the heading."""
     try:
         lines = readme.read_text(encoding="utf-8").splitlines()
     except (OSError, UnicodeDecodeError) as exc:
@@ -142,20 +141,16 @@ def span_reads_english(span_text: str) -> str | None:
     return None
 
 
-def emit_page(repo: str, readme: Path, span: tuple[int, int]) -> None:
+def emit_page(repo: str, span_text: str) -> None:
     """Página por acierto: front matter, H1 sintetizado y el tramo incluido."""
-    start, end = span
-    rel = os.path.relpath(os.path.abspath(readme), os.path.abspath(OUT_DIR))
     page = (
         FRONT_MATTER
         + f"# Inicio rápido — {repo}\n"
         "\n"
         "El texto proviene del README de registro del repositorio, incluido al momento de compilar el sitio.\n"
         "\n"
-        f"```{{include}} {rel}\n"
-        f":start-line: {start}\n"
-        f":end-line: {end}\n"
-        "```\n"
+        + VENDOR_IMAGE_RE.sub(r"\1{vendor}`Nextcloud`", span_text)
+        + "\n"
     )
     (OUT_DIR / f"{u.slug_for(repo)}.md").write_text(page, encoding="utf-8")
 
@@ -207,7 +202,7 @@ def main() -> int:
             english = span_reads_english(span_text)
             if english is not None:
                 fail(f"{row['repo']}: un párrafo del inicio rápido se lee como inglés: «{english}»")
-            emit_page(row["repo"], readme, span)
+            emit_page(row["repo"], span_text)
             note(f"incluido {row['repo']}: {row['readme']}:{start + 1}-{end}")
             hits.append(row["repo"])
     if failing:
