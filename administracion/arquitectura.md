@@ -11,7 +11,7 @@ resumen: "La instalación de un centro: contenedores, datos, red, dominios de fa
 La plataforma corre sobre la imagen de Nextcloud que {vendor}`Nextcloud` publica para AIO; la imagen propia de la suite la extiende sin bifurcación del código fuente del núcleo.
 La instalación la arma el repositorio gestion-aio: el fork de Nextcloud All-in-One y, bajo `aps/`, el arranque, el Provisionador con el manifiesto de la suite, el registro de establecimientos y el tema.
 Las aplicaciones de terceros que la suite modifica viven como forks en repositorios propios de la organización, con los cambios como commits; el núcleo nunca se modifica.
-Las aplicaciones propias y los forks se instalan desde la publicación firmada de su propio repositorio, verificada contra la clave de aplicaciones de la suite, y las de tienda llegan de la tienda de aplicaciones abierta de Nextcloud, como en Nextcloud sin modificar.
+Las aplicaciones propias y los forks vienen en la imagen propia de Nextcloud, cada una en la versión que fija la suite; al construir la imagen, su publicación se verifica contra la clave de aplicaciones de la suite. Las de tienda llegan de la tienda de aplicaciones abierta de Nextcloud, como en Nextcloud sin modificar.
 Los pasos de instalación del Provisionador aplican esa receta a la instancia en ejecución, y el trabajo de cada paso es idempotente.
 
 Cada instalación sirve a un solo establecimiento, y el repositorio no contiene datos de pacientes.
@@ -27,7 +27,7 @@ Todavía no existe una instancia de producción: ningún centro corre una versi�
 
 Un centro corre en un solo servidor Linux x86_64, con Docker de API 1.44 o superior.
 Si Docker falta, el comando de instalación lo instala, y solo en Ubuntu, Debian o un sistema basado en ellos; con Docker ya instalado, acepta cualquier sistema Linux x86_64.
-El contenedor maestro, `nextcloud-aio-mastercontainer`, sirve la página de AIO en el puerto 8080 y administra los demás contenedores con las imágenes que fija la versión de la suite: las oficiales, por su resumen en `php/containers.json`; la de Ollama, del paso «IA local», por su resumen en `community-containers/ollama/ollama.json`, y las propias de la suite, bajo `ghcr.io/aps-conecta/`, en el `images.lock` del paquete; solo una versión de la suite las mueve.
+El contenedor maestro, `nextcloud-aio-mastercontainer`, sirve la página de AIO en el puerto 8080 y administra los demás contenedores con las imágenes que fija la versión de la suite: las oficiales, por su resumen en `php/containers.json`; la de Ollama, del paso «IA», por su resumen en `community-containers/ollama/ollama.json`, y las propias de la suite, bajo `ghcr.io/aps-conecta/`, en el `images.lock` del paquete; solo una versión de la suite las mueve.
 Los contenedores de la suite se llaman `nextcloud-aio-*`.
 
 | Contenedor | Función que la suite usa |
@@ -52,7 +52,7 @@ Las aplicaciones del manifiesto de la suite las instala el paso «Aplicaciones»
 | Caché y bloqueos | Redis, efímero. |
 | Receta del estado deseado y ejecutor de la instalación | El repositorio gestion-aio: el Provisionador, el manifiesto de la suite, el registro de establecimientos y el tema, bajo `aps/`. |
 | Lo que el operador declara en el Provisionador: el establecimiento, los equipos, la planilla del personal, el almacenamiento y las aplicaciones opcionales | `state.json`, en la carpeta del Provisionador (`/var/lib/aps-conecta/provisionador`) del servidor; nunca en git. |
-| Archivo de contraseñas y candado de aplicaciones | `contrasenas.txt` y `apps.lock.json`, legibles solo por root, en la carpeta del Provisionador, que la copia de AIO no incluye. |
+| Archivo de contraseñas | `contrasenas.txt`, legible solo por root, en la carpeta del Provisionador, que la copia de AIO no incluye. |
 | Mapa base | Ninguno en el servidor: el navegador de cada persona carga las teselas de OpenStreetMap, y la suite no guarda ninguna copia. |
 
 ### Red

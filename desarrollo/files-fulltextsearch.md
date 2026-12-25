@@ -8,7 +8,7 @@ resumen: "Proveedor de búsqueda de archivos para Nextcloud 34: identidad del us
 
 ## Resumen
 
-[files-fulltextsearch](https://github.com/APS-Conecta/files-fulltextsearch) mantiene el proveedor de archivos de Nextcloud 34 con la corrección de origen para identificadores de usuario que contienen puntos. APS Conecta Gestión lo instala en lugar de la copia de la tienda, desde la publicación firmada más reciente compatible con la versión de Nextcloud en marcha, y el paso «Índice de búsqueda de texto completo» del Provisionador construye el índice.
+[files-fulltextsearch](https://github.com/APS-Conecta/files-fulltextsearch) mantiene el proveedor de archivos de Nextcloud 34 con la corrección de origen para identificadores de usuario que contienen puntos. APS Conecta Gestión lo instala en lugar de la copia de la tienda: viene en la imagen de Nextcloud de la suite, en la versión que fija `aps/pins.json`, y el paso «Pasos de la suite» del Provisionador construye el índice.
 
 ## Tabla
 
@@ -18,8 +18,8 @@ resumen: "Proveedor de búsqueda de archivos para Nextcloud 34: identidad del us
 | Compatibilidad | Nextcloud 34 |
 | Fuente | Rama `stable34`, commit `26bd54ddcec5e26b1e5e905d7417910d2a6a0baf` |
 | Corrección | Identificador real en la consulta del usuario y el cálculo de la ruta del resultado |
-| Publicación | Flujo compartido, cuatro activos firmados y verificación contra `apps.pub` |
-| Versión instalada | Registro del servidor en `apps.lock.json`; actualización mediante el procedimiento de la suite |
+| Publicación | Flujo compartido, cuatro activos firmados y verificación contra `apps.pub` al construir la imagen |
+| Versión instalada | La que fija `aps/pins.json` de gestion-aio; cambia al actualizar la suite |
 | Aceptación | Archivo de una cuenta sin privilegios, contenido exclusivo e identidad exacta en el motor y en el resultado |
 | Cambios publicados | {doc}`/proyecto/novedades/files-fulltextsearch` |
 

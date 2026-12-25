@@ -44,7 +44,7 @@ Las rutas y los comandos `occ` de cada aplicación se publican como referencia g
 
 La interfaz se escribe en español; el código, los comentarios, los commits y los pull requests, en inglés. farmacia y estadistica escriben lo que lee una persona como literales en español y no usan `t()` ni `$l->t()`. territorio escribe literales en `src/`, sin `t()` de `@nextcloud/l10n`, y en PHP usa `$this->l->t('…')` solo donde `IL10N` ya está inyectado.
 
-La instancia fija el idioma: el paso «Idioma y formato regional» del Provisionador de gestion-aio establece `default_language` y `force_language` en `es`, y la configuración regional en `es_CL`, de modo que una preferencia del navegador no cambia lo que ve el personal. El mecanismo de traducción de la plataforma está en {doc}`/desarrollo/plataforma/basics/translations`.
+La instancia fija el idioma: el paso «Pasos de la suite» del Provisionador de gestion-aio establece `default_language` y `force_language` en `es`, y la configuración regional en `es_CL`, de modo que una preferencia del navegador no cambia lo que ve el personal. El mecanismo de traducción de la plataforma está en {doc}`/desarrollo/plataforma/basics/translations`.
 
 ### 3. aps-common, el paquete compartido
 
@@ -94,16 +94,16 @@ Las compuertas de la plantilla están en {doc}`calidad`.
 
 ### 6. La entrada a la suite
 
-Para entrar en la suite, la aplicación publica versiones firmadas desde su propio repositorio con el flujo compartido de la organización, y su fila del manifiesto de la suite (`aps/provisionador/apps.json`, en gestion-aio) la declara: el paso «Aplicaciones» del Provisionador instala la publicación más reciente que admite el Nextcloud en marcha, comprobada antes de desempacarla, y el archivo de candado registra su etiqueta. Un establecimiento la recibe así, nunca desde la tienda de aplicaciones.
+Para entrar en la suite, la aplicación publica versiones firmadas desde su propio repositorio con el flujo compartido de la organización, y su fila del manifiesto de la suite (`aps/provisionador/apps.json`, en gestion-aio) la declara. `aps/pins.json`, también en gestion-aio, fija la etiqueta de su publicación: al construir la imagen de Nextcloud, la suite comprueba esa publicación y la incluye, y el paso «Aplicaciones» del Provisionador la activa. Un establecimiento la recibe así, nunca desde la tienda de aplicaciones.
 
 Toda aplicación de la suite se declara en `componentes.yml` de este sitio.
 
 ## Resultado
 
-La aplicación pasa sus compuertas, la suite la instala desde su propia release firmada, y su contrato OCS vive en el `openapi.json` del repositorio de cada aplicación.
+La aplicación pasa sus compuertas, la imagen de Nextcloud de la suite la trae desde su propia release firmada, y su contrato OCS vive en el `openapi.json` del repositorio de cada aplicación.
 
 ### Deuda y límites
 
 - El CI de epidemiologia no comprueba la deriva de aps-common.
 - La suite de integración no corre en CI.
-- La suite instala la publicación más reciente de cada aplicación, que queda atrás de su `main` hasta la siguiente publicación.
+- La suite trae la versión de cada aplicación que fija `aps/pins.json`, que queda atrás de su `main` hasta que una versión de la suite fije una publicación nueva.

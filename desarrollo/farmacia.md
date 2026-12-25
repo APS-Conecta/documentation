@@ -11,7 +11,7 @@ resumen: "Contratos de farmacia: diseño, permisos, superficie OCS, importación
 
 Farmacia es la aplicación del vademécum del CESFAM: la lista de medicamentos con su cobertura y su información de seguridad clínica, sin datos de pacientes y sin stock. Es una app de Nextcloud 34 para PHP 8.2 a 8.5, con licencia AGPL-3.0-or-later. El uso diario está en {doc}`/usuario/farmacia`.
 
-APS Conecta Gestión la ofrece como aplicación opcional del asistente, desactivada por omisión: quien la elige recibe la release más nueva compatible con su Nextcloud, publicada y firmada en el repositorio propio de la aplicación, sin contactar la tienda de aplicaciones (ADR-0017 de la suite); `main` sigue siendo el tronco de desarrollo (ADR-0005). La fase de aplicaciones la habilita sin restricción de grupos: toda cuenta del establecimiento la ve. La aplicación no tiene ajustes; sus datos de instancia editables son tres vocabularios (categorías, canales de abastece y niveles de lactancia), que se editan en la propia aplicación.
+APS Conecta Gestión la ofrece como aplicación opcional del asistente, desactivada por omisión: quien la elige recibe la versión que trae la imagen de Nextcloud de la suite, sin contactar la tienda de aplicaciones; `main` sigue siendo el tronco de desarrollo (ADR-0005). La fase de aplicaciones la habilita sin restricción de grupos: toda cuenta del establecimiento la ve. La aplicación no tiene ajustes; sus datos de instancia editables son tres vocabularios (categorías, canales de abastece y niveles de lactancia), que se editan en la propia aplicación.
 
 | Decisión | Registro en el repositorio | Consecuencia de diseño |
 |---|---|---|
@@ -167,4 +167,4 @@ POST /import · occ farmacia:import
 - **Nombre de ruta.** `farmacia.medication.destroy` retira, no destruye; el nombre se conserva porque la ruta es contrato público.
 - **Pruebas.** La suite de integración corre contra la instancia de desarrollo con PostgreSQL real, pero ningún job de CI la ejecuta.
 - **Semilla.** Las 16 categorías sembradas tienen huecos conocidos, como la falta de una categoría oftálmica; se corrigen editando el vocabulario, no el código.
-- **Versión instalada.** La versión vigente es la última release firmada del repositorio propio. Los cambios visibles se registran en {doc}`/proyecto/novedades/farmacia`.
+- **Versión instalada.** La suite trae la release firmada que fija `aps/pins.json` de gestion-aio. Los cambios visibles se registran en {doc}`/proyecto/novedades/farmacia`.

@@ -15,9 +15,9 @@ También sigue mes a mes las Metas Sanitarias de Atención Primaria.
 La versión 0.1.0 cierra el hito M1, el pilar REM.
 La guía de uso está en {doc}`/usuario/estadistica`.
 
-Un CESFAM recibe Estadística como aplicación opcional del asistente, desactivada por omisión: quien la elige recibe la publicación firmada más nueva compatible con su Nextcloud, del repositorio propio de la aplicación, sin contactar la tienda de aplicaciones, y el asistente escribe el establecimiento.
+Un CESFAM recibe Estadística como aplicación opcional del asistente, desactivada por omisión: quien la elige recibe la versión que trae la imagen de Nextcloud de la suite, sin contactar la tienda de aplicaciones, y el asistente escribe el establecimiento.
 El paquete contiene solo código: las cifras REM no viajan en él y, después de instalar, `RemJob` descarga la ventana del DEIS.
-La versión instalada queda registrada en el candado del servidor ({doc}`/administracion/aplicaciones`).
+`aps/pins.json` de gestion-aio fija esa versión ({doc}`/administracion/aplicaciones`).
 
 **Invariante: ningún identificador de persona entra en la aplicación.**
 Todo lo que guarda es un conteo agregado que publican el DEIS, FONASA o el MINSAL.
@@ -28,7 +28,7 @@ Las personas sin tramo de edad se cuentan y se informan al importar, pero no se 
 
 **Invariante: el establecimiento es configuración de la instancia**.
 La aplicación lee tres claves de configuración y no tiene un método que las escriba.
-En una instalación con el {doc}`asistente </administracion/instalar-gestion-aio>`, las escribe su paso «Establecimiento en las aplicaciones» desde el centro elegido, aunque no se haya marcado Estadística, para que la encuentre quien la active después; si Nextcloud ya no las tiene, la comparación del final de la instalación vuelve a poner el paso en rojo y «Reintentar» las escribe de nuevo.
+En una instalación con el {doc}`asistente </administracion/instalar-gestion-aio>`, las escribe su paso «Pasos de la suite» desde el centro elegido, aunque no se haya marcado Estadística, para que la encuentre quien la active después; si quien administra las cambia, la suite conserva el cambio.
 Un `deis_code` que no tenga seis dígitos se lee como ausencia de establecimiento, y el paso se detiene antes de escribir un valor así.
 Ninguna pantalla de la aplicación elige otro establecimiento como propio.
 

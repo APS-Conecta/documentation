@@ -22,11 +22,11 @@ Estas son las tareas periódicas que la suite programa o configura; las horas so
 | Tarea | Cuándo | Dueño |
 |---|---|---|
 | Copia de seguridad de la instancia | Todos los días a las 06:00 (02:00 o 03:00 en Chile continental) | AIO (borg), a la hora que fija el paso «Copias de seguridad» |
-| Trabajos diarios pesados de la plataforma | Todos los días, de 01:00 a 05:00 (desde las 21:00 o 22:00 en Chile continental) | El paso «Tareas en segundo plano» y la imagen de Nextcloud de la suite |
+| Trabajos diarios pesados de la plataforma | Todos los días, de 01:00 a 05:00 (desde las 21:00 o 22:00 en Chile continental) | El paso «Pasos de la suite» y la imagen de Nextcloud de la suite |
 | Actualización de las aplicaciones de la tienda | Todos los días a las 06:15 | El temporizador `aps-apps.timer` de systemd |
 | Publicación de la dirección interna del servidor | Cada 10 minutos | El temporizador `aps-address.timer` de systemd |
 
-El arranque de una línea (`install.sh`) instala los dos temporizadores. El de las aplicaciones es persistente: un servidor apagado a la hora programada ejecuta la tarea pendiente al arrancar. Los trabajos en segundo plano corren por cron, no por ajax, porque con ajax solo corren cuando alguien carga una página; el paso «Tareas en segundo plano» fija el modo cron, y {doc}`/administracion/servidor/background-jobs-configuration` describe ambos modos. La ventana de los trabajos diarios dura cuatro horas y cierra una hora antes de la copia diaria, que detiene la suite. Su hora tiene dos escritores con el mismo valor: el paso «Tareas en segundo plano» escribe `maintenance_window_start`, y el entrypoint del contenedor de Nextcloud de AIO la vuelve a escribir en cada arranque desde `NEXTCLOUD_MAINTENANCE_WINDOW`, que la imagen de Nextcloud de la suite fija en la misma hora.
+El arranque de una línea (`install.sh`) instala los dos temporizadores. El de las aplicaciones es persistente: un servidor apagado a la hora programada ejecuta la tarea pendiente al arrancar. Los trabajos en segundo plano corren por cron, no por ajax, porque con ajax solo corren cuando alguien carga una página; el paso «Pasos de la suite» fija el modo cron, y {doc}`/administracion/servidor/background-jobs-configuration` describe ambos modos. La ventana de los trabajos diarios dura cuatro horas y cierra una hora antes de la copia diaria, que detiene la suite. Su hora tiene dos escritores con el mismo valor: el paso «Pasos de la suite» escribe `maintenance_window_start`, y el entrypoint del contenedor de Nextcloud de AIO la vuelve a escribir en cada arranque desde `NEXTCLOUD_MAINTENANCE_WINDOW`, que la imagen de Nextcloud de la suite fija en la misma hora.
 
 ### Copias de seguridad
 

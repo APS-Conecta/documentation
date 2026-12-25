@@ -20,12 +20,12 @@ Lo que un atacante busca es una cuenta del personal, un enlace público sin cont
 |---|---|---|
 | TLS en el nombre de la suite | La imagen Caddy de gestion-aio y el paso «Dirección de la suite» | La imagen Caddy, el proxy inverso de la suite, obtiene el certificado del nombre de la suite por el desafío DNS del servicio de nombres, sin abrir ningún puerto; la comprobación del paso espera a que la suite responda en ese nombre. |
 | `trusted_domains` | Entrypoint del contenedor `nextcloud-aio-nextcloud` | La plataforma rechaza un host no declarado; en cada arranque, el entrypoint de AIO escribe el dominio de la instalación. |
-| `remember_login_cookie_lifetime` en `0`, `session_lifetime` en `900` y `session_keepalive` en `false` | Paso «Sesiones y registro de auditoría» | El formulario de inicio de sesión no ofrece recordar la sesión y el servidor la rechaza aunque se pida; una sesión termina tras 15 minutos sin uso, y una pestaña abierta no la renueva. |
-| Tareas de fondo por `cron` | Paso «Tareas en segundo plano» | Las tareas de fondo corren desde el `cron` de AIO; las diarias más pesadas, en una ventana nocturna de cuatro horas que se cierra una hora antes de la copia de seguridad nocturna de AIO. |
-| `admin_audit` habilitada | Paso «Sesiones y registro de auditoría» | Las acciones de administración quedan en el registro de auditoría. |
+| `remember_login_cookie_lifetime` en `0`, `session_lifetime` en `900` y `session_keepalive` en `false` | Paso «Pasos de la suite» | El formulario de inicio de sesión no ofrece recordar la sesión y el servidor la rechaza aunque se pida; una sesión termina tras 15 minutos sin uso, y una pestaña abierta no la renueva, salvo en las pantallas que consultan al servidor por su cuenta, como Talk. |
+| Tareas de fondo por `cron` | Paso «Pasos de la suite» | Las tareas de fondo corren desde el `cron` de AIO; las diarias más pesadas, en una ventana nocturna de cuatro horas que se cierra una hora antes de la copia de seguridad nocturna de AIO. |
+| `admin_audit` habilitada | Paso «Pasos de la suite» | Las acciones de administración quedan en el registro de auditoría. |
 | `survey_client` y `nextcloud_announcements` deshabilitadas | Paso «Tema y marca» | Quedan apagadas la encuesta de uso y los anuncios de {vendor}`Nextcloud`. |
 | Sin firma de la tienda en aplicaciones propias y forks | La publicación de cada aplicación | Las publicaciones de la organización no llevan `appinfo/signature.json`: la {doc}`verificación de integridad </administracion/problemas/code-signing>` no puede verificarlas y no queda en rojo. El núcleo y las aplicaciones de tienda conservan su verificación. |
-| Aplicaciones propias y forks verificadas | Paso «Aplicaciones» | Una aplicación propia o fork llega de la publicación más reciente de su repositorio que admite la plataforma, verificada antes de desempaquetarla: la clave de aplicaciones firmó sus sumas SHA256, que incluyen la del tarball. El archivo de bloqueo registra su etiqueta, y una reinstalación vuelve a esa etiqueta. Una aplicación de tienda llega de la tienda abierta de {vendor}`Nextcloud`, como en {vendor}`Nextcloud` sin modificar. |
+| Aplicaciones propias y forks verificadas | La imagen de Nextcloud de la suite | Una aplicación propia o fork viene en la imagen, en la versión que fija la suite. Su publicación se verifica al construir la imagen, antes de desempaquetarla: la clave de aplicaciones firmó sus sumas SHA256, que incluyen la del tarball. Una aplicación de tienda llega de la tienda abierta de {vendor}`Nextcloud`, como en {vendor}`Nextcloud` sin modificar. |
 | Archivo de contraseñas | Paso «Archivo de contraseñas» | La primera contraseña del administrador de la suite, la frase de paso de AIO, la contraseña de cifrado de su copia de seguridad y la primera contraseña de cada cuenta que crea la instalación quedan en `/var/lib/aps-conecta/provisionador/contrasenas.txt`, que solo `root` lee; el asistente lo entrega en «Listo». |
 
 ### Lo que la suite no fija
@@ -61,10 +61,10 @@ En la salida del paso 1:
 - en `system`, `remember_login_cookie_lifetime` vale `0`, `session_lifetime` vale `900`, `session_keepalive` vale `false` y `maintenance_window_start` vale `1`;
 - en `apps`, `admin_audit` tiene `enabled` en `yes`, `nextcloud_announcements` y `survey_client` lo tienen en `no`, y `core` tiene `backgroundjobs_mode` en `cron`.
 
-Son los valores que la instalación compara con la suite en marcha antes de «Listo».
+La instalación fija todos estos valores; antes de «Listo» compara con la suite en marcha solo los de `nextcloud_announcements` y `survey_client`.
 
 ## Problemas frecuentes
 
 | Síntoma | Causa | Remedio |
 |---|---|---|
-| Un valor de la salida difiere del que indica la verificación | Alguien lo cambió después de «Listo» | Actualizar a una versión nueva con el {doc}`comando único </administracion/instalar-gestion-aio>`: la actualización vuelve a ejecutar los pasos «Sesiones y registro de auditoría», «Tareas en segundo plano» y «Tema y marca», que restituyen sus valores, y no llega a «Listo» mientras uno difiera. |
+| Un valor de la salida difiere del que indica la verificación | Alguien lo cambió después de «Listo» | Volver a escribir el valor con `occ`, con el mismo comienzo del comando del paso 1, porque una actualización conserva el cambio: `config:system:set <clave> --type=integer --value=<valor>` para `remember_login_cookie_lifetime` y `session_lifetime` (`--type=boolean` en `session_keepalive`), `app:enable admin_audit` y `config:app:set core backgroundjobs_mode --value=cron`. `maintenance_window_start` vuelve solo a `1` cada vez que se inicia el contenedor de Nextcloud. Para `nextcloud_announcements` y `survey_client`, actualizar con el {doc}`comando único </administracion/instalar-gestion-aio>`: vuelve a ejecutar «Tema y marca», que las deshabilita. |
