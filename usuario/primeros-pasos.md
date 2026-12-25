@@ -139,5 +139,6 @@ Si perdiste la contraseña, también puede ayudarte tu jefatura.
 | El navegador pide más caracteres en {guilabel}`Nueva contraseña` | Usa al menos 10. |
 | «Esta contraseña está entre las 1,000,000 más comunes. …» | Elige otra, que no sea una palabra o una serie conocida. |
 | La suite pide iniciar sesión otra vez | Pasaron 15 minutos sin uso. Inicia sesión de nuevo. |
+| La búsqueda de la barra superior se queda en «Buscando …», sin resultados | Escribiste antes de que la ventana terminara de abrirse. Escribe una letra más, o borra una, y la búsqueda se hace. |
 | No ves la carpeta de tu unidad o de tu sector | Pide a la administración del centro que revise los permisos de tu cuenta. |
 | Una aplicación no está en tu menú | Pregunta a la administración del centro si está instalada. |

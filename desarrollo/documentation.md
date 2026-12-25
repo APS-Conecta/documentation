@@ -33,6 +33,7 @@ Una guía es una página de `usuario/`, `administracion/` o `desarrollo/` que se
 - **Encabezado.** `perfil` es el lector de la página y `version` es la aplicación y la versión con que se siguió, por ejemplo `Farmacia 0.16.0`. La página muestra bajo su título «Perfil del usuario final: …» y «Comprobada con …» (`show_reader` en `_ext/pagefind_meta.py`). `version` sin `perfil` es un error; `perfil` sin `version` es válido.
 - **Perfiles.** Guías de uso: «Personal clínico y administrativo». Páginas de administración: «Administradores de la suite en el establecimiento». Instalación y operación: «Equipo de informática municipal». Páginas de desarrollo: «Desarrolladores».
 - **Secciones.** Una o dos frases dicen para qué sirve la aplicación; siguen «Requisitos», «Pasos» y «Problemas frecuentes». «Objetivo» y «Verificación» son opcionales. Las páginas de administración añaden «Qué datos guarda», entre «Pasos» y «Problemas frecuentes». Las páginas de desarrollo mantienen «Propósito y diseño» primero y pueden terminar con «Preparar el entorno», «Cambiar», «Probar», «Publicar» y «Corregir una falla», en ese orden.
+- **Problemas frecuentes.** Una tabla con las columnas «Lo que ves» y «Qué hacer», o con «Qué significa» entre ambas, y ninguna celda vacía. `tools/gen-problemas.py` lleva cada fila a {doc}`/proyecto/resolver-un-problema`; por eso los enlaces de la tabla a otra página son absolutos, como `/usuario/ia.md`. Otra forma hace fallar la compilación con el nombre de la página.
 - **Pasos.** Numerados, en voz activa y en imperativo de «tú», con una acción principal cada uno. El resultado esperado es una frase corta, solo donde ayuda. Los botones, campos y mensajes se citan tal como los muestra la aplicación publicada, y las personas ven nombres de cargo, nunca identificadores de grupo.
 - **Extensión.** Hasta unas 2.000 palabras de texto propio por página. `make structure` imprime `WARN <archivo>: …` por cada página que las supera y no falla; las palabras de un bloque `{upstream}` (el texto de Nextcloud) no cuentan (`word_warnings`).
 - **Prueba.** Cada paso se sigue en la suite de pruebas, en la versión publicada, antes de que el pull request esté listo, y el pull request lo dice.
@@ -118,6 +119,7 @@ El objetivo `generate` del `Makefile` corre los generadores antes de cada compil
 | `tools/gen-ia.py` | La tabla de uso de inteligencia artificial del aviso legal. |
 | `tools/gen-marca.py` | La tabla de la paleta de {doc}`/desarrollo/marca`, desde el archivo de tokens de marca de gestion-aio; falla si un rol de color no tiene uso o si un uso no tiene rol. |
 | `tools/gen-contribuir.py` | La página {doc}`/_generated/contribuir`: un enlace simbólico al `CONTRIBUTING.md` del clon de `.github`, así que el sitio no guarda copia del texto; falla si el clon no tiene el archivo. |
+| `tools/gen-problemas.py` | Las filas de «Problemas frecuentes» de cada guía, por síntoma y con el enlace a su guía, para {doc}`/proyecto/resolver-un-problema`; falla con el nombre de la página cuya sección no es una tabla con la forma de «Reglas de las guías». |
 
 ### Compuertas
 

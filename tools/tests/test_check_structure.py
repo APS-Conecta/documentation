@@ -90,7 +90,7 @@ class CheckStructureTest(unittest.TestCase):
 
     def test_an_unknown_esqueleto_fails(self):
         self.assertIn(
-            "esqueleto 'x' no es uno de plataforma, borrador, contratos",
+            "esqueleto 'x' no es uno de plataforma, borrador, contratos, problemas",
             self.problems("desarrollo/x.md", page("referencia", "desarrollo", "[territorio]", "Corta.", "", esqueleto="x")),
         )
 

@@ -126,5 +126,7 @@ make check-site
 
 ## Problemas frecuentes
 
-- **`npm test` falla después del objetivo `test`.** El objetivo `test` deja en `vendor/` un archivo de `node:test`. Correr `npm test` antes que `test`.
-- **Las rutas de una instancia nueva responden 404.** Los procesos web guardan en caché las rutas y el estado de las aplicaciones; `instance-up` reinicia el servidor después de activar la aplicación.
+| Lo que ves | Qué hacer |
+|---|---|
+| `npm test` falla después del objetivo `test` | El objetivo `test` deja en `vendor/` un archivo de `node:test`. Corre `npm test` antes que `test`. |
+| Las rutas de una instancia nueva responden 404 | Los procesos web guardan en caché las rutas y el estado de las aplicaciones. Levanta la instancia con `instance-up`, que reinicia el servidor después de activar la aplicación. |

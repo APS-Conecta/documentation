@@ -54,7 +54,7 @@ class ProblemasTest(unittest.TestCase):
     def test_each_row_appears_once_by_symptom_under_its_reader_with_its_guide(self):
         page = self.build(
             usuario__totem=problems(TWO + "| {guilabel}`Zoom` no abre | Espera. |\n| «Ábrelo» | Ciérralo. |\n"),
-            usuario__ia=problems(TWO + "| La sala no suena | Sube el volumen. |\n"),
+            usuario__ia=guide("## Problemas Frecuentes\n\n" + TWO + "| La sala no suena | Sube el volumen. |\n"),
             administracion__oficina__index=problems(TWO + "| No abre | {ref}`Revisa <oficina-revisar>`. |\n"),
             desarrollo__tema=problems(TWO + "| Falla | Corrige. |\n"),
         )

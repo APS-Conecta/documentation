@@ -86,6 +86,6 @@ La instalación fija todos estos valores; antes de «Listo» compara con la suit
 
 ## Problemas frecuentes
 
-| Síntoma | Causa | Remedio |
+| Lo que se ve | Qué significa | Qué hacer |
 |---|---|---|
 | Un valor de la salida difiere del que indica la verificación | Alguien lo cambió después de «Listo» | Volver a escribir el valor con `occ`, con el mismo comienzo del comando del paso 1, porque una actualización conserva el cambio: `config:system:set <clave> --type=integer --value=<valor>` para `remember_login_cookie_lifetime` y `session_lifetime` (`--type=boolean` en `session_keepalive`), `app:enable admin_audit` y `config:app:set core backgroundjobs_mode --value=cron`. `maintenance_window_start` vuelve solo a `1` cada vez que se inicia el contenedor de Nextcloud. Para `nextcloud_announcements` y `survey_client`, actualizar con el {doc}`comando único </administracion/instalar-gestion-aio>`: vuelve a ejecutar «Tema y marca», que las deshabilita. |
