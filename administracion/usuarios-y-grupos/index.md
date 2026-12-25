@@ -31,7 +31,7 @@ La aplicación «Administración de la suite» (`aps_suite`) crea los grupos con
 
 - **Los grupos no se anidan.** Un cargo no concede nada por «pertenecer» a una categoría: la cuenta que ocupa el cargo entra también a su categoría, y `groups.json` declara cuál.
 - **Las categorías son fijas.** `groups.json` declara las cuatro, y un centro no las define.
-- **Un grupo de equipo no abre carpetas.** Dice quién trabaja en el sector o la unidad y a quién puede dar su jefatura una contraseña temporal ({ref}`La jefatura <instalar-gestion-aio-jefatura>`). Un programa no tiene grupo: trabaja en él personal de cualquier sector o unidad.
+- **Un grupo de equipo no abre carpetas.** Dice quién trabaja en el sector o la unidad y a quién puede dar su jefatura una contraseña temporal ({ref}`cuentas-del-personal-jefatura`). Un programa no tiene grupo: trabaja en él personal de cualquier sector o unidad.
 - **Sin «Pasos de la suite», lo demás espera.** Cuando ese paso falla, las cuentas, las carpetas de equipo, la página «Inicio», la delegación de Estadística e «IA» esperan hasta que «Reintentar» lo completa.
 - **El nombre de un grupo se puede cambiar.** Una actualización conserva el nombre que puso la administración, y el id sigue siendo el mismo.
 - **Un grupo de la suite que se elimina vuelve.** La próxima actualización lo crea de nuevo, vacío y con el nombre que le da la suite. Al ejecutar de nuevo el comando de instalación, el Provisionador vuelve a agregar las cuentas de cargo y de servicio que le corresponden; a las personas hay que agregarlas otra vez.
@@ -53,41 +53,48 @@ Las carpetas de los sectores, los programas y las unidades que «Equipos» decla
 | `REM`, la de las planillas REM, solo con la aplicación «Estadística» marcada en «Revisar» | `all-staff`, que lee; `role-jefe-some`, que lee, escribe y elimina, sin compartir | «Carpetas de equipo y permisos» |
 | `Intranet`, la carpeta de las páginas de IntraVox | `all-staff`, `admin` | «Página de bienvenida» |
 
-La gestión incluye eliminar: con solo leer y escribir, una carpeta admite agregar pero no quitar, y una subida equivocada queda para siempre; además, mover un archivo exige eliminarlo en el origen. Las carpetas de equipo guardan su propia papelera, así que lo eliminado se recupera. Los pasos retiran los permisos de cualquier otro grupo; una actualización conserva los que la administración agregó después de «Listo». La carpeta `Unidades/Recursos Humanos` recibe sus permisos solo al crearse: desde entonces, la aplicación administra sus grupos. La carpeta `REM` también los recibe solo al crearse.
+La gestión incluye eliminar: con solo leer y escribir, una carpeta admite agregar pero no quitar, y una subida equivocada queda para siempre; además, mover un archivo exige eliminarlo en el origen. Las carpetas de equipo guardan su propia papelera, así que lo eliminado se recupera. Los pasos retiran los permisos de cualquier otro grupo; una actualización conserva los que la administración agregó después de «Listo». La carpeta `Unidades/Recursos Humanos` recibe sus permisos solo al crearse: desde entonces, la aplicación administra sus grupos y deja leer en ella a los que tienen la vista general. La carpeta `REM` también los recibe solo al crearse.
 
 ### Cuentas
 
 Las cuentas son locales de la plataforma: los pasos «Cuentas de cargo» y «Cuentas del personal» del Provisionador las crean con `occ user:add`. Las páginas de LDAP y de OpenID Connect de esta sección describen integraciones que la instalación no configura.
 
 - **Cuentas de cargo.** El paso «Cuentas de cargo» crea una cuenta por puesto: `director`, `subdirector`, una jefatura por cada unidad que «Equipos» declara (`jefe.some`, `jefe.farmacia` y `jefe.<unidad>`, como `jefe.dental`, para el resto), una por sector (`jefe.<sector>`, como `jefe.norte`) y una por programa (`jefe.<programa>`). Cada una entra a su cargo, a `cat-jefaturas` y a `all-staff`, y la jefatura de un sector o de una unidad también a su grupo de equipo. `director` y `subdirector` administran `all-staff`; la jefatura de un sector o de una unidad, solo su grupo de equipo; la de un programa, ningún grupo.
-- **Personas.** La planilla del personal tiene siete columnas: «Usuario», «Nombre», «Apellidos», «Correo», «Cargo», «Sector o unidad» y «Primer administrador». No lleva contraseñas. «Cargo» queda vacío o nombra uno de los cargos compartidos, y «Sector o unidad» queda vacío o nombra un sector o una unidad de «Equipos»; el paso «Cuentas del personal» pone la cuenta en `all-staff`, en el cargo y su categoría, y en el grupo de equipo. Exactamente una persona lleva «sí» en «Primer administrador», y esa persona entra al grupo `admin`. Los programas no van en la planilla.
+- **Personas.** El paso «Cuentas del personal» crea la cuenta de cada persona de {ref}`la planilla <usuarios-y-grupos-planilla>` y la pone en `all-staff`, en su cargo y la categoría de este, y en su grupo de equipo. La que lleva «sí» en «Primer administrador» entra además al grupo `admin`.
 - **Credenciales.** La instalación genera la primera contraseña de cada cuenta que crea y el archivo de contraseñas la guarda en `/var/lib/aps-conecta/provisionador/contrasenas.txt`, que solo `root` lee; el asistente lo entrega en «Listo». Una cuenta conserva su primera contraseña: una nueva ejecución o un nombre nuevo no la cambian. Una persona cuya cuenta ya existía conserva su contraseña y no aparece en el archivo.
 
-La hoja «Instrucciones» de la planilla explica cada columna, con un ejemplo, y cómo completarla, guardarla y subirla.
+(usuarios-y-grupos-planilla)=
+### La planilla del personal
 
-### Preparar la planilla
+En «Equipos», el asistente entrega un libro de Excel hecho para el establecimiento. Su hoja «Instrucciones» explica cada columna con un ejemplo, y «Personal» recibe una persona por fila, debajo de las filas grises.
 
-En «Equipos», el botón «Descargar la planilla» del Provisionador entrega un libro de Excel hecho para el establecimiento, con las hojas «Instrucciones» y «Personal»; en «Personal», cada celda de «Cargo» ofrece la lista de los cargos; cada una de «Sector o unidad», los sectores y las unidades escritos en «Equipos» al descargarla; y cada una de «Primer administrador», «sí» o «no».
+| Columna | Qué escribir |
+|---|---|
+| «Usuario» | Hasta 64 caracteres: minúsculas sin tildes, números, puntos y guiones. Comienza con una letra o un número y no se repite. |
+| «Nombre» y «Apellidos» | Juntos, hasta 64 caracteres. |
+| «Correo» | Opcional. |
+| «Cargo» | Uno de la lista, o vacío. |
+| «Sector o unidad» | Uno de la lista: donde trabaja la persona. Vacío si no trabaja en ninguno. Los programas no aparecen. |
+| «Primer administrador» | «sí» en una sola persona. |
 
-Escribir una persona por fila en la hoja «Personal», desde la fila 2, sin cambiar la primera. El usuario tiene hasta 64 letras minúsculas sin tildes, números, puntos y guiones, comienza con una letra o un número y no se repite; el correo es opcional. Con «Cargo» y «Sector o unidad» vacíos, la persona tiene igual su cuenta, en «Todo el personal». Marcar «sí» en «Primer administrador» para una sola persona; las demás llevan «no» o quedan vacías. Las contraseñas se generan durante la instalación.
+**Las filas grises.** La hoja comienza con una fila gris por cada cuenta de cargo, con su usuario y su cargo. No se cambian. Cada puesto tiene un solo titular, su cuenta, así que ninguna persona puede llevar esos cargos: «Director/a de» más el tipo de establecimiento, como «Director/a de CESFAM», Subdirector/a Médico o Jefe Técnico, Jefe/a de Sector (Gestión MAIS), Jefe/a de SOME, Jefe/a de Farmacia (Director/a Técnico/a), Jefe/a de Unidad y Jefe/a de Programa. Quien ocupa el puesto va en su propia fila, con el cargo de su profesión.
 
-Guardar el libro como Excel (.xlsx), o la hoja «Personal» como CSV delimitado por «;», y subirlo con «Subir la planilla completa». Si tiene errores, la página los nombra por línea y la planilla no carga a ninguna persona: corregirlos y subirla de nuevo.
+La lista de «Cargo» ofrece los demás:
 
-Un usuario reservado, `admin` o el de una cuenta de cargo, es un error de su línea, que nombra la cuenta que lo reserva. Cambiar el usuario de esa persona y subir la planilla de nuevo.
+| Categoría | Cargos |
+|---|---|
+| Jefaturas | Médico/a Gestor/a, Jefe/a de Apoyo Clínico, Jefe/a de Servicios Generales |
+| Clínicos | Médico General / de Familia, Cirujano Dentista, Químico/a Farmacéutico/a, Enfermera/o, Matrona/Matrón, Kinesiólogo/a, Psicólogo/a, Trabajador/a Social, Nutricionista, Terapeuta Ocupacional, Fonoaudiólogo/a, Tecnólogo/a Médico/a, Educador/a de Párvulos, Profesor/a de Educación Física, Gestor/a Comunitario/a, Médico/a Oftalmólogo/a |
+| Técnicos | TENS – Procedimientos / Vacunatorio, TENS – Farmacia / PNAC, TONS (Técnico en Odontología), Podólogo/a, Técnico/a en Rehabilitación, Facilitador/a Intercultural, Técnico/a de Salud |
+| Administrativos | Administrativo SOME, Encargado/a OIRS, Encargado/a de Estadística (REM), Conductor (Ambulancia / Traslado), Auxiliar de Servicio, Informático/a (Soporte TI), Recursos Humanos, Abastecimiento y Finanzas, Secretario/a de Dirección, Guardia de Seguridad |
 
-(usuarios-y-grupos-cambio-de-cargo)=
-### Cambio de cargo
+**Subirla.** Guarda el libro como Excel (.xlsx), o la hoja «Personal» como CSV delimitado por «;». Si tiene errores, el asistente los nombra por línea y no carga a nadie. Los usuarios `admin` y los de las cuentas de cargo están reservados.
 
-Después de «Listo», la administración de la suite cambia a mano los grupos de quien cambió de cargo. El cargo anterior son dos grupos, el del cargo y el de su categoría, y hay que quitar los dos: la categoría tiene derechos propios. «Jefaturas», por ejemplo, abre el calendario «Ausencias del personal» de Recursos Humanos y la página de administración de «IA», donde el establecimiento usa esas aplicaciones.
+**Corregirla.** Hasta «Listo», puedes subir otra planilla y presionar «Reintentar» en «Revisar». Quien ya tenía cuenta y no está en la planilla nueva queda retirado.
 
-1. Inicia sesión con el usuario `admin` o como primer administrador, y abre «Cuentas» en el menú de la cuenta.
-2. En la fila de la persona, presiona «Editar».
-3. En «Miembro de los siguientes grupos», quita el grupo del cargo anterior, como «Jefe/a de Unidad», y el de su categoría, como «Jefaturas».
-4. Agrega el grupo del cargo nuevo y el de su categoría. {ref}`La planilla del personal <instalar-gestion-aio-planilla>` lista los cargos de cada una.
-5. Si la persona cambió de sector o unidad, quita el grupo del equipo anterior y agrega el del nuevo.
-6. Presiona «Guardar» y, cuando la suite lo pida, escribe tu contraseña.
+**Retirar a una persona.** En «Equipos», márcala, presiona «Retirar» y después «Confirmar el retiro». El primer administrador no se retira: marca antes a otra persona en la planilla.
 
-«Todo el personal» no cambia: abre las carpetas compartidas.
+Después de «Listo», las personas se administran en «Cuentas», como explica {doc}`cuentas-del-personal`.
 
 ### Bajas
 
