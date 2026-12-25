@@ -75,6 +75,7 @@ exclude:
   - admin_manual/installation/selinux_configuration
   - admin_manual/installation/source_installation
   - admin_manual/installation/uninstallation
+  - admin_manual/release_notes
   - admin_manual/release_notes/upgrade_to_26
   - admin_manual/release_notes/upgrade_to_27
   - admin_manual/release_notes/upgrade_to_28
@@ -122,7 +123,6 @@ map:
   - {from: admin_manual/configuration_monitoring/index, to: administracion/servidor/monitoreo.md}
   - {from: admin_manual/configuration_user/*, to: "administracion/usuarios-y-grupos/{path}.md"}
   - {from: admin_manual/configuration_files/*, to: "administracion/archivos/{path}.md"}
-  - {from: admin_manual/configuration_database/*, to: "administracion/base-de-datos/{path}.md"}
   - {from: admin_manual/maintenance/*, to: "administracion/operaciones/{path}.md"}
   - {from: admin_manual/office/*, to: "administracion/oficina/{path}.md", difiere: administracion/oficina/index}
   - {from: admin_manual/groupware/*, to: "administracion/groupware/{path}.md"}
@@ -131,7 +131,6 @@ map:
   - {from: admin_manual/gdpr/*, to: "administracion/privacidad/{path}.md"}
   - {from: admin_manual/file_workflows/*, to: "administracion/flujos-de-archivos/{path}.md"}
   - {from: admin_manual/issues/*, to: "administracion/problemas/{path}.md"}
-  - {from: admin_manual/release_notes, to: administracion/notas-de-version/resumen.md}
   - {from: admin_manual/release_schedule, to: administracion/notas-de-version/calendario.md}
   - {from: admin_manual/release_notes/*, to: "administracion/notas-de-version/{path}.md"}
   - {from: admin_manual/reference/*, to: "administracion/referencia/{path}.md"}

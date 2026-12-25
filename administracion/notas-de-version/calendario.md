@@ -50,7 +50,7 @@ La versión mayor de número más alto ofrece las funciones más recientes, mien
 :::
 
 :::{note}
-Puede ser necesario cumplir nuevos requisitos del sistema antes de que el Updater ofrezca una nueva versión mayor. Incluso si la ofrece, puede haber otros cambios necesarios que el Updater no puede comprobar por completo. Se intenta destacarlos, en cada nueva edición del Manual de administración, en la sección Cambios críticos del capítulo *Notas de versión*.
+Puede ser necesario cumplir nuevos requisitos del sistema antes de que el Updater ofrezca una nueva versión mayor. Incluso si la ofrece, puede haber otros cambios necesarios que el Updater no puede comprobar por completo. Se intenta destacarlos, en cada nueva edición del Manual de administración de {vendor}`Nextcloud`, en la sección Cambios críticos del capítulo *Notas de versión*.
 :::
 
 :::{warning}
@@ -129,7 +129,7 @@ El calendario detallado de todas las versiones mayores y de mantenimiento del ca
 
 ### Actualizaciones de versión mayor
 
-Antes de actualizar de una versión mayor a otra, se recomienda encarecidamente revisar la sección *Cambios críticos* del capítulo **Notas de versión** para minimizar la posibilidad de introducir cambios incompatibles inesperados en el entorno.
+Antes de actualizar de una versión mayor a otra, se recomienda encarecidamente revisar la sección *Cambios críticos* del capítulo **Notas de versión** del Manual de administración de {vendor}`Nextcloud` para minimizar la posibilidad de introducir cambios incompatibles inesperados en el entorno.
 
 :::{warning}
 Tener buenas copias de seguridad de los datos (¡y un procedimiento de restauración probado!) es recomendable en general, pero sin duda antes de realizar una actualización, ya sea mayor o simplemente de mantenimiento.
