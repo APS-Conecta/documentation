@@ -1,82 +1,129 @@
 ---
-tipo: explicacion
-esqueleto: plataforma
+tipo: guia
 audiencia: administracion
-apps: [gestion-aio]
-resumen: "Nextcloud Office en la plataforma base y la oficina de APS Conecta Gestión: Euro-Office, quién escribe cada clave del conector y qué se verifica."
+apps: [gestion-aio, eurooffice]
+resumen: "Administrar Euro-Office: qué instala y configura la suite, cómo revisar la conexión, qué datos guarda y qué hacer si los documentos no abren."
+perfil: Administradores de la suite en el establecimiento
+version: Euro-Office 11.0.11
 ---
 # Oficina
 
-## Resumen
+Euro-Office es el editor de documentos, hojas de cálculo y presentaciones de la suite. {doc}`/usuario/oficina` explica cómo lo usa el personal; esta guía explica cómo revisarlo y qué hacer cuando los documentos no abren.
 
-Esta sección reúne, para quienes administran el servidor, las páginas de la plataforma base sobre Nextcloud Office: instalación, configuración, proxy inverso, migración y solución de problemas. En APS Conecta Gestión la oficina es otra: Euro-Office.
+La suite instala, configura y actualiza sus dos partes:
 
-## En APS Conecta Gestión
-
-La oficina de APS Conecta Gestión utiliza Euro-Office DocumentServer oficial 9.3.7 y el conector `eurooffice` del {doc}`fork de APS Conecta </desarrollo/eurooffice>`, identificado como «Euro-Office». El instalador configura este editor como servicio de oficina de la suite.
-
-
-La imagen de la suite trae el conector del fork, en lugar de la copia de la tienda. El paso «Pasos de la suite» del Provisionador escribe parte de sus claves y activa la aplicación `office` de la plataforma, para todo el personal: crea y lista los documentos, y Euro-Office los abre por defecto. En un navegador de escritorio, el documento se abre en la misma pestaña, bajo la barra superior de la suite, y el editor ocupa el resto de la ventana; en un teléfono o una tableta se abre a pantalla completa en una pestaña nueva.
-
-### Quién escribe cada clave del conector
-
-Bajo AIO, la conexión con el servidor de documentos tiene dos dueños: el arranque del contenedor de Nextcloud de AIO y «Pasos de la suite», que las escribe con `aps/suite/lib/Steps/0004-office.php` de gestion-aio.
-
-| Clave de `eurooffice` | Dueño | Valor |
+| Parte | Qué hace | Qué fija su versión |
 |---|---|---|
-| `DocumentServerUrl` | El arranque del contenedor de Nextcloud de AIO | La dirección pública `https://<dominio>/eurooffice`, desde la que el navegador carga el editor |
-| `jwt_secret` | El arranque del contenedor de Nextcloud de AIO | El secreto de su propio servidor de documentos |
-| `DocumentServerInternalUrl`, `StorageUrl` | «Pasos de la suite» | `http://nextcloud-aio-eurooffice/`, el servidor de documentos por su contenedor, y `http://nextcloud-aio-apache.nextcloud-aio:23973/`, la plataforma por el listener interno de apache |
-| `editFormats`, `defFormats` | «Pasos de la suite» | `odt`, `ods` y `odp` activados |
-| `sameTab`, `enableSharing` | «Pasos de la suite» | «Abrir archivo en la misma pestaña» activado y «Habilitar el uso compartido» desactivado |
+| El conector: la aplicación «Euro-Office» (`eurooffice`) | Une Archivos con el editor. | `aps/pins.json`, en gestion-aio |
+| El servidor de documentos: el contenedor `nextcloud-aio-eurooffice` | Muestra el editor en el navegador y recibe lo que cada persona escribe. | `php/containers.json`, en gestion-aio |
 
-Las razones de cada valor:
+El conector es [APS-Conecta/eurooffice](https://github.com/APS-Conecta/eurooffice), el {doc}`fork de APS Conecta </desarrollo/eurooffice>`, y no la copia de la tienda de aplicaciones. Viene en la imagen de la suite, y cada inicio de la suite lo deja en la versión fijada. El servidor de documentos es el oficial de Euro-Office, en la imagen que publica Nextcloud AIO.
 
-- **Conexiones entre servidores.** La plataforma y el servidor de documentos se comunican por dentro de la red de la suite, como AIO conecta Collabora, así que esas dos conexiones no dependen del certificado de la suite.
-- **Formatos ODF.** El conector declara ODF como edición con pérdida. Por decisión del responsable, los documentos `odt`, `ods` y `odp` se editan mediante conversión a OOXML, con la pérdida de formato que eso implica; `editFormats` activa la edición y `defFormats` hace que un clic en **Archivos** los abra en el editor.
-- **Misma pestaña.** `sameTab` activado y `enableSharing` desactivado mantienen el editor bajo la barra superior de la suite.
+## Requisitos
 
-Si cambias una de las claves que escribe «Pasos de la suite», la suite conserva tu cambio, también al actualizarse. Los demás ajustes de ese paso están en {ref}`aprovisionamiento-suite`.
+- Una cuenta de administración de la suite.
+- Para las órdenes, acceso con `sudo` al servidor.
+- Para reiniciar, la frase de contraseña de la página de AIO. Está en el archivo de contraseñas de la {doc}`instalación </administracion/instalar-gestion-aio>`.
 
-### Recuperación del servicio
+## Pasos
 
-Si el servidor de documentos no responde dentro de 90 segundos, el arranque del contenedor de Nextcloud de AIO desactiva el conector `eurooffice` sin configurarlo; un arranque posterior, con el servidor disponible, lo vuelve a activar y lo configura. Durante la instalación, el paso «Aplicaciones» activa el conector si está desactivado, y «Pasos de la suite» escribe sus claves sin esperar a que Euro-Office responda. Si «Pasos de la suite» queda en rojo, presiona «Reintentar»; si vuelve a fallar, contacta a APS Conecta.
+(oficina-revisar)=
+### Revisar la conexión
 
-### Verificación
+La suite no avisa si el servidor de documentos deja de responder mientras está en marcha, y los avisos de {guilabel}`Vista general` no lo revisan. Haz esta revisión cuando alguien informe un problema.
 
-El control de aceptación de la oficina, `aps/acceptance/checks/75-office.py` de gestion-aio, corre en la corrida de aceptación en máquina limpia de cada versión antes de que pase a «Latest»; su encabezado dice lo que comprueba.
+1. En el servidor, mira el estado del contenedor. Si funciona, `STATUS` termina en `(healthy)`.
 
-Un error de «token» o de seguridad al abrir un documento apunta a una de las dos claves que escribe el arranque del contenedor de Nextcloud de AIO, `DocumentServerUrl` y `jwt_secret`. Cada arranque de ese contenedor vuelve a escribir ambas, `DocumentServerUrl` con la forma pública `https://<dominio>/eurooffice`.
+   ```console
+   sudo docker ps --all --filter name=nextcloud-aio-eurooffice
+   ```
 
-### Compromisos y límites
+2. Comprueba la conexión entre la suite y el servidor de documentos.
 
-- **Memoria.** El dimensionamiento combina las referencias oficiales de Nextcloud 34 con la carga medida de Office y la suite completa. Los umbrales compartidos de #189 permanecen pendientes de esos resultados.
+   ```console
+   sudo docker exec --user www-data nextcloud-aio-nextcloud php occ eurooffice:documentserver --check
+   ```
 
-## Manual de la plataforma base
+   Si funciona, la respuesta termina en `is successfully connected` y nombra la versión del servidor de documentos. Si no, empieza con `Error connection:` y sigue el motivo. Si dice que no hay órdenes `eurooffice`, el conector está desactivado: {ref}`reinicia la suite <oficina-reiniciar>`.
 
-````{upstream} admin_manual/office/index.rst@3ad91587229242efe4502ce61aed9c0f1154bd5e
-:difiere: administracion/oficina/index
+   Esta comprobación usa la dirección interna; no prueba la que usa el navegador.
 
-Nextcloud Office permite editar los documentos en tiempo real junto con varios editores más, con una representación WYSIWYG de alta fidelidad que conserva el diseño y el formato de los documentos.
+3. Si hay un error, {ref}`compara los ajustes <oficina-ajustes>` con los de la suite.
+4. Si los ajustes son los de la suite, {ref}`reiníciala <oficina-reiniciar>`.
+5. Después de corregirlo, repite la comprobación. El conector recuerda el último resultado: mientras sea un error, los documentos no se abren en el editor y {guilabel}`Nuevo` no los ofrece.
 
-Los usuarios pueden insertar comentarios y responderlos, e invitar a otras personas sin cuenta de Nextcloud a editar archivos de forma anónima mediante una carpeta compartida con enlace público.
+Para ver los errores del conector, abre {guilabel}`Configuraciones de administración`, en el menú de tu cuenta, y selecciona {guilabel}`Registros`. Los suyos llevan `eurooffice` en {guilabel}`Aplicación`.
 
-Nextcloud Office admite decenas de formatos de documento, entre ellos DOC, DOCX, PPT, PPTX, XLS, XLSX + ODF, importación/visualización de Visio, Publisher y muchos más...
+(oficina-reiniciar)=
+### Reiniciar la suite
 
-Nextcloud Office se basa en Collabora Online Development Edition (CODE) y está disponible de forma gratuita y en pleno desarrollo, ¡con nuevas funciones y mejoras todo el tiempo! Los usuarios empresariales tienen acceso a la versión basada en Collabora Online Enterprise, más estable y escalable, mediante una [suscripción de soporte de Nextcloud](https://nextcloud.com/enterprise/).
+Cada inicio vuelve a escribir la dirección pública y la clave secreta de Euro-Office, y activa el conector si estaba desactivado.
 
-Gracias a la asociación de {vendor}`Nextcloud` con Collabora, {vendor}`Nextcloud` puede ofrecer una solución de oficina en línea para toda la comunidad de {vendor}`Nextcloud`, con varias opciones de despliegue. Los usuarios empresariales que busquen una solución más fiable deben ponerse en contacto con el equipo de ventas de {vendor}`Nextcloud`.
+1. Pide al personal que cierre sus documentos. Los cambios llegan al archivo cuando lo cierra la última persona.
+2. En el menú de tu cuenta, selecciona {guilabel}`Configuraciones de administración`. Se abre {guilabel}`Vista general`.
+3. Presiona {guilabel}`Abrir APS Conecta Gestión AIO ↗`.
+4. Escribe la frase de contraseña en {guilabel}`Frase de contraseña`.
+5. Presiona {guilabel}`Iniciar sesión`.
+6. En «Contenedores», busca «EuroOffice». A su lado dice {guilabel}`En ejecución`, {guilabel}`Iniciando` o {guilabel}`Detenido`; ese enlace abre su registro.
+7. Presiona {guilabel}`Detener contenedores`. La suite se detiene para todo el personal.
+8. Presiona {guilabel}`Iniciar contenedores`. Si hay una actualización, el botón dice {guilabel}`Iniciar y actualizar contenedores`.
+9. Cuando la suite abra, {ref}`revisa la conexión <oficina-revisar>`.
 
-- {nc-doc}`admin_manual/office/installation`
-- {nc-doc}`admin_manual/office/configuration`
-- {nc-doc}`admin_manual/office/migration`
-- {nc-doc}`admin_manual/office/troubleshooting`
-````
+(oficina-ajustes)=
+### Conocer los ajustes que escribe la suite
 
-```{toctree}
-:maxdepth: 1
-:glob:
+:::{figure} ../../capturas/oficina-ajustes.png
+:alt: La página «Euro-Office» de Configuraciones de administración, con «Ajustes de servidor»: la dirección de Office, la clave secreta, vacía en esta imagen, y las direcciones internas.
 
-*
-*/index
-```
+La página del conector, con la clave secreta borrada de la imagen.
+:::
+
+1. En {guilabel}`Configuraciones de administración`, selecciona {guilabel}`Euro-Office`.
+2. Compara cada ajuste con la tabla.
+
+En «Ajustes de servidor», presiona {guilabel}`Guardar` solo para volver a un valor de la tabla: un valor equivocado deja a todo el personal sin editor.
+
+| Ajuste | Clave | Valor de la suite | Si lo cambias |
+|---|---|---|---|
+| {guilabel}`Dirección de Office` | `DocumentServerUrl` | `https://<dominio>/eurooffice/` | Vuelve en el siguiente inicio |
+| {guilabel}`Clave secreta` | `jwt_secret` | La que crea AIO | Vuelve en el siguiente inicio |
+| {guilabel}`Encabezado de autenticación` | `jwt_header` | `AuthorizationJwt` | Queda tu cambio |
+| {guilabel}`Dirección de Office para solicitudes internas del servidor` | `DocumentServerInternalUrl` | `http://nextcloud-aio-eurooffice/` | Queda tu cambio |
+| {guilabel}`Dirección de servidor para solicitudes internas de Office` | `StorageUrl` | `http://nextcloud-aio-apache.nextcloud-aio:23973/` | Queda tu cambio |
+| {guilabel}`Abrir archivo en la misma pestaña` | `sameTab` | Activado | Queda tu cambio |
+| {guilabel}`Habilitar el uso compartido`, oculto mientras el anterior está activado | `enableSharing` | Desactivado | Queda tu cambio |
+| `odt`, `ods` y `odp`, en los formatos que se abren y en los que se editan | `defFormats`, `editFormats` | Activados | Queda tu cambio |
+
+- Un cambio que queda se conserva también al actualizar la suite. Para deshacerlo, escribe de nuevo el valor de la tabla y presiona el {guilabel}`Guardar` que sigue a ese ajuste.
+- Los archivos `.odt`, `.ods` y `.odp` pueden perder parte de su formato al guardarse.
+- {guilabel}`Activar la comprobación de conexión en segundo plano con los editores` aparece marcado, pero la suite deja esa comprobación apagada en cada inicio (`editors_check_interval` en `0`).
+
+Los demás ajustes que escribe la suite están en {ref}`aprovisionamiento-suite`.
+
+## Qué datos guarda
+
+| Dato | Dónde queda | Hasta cuándo |
+|---|---|---|
+| El documento | En su carpeta de Archivos, como un archivo más. | Hasta que alguien lo borra. |
+| Las versiones anteriores | Con las {doc}`versiones de los archivos </administracion/archivos/file-versioning>` de la suite. | Las borra la suite, como las de cualquier archivo. |
+| El detalle de cada versión: quién la guardó, cuándo y qué cambió | En la carpeta de datos, en `<cuenta>/eurooffice/`; el de las carpetas de equipo, en `__groupfolders/eurooffice/`. | Hasta que se borra el documento o esa versión. |
+| Una imagen de vista previa | Con las demás vistas previas de la suite, en `appdata_…/preview`. | Una tarea de la suite la borra cuando el documento ya no existe. |
+| La clave que identifica al documento abierto | En la tabla `oc_eurooffice_filekey`. | Hasta que se guarda un cambio o se borra el documento. |
+| Una copia de trabajo, con el nombre de quien edita | En el volumen `nextcloud_aio_eurooffice`, del servidor de documentos. | Está configurada para borrarse tras un día sin uso. |
+
+- La copia de seguridad de cada noche incluye todo salvo la copia de trabajo.
+- Las tablas `oc_eurooffice_permissions` y `oc_eurooffice_instance` guardan los permisos avanzados y el estado de los otros servidores con que se comparten documentos. Quedan vacías mientras no uses esas funciones.
+- {guilabel}`Limpiar`, junto a {guilabel}`Guardar los metadatos de cada versión al editar el documento`, borra el detalle de las versiones de todo el personal. Los documentos y sus versiones anteriores quedan.
+
+## Problemas frecuentes
+
+| Lo que ves | Qué hacer |
+|---|---|
+| {guilabel}`Nuevo` no ofrece {guilabel}`Nuevo documento`, o los documentos no se abren en el editor | {ref}`Revisa la conexión <oficina-revisar>`. |
+| «No se puede acceder a Office. Por favor, contacta con admin» | El navegador no llega al servidor de documentos. {ref}`Revisa la conexión <oficina-revisar>`. Si no hay error, compara {guilabel}`Dirección de Office` con {ref}`la tabla <oficina-ajustes>`: si es distinta, {ref}`reinicia la suite <oficina-reiniciar>`, que vuelve a escribirla; si es la misma, contacta a APS Conecta. |
+| La notificación «¡EuroOffice no se inició a tiempo!» | El servidor de documentos tardó más de 90 segundos en responder y la suite desactivó el conector. {ref}`Reinicia la suite <oficina-reiniciar>`. |
+| «El 'token' de seguridad del documento tiene un formato incorrecto.» | La clave secreta del conector no es la del servidor de documentos. {ref}`Reinicia la suite <oficina-reiniciar>`. |
+| En un computador, los documentos se abren en otra pestaña | Activa {guilabel}`Abrir archivo en la misma pestaña`, en «Ajustes comunes», y presiona {guilabel}`Guardar` al final de esa sección. |
+| La página de Euro-Office muestra solo «Ajustes de servidor» | La última comprobación falló. {ref}`Revisa la conexión <oficina-revisar>`. |
+| La página de AIO dice «El inicio de sesión directo está bloqueado porque APS Conecta Gestión está en ejecución.» | Ábrela como indica {ref}`instalar-gestion-aio-cambiar-destino`, desde el servidor. |
+| El problema sigue después de reiniciar | Contacta a APS Conecta con la respuesta de la comprobación y la hora. |
