@@ -64,7 +64,7 @@ class SectionReportTest(unittest.TestCase):
 
     def test_a_page_renders_the_section_and_stops_before_the_next_h2(self):
         # after the page's own H1, the README gives its section's heading alone and keeps the section's
-        # last line; docutils reads the include's :end-line: as a 0-based exclusive index (#366)
+        # last line (#366)
         for after in ("## Licencia\n\nAGPL-3.0-or-later.\n", ""):
             with self.subTest(after=after), self.generated({"totem/README.md": WITH + after}) as (_, out):
                 page = out / "totem.md"
@@ -72,6 +72,13 @@ class SectionReportTest(unittest.TestCase):
                                       settings_overrides={"halt_level": 2})
                 self.assertEqual([t.astext() for t in doc.findall(nodes.title)][1:], ["Inicio rápido de desarrollo"])
                 self.assertIn("Ejecutar make.", doc.astext())
+
+    def test_a_vendor_image_named_by_its_version_carries_the_vendor_role(self):
+        # epidemiologia's and files-upload-guard's READMEs, which cannot carry the role (#649)
+        step = "2. Ejecutar las pruebas en la imagen de Nextcloud 34: `make`. Abrir Nextcloud 34.\n"
+        with self.generated({"totem/README.md": WITH + step}) as (_, out):
+            self.assertIn("la imagen de {vendor}`Nextcloud` 34: `make`. Abrir Nextcloud 34.\n",
+                          (out / "totem.md").read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":
