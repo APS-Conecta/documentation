@@ -19,7 +19,7 @@ APS Conecta Gestión configura la interfaz igual para todo el personal del estab
 
 - **Pantalla de inicio.** Después de iniciar sesión se abre «Inicio», la pantalla de bienvenida de la intranet (IntraVox). El logotipo de la barra superior vuelve a esa pantalla. Si la intranet no está instalada, se abre **Archivos**.
 - **Nombre del centro.** La barra superior y la página de inicio de sesión muestran el nombre corto del establecimiento junto a la marca de APS Conecta. En la pantalla de un teléfono, la barra superior muestra solo el logotipo.
-- **Idioma.** La interfaz está siempre en español, con fechas y números en el formato de Chile. El idioma del navegador no la cambia.
+- **Idioma.** La interfaz está siempre en español, y el idioma del navegador no la cambia. Las fechas y los números parten con el formato de Chile, y cada persona puede cambiarlo en **Información personal**.
 - **Apariencia.** La suite fija el tema claro con los colores de APS Conecta. El tema oscuro, el de alto contraste y los fondos o colores personales que describe la sección «Acceso universal» no están disponibles.
 - **Aplicaciones.** Además de las aplicaciones de la plataforma base, la suite instala las suyas, como Inicio, Epidemiología y Territorio, y las opcionales que se eligieron en su asistente de instalación, como Farmacia o «IA».
 - **Archivos de una cuenta nueva.** Una cuenta nueva empieza con su carpeta personal vacía, sin archivos ni carpetas de ejemplo; el trabajo del centro está en las carpetas de equipo. Por la misma razón, la cuenta no recibe plantillas para crear documentos nuevos.

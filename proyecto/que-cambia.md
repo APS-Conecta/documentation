@@ -75,7 +75,7 @@ Lo que puede ver y editar cada cargo está en {doc}`/administracion/permisos`.
 
 | En {vendor}`Nextcloud` | En la suite |
 |---|---|
-| Quien administra elige e instala cada aplicación. | Las del centro ya vienen, como Epidemiología y Territorio. Farmacia, Estadística, Tótem, Recursos Humanos e «IA» se eligen al instalar. |
+| Quien administra elige e instala cada aplicación. | Varias ya vienen, como Calendario, Contactos, Epidemiología y Territorio. Farmacia, Estadística, Tótem, Recursos Humanos e «IA» se eligen al instalar. |
 | Son comunes Correo, Deck, Notas, Tareas, Cuadernos y el Asistente. | No se instalan. {doc}`«IA» </usuario/ia>` revisa documentos en el servidor del centro, pero no es un chat. |
 | Las aplicaciones externas (ExApps) se pueden sumar. | No están disponibles. |
 | Talk se instala aparte, y grabar llamadas exige otro servidor. | Talk ya viene con lo que necesitan las llamadas. Se pueden grabar si el servidor tiene al menos 4 núcleos y 8 GB de memoria. |
@@ -99,7 +99,7 @@ Lo que puede ver y editar cada cargo está en {doc}`/administracion/permisos`.
 
 | En {vendor}`Nextcloud` | En la suite |
 |---|---|
-| Cada persona elige su idioma. | Siempre está en español, con las fechas, los números y los teléfonos de Chile. |
+| Cada persona elige su idioma. | Siempre está en español. Las fechas y los números parten con el formato de Chile, y cada persona puede cambiarlo en «Información personal». Un teléfono chileno se puede escribir sin el código de país. |
 | La hora del servidor es la UTC. | Es la del centro. |
 | Cada persona elige su tema, su fondo y su color. | El tema es claro y morado para todos. |
 | Las pantallas dicen {vendor}`Nextcloud`, {vendor}`Nextcloud Talk` y {vendor}`Nextcloud Office`. | Dicen «APS Conecta Gestión», «Talk» y «Office». El nombre de tu centro va junto al logotipo; en el teléfono queda solo el logotipo. |

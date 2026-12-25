@@ -13,7 +13,7 @@ Esta página describe, para quienes administran el servidor, los parámetros de 
 
 ## En APS Conecta Gestión
 
-La instalación fija el español y los formatos de Chile para todas las cuentas (consulta {ref}`Qué cambia en APS Conecta <que-cambia-aspecto>`).
+La instalación fija el español para todas las cuentas; los formatos de Chile son el valor inicial, y cada persona puede cambiarlos (consulta {ref}`Qué cambia en APS Conecta <que-cambia-aspecto>`).
 
 ## Manual de la plataforma base
 
