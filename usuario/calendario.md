@@ -30,7 +30,7 @@ Si el navegador avisa de una diferencia de zona horaria, revisar que el reloj de
 
 ### Calendarios de equipo
 
-La suite crea grupos para todo el establecimiento: «Todo el personal», las cuatro categorías («Jefaturas», «Clínicos», «Técnicos» y «Administrativos»), los roles y un equipo por programa y por sector, como «Sector Norte». Un calendario compartido con uno de estos grupos llega a todas las personas del grupo. Un sector, por ejemplo, lleva en un calendario compartido sus visitas domiciliarias, sus talleres comunitarios y sus turnos.
+La suite crea grupos para todo el establecimiento: «Todo el personal», las cuatro categorías («Jefaturas», «Clínicos», «Técnicos» y «Administrativos»), los cargos y un grupo por cada sector y cada unidad, como «Sector Norte» o «Farmacia». Un programa no tiene grupo. Un calendario compartido con uno de estos grupos llega a todas las personas del grupo. Un sector, por ejemplo, lleva en un calendario compartido sus visitas domiciliarias, sus talleres comunitarios y sus turnos.
 
 Para compartir un calendario con un equipo:
 

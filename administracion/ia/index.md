@@ -13,7 +13,7 @@ Esta sección reúne, para quienes administran el servidor, las páginas sobre l
 
 ## En APS Conecta Gestión
 
-APS Conecta Gestión no instala el Asistente: la app `assistant` no está en el manifiesto de la suite (`aps/provisionador/apps.json`, en gestion-aio). Su inteligencia artificial es opcional y viene desactivada por omisión: la [IA local](#instalar-gestion-aio-ia-local) corre el modelo en el servidor del establecimiento y apunta a él el conector `integration_openai` de la plataforma, y la aplicación {doc}`ia` revisa documentos y escribe boletines con ese modelo. Las aplicaciones de IA que corren como aplicaciones externas (ExApps) necesitan además un daemon de despliegue de AppAPI, y el Provisionador de gestion-aio no registra ninguno. Lo que ve cada persona usuaria está en {doc}`/usuario/asistente-ia`.
+APS Conecta Gestión no instala el Asistente: la app `assistant` no está en el manifiesto de la suite (`aps/provisionador/apps.json`, en gestion-aio). Su inteligencia artificial es opcional y viene desactivada por omisión: la opción [«IA»](#instalar-gestion-aio-ia-local) del asistente de instalación corre el modelo en el servidor del establecimiento y apunta a él el conector `integration_openai` de la plataforma, y la aplicación {doc}`ia` revisa documentos y escribe boletines con ese modelo. Las aplicaciones de IA que corren como aplicaciones externas (ExApps) necesitan además un daemon de despliegue de AppAPI, y el Provisionador de gestion-aio no registra ninguno. Lo que ve cada persona usuaria está en {doc}`/usuario/asistente-ia`.
 
 ## Manual de la plataforma base
 

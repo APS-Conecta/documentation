@@ -23,7 +23,7 @@ En APS Conecta Gestión, el manifiesto de la suite (`aps/provisionador/apps.json
 | Componentes | Talk: `spreed`; Euro-Office: `eurooffice`; ClamAV (antivirus): `files_antivirus`; Búsqueda de texto completo: `fulltextsearch` y `fulltextsearch_elasticsearch` | AIO las instala desde la tienda con el interruptor de cada componente. El proveedor de archivos de la búsqueda, `files_fulltextsearch`, y el conector `eurooffice` son las filas Búsqueda en archivos y Euro-Office del manifiesto: cada fork reemplaza la copia de la tienda que instala AIO |
 | Opcionales (`optional`) | Farmacia, Estadística, Tótem y Recursos Humanos | También vienen en la imagen, y se activan cuando el operador las marca en la lista «Aplicaciones opcionales» de la pantalla «Revisar»; una aplicación no marcada queda sin activar |
 
-Los interruptores de Imaginary y del grabador de Talk no instalan aplicaciones. «IA local», marcada en «Revisar», activa «IA», que viene en la imagen, y agrega el conector compatible con OpenAI (`integration_openai`), una aplicación de la tienda que no está en el manifiesto.
+Los interruptores de Imaginary y del grabador de Talk no instalan aplicaciones. La opción «IA», marcada en «Revisar», activa la aplicación «IA», que viene en la imagen, y agrega el conector compatible con OpenAI (`integration_openai`), una aplicación de la tienda que no está en el manifiesto.
 
 Cada vez que inicia, el contenedor de Nextcloud copia las aplicaciones propias y los forks de la imagen a su carpeta de aplicaciones, `custom_apps`, y actualiza las que ya están instaladas.
 

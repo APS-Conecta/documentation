@@ -19,8 +19,8 @@ Todo texto que escribe el modelo se muestra con la marca «Escrito por IA»: los
 ## Requisitos
 
 - Nextcloud 34 con PHP 8.2 a 8.5, como pide «IA» en su `appinfo/info.xml`. «IA» es una aplicación opcional de la suite: el asistente de instalación de APS Conecta Gestión la ofrece desactivada por omisión.
-- Un proveedor de generación de texto (`core:text2text`) en la inteligencia artificial de la plataforma: el conector estándar `integration_openai` apuntando al modelo. En la suite, ese proveedor lo da la [IA local](#instalar-gestion-aio-ia-local), con el modelo `gemma4:e2b` en el contenedor de Ollama. «IA» pide todo a través de ese conector y nunca llama al modelo directamente.
-- Un servidor mínimo para el modelo: 12 GiB de memoria y un procesador x86_64 con AVX2; más núcleos responden más rápido. Una GPU NVIDIA es opcional, con al menos 8 GiB de memoria de video y CUDA 12.4 o posterior. El paso «IA» de la suite rechaza un servidor bajo este mínimo, con un mensaje que lo nombra, antes de activar nada; el resto de la suite se conforma con los 6 GiB.
+- Un proveedor de generación de texto (`core:text2text`) en la inteligencia artificial de la plataforma: el conector estándar `integration_openai` apuntando al modelo. En la suite, ese proveedor lo da la opción [«IA»](#instalar-gestion-aio-ia-local) del asistente de instalación, con el modelo elegido en «Revisar», en el contenedor de Ollama. «IA» pide todo a través de ese conector y nunca llama al modelo directamente.
+- Un servidor mínimo para el modelo: 12 GiB de memoria y un procesador x86_64 con AVX2; más núcleos responden más rápido. Una tarjeta gráfica es opcional: ver [La tarjeta gráfica](#instalar-gestion-aio-tarjeta-grafica). El paso «IA» de la suite rechaza un servidor bajo este mínimo, con un mensaje que lo nombra, antes de activar nada; el resto de la suite se conforma con los 6 GiB.
 - Los valores con que «IA» divide los documentos y espera al modelo:
 
   | Valor | Dónde | Cifra |
@@ -87,10 +87,10 @@ Los destinos de las actas (vea {doc}`/usuario/escriba-virtual`) los crea y los a
 
 ### Delegar la página de «IA»
 
-La página de «IA» se puede delegar a un grupo que no es de administración, como la jefatura de una unidad. Sus miembros ven y cambian «Estado», el fuera de horario y los grupos editores, y ven **Estado** en «IA», sin otros privilegios de administración.
+El paso «IA» de la suite delega la página de «IA» al grupo «Jefaturas» al instalar y en cada actualización. La página se puede delegar además a otro grupo que no es de administración. Los miembros de un grupo delegado ven y cambian «Estado», el fuera de horario, los grupos editores y «Escriba Virtual», y ven **Estado** en «IA», sin otros privilegios de administración.
 
 1. En **Configuraciones de administración**, abrir **Privilegios de administración**.
-2. En «Estado, grupos editores y fuera de horario», agregar el grupo.
+2. En «Estado, grupos editores, fuera de horario y «Escriba Virtual»», agregar el grupo.
 
 Con `occ`, la misma delegación (vea {doc}`/administracion/occ/sistema`):
 
@@ -152,7 +152,7 @@ Un trabajo diario de «IA» borra los informes de revisión a los 90 días y las
 
 | Lo que se ve | Qué significa | Qué hacer |
 |---|---|---|
-| «Ningún proveedor responde core:text2text, así que «IA» no puede pedir nada al modelo. …» | La plataforma no tiene un proveedor de generación de texto | Revisar el conector en la sección **Asistente** de **Configuraciones de administración**, la de la inteligencia artificial de la plataforma; en la suite, activar la IA local |
+| «Ningún proveedor responde core:text2text, así que «IA» no puede pedir nada al modelo. …» | La plataforma no tiene un proveedor de generación de texto | Revisar el conector en la sección **Asistente** de **Configuraciones de administración**, la de la inteligencia artificial de la plataforma; en la suite, activar «IA» en «Revisar» |
 | «El modelo no responde desde hace más de 30 minutos. …» | El contenedor de Ollama está detenido o no responde | Revisar el contenedor de Ollama; «IA» retoma su trabajo cuando el modelo vuelve |
 | «Escribe las horas como HH:MM, de 00:00 a 23:59.» | Una hora del fuera de horario no es válida | Escribir la hora completa |
 | «El fuera de horario debe empezar y terminar a horas distintas.» | **Desde** y **Hasta** son la misma hora | Elegir horas distintas |
