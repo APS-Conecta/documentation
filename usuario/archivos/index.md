@@ -3,13 +3,13 @@ tipo: guia
 esqueleto: plataforma
 audiencia: usuario
 apps: [gestion-aio, files-upload-guard, files-fulltextsearch]
-resumen: "Las cuatro áreas de carpetas de equipo del establecimiento, quién lee y quién gestiona cada una, y la regla de una sola copia viva."
+resumen: "Las áreas de carpetas de equipo del establecimiento, quién lee y quién gestiona cada una, y la regla de una sola copia viva."
 ---
 # Archivos
 
 ## Resumen
 
-La aplicación **Archivos** guarda los documentos del establecimiento. Esta sección reúne el manual de Archivos de la plataforma base: el acceso, la gestión, la colaboración y la seguridad. La sección «En APS Conecta Gestión» describe cómo la suite organiza los documentos de un centro de salud: cuatro áreas de carpetas de equipo, sus permisos y las convenciones de trabajo.
+La aplicación **Archivos** guarda los documentos del establecimiento. Esta sección reúne el manual de Archivos de la plataforma base: el acceso, la gestión, la colaboración y la seguridad. La sección «En APS Conecta Gestión» describe cómo la suite organiza los documentos de un centro de salud: las áreas de carpetas de equipo, sus permisos y las convenciones de trabajo.
 
 ## En APS Conecta Gestión
 
@@ -29,20 +29,21 @@ Si se rechaza una sustitución, el archivo anterior se conserva. Ante un error d
 
 La búsqueda de la plataforma encuentra palabras dentro de los documentos indexados. Abre la búsqueda, escribe una palabra del contenido y selecciona el documento entre los resultados. La indexación puede tardar después de una carga. Si un documento reciente todavía no aparece, espera y repite la búsqueda.
 
-### Las cuatro áreas
+### Las áreas de carpetas
 
-Los documentos del establecimiento viven en carpetas de equipo, no en la carpeta personal de cada cuenta. La suite crea esas carpetas en cuatro áreas:
+Los documentos del establecimiento viven en carpetas de equipo, no en la carpeta personal de cada cuenta. La suite crea esas carpetas en cinco áreas, y en una sexta, **REM**, si el establecimiento usa Estadística:
 
 - **Protocolos y normativa**: la carpeta de los protocolos y la normativa del establecimiento, que todo el personal puede editar.
 - **Intranet**: la carpeta de las páginas de «Inicio», que todo el personal puede editar.
 - **Programas**: una carpeta por programa de salud, con el nombre que le da el establecimiento.
-- **Unidades**: una carpeta por unidad funcional, las que el establecimiento declaró (por ejemplo SOME, Farmacia o Dental), más Dirección y Subdirección.
+- **Unidades**: una carpeta por unidad funcional, las que el establecimiento declaró (por ejemplo SOME, Farmacia o Dental), más Dirección, Subdirección y, si el establecimiento usa Recursos Humanos, la de esa unidad.
 - **Sectores**: una carpeta por sector territorial, con el nombre propio de cada sector.
+- **REM**: la carpeta de las planillas REM del establecimiento.
 
 Para abrir un documento del área:
 
 1. Abrir la aplicación **Archivos**.
-2. Abrir la carpeta del área: **Intranet**, **Programas**, **Unidades** o **Sectores**.
+2. Abrir la carpeta del área: **Protocolos y normativa**, **Intranet**, **Programas**, **Unidades**, **Sectores** o **REM**.
 3. En **Programas**, **Unidades** o **Sectores**, abrir la carpeta del programa, de la unidad o del sector.
 4. Hacer clic en el documento para editarlo en el navegador, como describe {doc}`/usuario/oficina`.
 
@@ -52,11 +53,14 @@ El acceso se concede siempre a grupos, nunca a personas: cada cuenta ve las carp
 
 | Carpeta | Gestión |
 |---|---|
+| Protocolos y normativa | Todo el personal |
 | Intranet | Todo el personal y los administradores de la plataforma |
 | Programas/«programa» | Todo el personal |
 | Unidades/«unidad» | Todo el personal |
 | Unidades/Dirección y Unidades/Subdirección | Director/a de «tipo de establecimiento», Subdirector/a Médico o Jefe Técnico y Secretario/a de Dirección |
+| Unidades/Recursos Humanos | Los tres cargos anteriores y Recursos Humanos. Los grupos con vista general de esa aplicación solo la leen |
 | Sectores/«sector» | Todo el personal |
+| REM | Jefe/a de SOME escribe y elimina en ella, sin compartirla. Todo el personal la lee |
 
 Las carpetas de los programas, de los sectores y de las unidades que declaró el establecimiento son abiertas: trabajas en todas, cualquiera sea tu sector o unidad.
 

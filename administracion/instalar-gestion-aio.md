@@ -29,7 +29,7 @@ Al terminar, el personal abre la suite en `https://<centro>.gestion.apsconecta.c
 
 Con al menos 4 núcleos y 8 GiB de memoria, la suite instala además el grabador de llamadas de Talk.
 
-La [IA local](#instalar-gestion-aio-ia-local), opcional, necesita memoria por sobre los 6 GiB de la suite y espacio en disco para su modelo, de 4,6 a 7,7 GB según cuál se elija, y para la imagen de Ollama.
+[«IA»](#instalar-gestion-aio-ia-local), opcional, necesita al menos 12 GiB de memoria, un procesador x86_64 con AVX2 y espacio en disco para su modelo, de 4,6 a 7,7 GB según cuál se elija, y para la imagen de Ollama.
 
 (instalar-gestion-aio-tarjeta-grafica)=
 ### La tarjeta gráfica (opcional)
@@ -233,6 +233,8 @@ Las carpetas `Unidades/Dirección` y `Unidades/Subdirección` son solo del equip
 
 Si el establecimiento elige «Recursos Humanos» en «Revisar», la instalación crea además la carpeta `Unidades/Recursos Humanos` y se la da solo a las personas con cargo Recursos Humanos, Director/a, Subdirector/a Médico o Jefe Técnico o Secretario/a de Dirección, y a las cuentas de cargo `director` y `subdirector`. Desde entonces, la aplicación da la carpeta al grupo de cargo `role-recursos-humanos`, con todos los permisos, y a los grupos con vista general, solo para leer; se la quita a un grupo que un administrador saca de los grupos con vista general y deja como están las demás concesiones, entre ellas las de la dirección que esta instalación da ({doc}`/administracion/recursos-humanos`).
 
+Si el establecimiento elige «Estadística» en «Revisar», la instalación crea además la carpeta `REM`, la de sus planillas REM: todo el personal la lee, y quien tiene el cargo Jefe/a de SOME escribe y elimina en ella, sin compartirla. Los permisos se dan al crear la carpeta; una actualización no los cambia.
+
 #### Retirar a una persona
 
 1. Marcar en la lista a las personas que dejaron el establecimiento.
@@ -318,7 +320,7 @@ Un servicio de copias con Borg ya tiene Borg y el usuario: pide solo la clave p�
 
 ### 7. Revisar
 
-«Revisar» resume lo que se instalará: «Centro», «Dirección», «Equipos», «Personas», «Cuentas de cargo», «Grupos de equipo», «Componentes», «Aplicaciones», «Aplicaciones opcionales», «IA local», «Archivos del personal» y «Copias de seguridad». «Grupos de equipo» muestra el grupo de cada sector y de cada unidad con su número de integrantes, que incluye a su jefatura: «Sector Norte: 4 integrantes».
+«Revisar» resume lo que se instalará: «Centro», «Dirección», «Equipos», «Personas», «Cuentas de cargo», «Grupos de equipo», «Componentes», «Aplicaciones», «Aplicaciones opcionales», «IA», «Archivos del personal» y «Copias de seguridad». «Grupos de equipo» muestra el grupo de cada sector y de cada unidad con su número de integrantes, que incluye a su jefatura: «Sector Norte: 4 integrantes».
 
 :::{figure} ../capturas/asistente-revisar.png
 :alt: Paso «Revisar» (5 de 6) completo: centro, dirección, equipos, personas, cuentas de cargo, componentes, aplicaciones, las aplicaciones opcionales y la IA local marcadas, archivos del personal, copias de seguridad y el botón «Instalar».
@@ -328,19 +330,19 @@ Un servicio de copias con Borg ya tiene Borg y el usuario: pide solo la clave p�
 
 1. Revisar el resumen.
 2. En «Aplicaciones opcionales», marcar las que usará el establecimiento: Farmacia, Estadística, Tótem o Recursos Humanos. La elección del primer «Instalar» queda fija.
-3. En «IA local», marcarla si el establecimiento la usará: activa también la aplicación «IA». Sin marcar, queda desactivada.
+3. En «IA», marcarla si el establecimiento la usará. Sin marcar, queda desactivada.
 4. Presionar «Instalar».
 
 Los componentes se instalan siempre: «Talk», «Euro-Office», «Imaginary» (vistas previas de imágenes), «ClamAV (antivirus)» y «Búsqueda de texto completo». Si el servidor alcanza el mínimo de grabación de Requisitos, la lista incluye además el «Grabador de Talk», sin que haya que elegirlo. Los demás componentes opcionales de AIO, HaRP entre ellos, quedan desactivados.
 
 (instalar-gestion-aio-ia-local)=
-#### La IA local
+#### «IA»
 
-La IA local es un modelo de lenguaje que corre en el propio servidor, en el contenedor de Ollama. Da a las aplicaciones de la suite un proveedor de texto: con ella aparece, por ejemplo, la nota de Estadística. Ningún dato sale del servidor.
+Esta opción instala en el propio servidor un modelo de lenguaje, que corre en el contenedor de Ollama, y activa la aplicación «IA». Da a las aplicaciones de la suite un proveedor de texto: con ella aparece, por ejemplo, la nota de Estadística. Ningún dato sale del servidor.
 
 - Junto a la casilla, «Revisar» dice si el servidor tiene una tarjeta gráfica que «IA» pueda usar: ver [La tarjeta gráfica](#instalar-gestion-aio-tarjeta-grafica).
-- Activada, el paso «IA local» descarga el modelo marcado en «Revisar», en la versión que fija la suite; la descarga puede tardar varios minutos. Ollama atiende una solicitud a la vez y usa como máximo la memoria que el servidor tiene por sobre los 6 GiB de la suite.
-- Mientras el asistente está abierto, la casilla la activa o la desactiva. Después de «Instalar», el paso «IA local» vuelve a correr con la nueva elección.
+- Activada, el paso «IA» descarga el modelo marcado en «Revisar», en la versión que fija la suite; la descarga puede tardar varios minutos. Ollama atiende una solicitud a la vez y usa como máximo la memoria que el servidor tiene por sobre los 6 GiB de la suite.
+- Mientras el asistente está abierto, la casilla la activa o la desactiva. Después de «Instalar», el paso «IA» vuelve a correr con la nueva elección.
 - Desactivada, la suite deja de tener ese proveedor y el contenedor de Ollama se detiene. El modelo queda en el servidor: al volver a activarla, no se descarga otra vez.
 - Una actualización de la suite conserva la elección y el modelo que fija la versión.
 
@@ -542,5 +544,5 @@ El nombre del centro sigue apuntando al servidor anterior hasta que el asistente
 | «Ningún disco del servidor tiene espacio suficiente para la copia de seguridad. …» | Liberar espacio o conectar otro disco y volver a abrir [«Almacenamiento»](#instalar-gestion-aio-almacenamiento). |
 | «No se pudo confirmar el cierre del asistente. …» | Volver a ejecutar el comando: imprime un enlace nuevo para descargar el archivo de contraseñas o, si el asistente ya se cerró, la ruta del archivo en el servidor. |
 | «Este equipo no logra abrir https://…» | Seguir [Si un computador no abre la dirección](#instalar-gestion-aio-router). |
-| «El servidor tiene … GiB de memoria y APS Conecta Gestión usa 6 GiB: no queda memoria para la IA local. …» | Desactivar la IA local en «Revisar», o ampliar la memoria del servidor y presionar «Reintentar». |
-| «El modelo gemma4:e2b que publica Ollama ya no es el que fija esta versión de APS Conecta Gestión, …» | Desactivar la IA local en «Revisar» para terminar la instalación, y contactar a APS Conecta. |
+| «El servidor no alcanza el mínimo de «IA», 12 GiB de memoria y un procesador x86_64 con AVX2. …» | Desactivar «IA» en «Revisar», o ampliar el servidor y presionar «Reintentar». |
+| «El modelo … que publica Ollama ya no es el que fija esta versión de APS Conecta Gestión, …» | Desactivar «IA» en «Revisar» para terminar la instalación, y contactar a APS Conecta. |
