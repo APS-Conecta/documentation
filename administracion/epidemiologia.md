@@ -17,6 +17,7 @@ El uso diario está en {doc}`/usuario/epidemiologia`.
 - Una cuenta de administración de la suite.
 - Para cambiar quién recibe los avisos, acceso con `sudo` al servidor.
 - Salida HTTPS del servidor a los sitios que lee: `degreyd.minsal.cl`, `epi.minsal.cl`, `www.ispch.gob.cl` y `www.paho.org`.
+- Salida HTTP (puerto 80) del servidor a `secure.globalsign.com`, el emisor actual del certificado del ISP, para que la aplicación pueda renovarlo.
 - Salida HTTPS de cada computador a `app.powerbi.com`, para el Tablero ETI e IRAG.
 
 ## Pasos
@@ -103,7 +104,7 @@ La configuración de la aplicación guarda además el resultado de la última pr
 |---|---|
 | «No se pudo leer … desde el …» en {guilabel}`Vista general` | Abre el sitio oficial desde un computador. Si tampoco abre, espera: la aplicación sigue probando sola. Si abre, comprueba la salida HTTPS del servidor a ese sitio. |
 | La falla es de «las alertas del Departamento de Epidemiología del MINSAL» | El sitio `epi.minsal.cl` rechaza algunos servidores. No hay un ajuste que lo corrija: las demás alertas se leen igual y el personal abre esa lista con {guilabel}`Ver en el sitio oficial`. |
-| «No se pudo verificar el certificado del ISP ni renovarlo automáticamente.» | Si el servidor sale a internet por un proxy, la aplicación no puede renovarlo. Contacta a APS Conecta con el error de {guilabel}`Registros`. |
+| «No se pudo verificar el certificado del ISP ni renovarlo automáticamente.» | Comprueba la salida HTTP (puerto 80) del servidor a `secure.globalsign.com`. Si funciona y el mensaje sigue al día siguiente, contacta a APS Conecta con el error de {guilabel}`Registros`. Si el servidor sale a internet por un proxy, la aplicación no puede renovarlo: contacta también a APS Conecta. |
 | «El sondeo diario aún no ha corrido. Se ejecuta una vez al día.» | Espera un día. Si el mensaje sigue, comprueba en {guilabel}`Ajustes básicos` que las tareas en segundo plano se ejecutan. |
 | La fuente falla siempre y el sitio abre bien | El sitio pudo cambiar su formato. Actualiza la suite; si sigue igual, contacta a APS Conecta. |
 | El personal ve «Tablero no disponible» | Comprueba que los computadores del centro llegan a `app.powerbi.com`. |

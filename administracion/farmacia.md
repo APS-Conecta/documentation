@@ -93,9 +93,10 @@ La ficha muestra quién hizo el último cambio y su fecha.
 Para ver los anteriores:
 
 1. En {guilabel}`Configuraciones de administración`, selecciona {guilabel}`Registros`.
-2. Busca las líneas que empiezan con `FARMACIA_AUDIT`. Cada una dice la acción, la cuenta, el código del medicamento, la dirección IP y la hora. Las anteriores a la versión 0.17.0 empiezan con `HIPAA_AUDIT`.
+2. Busca las líneas que empiezan con `FARMACIA_AUDIT`. Cada una dice la acción, la cuenta, el código del medicamento, la dirección IP y la hora. Aplicar o deshacer un lote deja una sola línea, con el número del lote (`batch_id`) en lugar del código. Las anteriores a la versión 0.17.0 empiezan con `HIPAA_AUDIT`.
 
-La suite reemplaza ese registro cuando llega a 100 MB y conserva solo el anterior.
+Una importación aplicada en el servidor con `--apply` no deja una línea: el lote aparece en {guilabel}`Lotes recientes`, con su archivo y su fecha.
+La suite reemplaza ese registro cuando llega a 10 MB y conserva solo el anterior.
 
 ## Qué datos guarda
 
