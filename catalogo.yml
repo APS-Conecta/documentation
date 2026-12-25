@@ -144,7 +144,7 @@ repos:
       - desarrollo/eurooffice.md
       - proyecto/novedades/eurooffice.md
     depends_on: []
-    status: "Publicado en v11.0.7; la suite instala el conector oficial desde la tienda de aplicaciones"
+    status: "Publicado en v11.0.11; la suite instala el conector desde el fork de APS Conecta"
     readme: .github/README.md
     screen: true
   - repo: side_menu
