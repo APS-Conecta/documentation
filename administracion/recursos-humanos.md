@@ -17,7 +17,7 @@ Un administrador de Nextcloud no ve ni cambia el registro por serlo: lee las fic
 ## Requisitos
 
 - Nextcloud 34 con PHP 8.2 a 8.5, como pide la aplicación en su `appinfo/info.xml`. «Recursos Humanos» es una aplicación opcional de la suite: el asistente de instalación de APS Conecta Gestión la ofrece desactivada por omisión.
-- Los grupos de cargo que crea el Provisionador de la suite. La aplicación lee los roles de tres de ellos:
+- Los grupos de cargo que crea la suite. La aplicación lee los roles de tres de ellos:
 
   | Grupo | Rol |
   |---|---|
@@ -27,7 +27,7 @@ Un administrador de Nextcloud no ve ni cambia el registro por serlo: lee las fic
 
   Las jefaturas directas no son un grupo: Recursos Humanos las asigna en cada ficha. Mientras nadie esté en `role-recursos-humanos` o en `role-director-cesfam`, **Ajustes › Puesta en marcha** lo dice y nombra quién lo corrige.
 
-  Ven en Calendario el calendario «Ausencias del personal» ({ref}`recursos-humanos-ausencias`) los integrantes del grupo de categoría `cat-jefaturas` (también lo crea el Provisionador) y los de `role-director-cesfam` y `role-subdirector-jefe-tecnico`.
+  Ven en Calendario el calendario «Ausencias del personal» ({ref}`recursos-humanos-ausencias`) los integrantes del grupo de categoría `cat-jefaturas` (también lo crea la suite) y los de `role-director-cesfam` y `role-subdirector-jefe-tecnico`.
 - La aplicación Carpetas de equipo y una carpeta de equipo montada en `Unidades/Recursos Humanos`, donde van la planilla de respaldo y la copia de cada comprobante ({ref}`recursos-humanos-comprobante`). La instalación de la suite crea esa carpeta cuando el establecimiento elige «Recursos Humanos» en «Revisar»; la aplicación no la crea. Sin ella, o sin una persona en el grupo `role-recursos-humanos`, la planilla de respaldo no se escribe. Sin ella, el comprobante queda solo en la aplicación, desde donde se descarga. Cada vez que reescribe la planilla y cada vez que cambian los grupos con vista general, la aplicación da la carpeta a `role-recursos-humanos` con todos los permisos y a los grupos con vista general solo para leer. Cuando un administrador saca un grupo de los grupos con vista general, la aplicación le quita la carpeta, salvo a `role-recursos-humanos`. Los demás grupos conservan su permiso sobre la carpeta, como el que la instalación de la suite da a `role-director-cesfam`, `role-subdirector-jefe-tecnico` y `role-secretario-direccion`.
 - Los trabajos en segundo plano de la plataforma en marcha (cron), y un trabajador que corra, al menos una vez por minuto, la reescritura de la planilla de respaldo, para que la planilla muestre cada cambio dentro del minuto:
 

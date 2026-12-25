@@ -17,19 +17,22 @@ La autorización de la suite es solo por grupos. Toda concesión toma un id de g
 
 ### El registro de grupos
 
-El paso «Grupos y equipos» del Provisionador crea los grupos con identificadores estables y nombres mostrados en español, y las concesiones nombran siempre el id. La lista de cargos compartidos, con la categoría de cada uno, vive solo en `aps/provisionador/teams.py` de gestion-aio.
+La aplicación «Administración de la suite» (`aps_suite`) crea los grupos con identificadores estables y nombres mostrados en español, y las concesiones nombran siempre el id. Lo hace en la instalación, con el paso «Pasos de la suite» del Provisionador, y en cada actualización. La lista de cargos compartidos, con la categoría de cada uno, vive solo en `aps/suite/lib/groups.json` de gestion-aio.
 
 | Grupo | Id | Quién lo integra | Quién lo declara |
 |---|---|---|---|
-| Todo el personal | `all-staff` | Cada cuenta de cargo y la cuenta de cada persona de la planilla del personal, salvo la de una persona retirada con «Retirar» | El paso «Grupos y equipos» |
-| Grupos de equipo, uno por cada sector y cada unidad de «Equipos» | `team-<nombre>`, como `team-norte` para «Sector Norte» y `team-farmacia` para «Farmacia» | Las personas que la columna «Sector o unidad» de la planilla pone en él y la cuenta de cargo de su jefatura, que lo administra | El paso «Grupos y equipos» |
-| Categorías | `cat-jefaturas`, `cat-clinicos`, `cat-tecnicos`, `cat-administrativos` | Quien ocupa un cargo, según la categoría del cargo | El paso «Grupos y equipos» |
-| Cargos compartidos | Grupos `role-*` | Quien ocupa el cargo | El paso «Grupos y equipos» |
+| Todo el personal | `all-staff` | Cada cuenta de cargo y la cuenta de cada persona de la planilla del personal, salvo la de una persona retirada con «Retirar» | La aplicación «Administración de la suite» |
+| Grupos de equipo, uno por cada sector y cada unidad de «Equipos» | `team-<nombre>`, como `team-norte` para «Sector Norte» y `team-farmacia` para «Farmacia» | Las personas que la columna «Sector o unidad» de la planilla pone en él y la cuenta de cargo de su jefatura, que lo administra | La aplicación «Administración de la suite» |
+| Categorías | `cat-jefaturas`, `cat-clinicos`, `cat-tecnicos`, `cat-administrativos` | Quien ocupa un cargo, según la categoría del cargo | La aplicación «Administración de la suite» |
+| Cargos compartidos | Grupos `role-*` | Quien ocupa el cargo | La aplicación «Administración de la suite» |
 | Administración | `admin` | El usuario `admin`, administrador de la suite, y la persona marcada con «sí» en la columna «Primer administrador» de la planilla del personal | AIO, cuya primera instalación de la plataforma crea el grupo con el administrador de la suite |
 
-- **Los grupos no se anidan.** Un cargo no concede nada por «pertenecer» a una categoría: la cuenta que ocupa el cargo entra también a su categoría, y `teams.py` declara cuál.
-- **Las categorías son fijas.** `teams.py` declara las cuatro, y un centro no las define.
+- **Los grupos no se anidan.** Un cargo no concede nada por «pertenecer» a una categoría: la cuenta que ocupa el cargo entra también a su categoría, y `groups.json` declara cuál.
+- **Las categorías son fijas.** `groups.json` declara las cuatro, y un centro no las define.
 - **Un grupo de equipo no abre carpetas.** Dice quién trabaja en el sector o la unidad y a quién puede dar su jefatura una contraseña temporal ({ref}`La jefatura <instalar-gestion-aio-jefatura>`). Un programa no tiene grupo: trabaja en él personal de cualquier sector o unidad.
+- **Sin «Pasos de la suite», lo demás espera.** Cuando ese paso falla, las cuentas, las carpetas de equipo, la página «Inicio», la delegación de Estadística e «IA» esperan hasta que «Reintentar» lo completa.
+- **El nombre de un grupo se puede cambiar.** Una actualización conserva el nombre que puso la administración, y el id sigue siendo el mismo.
+- **Un grupo de la suite que se elimina vuelve.** La próxima actualización lo crea de nuevo, vacío y con el nombre que le da la suite. Al ejecutar de nuevo el comando de instalación, el Provisionador vuelve a agregar las cuentas de cargo y de servicio que le corresponden; a las personas hay que agregarlas otra vez.
 
 ### Carpetas de equipo y permisos
 
