@@ -65,8 +65,6 @@ Necesitas Git, Docker con Compose y Node.js en una versión de `engines` en `pac
 2. Entra en su carpeta: `cd totem`.
 3. Sigue los pasos de {doc}`/_generated/inicio-rapido/totem`, que vienen del `README`.
 
-La instancia desechable responde en `http://localhost:8094`, con el usuario `admin` y la contraseña `admin`.
-
 ## Cambiar
 
 1. Crea una rama desde `main`: `git switch -c <tipo>/<incidencia>-<tema>`.
@@ -100,7 +98,7 @@ El comportamiento del servidor se prueba en `tests/integration/`, contra la inst
 6. Corre las pruebas e2e: `make e2e`. Para un solo archivo: `npx playwright test e2e/staff.spec.js`.
 7. Elimina la instancia y sus datos: `make instance-clean`.
 
-Cada pull request repite estas suites en [`ci.yml`](https://github.com/APS-Conecta/totem/blob/main/.github/workflows/ci.yml), junto a las comprobaciones de estilo, de reglas para agentes y de voz.
+Cada pull request repite estas suites y la comprobación de estilo en [`ci.yml`](https://github.com/APS-Conecta/totem/blob/main/.github/workflows/ci.yml). Las reglas para agentes y el uso del «tú» se comprueban en [`aps-agent-rules.yml`](https://github.com/APS-Conecta/totem/blob/main/.github/workflows/aps-agent-rules.yml) y [`aps-voice-check.yml`](https://github.com/APS-Conecta/totem/blob/main/.github/workflows/aps-voice-check.yml).
 
 ## Publicar
 
