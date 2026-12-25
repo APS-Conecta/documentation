@@ -90,6 +90,15 @@ exclude:
   - admin_manual/configuration_database/mysql_4byte_support
   - admin_manual/configuration_database/replication
   - admin_manual/configuration_database/splitting
+  # Nextcloud Office con Collabora: la suite usa Euro-Office (APS-Conecta/documentation#585).
+  - admin_manual/office/index
+  - admin_manual/office/configuration
+  - admin_manual/office/example-docker
+  - admin_manual/office/example-ubuntu
+  - admin_manual/office/installation
+  - admin_manual/office/migration
+  - admin_manual/office/proxy
+  - admin_manual/office/troubleshooting
 
 # Reglas en orden; gana la primera que coincide. `from` es un docname o un prefijo con `/*`
 # (todo el subárbol). `to` admite {path}: la ruta bajo el prefijo, en minúsculas y con `_`
@@ -124,7 +133,6 @@ map:
   - {from: admin_manual/configuration_user/*, to: "administracion/usuarios-y-grupos/{path}.md"}
   - {from: admin_manual/configuration_files/*, to: "administracion/archivos/{path}.md"}
   - {from: admin_manual/maintenance/*, to: "administracion/operaciones/{path}.md"}
-  - {from: admin_manual/office/*, to: "administracion/oficina/{path}.md", difiere: administracion/oficina/index}
   - {from: admin_manual/groupware/*, to: "administracion/groupware/{path}.md"}
   - {from: admin_manual/ai/*, to: "administracion/ia/{path}.md", difiere: administracion/ia/index}
   - {from: admin_manual/exapps_management/*, to: "administracion/exapps/{path}.md", difiere: administracion/exapps/index}
