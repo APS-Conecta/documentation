@@ -29,7 +29,42 @@ Al terminar, el personal abre la suite en `https://<centro>.gestion.apsconecta.c
 
 Con al menos 4 núcleos y 8 GiB de memoria, la suite instala además el grabador de llamadas de Talk.
 
-La [IA local](#instalar-gestion-aio-ia-local), opcional, necesita memoria por sobre los 6 GiB de la suite y espacio en disco para su modelo, de unos 4,6 GB, y para la imagen de Ollama. Usa una GPU NVIDIA si el servidor tiene instalado el NVIDIA Container Toolkit, o una GPU AMD o Intel; sin GPU, usa el procesador.
+La [IA local](#instalar-gestion-aio-ia-local), opcional, necesita memoria por sobre los 6 GiB de la suite y espacio en disco para su modelo, de 4,6 a 7,7 GB según cuál se elija, y para la imagen de Ollama.
+
+(instalar-gestion-aio-tarjeta-grafica)=
+### La tarjeta gráfica (opcional)
+
+«IA» no necesita una tarjeta gráfica: sin ella funciona en el procesador y responde más lento. Si el servidor tiene una tarjeta dedicada, NVIDIA o de otra marca, Ollama la busca por sí mismo, con la misma imagen en todos los establecimientos. Los gráficos integrados en el procesador no cuentan como tarjeta.
+
+APS Conecta no ha probado «IA» con ninguna tarjeta, de ninguna marca.
+
+El paso «Revisar» del asistente dice qué encontró en el servidor:
+
+| Tarjeta | Lo que dice «Revisar» | Qué instalar |
+|---|---|---|
+| NVIDIA lista | «El servidor tiene una GPU NVIDIA con su NVIDIA Container Toolkit: «IA» intentará usarla y, si no puede, usará el procesador.» | Nada, si su controlador es la versión 550 o posterior: «Revisar» no comprueba la versión. |
+| NVIDIA sin su controlador o sin el NVIDIA Container Toolkit | «El servidor tiene una GPU NVIDIA, pero le falta su controlador o el NVIDIA Container Toolkit: sin eso, «IA» puede quedar en el procesador y responder más lento.» | Lo que falte de los dos. |
+| AMD | «El servidor tiene una GPU AMD (sin probar): «IA» intentará usarla y, si no puede, usará el procesador.» | Nada: su controlador viene con Linux. |
+| Intel | «El servidor tiene una GPU Intel (sin probar): «IA» intentará usarla y, si no puede, usará el procesador.» | Nada: su controlador viene con Linux. |
+| Ninguna | «El servidor no tiene ninguna GPU que «IA» pueda usar: usará el procesador y responderá más lento.» | Nada. |
+
+Una tarjeta NVIDIA necesita dos cosas en el servidor, instaladas antes de presionar «Instalar»:
+
+- **Su controlador**, [versión 550 o posterior](https://github.com/ollama/ollama/blob/v0.40.16/docs/gpu.mdx) para la versión de Ollama que fija la suite; las tarjetas más antiguas, de capacidad de cómputo 5.0 a 6.2, necesitan la 570 o posterior. El controlador propio de Debian 12 es [la versión 535](https://wiki.debian.org/NvidiaGraphicsDrivers), anterior a la que se necesita.
+- **El NVIDIA Container Toolkit**, instalado y configurado para Docker según [la guía de NVIDIA](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html).
+
+Con una tarjeta NVIDIA lista o una AMD, «Revisar» ofrece también los modelos más grandes que caben en la memoria de la tarjeta y deja marcado el mayor. Sin tarjeta, o si no puede leer esa memoria, como ocurre con las Intel, deja marcado el más pequeño, Gemma 4 E2B.
+
+Al terminar la instalación, el «Registro de la instalación» que muestra «Listo» dice dónde corre el modelo:
+
+- «IA»: el modelo corre en la tarjeta gráfica.
+- «IA»: el modelo corre en parte en la tarjeta gráfica y en parte en el procesador.
+- «IA»: el modelo corre en el procesador.
+- «IA»: no se pudo comprobar si el modelo corre en la tarjeta gráfica o en el procesador.
+
+Si el modelo marcado necesita la tarjeta y Ollama no logra usarla, «IA» queda con uno que el procesador puede correr, y el registro lo dice.
+
+La versión 1.4.0 de la suite muestra otras frases cuando hay una tarjeta, no ajusta el modelo a su memoria y no dice en el registro dónde corre.
 
 ## Pasos
 
@@ -303,8 +338,8 @@ Los componentes se instalan siempre: «Talk», «Euro-Office», «Imaginary» (v
 
 La IA local es un modelo de lenguaje que corre en el propio servidor, en el contenedor de Ollama. Da a las aplicaciones de la suite un proveedor de texto: con ella aparece, por ejemplo, la nota de Estadística. Ningún dato sale del servidor.
 
-- Junto a la casilla, «Revisar» dice qué encontró en el servidor: «El servidor tiene una GPU NVIDIA con su NVIDIA Container Toolkit: la IA local la usará.», «El servidor tiene una GPU AMD o Intel: la IA local la usará.» o «El servidor no tiene ninguna GPU que la IA local pueda usar: usará el procesador y responderá más lento.».
-- Activada, el paso «IA local» descarga el modelo `gemma4:e2b` en la versión que fija la suite; la descarga puede tardar varios minutos. Ollama atiende una solicitud a la vez y usa como máximo la memoria que el servidor tiene por sobre los 6 GiB de la suite.
+- Junto a la casilla, «Revisar» dice si el servidor tiene una tarjeta gráfica que «IA» pueda usar: ver [La tarjeta gráfica](#instalar-gestion-aio-tarjeta-grafica).
+- Activada, el paso «IA local» descarga el modelo marcado en «Revisar», en la versión que fija la suite; la descarga puede tardar varios minutos. Ollama atiende una solicitud a la vez y usa como máximo la memoria que el servidor tiene por sobre los 6 GiB de la suite.
 - Mientras el asistente está abierto, la casilla la activa o la desactiva. Después de «Instalar», el paso «IA local» vuelve a correr con la nueva elección.
 - Desactivada, la suite deja de tener ese proveedor y el contenedor de Ollama se detiene. El modelo queda en el servidor: al volver a activarla, no se descarga otra vez.
 - Una actualización de la suite conserva la elección y el modelo que fija la versión.
