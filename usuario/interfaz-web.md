@@ -9,11 +9,11 @@ resumen: "Cómo entrar a la plataforma desde el navegador y orientarse en la int
 
 ## Resumen
 
-El acceso a la plataforma se hace por navegador web, con la cuenta y la contraseña que entrega la administración del centro. Esta página describe la interfaz web y la accesibilidad que ofrece y, al final, lo que la suite fija en ella para el establecimiento: la pantalla de inicio, el idioma y la apariencia.
+El acceso a la plataforma se hace por navegador web, con la cuenta y la contraseña que entrega la administración del centro. Esta página describe la interfaz web, la accesibilidad que ofrece y lo que la suite fija en ella para el establecimiento: la pantalla de inicio, el idioma y la apariencia.
 
 ## En APS Conecta Gestión
 
-APS Conecta Gestión configura la interfaz igual para todo el personal del establecimiento. Las diferencias con la descripción anterior son estas:
+APS Conecta Gestión configura la interfaz igual para todo el personal del establecimiento. Las diferencias con el manual de la plataforma base son estas:
 
 - **Pantalla de inicio.** Después de iniciar sesión se abre «Inicio», la pantalla de bienvenida de la intranet (IntraVox). El logotipo de la barra superior vuelve a esa pantalla. Si la intranet no está instalada, se abre **Archivos**.
 - **Nombre del centro.** La barra superior y la página de inicio de sesión muestran el nombre corto del establecimiento junto a la marca de APS Conecta. En la pantalla de un teléfono, la barra superior muestra solo el logotipo.

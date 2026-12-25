@@ -9,7 +9,7 @@ resumen: "La cuenta propia: idioma, región y teléfono, visibilidad del perfil,
 
 ## Resumen
 
-Cada persona gestiona su cuenta desde sus ajustes personales: el perfil, las preferencias, la verificación en dos pasos y los navegadores y dispositivos conectados. Esta página reúne esas secciones del manual de la plataforma base y, al final, lo que APS Conecta Gestión fija en cada cuenta del establecimiento.
+Cada persona gestiona su cuenta desde sus ajustes personales: el perfil, las preferencias, la verificación en dos pasos y los navegadores y dispositivos conectados. Esta página reúne esas secciones del manual de la plataforma base y lo que APS Conecta Gestión fija en cada cuenta del establecimiento.
 
 ## En APS Conecta Gestión
 

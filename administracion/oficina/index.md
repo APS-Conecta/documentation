@@ -9,7 +9,7 @@ resumen: "Nextcloud Office en la plataforma base y la oficina de APS Conecta Ges
 
 ## Resumen
 
-Esta sección reúne, para quienes administran el servidor, las páginas de la plataforma base sobre Nextcloud Office: instalación, configuración, proxy inverso, migración y solución de problemas. En APS Conecta Gestión la oficina es otra, como indica el aviso del texto traducido; la sección «En APS Conecta Gestión», al final, describe la que instala la suite.
+Esta sección reúne, para quienes administran el servidor, las páginas de la plataforma base sobre Nextcloud Office: instalación, configuración, proxy inverso, migración y solución de problemas. En APS Conecta Gestión la oficina es otra: Euro-Office.
 
 ## En APS Conecta Gestión
 

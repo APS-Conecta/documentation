@@ -9,7 +9,7 @@ resumen: "Talk, la mensajería y las llamadas del establecimiento: cuándo está
 
 ## Resumen
 
-**Talk** es la aplicación de mensajería y llamadas: chat, conversaciones de grupo, llamadas de audio y video y uso compartido de pantalla. Esta sección reúne el manual de Talk de la plataforma base y, al final, lo que APS Conecta Gestión fija para el establecimiento: cuándo está disponible Talk, cómo se conectan sus llamadas y para qué se usa.
+**Talk** es la aplicación de mensajería y llamadas: chat, conversaciones de grupo, llamadas de audio y video y uso compartido de pantalla. Esta sección reúne el manual de Talk de la plataforma base y lo que APS Conecta Gestión fija para el establecimiento: cuándo está disponible Talk, cómo se conectan sus llamadas y para qué se usa.
 
 ## En APS Conecta Gestión
 

@@ -10,7 +10,7 @@ resumen: "La aplicación Calendario y cómo la usa el establecimiento: la hora d
 
 ## Resumen
 
-La aplicación **Calendario** organiza calendarios, eventos, invitaciones y citas. Esta página reúne su manual en la plataforma base y, al final, lo que APS Conecta Gestión fija para el establecimiento: la zona horaria, los calendarios compartidos con los grupos del centro y los avisos de los eventos.
+La aplicación **Calendario** organiza calendarios, eventos, invitaciones y citas. Esta página reúne su manual en la plataforma base y lo que APS Conecta Gestión fija para el establecimiento: la zona horaria, los calendarios compartidos con los grupos del centro y los avisos de los eventos.
 
 ## En APS Conecta Gestión
 
