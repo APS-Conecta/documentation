@@ -16,7 +16,7 @@ Esta sección reúne, para quienes administran el servidor, las páginas de la p
 La oficina de APS Conecta Gestión utiliza Euro-Office DocumentServer oficial 9.3.7 y el conector `eurooffice` del {doc}`fork de APS Conecta </desarrollo/eurooffice>`, identificado como «Euro-Office». El instalador configura este editor como servicio de oficina de la suite.
 
 
-La imagen de Nextcloud de la suite trae el conector del fork, en lugar de la copia de la tienda. El paso «Pasos de la suite» del Provisionador escribe parte de sus claves y activa la aplicación `office` de la plataforma, para todo el personal: crea y lista los documentos, y Euro-Office los abre por defecto. En un navegador de escritorio, el documento se abre en la misma pestaña, bajo la barra superior de la suite, y el editor ocupa el resto de la ventana; en un teléfono o una tableta se abre a pantalla completa en una pestaña nueva.
+La imagen de la suite trae el conector del fork, en lugar de la copia de la tienda. El paso «Pasos de la suite» del Provisionador escribe parte de sus claves y activa la aplicación `office` de la plataforma, para todo el personal: crea y lista los documentos, y Euro-Office los abre por defecto. En un navegador de escritorio, el documento se abre en la misma pestaña, bajo la barra superior de la suite, y el editor ocupa el resto de la ventana; en un teléfono o una tableta se abre a pantalla completa en una pestaña nueva.
 
 ### Quién escribe cada clave del conector
 

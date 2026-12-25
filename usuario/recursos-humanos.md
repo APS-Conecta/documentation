@@ -4,7 +4,7 @@ audiencia: usuario
 apps: [recursos-humanos]
 resumen: "Pedir días y seguir la solicitud; decidir como jefatura; registrar y mantener las fichas como Recursos Humanos."
 perfil: Personal clínico y administrativo
-version: Recursos Humanos 0.3.0
+version: Recursos Humanos 0.4.0
 ---
 # Recursos Humanos
 
@@ -268,13 +268,21 @@ Para agregar un día feriado:
 3. Elige el {guilabel}`Alcance`.
 4. Presiona {guilabel}`Agregar día feriado`. {guilabel}`Quitar` borra los que agregaste.
 
+(recursos-humanos-carga-inicial)=
 ### Cargar fichas y saldos desde Excel (Recursos Humanos)
 
 1. En {guilabel}`Ajustes`, en «Carga inicial», presiona {guilabel}`Descargar planilla`.
 2. Cambia en la hoja «Personas» lo que haya que corregir.
-3. Presiona {guilabel}`Subir planilla`.
-4. Revisa las filas aceptadas y las rechazadas con su motivo.
-5. Presiona {guilabel}`Guardar`.
+3. Cambia o borra en «Jefatura (cuenta)» cada jefatura propuesta que no corresponda.
+4. Presiona {guilabel}`Subir planilla`.
+5. Revisa las filas aceptadas y las rechazadas con su motivo.
+6. Presiona {guilabel}`Guardar`.
+
+Si la ficha no tiene jefatura, la planilla propone la de su sector o unidad.
+La celda viene vacía si la persona es la jefatura, está en varios sectores o unidades o en ninguno, o su grupo no tiene una jefatura única con cuenta habilitada.
+{guilabel}`Guardar` escribe las jefaturas propuestas, aunque subas la planilla sin cambios.
+La revisión no nombra la jefatura: compruébala antes en la planilla.
+Si borras una propuesta, la próxima planilla la repite.
 
 La aplicación reescribe «Planilla de respaldo.xlsx» en Unidades/Recursos Humanos después de cada cambio.
 Para corregir desde una copia:
