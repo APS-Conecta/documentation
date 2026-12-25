@@ -32,7 +32,7 @@ El menú {guilabel}`Nuevo`, en la carpeta de un sector.
 3. Presiona {guilabel}`Nuevo`.
 4. Selecciona {guilabel}`Nuevo documento`, {guilabel}`Nueva hoja de cálculo` o {guilabel}`Nueva presentación`.
 5. Escribe el nombre en {guilabel}`Nombre de archivo`, sin borrar la extensión.
-6. Presiona {guilabel}`Crear`. El documento se abre en la misma pestaña, bajo la barra superior.
+6. Presiona {guilabel}`Crear`. En un computador, el documento se abre en la misma pestaña, bajo la barra superior.
 
 Los archivos nuevos son `.docx`, `.xlsx` o `.pptx`. {doc}`/usuario/archivos/index` explica cómo se nombran los archivos del centro.
 
@@ -45,7 +45,7 @@ Los archivos nuevos son `.docx`, `.xlsx` o `.pptx`. {doc}`/usuario/archivos/inde
 3. Escribe tus cambios. Se guardan solos: al pie aparece «Se han guardado todos los cambios».
 4. Para salir, presiona {guilabel}`Cerrar archivo`, la X de arriba a la derecha. Vuelves a la carpeta.
 
-En un teléfono, el documento se abre para leer; para editarlo, presiona el lápiz.
+En un teléfono o una tableta, el documento se abre en una pestaña nueva; para salir, cierra la pestaña. En un teléfono se abre para leer: para editarlo, presiona el lápiz.
 
 Euro-Office también edita archivos `.odt`, `.ods` y `.odp`, pero pueden perder parte de su formato al guardarse.
 
