@@ -8,7 +8,7 @@ version: Farmacia 0.17.1
 ---
 # Farmacia
 
-Farmacia es la lista de medicamentos que tu centro receta y despacha, con su cobertura y su seguridad clínica.
+Farmacia es el vademécum de tu centro: la lista de medicamentos que receta y despacha, con su cobertura y su seguridad clínica.
 No guarda datos de pacientes, stock ni vencimientos.
 
 ## Requisitos
