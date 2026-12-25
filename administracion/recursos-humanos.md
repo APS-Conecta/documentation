@@ -45,6 +45,12 @@ Un administrador de Nextcloud no ve ni cambia el registro por serlo: lee las fic
 
 La aplicación crea la ficha de cada cuenta habilitada: al crearse la cuenta, al instalar o actualizar la aplicación y, si aún falta, en el trabajo horario `DefaultRecords`. Lleva como fecha de ingreso ese día, régimen «Estatuto APS», sin servicio público anterior, sin turnos ni jefatura directa, y las concesiones que correspondan. Las cuentas deshabilitadas no reciben ficha. Recursos Humanos corrige los valores ({doc}`/usuario/recursos-humanos`).
 
+### Conocer la jefatura que propone «Carga inicial»
+
+En **Ajustes › Carga inicial**, Recursos Humanos descarga una planilla para corregir las fichas ({ref}`recursos-humanos-carga-inicial`). Para cada ficha sin jefatura directa, la planilla propone la cuenta que administra el grupo del sector o de la unidad de la persona, que la aplicación reconoce por su identificador, `team-…`. Recursos Humanos la mantiene, la cambia o la borra, y solo **Guardar** la escribe en la ficha.
+
+La planilla propone una jefatura solo si la persona está en un único grupo `team-…` y ese grupo tiene un único administrador, con la cuenta habilitada y distinto de la persona. En los demás casos la celda queda vacía y Recursos Humanos puede elegir la cuenta.
+
 ### Elegir los grupos con vista general
 
 Los integrantes de un grupo con vista general ven **Personal** completo, con los días, las solicitudes y los saldos de todas las personas, y sus totales, sin poder cambiar nada. Abren la carpeta Unidades/Recursos Humanos solo para leer. Solo un administrador de Nextcloud los elige.
