@@ -78,10 +78,10 @@ Los cambios visibles de cada versión están en {doc}`/proyecto/novedades/territ
 ## Deuda técnica y límites
 
 - La página carga todos los registros de una vez, sin paginación (`FeatureMapper::findAll()`).
-- Todas las escrituras hacen cola detrás de una fila de `territorio_cursor`, también las de una importación.
+- Las escrituras de registros hacen cola detrás de una fila de `territorio_cursor`, también las de una importación. Las de categorías y ajustes no pasan por ella.
 - Una categoría nueva no llega a los navegadores ya abiertos: hasta recargar, sus registros aparecen como «Clasificación desconocida».
 - La validación de coordenadas solo revisa el rango: acepta una latitud y una longitud invertidas.
-- El navegador importa archivos de hasta 8 MiB; `occ territorio:import` no tiene tope.
+- El navegador importa archivos de hasta 8 MiB. `occ territorio:import` no limita el tamaño del archivo, salvo en un KMZ: el `.kml` que contiene no puede superar 8 MiB descomprimido.
 
 Sus comandos `occ`, ajustes y rutas, leídos de `main`:
 
@@ -105,7 +105,7 @@ Necesitas Git, Docker con Compose, GNU Make, `jq`, Python 3.12 y Node.js en una 
 
 ## Cambiar
 
-La instancia sirve tu clon: lo que editas se ve en ella sin copiar nada. Un cambio de PHP puede tardar un minuto en verse.
+Levanta la instancia, que el inicio rápido eliminó al terminar: `make instance-up`. La instancia sirve tu clon: lo que editas se ve en ella sin copiar nada. Un cambio de PHP puede tardar un minuto en verse.
 
 1. Crea una rama desde `main`: `git switch -c <tipo>/<incidencia>-<tema>`.
 2. Escribe primero la prueba que falla (ve «Probar»).
@@ -114,7 +114,7 @@ La instancia sirve tu clon: lo que editas se ve en ella sin copiar nada. Un camb
 5. Si cambiaste `appinfo/routes.php`, reinicia la instancia: `make instance-up`.
 6. Si agregaste una migración, crea la instancia otra vez: `make instance-clean && make instance-up`.
 7. Corrige el estilo: `make format`. Revisa `git diff` y deja fuera las líneas que no son de tu cambio.
-8. Anota el cambio en un archivo nuevo, `changelog.d/<incidencia>.md`, con la forma de los que ya están ahí.
+8. Anota el cambio, en inglés, en un archivo nuevo, `changelog.d/<incidencia>.md`: el encabezado SPDX, un título `### Added`, `### Changed`, `### Fixed` o `### Removed` y una viñeta que termina en `(#<incidencia>)`.
 
 **Una ruta nueva** se anota también en `tests/unit/RoutesTest.php` y en la tabla «Entry points» de `docs/threat-model.md`.
 
@@ -178,7 +178,7 @@ Los comandos exactos y lo que firma el flujo están en la sección [«Publicaci�
 
 ## Corregir una falla
 
-1. Reproduce la falla en la instancia desechable.
+1. Reproduce la falla en la instancia desechable (`make instance-up`).
 2. Lee el registro de la instancia: `make instance-occ CMD="log:tail 20"`.
 3. Escribe una prueba que falle por esa causa, en `tests/integration/` si es del servidor o en `tools/browser-check.py` si es de la pantalla.
 4. Corrige la causa.
