@@ -54,7 +54,7 @@ No hay ajuste que lo remedie: se corrige con una versión de Territorio que camb
 
 ## Problemas frecuentes
 
-| Síntoma | Causa | Remedio |
+| Lo que se ve | Qué significa | Qué hacer |
 |---|---|---|
 | El mapa muestra una imagen de «acceso bloqueado» y ningún aviso | OpenStreetMap bloquea el servicio para esta aplicación o esta red | No hay ajuste: se corrige con una versión de Territorio que cambia la constante (ADR-0021). |
 | Territorio avisa «No se pudo cargar el fondo de mapa. El mapa sigue disponible…» | El navegador no llega a `tile.openstreetmap.org`: no hay internet, o un filtro de la red lo corta | Revisar la salida HTTPS y la resolución de nombres de ese computador. Mientras tanto, los registros, el dibujo y las capas siguen funcionando. |

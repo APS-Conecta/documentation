@@ -47,11 +47,15 @@ Lo que hoy comprueba el sitio: `make structure` sobre las páginas, `make linkch
 
 ## Problemas frecuentes
 
-- **Un `info.xml` declara `agpl`.** No es un error: el esquema de aplicaciones todavía acepta ese alias, marcado como obsoleto. La {doc}`referencia de info.xml </desarrollo/plataforma/app-development/info>` lo lee como AGPL-3.0; la tienda de aplicaciones lo nombra «AGPLv3+».
-- **Un componente es AGPL-3.0-only.** El conector `eurooffice`, el servidor de documentos Euro-Office y OnlyOffice Document Server no tienen la cláusula «o posterior».
-- **Redis 8 ofrece tres licencias.** APS Conecta elige la AGPL v3, la única de las tres aprobada por la OSI.
-- **Las tipografías de la marca se distribuyen bajo la OFL-1.1.** Se sirven como `.woff2`, una conversión de formato del `.ttf` original.
-- **Las coordenadas del registro DEIS no declaran licencia.** El registro de establecimientos (`sites/establecimientos-deis-<fecha>.csv` del instalador) añade `latitud` y `longitud` desde el conjunto «Establecimientos de salud de Chile Junio 2026» del Geoportal de Chile: catálogo 41966, publicado por el Ministerio de Salud — DEIS con la georreferenciación de atención primaria por DIVAP, el 2026-06-12, en CRS84; el archivo fuente es la descarga GeoJSON del catálogo (5.295 puntos, sha256 `9403ba2c…`), unido por `cod_vig`: las 2.655 filas del registro emparejan. Solo se toman las dos propiedades de coordenadas, tal como se publican. Los metadatos del conjunto dejan vacías las restricciones de uso, así que donde los puntos se muestran el crédito es «Puntos: MINSAL/DEIS, Geoportal de Chile», y cualquier uso más allá del propio de los centros requiere preguntar a ideminsal@minsal.cl.
+| Lo que ves | Qué hacer |
+|---|---|
+| Un `info.xml` declara `agpl` | Nada que corregir: el esquema de aplicaciones todavía acepta ese alias, marcado como obsoleto. La {doc}`referencia de info.xml </desarrollo/plataforma/app-development/info>` lo lee como AGPL-3.0; la tienda de aplicaciones lo nombra «AGPLv3+». |
+| Un componente es AGPL-3.0-only | Nada que corregir en el conector `eurooffice`, el servidor de documentos Euro-Office ni OnlyOffice Document Server: no tienen la cláusula «o posterior». |
+| Redis 8 ofrece tres licencias | Nada que corregir: APS Conecta elige la AGPL v3, la única de las tres aprobada por la OSI. |
+| Las tipografías de la marca se distribuyen bajo la OFL-1.1 | Nada que corregir: se sirven como `.woff2`, una conversión de formato del `.ttf` original. |
+| Las coordenadas del registro DEIS no declaran licencia | Donde muestres los puntos, escribe el crédito «Puntos: MINSAL/DEIS, Geoportal de Chile». Para cualquier uso más allá del propio de los centros, pregunta a ideminsal@minsal.cl. |
+
+El registro de establecimientos (`sites/establecimientos-deis-<fecha>.csv` del instalador) añade `latitud` y `longitud` desde el conjunto «Establecimientos de salud de Chile Junio 2026» del Geoportal de Chile: catálogo 41966, publicado por el Ministerio de Salud — DEIS con la georreferenciación de atención primaria por DIVAP, el 2026-06-12, en CRS84; el archivo fuente es la descarga GeoJSON del catálogo (5.295 puntos, sha256 `9403ba2c…`), unido por `cod_vig`: las 2.655 filas del registro emparejan. Solo se toman las dos propiedades de coordenadas, tal como se publican. Los metadatos del conjunto dejan vacías las restricciones de uso.
 
 ### Deuda y pendientes
 

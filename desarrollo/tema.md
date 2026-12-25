@@ -89,8 +89,10 @@ Un cambio de `defaults.php` rige en 60 s, sin reinicio: la imagen de {vendor}`Ne
 
 ## Problemas frecuentes
 
-- **Una variable nueva del mapa no cambia nada.** Está declarada en `:root` o sin `!important` (regla 1).
-- **Un texto de error se lee mal sobre blanco.** Usa `--color-error`, que es un fondo pálido (regla 3).
-- **El paso «Tema y marca» queda fallido al final de la instalación.** El `defaults.php` colocado difiere del que dibuja el paso: presionar «Reintentar».
-- **Tras una versión mayor de Nextcloud, el control del tema falla en una variable.** El mapa nombra las variables de Nextcloud 34; hay que buscar el nombre que tiene en la versión nueva y actualizar el mapa y su expectativa.
-- **La revisión de estilo falla sin reportar ninguna línea.** No encontró ninguna hoja `.css`, `.scss` ni `.vue` en la ruta que recibió.
+| Lo que ves | Qué hacer |
+|---|---|
+| Una variable nueva del mapa no cambia nada | Está declarada en `:root` o sin `!important`: corrígela como dice la regla 1 de la guía. |
+| Un texto de error se lee mal sobre blanco | El texto toma `--color-error`, que es un fondo pálido: usa `--color-text-error`, como dice la regla 3 de la guía. |
+| El paso «Tema y marca» queda fallido al final de la instalación | El `defaults.php` colocado difiere del que dibuja el paso: presiona «Reintentar». |
+| Tras una versión mayor de Nextcloud, el control del tema falla en una variable | El mapa nombra las variables de Nextcloud 34: busca el nombre que tiene en la versión nueva y actualiza el mapa y su expectativa. |
+| La revisión de estilo falla sin reportar ninguna línea | No encontró ninguna hoja `.css`, `.scss` ni `.vue` en la ruta que recibió: corrige la ruta. |
