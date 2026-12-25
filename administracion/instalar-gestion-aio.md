@@ -25,7 +25,7 @@ Al terminar, el personal abre la suite en `https://<centro>.gestion.apsconecta.c
   - los puertos 80, 443 (TCP y UDP), 8080, 8081 y 8443 libres.
 - Acceso de administrador (`sudo`) en el servidor.
 - Un computador o teléfono conectado a la red del establecimiento, para abrir el asistente.
-- Los datos del personal: usuario, nombre, apellidos, correo y cargo de cada persona.
+- Los datos del personal: usuario, nombre, apellidos, correo, cargo y sector o unidad de cada persona.
 
 Con al menos 4 núcleos y 8 GiB de memoria, la suite instala además el grabador de llamadas de Talk.
 
@@ -57,7 +57,7 @@ La [IA local](#instalar-gestion-aio-ia-local), opcional, necesita memoria por so
 Si el comando ya se ejecutó en ese servidor, lo que hace depende de la versión que el servidor tiene instalada:
 
 - **La misma versión:** no reinstala nada. Antes de «Listo», imprime un enlace nuevo al mismo asistente, que conserva lo avanzado. Después de «Listo», imprime la dirección de la suite y la ruta del archivo de contraseñas.
-- **Una versión anterior:** detiene la suite y la actualiza a la versión del comando. El asistente se reabre con el progreso hasta «Listo», y se conservan las cuentas como quedaron en «Cuentas», con los administradores de grupo y los permisos de carpetas que se agregaron después de «Listo». Si «Equipos» rechaza la planilla del personal que guardó la versión anterior, descargar la planilla nueva, completarla con el mismo personal, subirla y presionar «Reintentar» en «Revisar».
+- **Una versión anterior:** detiene la suite y la actualiza a la versión del comando. El asistente se reabre con el progreso hasta «Listo», y se conservan las cuentas como quedaron en «Cuentas», con los administradores de grupo y los permisos de carpetas que se agregaron después de «Listo». Si «Equipos» rechaza la planilla del personal que guardó la versión anterior, descargar la planilla nueva, completarla con el mismo personal, subirla y presionar «Reintentar» en «Revisar». Si la versión anterior no tenía grupos de equipo, la actualización los crea solo con su jefatura: después de «Listo», agregar a cada persona, en «Cuentas», al grupo de su sector o unidad; hasta entonces, su jefatura no puede restablecerle la contraseña.
 - **Una versión más nueva que la del comando:** el comando se detiene sin cambiar nada.
 
 ### 2. Abrir el asistente
@@ -142,7 +142,7 @@ Si el mensaje sigue después de la excepción en el router, comprueba que el com
 ### 5. Equipos
 
 1. Escribir los sectores en «Sectores», los programas en «Programas» y las unidades en «Unidades», uno por línea. «Unidades» parte con SOME, Farmacia, Dental, OIRS y Estadística-REM: quitar las que el establecimiento no tenga y agregar las que falten, por ejemplo «Vacunatorio». Cada sector, programa y unidad es un equipo, con su carpeta compartida; el asistente los muestra mientras escribe. Por ejemplo, «Norte» es el equipo «Sector Norte», con la carpeta `Sectores/Sector Norte`, y «Cardiovascular» es «Programa Cardiovascular», con la carpeta `Programas/Cardiovascular`; «Vacunatorio» es la unidad «Vacunatorio», con la carpeta `Unidades/Vacunatorio`. Una unidad no puede repetir el nombre de otra unidad, de un sector, de «Dirección», «Subdirección» o «Recursos Humanos» (se comparan sin distinguir mayúsculas ni tildes), y tiene hasta 40 caracteres; «Dirección» y «Subdirección» son unidades fijas y privadas que no se escriben aquí.
-2. Presionar «Descargar la planilla» y completar su hoja «Personal» como indica su hoja «Instrucciones», una persona por fila.
+2. Con los sectores y las unidades ya escritos, presionar «Descargar la planilla» y completar su hoja «Personal» como indica su hoja «Instrucciones», una persona por fila.
 3. Subir la planilla, como libro de Excel o como CSV, en «Subir la planilla completa». El asistente lista a las personas que creará, cada una con su cargo. Si la planilla tiene errores, muestra cada uno con su número de línea y no carga a nadie: corregirla y subirla de nuevo.
 4. Revisar la lista. Para quitar a alguien que dejó el establecimiento, usar «Retirar».
 5. Presionar «Continuar».
@@ -153,11 +153,12 @@ Si el mensaje sigue después de la excepción en el router, comprueba que el com
 «Equipos» con los sectores, los programas y el personal de la planilla.
 :::
 
-Cada sector, cada unidad y cada programa tiene además su cuenta de jefatura: `jefe.<sector>`, `jefe.<unidad>` (Cargo «Jefe/a de Unidad»; para SOME y Farmacia, `jefe.some` y `jefe.farmacia`) y `jefe.<programa>`, o `jefe.programa-<programa>` cuando un sector o una unidad ya tiene ese nombre de usuario. Los sectores y los programas quedan fijos al presionar «Instalar».
+Cada sector, cada unidad y cada programa tiene además su cuenta de jefatura: `jefe.<sector>`, `jefe.<unidad>` (Cargo «Jefe/a de Unidad»; para SOME y Farmacia, `jefe.some` y `jefe.farmacia`) y `jefe.<programa>`, o `jefe.programa-<programa>` cuando un sector o una unidad ya tiene ese nombre de usuario. Cada sector y cada unidad tiene también su grupo de equipo, con el mismo nombre («Sector Norte», «Farmacia»): reúne a sus personas y a su jefatura, que lo administra. Un programa no tiene grupo. Los sectores, los programas y las unidades quedan fijos al presionar «Instalar».
 
+(instalar-gestion-aio-planilla)=
 #### La planilla del personal
 
-«Descargar la planilla» entrega el libro de Excel `planilla-personal.xlsx`, hecho para el establecimiento. Funciona desde que se confirma el centro, antes de escribir los sectores y los programas, y se completa con Excel, LibreOffice Calc o Google Sheets.
+«Descargar la planilla» entrega el libro de Excel `planilla-personal.xlsx`, hecho para el establecimiento. Trae los sectores y las unidades escritos en «Equipos» al descargarla: si cambian, descargarla de nuevo. Se completa con Excel, LibreOffice Calc o Google Sheets.
 
 - La hoja «Instrucciones» explica cada columna con un ejemplo: si es obligatoria, qué acepta y cómo guardar y subir el archivo.
 - La hoja «Personal» recibe una persona por fila desde la fila 2; la primera, que nombra las columnas, no se cambia. Al seleccionar una celda, la hoja muestra qué acepta su columna.
@@ -168,9 +169,10 @@ Cada sector, cada unidad y cada programa tiene además su cuenta de jefatura: `j
 | «Nombre» y «Apellidos» | Sí | Juntos suman a lo más 64 caracteres. |
 | «Correo» | No | Queda guardado en la cuenta de la persona. |
 | «Cargo» | No | Uno de la lista de la celda. Si el de la persona no está, la celda queda vacía y la persona tiene igual su cuenta, en «Todo el personal». |
+| «Sector o unidad» | No | Uno de la lista de la celda: donde trabaja la persona, por ejemplo «Sector Norte» o «Farmacia». Vacía si no trabaja en ningún sector ni unidad. Los programas no están en la lista. |
 | «Primer administrador» | En una persona | «sí» para una sola persona, la que administrará la suite; «no» o vacío para las demás. |
 
-«Cargo» y «Primer administrador» son listas desplegables que rechazan un valor que no está en ellas. La lista de «Cargo» trae los cargos del establecimiento en el orden de sus categorías, Jefaturas, Clínicos, Técnicos y Administrativos, y el cargo de la dirección lleva el tipo del establecimiento, por ejemplo «Director/a de CESFAM»:
+«Cargo», «Sector o unidad» y «Primer administrador» son listas desplegables que rechazan un valor que no está en ellas. La lista de «Cargo» trae los cargos del establecimiento en el orden de sus categorías, Jefaturas, Clínicos, Técnicos y Administrativos, y el cargo de la dirección lleva el tipo del establecimiento, por ejemplo «Director/a de CESFAM»:
 
 | Categoría | Cargos |
 |---|---|
@@ -179,18 +181,18 @@ Cada sector, cada unidad y cada programa tiene además su cuenta de jefatura: `j
 | Técnicos | TENS – Procedimientos / Vacunatorio, TENS – Farmacia / PNAC, TONS (Técnico en Odontología), Podólogo/a, Técnico/a en Rehabilitación, Facilitador/a Intercultural, Técnico/a de Salud |
 | Administrativos | Administrativo SOME, Encargado/a OIRS, Encargado/a de Estadística (REM), Conductor (Ambulancia / Traslado), Auxiliar de Servicio, Informático/a (Soporte TI), Recursos Humanos, Abastecimiento y Finanzas, Secretario/a de Dirección, Guardia de Seguridad |
 
-Cada persona entra al grupo «Todo el personal», al de su cargo y al de la categoría de su cargo, así que se le puede compartir un archivo por su cargo («Enfermera/o») o por su categoría («Clínicos»). La persona marcada en «Primer administrador» entra además al grupo de administración de la suite. Los usuarios `admin`, `director`, `subdirector`, `jefe.farmacia`, `jefe.some` y los de las jefaturas de sector, de unidad y de programa están reservados para el administrador de la suite y las cuentas de cargo: la planilla los rechaza.
+Cada persona entra al grupo «Todo el personal», al de su cargo, al de la categoría de su cargo y al de su sector o unidad, así que se le puede compartir un archivo por su cargo («Enfermera/o»), por su categoría («Clínicos») o por su equipo («Sector Norte»). La persona marcada en «Primer administrador» entra además al grupo de administración de la suite. Los usuarios `admin`, `director`, `subdirector`, `jefe.farmacia`, `jefe.some` y los de las jefaturas de sector, de unidad y de programa están reservados para el administrador de la suite y las cuentas de cargo: la planilla los rechaza.
 
 La planilla se sube en uno de dos formatos:
 
 - **Libro de Excel (.xlsx)**, tal como lo guardan Excel y LibreOffice Calc; en Google Sheets, con «Archivo > Descargar > Microsoft Excel (.xlsx)». El asistente lee la hoja «Personal».
-- **CSV delimitado por «;»**, con la hoja «Personal» guardada en UTF-8 o como la guarda Excel en CSV simple (Windows-1252). Su primera línea nombra las mismas columnas: `Usuario;Nombre;Apellidos;Correo;Cargo;Primer administrador`.
+- **CSV delimitado por «;»**, con la hoja «Personal» guardada en UTF-8 o como la guarda Excel en CSV simple (Windows-1252). Su primera línea nombra las mismas columnas: `Usuario;Nombre;Apellidos;Correo;Cargo;Sector o unidad;Primer administrador`.
 
-Los dos formatos cargan las mismas personas y dan los mismos errores. Los encabezados, los cargos y «sí» se reconocen sin importar tildes ni mayúsculas: en un CSV, «enfermera/o» es «Enfermera/o». Un cargo que no está en la lista es un error que nombra su línea y su valor.
+Los dos formatos cargan las mismas personas y dan los mismos errores. Los encabezados, los cargos, los sectores, las unidades y «sí» se reconocen sin importar tildes ni mayúsculas: en un CSV, «enfermera/o» es «Enfermera/o». Un cargo que no está en la lista, o un sector o una unidad que «Equipos» no declara, es un error que nombra su línea y su valor.
 
 #### Las carpetas del establecimiento
 
-Todo lo compartido es de todo el personal. Cada persona lee, escribe, elimina y comparte en la carpeta de cada sector y de cada programa, en las de las unidades que declaró «Equipos», en `Protocolos y normativa` y en `Intranet`, que guarda las páginas de bienvenida: todo el personal las edita.
+Todo lo compartido es de todo el personal, cualquiera sea su sector o unidad. Cada persona lee, escribe, elimina y comparte en la carpeta de cada sector y de cada programa, en las de las unidades que declaró «Equipos», en `Protocolos y normativa` y en `Intranet`, que guarda las páginas de bienvenida: todo el personal las edita.
 
 Las carpetas `Unidades/Dirección` y `Unidades/Subdirección` son solo del equipo directivo. Las ven y las usan las personas con cargo Director/a, Subdirector/a Médico o Jefe Técnico o Secretario/a de Dirección, y las cuentas de cargo `director` y `subdirector`. El resto del personal no las ve.
 
@@ -208,7 +210,7 @@ La persona marcada como primer administrador no se retira: marca a otra con «s�
 
 Hasta «Listo», «Equipos» acepta una planilla corregida y «Retirar». Los cambios se aplican al presionar «Reintentar» en «Revisar».
 
-Una planilla corregida actualiza el nombre, el correo y el cargo de cada persona. Con un cargo distinto, la persona sale de los grupos de su cargo y su categoría anteriores y entra a los nuevos. Si la planilla deja fuera a una persona cuya cuenta la instalación ya creó, esa persona se retira: la lista la muestra como «Retirado/a: ya no está en la planilla». Una persona que aún no tenía cuenta simplemente no se crea. Las cuentas creadas fuera del asistente nunca se retiran.
+Una planilla corregida actualiza el nombre, el correo, el cargo y el sector o la unidad de cada persona. Con un cargo distinto, la persona sale de los grupos de su cargo y su categoría anteriores y entra a los nuevos; con otro sector o unidad, cambia de grupo de equipo. Si la planilla deja fuera a una persona cuya cuenta la instalación ya creó, esa persona se retira: la lista la muestra como «Retirado/a: ya no está en la planilla». Una persona que aún no tenía cuenta simplemente no se crea. Las cuentas creadas fuera del asistente nunca se retiran.
 
 (instalar-gestion-aio-almacenamiento)=
 ### 6. Almacenamiento
@@ -281,7 +283,7 @@ Un servicio de copias con Borg ya tiene Borg y el usuario: pide solo la clave p�
 
 ### 7. Revisar
 
-«Revisar» resume lo que se instalará: «Centro», «Dirección», «Equipos», «Personas», «Cuentas de cargo», «Componentes», «Aplicaciones», «Aplicaciones opcionales», «IA local», «Archivos del personal» y «Copias de seguridad».
+«Revisar» resume lo que se instalará: «Centro», «Dirección», «Equipos», «Personas», «Cuentas de cargo», «Grupos de equipo», «Componentes», «Aplicaciones», «Aplicaciones opcionales», «IA local», «Archivos del personal» y «Copias de seguridad». «Grupos de equipo» muestra el grupo de cada sector y de cada unidad con su número de integrantes, que incluye a su jefatura: «Sector Norte: 4 integrantes».
 
 :::{figure} ../capturas/asistente-revisar.png
 :alt: Paso «Revisar» (5 de 6) completo: centro, dirección, equipos, personas, cuentas de cargo, componentes, aplicaciones, las aplicaciones opcionales y la IA local marcadas, archivos del personal, copias de seguridad y el botón «Instalar».
@@ -353,9 +355,10 @@ sudo cat /var/lib/aps-conecta/provisionador/contrasenas.txt
 
 ### El personal después de la instalación
 
-Después de «Listo», la instalación no vuelve a tocar las cuentas: el personal se administra en la página «Cuentas» de APS Conecta Gestión. Entran a ella la persona marcada en «Primer administrador» y el usuario `admin`, y también las cuentas de cargo de jefatura, con el alcance que describe [La jefatura](#instalar-gestion-aio-jefatura).
+Después de «Listo», la instalación no vuelve a tocar las cuentas: el personal se administra en la página «Cuentas» de APS Conecta Gestión. Entran a ella la persona marcada en «Primer administrador» y el usuario `admin`, y también las cuentas de cargo `director` y `subdirector` y las de la jefatura de cada sector y cada unidad, con el alcance que describe [La jefatura](#instalar-gestion-aio-jefatura).
 
-- «Cuenta nueva» agrega a una persona. En «Todo el personal» recibe todas las carpetas compartidas, y en el grupo de su cargo, lo que el cargo abre.
+- «Cuenta nueva» agrega a una persona. En «Todo el personal» recibe todas las carpetas compartidas; en los grupos de su cargo y de su categoría, lo que esos grupos abren; en el de su sector o unidad, su jefatura puede restablecerle la contraseña.
+- «Editar» cambia los grupos de una persona. Quien cambia de cargo sale de dos grupos, el del cargo anterior y el de su categoría: {ref}`usuarios-y-grupos-cambio-de-cargo`.
 - «Deshabilitar cuenta» impide que la persona inicie sesión y conserva sus archivos. «Habilitar cuenta» la reactiva; a quien se retiró durante la instalación hay que volver a asignarle sus grupos.
 - «Eliminar cuenta» borra la cuenta.
 
@@ -368,7 +371,7 @@ APS Conecta Gestión no envía correos para restablecer una contraseña. La pers
 #### La persona
 
 1. En la página de inicio de sesión, presionar «¿Contraseña olvidada?». Se abre la página de ayuda «¿Olvidaste tu contraseña?», con el nombre del establecimiento, desde cualquier computador o teléfono de la red del establecimiento.
-2. Pedir en persona, a su jefatura o a la administración de la suite, una contraseña temporal.
+2. Pedir en persona una contraseña temporal a la jefatura de su sector o unidad, a la dirección o la subdirección, o a la administración de la suite.
 3. Iniciar sesión con ella y cambiarla de inmediato en «Ajustes → Seguridad». No compartir nunca la contraseña.
 
 La suite no obliga a cambiar la contraseña temporal: la página de ayuda y la jefatura se lo piden a la persona.
@@ -376,7 +379,15 @@ La suite no obliga a cambiar la contraseña temporal: la página de ayuda y la j
 (instalar-gestion-aio-jefatura)=
 #### La jefatura
 
-Solo las cuentas del equipo directivo, `director` y `subdirector`, administran el grupo «Todo el personal»; las demás cuentas de cargo de jefatura (`jefe.farmacia`, `jefe.some` y la jefatura de cada sector, unidad o programa, por ejemplo `jefe.norte`) administran solo el grupo «Personal fuera del equipo directivo». La facultad es del cargo y pasa a quien lo ocupe después. Cada cuenta entra con la primera contraseña que lista el archivo de contraseñas.
+Cada cuenta de cargo ve en «Cuentas» solo a las personas de los grupos que administra:
+
+| Cuenta de cargo | Grupo que administra |
+|---|---|
+| `director` y `subdirector` | «Todo el personal» |
+| La jefatura de un sector o de una unidad, como `jefe.norte`, `jefe.farmacia` o `jefe.some` | Solo su grupo de equipo, como «Sector Norte», «Farmacia» o «SOME» |
+| La jefatura de un programa, como `jefe.cardiovascular` | Ninguno: «Cuentas» no se abre para ella |
+
+La facultad es del cargo y pasa a quien lo ocupe después. Alcanza a toda persona del grupo, también a alguien del equipo directivo: si su «Sector o unidad» queda vacío, solo `director`, `subdirector` y la administración de la suite pueden cambiarle la contraseña. Cada cuenta entra con la primera contraseña que lista el archivo de contraseñas.
 
 1. Iniciar sesión con la cuenta de cargo y abrir «Cuentas» en el menú de la cuenta.
 2. En la fila de la persona, presionar «Editar».
@@ -384,7 +395,7 @@ Solo las cuentas del equipo directivo, `director` y `subdirector`, administran e
 4. Cuando la suite lo pida, escribir la contraseña de la propia cuenta de cargo.
 5. Entregar la contraseña temporal a la persona, en persona.
 
-En «Cuentas», la jefatura también crea una cuenta con «Cuenta nueva» (`director` y `subdirector` en «Todo el personal»; las demás jefaturas en «Personal fuera del equipo directivo»), cambia el nombre y el correo de una cuenta, y la deshabilita o la elimina. Cada acción pide la contraseña de la cuenta de cargo. Las cuentas de administración, `admin` y la del primer administrador, quedan fuera de su alcance: ninguna jefatura las cambia, las deshabilita ni las elimina.
+En «Cuentas», la jefatura también crea una cuenta con «Cuenta nueva» (`director` y `subdirector` en «Todo el personal»; la jefatura de un sector o de una unidad en su grupo de equipo), cambia el nombre y el correo de una cuenta, y la deshabilita o la elimina. Una cuenta que crea la jefatura de un sector o de una unidad no recibe las carpetas compartidas hasta que la administración de la suite la agrega a «Todo el personal». Cada acción pide la contraseña de la cuenta de cargo. Las cuentas de administración, `admin` y la del primer administrador, quedan fuera de su alcance: ninguna jefatura las cambia, las deshabilita ni las elimina.
 
 El registro de auditoría anota cada cambio de contraseña como `Password of user "<usuario>" has been changed`, con la cuenta que lo hizo en su campo `user`. Para leerlo en el servidor:
 
