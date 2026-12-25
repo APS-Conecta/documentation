@@ -136,6 +136,6 @@ Para quitar el acceso:
 | El documento se abre solo con los menús {guilabel}`Archivo` y {guilabel}`Vista` | Tienes solo lectura. Pide a quien lo compartió que elija {guilabel}`Puede editar`. |
 | Un recuadro «Nuevo» tapa parte del documento | Presenta una función del editor. Ciérralo con {guilabel}`Entendido` o {guilabel}`Entiendo`. |
 | «Se ha perdido la conexión» | Revisa tu conexión a la red y espera: el editor se conecta solo y te deja seguir escribiendo. |
-| Después de escribir un rato en un documento, la suite pide iniciar sesión | Escribir en el documento no alarga la sesión, que termina a los 15 minutos. Tus cambios están guardados: inicia sesión de nuevo. |
+| Después de escribir un rato en un documento, la suite pide iniciar sesión | Escribir en el documento no alarga la sesión, que puede terminar pasados 15 minutos. Tus cambios están guardados: inicia sesión de nuevo. |
 | «Se ha producido un error en el servicio de documentos» | Avisa a la administración del centro, con el nombre del documento y la hora. |
 | Un botón o un mensaje nombra «Office» | Se refiere a Euro-Office. |
