@@ -120,6 +120,7 @@ El objetivo `generate` del `Makefile` corre los generadores antes de cada compil
 | `tools/gen-marca.py` | La tabla de la paleta de {doc}`/desarrollo/marca`, desde el archivo de tokens de marca de gestion-aio; falla si un rol de color no tiene uso o si un uso no tiene rol. |
 | `tools/gen-contribuir.py` | La página {doc}`/_generated/contribuir`: un enlace simbólico al `CONTRIBUTING.md` del clon de `.github`, así que el sitio no guarda copia del texto; falla si el clon no tiene el archivo. |
 | `tools/gen-problemas.py` | Las filas de «Problemas frecuentes» de cada guía, por síntoma y con el enlace a su guía, para {doc}`/proyecto/resolver-un-problema`; falla con el nombre de la página cuya sección no es una tabla con la forma de «Reglas de las guías». |
+| `tools/gen-errores.py` | La tabla de {doc}`/proyecto/errores-conocidos`, por aplicación: los issues de los repositorios públicos del catálogo con la etiqueta `bug` y con «Qué pasa» y «Qué hacer mientras tanto» completos, y la versión que corrige cada uno. La etiqueta solo la pone la organización; el texto entra sin formato y con un largo máximo; un issue `security-critical` queda fuera. Falla si GitHub no responde. |
 
 ### Compuertas
 

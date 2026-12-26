@@ -77,7 +77,7 @@ jobs:
         run: actionlint .github/workflows/*.yml
       - name: "Site build (the make contract: -W --keep-going lives in the Makefile)"
         env:
-          GH_TOKEN: ${{ steps.token.outputs.token }}   # gen-catalogo.py live visibility
+          GH_TOKEN: ${{ steps.token.outputs.token }}   # gen-catalogo.py live visibility, gen-errores.py known bugs
           APS_ORG_ROOT: ${{ runner.temp }}/org         # the generators' sibling-checkout contract
           SUITE_SRC: ${{ runner.temp }}/org/gestion-aio  # fetch-brand.sh resolution branch 1
         run: make html
@@ -112,7 +112,7 @@ jobs:
           playwright install --only-shell chromium
       - name: Served-site gate
         env:
-          GH_TOKEN: ${{ steps.token.outputs.token }}   # gen-catalogo.py live visibility
+          GH_TOKEN: ${{ steps.token.outputs.token }}   # gen-catalogo.py live visibility, gen-errores.py known bugs
           APS_ORG_ROOT: ${{ runner.temp }}/org         # the generate chain runs here too
           SUITE_SRC: ${{ runner.temp }}/org/gestion-aio  # fetch-brand.sh resolution branch 1
         run: make check-site

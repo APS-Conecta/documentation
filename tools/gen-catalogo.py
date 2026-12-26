@@ -27,7 +27,6 @@ from __future__ import annotations
 import json
 import os
 import re
-import subprocess
 import sys
 import tempfile
 import xml.etree.ElementTree as ET
@@ -35,10 +34,11 @@ from pathlib import Path
 
 import yaml
 
+from github import ORG, gh
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 CATALOGO = REPO_ROOT / "catalogo.yml"
 GENERATED = REPO_ROOT / "_generated"
-ORG = "APS-Conecta"
 ORG_ROOT = Path(os.environ.get("APS_ORG_ROOT", "/opt/aps-conecta-org"))
 
 
@@ -268,12 +268,7 @@ def version_for(row: dict) -> str:
 # ---------------------------------------------------------------- visibilidad
 
 
-def _gh(path: str, jq: str) -> subprocess.CompletedProcess:
-    extra = ["--paginate"] if path.startswith("orgs/") else []
-    return subprocess.run(["gh", "api", path, *extra, "--jq", jq], capture_output=True, text=True)
-
-
-def org_visibility(rows: list[dict], api=_gh) -> tuple[dict[str, bool], bool]:
+def org_visibility(rows: list[dict], api=gh) -> tuple[dict[str, bool], bool]:
     """nombre → privado, y si hubo censo de la org. Primero el listado de la org (también halla
     repos que el catálogo no nombra). Una sesión atada a sus repositorios (una rutina de Claude)
     rechaza las rutas de org: entonces cada repo del catálogo responde por sí mismo y el censo
