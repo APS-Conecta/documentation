@@ -94,6 +94,7 @@ exclude_patterns = [
     '_generated/upstream',   # el clon de nextcloud/documentation: fuente, no páginas
     '_generated/attach',
     '_generated/problemas.md',   # included by proyecto/resolver-un-problema
+    '_generated/errores.md',   # included by proyecto/errores-conocidos
     '_build',
     '_static',
     '_templates',
