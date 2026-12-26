@@ -16,10 +16,12 @@ Prose excludes code, roles ({guilabel} is the interface's own wording), URLs and
 
 `--readmes` reads each catalogue row's README instead (check_readme: the `evitar` variants, the
 register and English paragraphs) and reports per repo through upstreamlib.readme_pass, failing on
-any finding; it needs no upstream clone.
+any finding; it needs no upstream clone. `--readme <repo> <file>` reads that one file as the
+README of the repo's row.
 
     python3 tools/term-check.py [page.md …]
     python3 tools/term-check.py --readmes
+    python3 tools/term-check.py --readme aps-common ../aps-common/README.md
 """
 from __future__ import annotations
 
@@ -72,8 +74,8 @@ def check_readme(text: str, gl: dict) -> list[str]:
 
 def main(argv: list[str]) -> int:
     gl = yaml.safe_load((u.ROOT / "glosario.yml").read_text(encoding="utf-8"))
-    if argv == ["--readmes"]:
-        return 1 if u.readme_pass("term-check", lambda row, text: check_readme(text, gl)) else 0
+    if argv == ["--readmes"] or argv[:1] == ["--readme"]:
+        return 1 if u.readme_pass("term-check", lambda row, text: check_readme(text, gl), argv) else 0
     updir, cfg = u.upstream_dir(), u.config()
     if not (updir / ".git").exists():
         print(f"[term-check] no upstream clone at {updir} — run make upstream", file=sys.stderr)

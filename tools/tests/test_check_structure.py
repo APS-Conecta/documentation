@@ -7,7 +7,9 @@ from unittest import mock
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from test_upstream import APP_KIND_REPORT, fixture_catalogue, load, org_defaults_reports, readme_report, run_main  # noqa: E402
+from test_upstream import (  # noqa: E402
+    APP_KIND_REPORT, ORG_DEFAULTS_ROW, fixture_catalogue, load, one_readme_report, org_defaults_reports, readme_report,
+    run_main)
 
 cs = load("check-structure")
 
@@ -285,6 +287,49 @@ class ReadmeReportTest(unittest.TestCase):
     def test_the_org_defaults_row_owes_no_readme(self):
         self.assertEqual(org_defaults_reports(cs.main),
                          ((0, "[check-structure] 0 README(s); 0 hallazgo(s)\n"), APP_KIND_REPORT))
+
+
+class OneReadmeTest(unittest.TestCase):
+    """check-structure --readme: one file, read as the README of its catalogue row."""
+
+    COMMON = {"repo": "aps-common"}
+    # aps-common's README at APS-Conecta/aps-common@ba397be; aps-common#45 (9b0d47b) added one more after the first
+    H2S = ["Qué hace", "Estructura", "Requisitos", "Inicio rápido de desarrollo", "Publicación de versiones",
+           "Documentación", "Licencia"]
+
+    def report(self, repo, text):
+        return one_readme_report(cs.main, repo, text, [APP, self.COMMON, FORK, ORG_DEFAULTS_ROW])
+
+    def test_the_heading_of_aps_common_45_fails_and_is_named(self):
+        added = "Pantalla de inicio e indicador de carga"
+        self.assertEqual(self.report("aps-common", readme(self.H2S[0], added, *self.H2S[1:])),
+                         (1, f"ERROR aps-common/README.md: H2 '{added}' no pertenece al esqueleto README\n"
+                             "[check-structure] 1 README(s); 1 hallazgo(s)\n"))
+
+    def test_the_readme_without_it_passes(self):
+        self.assertEqual(self.report("aps-common", readme(*self.H2S)),
+                         (0, "[check-structure] 1 README(s); 0 hallazgo(s)\n"))
+
+    def test_the_row_of_the_repo_decides_the_shape(self):
+        text = readme("Qué hace", "Proyecto original", "Licencia")
+        self.assertEqual(self.report("IntraVox", text)[0], 0)
+        self.assertEqual(self.report("aps-common", text)[0], 1)
+
+    def test_an_absent_file_fails(self):
+        self.assertEqual(self.report("IntraVox", None),
+                         (1, "ERROR IntraVox/.github/README.md: el README no existe\n"
+                             "[check-structure] 1 README(s); 1 hallazgo(s)\n"))
+
+    def test_a_missing_argument_never_reads_the_whole_catalogue(self):
+        for argv in (["--readme"], ["--readme", "aps-common"]):
+            with fixture_catalogue([self.COMMON], {}), self.assertRaises(ValueError):
+                cs.main(argv)
+
+    def test_a_repo_that_owes_no_readme_is_refused(self):
+        for repo in ("sin-fila", ".github"):
+            # sys.exit(text): the process prints it on stderr and exits 1
+            self.assertEqual(self.report(repo, readme("Qué hace")),
+                             (f"[check-structure] {repo}: ninguna fila de catalogo.yml le pide un README", ""))
 
 
 class CaptureTextTest(unittest.TestCase):

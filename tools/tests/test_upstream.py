@@ -105,6 +105,13 @@ def org_defaults_reports(main):
     return (code, out), readme_report(main, APP_KIND_ROW, None)[:2]
 
 
+def one_readme_report(main, repo, text, rows):
+    """What `<tool> --readme <repo> <file>` prints for a file holding `text` (None: no file), with `rows`
+    as the catalogue and no clone under APS_ORG_ROOT: (exit code, the whole output)."""
+    with fixture_catalogue(rows, {} if text is None else {"given.md": text}) as root:
+        return run_main(main, ["--readme", repo, str(root / "given.md")])
+
+
 def run_main(main, argv):
     """A tool's main(argv) as its command runs it, a sys.exit included: (exit code, what it printed)."""
     out = io.StringIO()
