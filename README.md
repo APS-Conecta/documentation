@@ -16,7 +16,7 @@ Documentación de APS Conecta: manuales de usuario, administración y desarrollo
 ## Estructura
 
 ```text
-.github/            flujos de CI: build, docs, aps-agent-rules, aps-voice-check, about-sync e ia-check
+.github/            flujos de CI: build, docs, aps-agent-rules, aps-voice-check, about-sync, ia-check y guide-review
 .githooks/          hook de commit que rechaza los archivos con secretos
 _ext/               extensiones de Sphinx: tejido, nombre del producto y filtros de búsqueda
 _static/            hoja de estilos de la marca sobre Furo y Pagefind
