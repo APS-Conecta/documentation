@@ -75,6 +75,7 @@ SITE_STRUCTURE = {
             "?Corregir una falla",
         ],
         "problemas": ["Pedir ayuda", "Buscar por síntoma"],
+        "novedades": [],  # the page is its include: tools/gen-novedades.py writes every heading
     },
 }
 

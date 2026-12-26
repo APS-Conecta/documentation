@@ -95,6 +95,7 @@ exclude_patterns = [
     '_generated/attach',
     '_generated/problemas.md',   # included by proyecto/resolver-un-problema
     '_generated/errores.md',   # included by proyecto/errores-conocidos
+    '_generated/novedades',   # included by proyecto/novedades/*
     '_build',
     '_static',
     '_templates',

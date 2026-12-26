@@ -12,6 +12,7 @@
 #             (delivery, via context.request; the page only fetches faces in use)
 #   captures  HTTP 200 for every file of capturas/ under _images/, the URL a README embeds: the
 #             frozen set, hand-renewed when a screen truly changes (#474)
+#   readmes   HTTP 200 for every «Novedades» page of this site that a catalogue README links (APS_ORG_ROOT)
 #   fonts     after document.fonts.ready, fonts.check('400 1em "Nunito Sans"') and
 #             ('600 1em "Fraunces"') are both true, and both faces are loaded —
 #             use, not just delivery (check() alone is vacuously true with no
@@ -45,6 +46,8 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urljoin, urlparse
 
 from playwright.sync_api import TimeoutError as PlaywrightTimeout, sync_playwright
+
+import upstreamlib as u
 
 # The 6 brand assets (gestion-aio aps/brand and aps/theme/apsconecta/core — the
 # fetch-brand contract): the token file, its 2 variable woff2 faces + the 2 logo SVGs + the favicon.
@@ -81,6 +84,17 @@ HOME_SEARCH = "#buscar-inicio input"
 HOME_LINKS = "article a[href]:not(.headerlink)"
 HOME_MAX_LINKS = 20  # four doors, three links each, three shortcuts: far under the menu's list
 CAPTURES = importlib.import_module("check-structure").CAPTURES  # the site's capturas/
+README_NEWS = re.compile(r"https://aps-conecta\.github\.io/documentation/(proyecto/novedades/[^)\s\"'<>#]*)")
+
+
+def readme_news(rows):
+    """(repository, address under the site) of every «Novedades» page the catalogue's READMEs link to."""
+    found = []
+    for row in rows:
+        path = u.readme_path(row)
+        text = path.read_text(encoding="utf-8") if path.is_file() else ""
+        found += [(row["repo"], target) for target in README_NEWS.findall(text)]
+    return found
 
 
 def computed(page, selector, prop):
@@ -129,7 +143,7 @@ def serve(root, base):
 
 def main():
     ap = argparse.ArgumentParser(
-        description="Playwright gate on the served site: docs/brand/captures/fonts/theme/responsive/search/isolation."
+        description="Playwright gate on the served site: docs/brand/captures/readmes/fonts/theme/responsive/search/isolation."
     )
     ap.add_argument("--root", default="_build/html",
                     help="built site root (default: %(default)s)")
@@ -205,6 +219,15 @@ def main():
                 if not resp.ok:
                     errs.append(f"{served} -> HTTP {resp.status}")
             check_family("captures", errs)
+
+            # readmes: the address of each «Novedades» page the org's READMEs link to answers.
+            linked = readme_news(u.catalogue_rows())
+            errs = [] if linked else ["no catalogue README links a «Novedades» page of this site"]
+            for repo, target in linked:
+                resp = context.request.get(urljoin(base_url, target))
+                if not resp.ok:
+                    errs.append(f"{repo}'s README links {target} -> HTTP {resp.status}")
+            check_family("readmes", errs)
 
             # fonts: the declared faces exist, loaded, and the check() calls hold
             # (check() alone is vacuously true when no @font-face is declared at all).

@@ -166,7 +166,6 @@ Los comandos exactos y lo que firma el flujo están en la sección [«Publicaci�
 7. Súbela: `git push origin v<versión>`.
 8. Aprueba el despliegue al entorno `release` en la ejecución del flujo «Release».
 9. Comprueba los archivos publicados: `gh release view -R APS-Conecta/side_menu`. Son `side_menu.tar.gz`, `info.xml`, `SHA256SUMS` y `SHA256SUMS.minisig`.
-10. Agrega la versión a {doc}`/proyecto/novedades/side_menu`, en este sitio.
 
 Los establecimientos la reciben con la versión de la suite que la fije en `aps/pins.json`.
 

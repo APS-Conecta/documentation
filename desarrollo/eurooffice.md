@@ -162,7 +162,6 @@ Los comandos exactos y lo que firma el flujo están en la sección [«Publicaci�
 8. Súbela: `git push origin v<versión>`.
 9. Aprueba el despliegue al entorno `release` en la ejecución del flujo «Release».
 10. Comprueba los archivos publicados: `gh release view -R APS-Conecta/eurooffice`. Son `eurooffice.tar.gz`, `info.xml`, `SHA256SUMS` y `SHA256SUMS.minisig`.
-11. Agrega la versión a {doc}`/proyecto/novedades/eurooffice`, en este sitio.
 
 Los establecimientos la reciben con la versión de la suite que la fije en `aps/pins.json`.
 

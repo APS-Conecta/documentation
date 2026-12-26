@@ -105,15 +105,15 @@ Cada pull request repite estas suites y la comprobación de estilo en [`ci.yml`]
 Los comandos exactos y lo que firma el flujo están en la sección [«Publicación de versiones»](https://github.com/APS-Conecta/totem#publicaci%C3%B3n-de-versiones) del `README`. Solo una persona administradora de la organización puede crear la etiqueta.
 
 1. Mueve las entradas de `[Unreleased]` de `CHANGELOG.md` a la sección de la versión nueva.
-2. Sube la versión de `package.json` y `package-lock.json`: `npm version --no-git-tag-version <versión>`.
-3. Escribe la misma versión en `appinfo/info.xml`.
-4. Fusiona el pull request con esos cambios.
-5. Actualiza tu copia de `main`: `git switch main && git pull --ff-only`.
-6. Crea la etiqueta: `git tag v<versión>`.
-7. Súbela: `git push origin v<versión>`.
-8. Aprueba el despliegue al entorno `release` en la ejecución del flujo «Release».
-9. Comprueba los archivos publicados: `gh release view -R APS-Conecta/totem`. Son `totem.tar.gz`, `info.xml`, `SHA256SUMS` y `SHA256SUMS.minisig`.
-10. Agrega la versión a {doc}`/proyecto/novedades/totem`, en este sitio.
+2. Escribe en `NOVEDADES.md`, en español, la sección `## <versión> - AAAA-MM-DD` con lo que nota una persona, o «Sin cambios visibles.». Sin ella, `release.yml` falla.
+3. Sube la versión de `package.json` y `package-lock.json`: `npm version --no-git-tag-version <versión>`.
+4. Escribe la misma versión en `appinfo/info.xml`.
+5. Fusiona el pull request con esos cambios.
+6. Actualiza tu copia de `main`: `git switch main && git pull --ff-only`.
+7. Crea la etiqueta: `git tag v<versión>`.
+8. Súbela: `git push origin v<versión>`.
+9. Aprueba el despliegue al entorno `release` en la ejecución del flujo «Release».
+10. Comprueba los archivos publicados: `gh release view -R APS-Conecta/totem`. Son `totem.tar.gz`, `info.xml`, `SHA256SUMS` y `SHA256SUMS.minisig`.
 
 ## Corregir una falla
 

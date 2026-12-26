@@ -208,13 +208,13 @@ Los comandos exactos están en la sección [«Publicación de versiones»](https
 3. Escribe la misma versión en `package.json` y `package-lock.json`: `npm version <versión> --no-git-tag-version`.
 4. Con la instancia levantada, regenera `openapi.json`: `scripts/openapi.sh`.
 5. Pasa las entradas de `[Unreleased]` de `CHANGELOG.md` a la sección de la versión nueva, con su fecha.
-6. Fusiona el pull request.
-7. Actualiza tu copia de `main`: `git switch main && git pull --ff-only`.
-8. Crea la etiqueta: `git tag v<versión>`.
-9. Súbela: `git push origin v<versión>`.
-10. Aprueba el despliegue al entorno `release` en la ejecución del flujo «Release».
-11. Comprueba los archivos publicados: `gh release view -R APS-Conecta/epidemiologia`. Son `epidemiologia.tar.gz`, `info.xml`, `SHA256SUMS` y `SHA256SUMS.minisig`.
-12. Agrega la versión a {doc}`/proyecto/novedades/epidemiologia`, en este sitio.
+6. Escribe en `NOVEDADES.md`, en español, la sección `## <versión> - AAAA-MM-DD` con lo que nota una persona, o «Sin cambios visibles.». Sin ella, `release.yml` falla.
+7. Fusiona el pull request.
+8. Actualiza tu copia de `main`: `git switch main && git pull --ff-only`.
+9. Crea la etiqueta: `git tag v<versión>`.
+10. Súbela: `git push origin v<versión>`.
+11. Aprueba el despliegue al entorno `release` en la ejecución del flujo «Release».
+12. Comprueba los archivos publicados: `gh release view -R APS-Conecta/epidemiologia`. Son `epidemiologia.tar.gz`, `info.xml`, `SHA256SUMS` y `SHA256SUMS.minisig`.
 
 ## Corregir una falla
 

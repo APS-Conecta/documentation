@@ -46,8 +46,6 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 - `upstream-fidelity` allows cuts (owner ruling, gestion#178): a block may omit upstream
   content, and what it keeps (headings, code, literals, links, cross-references, labels,
   official wording) must still be upstream's.
-- Talk (`spreed`) joins the catalogue and the third-party inventory as a fork app with signed
-  releases (ADR-0020): its hub page, its news page and the parity the manifest demands.
 - The cutover (instalador #53): the catalogue keeps one row for the suite repository, `gestion` —
   the renamed instalador that absorbed the old gestion — and drops the old-gestion and repo-docs
   rows; the site's URLs name the new repository everywhere.
@@ -85,7 +83,7 @@ Versioning: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
   (`check-structure --readmes`, `term-check --readmes`) and `gen-inicio-rapido` report each
   catalogue README's findings per repo, and `upstreamlib.README_ENFORCED` (off) turns them into
   failures.
-- Catalogue rows for `eurooffice` and `side_menu` (#352); `spreed` joins `out_of_scope`; each
+- Catalogue rows for `eurooffice` and `side_menu` (#352); each
   app with a screen carries `screen: true`. `gen-catalogo` requires every
   row's developer page (its first `desarrollo/` manual), keeps rows off `out_of_scope` and takes
   `screen` only as `true`. `about-sync` writes and reads back each row's About box: description

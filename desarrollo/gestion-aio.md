@@ -197,7 +197,6 @@ El comando y lo que hace el flujo están en [«Publicación de versiones»](http
 5. Lanza el flujo con el comando del `README`.
 6. Sigue la ejecución: `gh run watch <id>`.
 7. Comprueba que la versión quedó publicada: `gh release view`. Trae el paquete, `install.sh` con sus dos nombres y `SHA256SUMS`.
-8. Agrega la versión a {doc}`/proyecto/novedades/gestion-aio`, en este sitio.
 
 El flujo publica primero una candidata, que nadie debe instalar. La prueba en una máquina limpia y la prueba de actualización desde la versión anterior. Si todo pasa, la candidata queda como «Latest» y el canal `stable` apunta a ella: los servidores que siguen ese canal la instalan en su próxima noche. Si algo falla, el flujo retira la candidata y su etiqueta, y puedes volver a publicar el mismo número.
 

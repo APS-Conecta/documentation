@@ -121,6 +121,7 @@ El objetivo `generate` del `Makefile` corre los generadores antes de cada compil
 | `tools/gen-contribuir.py` | La página {doc}`/_generated/contribuir`: un enlace simbólico al `CONTRIBUTING.md` del clon de `.github`, así que el sitio no guarda copia del texto; falla si el clon no tiene el archivo. |
 | `tools/gen-problemas.py` | Las filas de «Problemas frecuentes» de cada guía, por síntoma y con el enlace a su guía, para {doc}`/proyecto/resolver-un-problema`; falla con el nombre de la página cuya sección no es una tabla con la forma de «Reglas de las guías». |
 | `tools/gen-errores.py` | La tabla de {doc}`/proyecto/errores-conocidos`, por aplicación: los issues de los repositorios públicos del catálogo con la etiqueta `bug` y con «Qué pasa» y «Qué hacer mientras tanto» completos, y la versión que corrige cada uno. La etiqueta solo la pone la organización; el texto entra sin formato y con un largo máximo; un issue `security-critical` queda fuera. Falla si GitHub no responde. |
+| `tools/gen-novedades.py` | El texto de cada página de {doc}`/proyecto/novedades/index`, desde el `NOVEDADES.md` del repositorio, con las versiones que ya están publicadas en GitHub; las versiones de la suite posteriores a su `NOVEDADES.md` traen las notas de su publicación. Falla con el repositorio y el número de una versión publicada sin sección. Una sección sin publicar queda fuera hasta que salga su versión, y una versión publicada después de clonar el repositorio espera a la próxima compilación. Falla si GitHub no responde. |
 
 ### Compuertas
 
@@ -136,7 +137,7 @@ El flujo `build` corre en cada pull request, en cada push a `main` y a diario, p
 | `make readme-check` | El `README` de cada fila de `catalogo.yml` salvo la de tipo `org-defaults`: la forma, la imagen, el registro y el idioma que fija la sección «Idioma y registro». |
 | `make rebrand-check` | Ninguna mención del nombre de la plataforma base fuera de los lugares que la regla de nombre deja intactos. |
 | `make linkcheck` | Los enlaces de la prosa de APS. |
-| `make check-site` | El sitio servido bajo `/documentation/`, con Playwright: idioma, marca, capturas, fuentes, tema claro, diseño angosto, búsqueda y ausencia de solicitudes a terceros. |
+| `make check-site` | El sitio servido bajo `/documentation/`, con Playwright: idioma, marca, capturas, las páginas de novedades que enlazan los README, fuentes, tema claro, diseño angosto, búsqueda y ausencia de solicitudes a terceros. |
 
 El flujo `docs` corre `make structure` —la estructura de las páginas: encabezado tipado y esqueleto de secciones— y, mientras el escaneo nativo de secretos de GitHub no esté activado en este repositorio, el barrido `gitleaks` del rango de commits del pull request. El título del pull request, en inglés, es regla de esta página: la sección «Idioma y registro» la fija.
 

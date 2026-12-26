@@ -36,6 +36,7 @@ generate:
 	python3 tools/gen-contribuir.py
 	python3 tools/gen-problemas.py
 	python3 tools/gen-errores.py
+	python3 tools/gen-novedades.py
 
 # Cada bloque tejido dice lo que dice su fuente upstream (estructura, código, enlaces, texto oficial).
 fidelity: upstream

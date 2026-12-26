@@ -212,7 +212,6 @@ Solo una persona administradora de la organización puede crear la etiqueta.
 1. Pasa las notas de `changelog.d/` a `[Unreleased]`, en `CHANGELOG.md`, y borra esos archivos.
 2. Sigue los pasos de [«Publicación de versiones»](https://github.com/APS-Conecta/estadistica#publicaci%C3%B3n-de-versiones), en el `README`. El flujo «Release» falla si `NOVEDADES.md` no tiene la sección de la versión.
 3. Comprueba los archivos publicados: `gh release view -R APS-Conecta/estadistica`. Son `estadistica.tar.gz`, `info.xml`, `SHA256SUMS` y `SHA256SUMS.minisig`.
-4. Agrega la versión a {doc}`/proyecto/novedades/estadistica`, en este sitio.
 
 ## Corregir una falla
 

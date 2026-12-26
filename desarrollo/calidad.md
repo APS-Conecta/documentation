@@ -117,7 +117,7 @@ make check-site
 | `readme-check` | El `README` de cada fila del catálogo salvo la de tipo `org-defaults`: la forma, la imagen, el registro y el idioma |
 | `rebrand-check` | Que el sitio compilado nombra el producto «APS Conecta Gestión» |
 | `linkcheck` | Que los enlaces de la prosa de APS responden |
-| `check-site` | El sitio servido bajo un subdirectorio, con Playwright: marca, capturas, fuentes, tema y aislamiento de terceros |
+| `check-site` | El sitio servido bajo un subdirectorio, con Playwright: marca, capturas, las páginas de novedades que enlazan los README, fuentes, tema y aislamiento de terceros |
 
 ## Verificación
 
