@@ -86,7 +86,7 @@ Estas fallas llegan sin que nadie cambie el código. Tras el sondeo diario se ve
 | Qué cambia | Cómo se nota | Dónde está |
 |---|---|---|
 | El certificado del ISP | La advertencia agrega «No se pudo verificar el certificado del ISP ni renovarlo automáticamente.», y el registro dice `cURL error 60`. Fallan las cuatro fuentes del ISP. | `lib/Service/CertificateBundle.php` y `certs/` |
-| El formato de una página | El registro dice `carried no …`, aunque el sitio abre bien. | Su intérprete, en `lib/Service/Parser/` |
+| El formato de una página | El registro dice `carried no …`, aunque el sitio abre bien. | Su intérprete, en `lib/Service/Parser/`; el de `reports`, en `lib/Service/IspReportRepository.php` |
 | Un sitio que rechaza el servidor | El registro dice `answered 403`. `epi.minsal.cl` lo hace con servidores en centros de datos. | No se corrige en el código. |
 
 El sitio del ISP no envía el certificado intermedio que completa el suyo. La aplicación trae uno en `certs/` y, si el ISP cambia de emisor, guarda el nuevo en su configuración (`isp_intermediate`). Actúa solo si esa renovación falla: [`certs/README.md`](https://github.com/APS-Conecta/epidemiologia/blob/main/certs/README.md) dice cómo ver el emisor de hoy y reemplazar el archivo.
@@ -168,12 +168,13 @@ Los textos que lee una persona se escriben en español y en «tú», dentro de `
 Para una fuente de alertas:
 
 1. Guarda una respuesta real del sitio en `tests/unit/fixtures/` y prueba con ella su intérprete: `PageParser` para enlaces a PDF, `FeedParser` para un feed de WordPress o uno nuevo.
-2. En `lib/Service/Sources.php`, agrega su constante, su lugar en `ALL` y su rama en cada `match`. Para que aparezca en la búsqueda, va en `SEARCHABLE`; si conserva todo lo leído, en `ACCUMULATING`.
-3. En `AlertRepositories::fuente()`, escribe su dirección, su sitio y su intérprete. Las páginas anteriores, en `backfill`, son solo para una fuente que conserva todo lo leído.
+2. En `lib/Service/Sources.php`, agrega su constante, su lugar en `ALL` y en `SEARCHABLE`, en el mismo orden, y su rama en cada `match`, salvo el de `converge()`. Solo una fuente que conserva todo lo leído va también en `ACCUMULATING` y en el `match` de `converge()`.
+3. En `AlertRepositories::fuente()`, escribe su dirección, su sitio y su intérprete. Las páginas anteriores, en `backfill`, son solo para una fuente que conserva todo lo leído. Una fuente del ISP usa `self::ISP_HOST` como sitio y lleva `bundle: $this->bundle`, porque ese sitio no envía su certificado intermedio.
 4. En `src/panes.js`, agrégala a `SECTORS`. En `src/pure.js`, agrega su página oficial a `SITIOS` y, si la institución es nueva, a `FUENTES`.
 5. En `scripts/smoke.sh`, agrega su nombre a la lista de fuentes.
+6. Agrega la fuente a las listas que fijan las pruebas: su sitio en `tests/unit/AlertRepositoryTest.php`, su sector en `tests/unit/panes.test.js` y su institución en `tests/unit/attribution.test.js`.
 
-Si olvidas una rama de un `match`, `SourcesTest` falla. No uses el nombre `sanitary_alerts`: cada actualización borra sus datos.
+Si olvidas una rama de un `match`, falla `SourcesTest` si es de `Sources.php`, o `AlertRepositoryTest` si es de `AlertRepositories.php`. No uses el nombre `sanitary_alerts`: cada actualización borra su conteo de fallas y sus notificaciones.
 
 ## Probar
 
