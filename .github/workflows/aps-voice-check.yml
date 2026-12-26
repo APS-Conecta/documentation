@@ -12,4 +12,4 @@ jobs:
     permissions:
       contents: read
     with:
-      paths: index.md aviso.md README.md usuario administracion desarrollo proyecto _templates _ext locales conf.py catalogo.yml componentes.yml glosario.yml ia.yml tools/gen-catalogo.py tools/gen-componentes.py tools/gen-contribuir.py tools/gen-glosario.py tools/gen-ia.py tools/gen-inicio-rapido.py tools/gen-mapa.py tools/gen-marca.py tools/gen-problemas.py tools/gen-referencia.py
+      paths: index.md aviso.md README.md usuario administracion desarrollo proyecto _templates _ext locales conf.py catalogo.yml componentes.yml glosario.yml ia.yml tools/gen-catalogo.py tools/gen-componentes.py tools/gen-contribuir.py tools/gen-errores.py tools/gen-glosario.py tools/gen-ia.py tools/gen-inicio-rapido.py tools/gen-mapa.py tools/gen-marca.py tools/gen-problemas.py tools/gen-referencia.py

@@ -22,6 +22,7 @@ gen = load("gen-errores")
 ORG = {"totem/appinfo/info.xml": "<info><id>totem</id><name>Tótem</name></info>"}
 ROWS = [{"repo": repo} for repo in ("gestion-aio", "totem", "secreto", "aps-common", "documentation")]
 HEADER = "| Qué pasa | Qué hacer mientras tanto | Corregido en |\n|---|---|---|\n"
+NONE = "Por ahora no hay errores conocidos.\n"
 
 
 def body(happens="No abre.", meanwhile="Espera.") -> str:
@@ -104,9 +105,9 @@ class ErroresTest(unittest.TestCase):
             "one with nothing to see": body(happens="\u200b\u202e"),
         }.items():
             with self.subTest(case):
-                self.assertEqual(self.build({"totem": [bug(text)]}), gen.NONE)
+                self.assertEqual(self.build({"totem": [bug(text)]}), NONE)
         with self.subTest("a null body"):
-            self.assertEqual(self.build({"totem": [bug() | {"body": None}]}), gen.NONE)
+            self.assertEqual(self.build({"totem": [bug() | {"body": None}]}), NONE)
 
     def test_a_security_bug_never_appears_nor_is_counted(self):
         page = self.build({"totem": [bug(body("Reservado."), labels=("bug", "security-critical")), bug()]})
@@ -142,13 +143,13 @@ class ErroresTest(unittest.TestCase):
         page = self.build(issues, {"totem": apps, "gestion-aio": [candidate, before]})
         self.assertIn("| No abre\\. | Espera\\. | v0.5.2 |\n", page)
         after = release("v1.4.0", "2026-12-12T00:00:01Z")
-        self.assertEqual(self.build(issues, {"totem": apps, "gestion-aio": [after, before]}), gen.NONE)
+        self.assertEqual(self.build(issues, {"totem": apps, "gestion-aio": [after, before]}), NONE)
 
     def test_a_bug_of_the_suite_leaves_with_the_release_after_the_one_that_fixes_it(self):
         issues = {"gestion-aio": [bug(closed="2026-12-10T12:00:00Z")]}
         fix, following = release("v1.3.0", "2026-12-11T00:00:00Z"), release("v1.4.0", "2026-12-12T00:00:00Z")
         self.assertIn("| v1.3.0 |\n", self.build(issues, {"gestion-aio": [fix]}))
-        self.assertEqual(self.build(issues, {"gestion-aio": [following, fix]}), gen.NONE)
+        self.assertEqual(self.build(issues, {"gestion-aio": [following, fix]}), NONE)
 
     def test_a_fixed_bug_whose_release_is_not_out_names_none(self):
         page = self.build({"totem": [bug(closed="2026-12-10T12:00:00Z")]},
@@ -162,9 +163,9 @@ class ErroresTest(unittest.TestCase):
         apps = {"totem": [release("v0.5.1", "2026-12-09T00:00:00Z")]}
         for reason in ("not_planned", "duplicate"):
             with self.subTest(reason):
-                self.assertEqual(self.build({"totem": [bug(closed=closed, reason=reason)]}, apps), gen.NONE)
+                self.assertEqual(self.build({"totem": [bug(closed=closed, reason=reason)]}, apps), NONE)
         with self.subTest("a repository without releases"):
-            self.assertEqual(self.build({"documentation": [bug(closed=closed, reason="completed")]}), gen.NONE)
+            self.assertEqual(self.build({"documentation": [bug(closed=closed, reason="completed")]}), NONE)
 
     def test_the_text_of_an_issue_stays_text(self):
         for text, html in {
