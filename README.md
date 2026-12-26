@@ -46,7 +46,7 @@ COPYING             licencia del texto y las capturas
 - Python 3.12, la versión de `.github/workflows/build.yml`.
 - Las dependencias de `requirements.txt`: Sphinx 9.1.0, myst-parser 5.1.0, Furo 2025.12.19, Pagefind 1.5.2 y graphifyy 0.8.33; además, PyYAML y Playwright con Chromium, que CI instala sin versión fijada.
 - actionlint 1.7.12, la versión que instala CI.
-- Git y la CLI `gh` autenticada con lectura de los repositorios de `catalogo.yml`.
+- Git, curl y la CLI `gh` autenticada con lectura de los repositorios de `catalogo.yml`.
 
 ## Inicio rápido de desarrollo
 

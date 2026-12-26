@@ -13,22 +13,29 @@ from pathlib import Path
 
 ORG = "APS-Conecta"
 WAITS = (5, 10, 20, 30)  # seconds before each new try: a refusal of one minute passes
-JOB_WAIT = 120  # seconds that all the commands of one CI job wait at most, so that it ends inside its timeout
+# Seconds of refused tries and waits, counted together, past which one CI job starts no new try. A single try of git or gh
+# has no limit of its own.
+JOB_WAIT = 120
+# The other side sent a 5xx or a 429, or refused or cut the connection. Any other failure is final.
 REFUSED = re.compile(r"(HTTP|error:) (429|5\d\d)|could not resolve host|error connecting to|failed to connect|timed? ?out"
                      r"|connection (refused|reset|closed)|(: |unexpected )eof|curl:? \(?(16|18|35|52|55|56|92)\b"
-                     r"|empty reply|stream error|not closed cleanly|goaway|ssl_error_syscall", re.I)
+                     r"|empty reply|stream error|not closed cleanly|goaway|ssl_error_syscall"
+                     r"|non-properly terminated|tls packet|gnutls recv error|broken pipe", re.I)
 
 
 def run(*command: str) -> subprocess.CompletedProcess:
-    """A git, gh or curl command. It runs again after each of WAITS while its stderr says that the other side sent a 5xx
-    or a 429, or refused or cut the connection (REFUSED); any other failure is final."""
+    """A git, gh or curl command. It runs again after each of WAITS while its stderr is REFUSED. The refused tries and the
+    waits of one CI job count together, up to JOB_WAIT; a single try of git or gh has no limit of its own."""
     job = Path(os.environ["RUNNER_TEMP"], "waited") if "RUNNER_TEMP" in os.environ else Path(os.devnull)
     for wait in (*WAITS, JOB_WAIT + 1):  # the last one is never waited
+        start = time.monotonic()
         done = subprocess.run(command, capture_output=True, text=True)
-        waited = wait + int(job.exists() and job.read_text() or 0)
-        if done.returncode == 0 or not REFUSED.search(done.stderr) or waited > JOB_WAIT:
+        if done.returncode == 0 or not REFUSED.search(done.stderr):
             return done
-        job.write_text(str(waited))
+        spent = time.monotonic() - start + float(job.exists() and job.read_text() or 0)
+        job.write_text(str(spent + wait if spent + wait <= JOB_WAIT else spent))
+        if spent + wait > JOB_WAIT:
+            return done
         print(f"[github] refused, next try in {wait} s: {done.stderr.strip()}", file=sys.stderr)
         time.sleep(wait)
 

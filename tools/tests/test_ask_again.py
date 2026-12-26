@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """A refused request of the build (a 5xx, a 429, a refused or cut connection) is asked again; any other answer is final.
 
-Nothing here waits or leaves the machine: `sleep` is replaced, and `git` and `gh` are stand-ins or talk to a local host.
+Nothing here waits or leaves the machine: the clock is replaced, and `git` and `gh` are stand-ins or talk to a local host.
 """
 
 import contextlib
@@ -38,13 +38,19 @@ REFUSALS = ("gh: Backend.max_conn reached (HTTP 503)",
             "stream error: stream ID 1; INTERNAL_ERROR; received from peer",
             "error: RPC failed; curl 56 GnuTLS recv error (-9)\nfatal: early EOF",
             "fatal: unable to access 'https://github.com/x/y/': Could not resolve host: github.com",
-            "fatal: unable to access 'https://github.com/x/y/': HTTP/2 stream 1 was not closed cleanly")
+            "fatal: unable to access 'https://github.com/x/y/': HTTP/2 stream 1 was not closed cleanly",
+            "fatal: unable to access 'https://github.com/x/y/': gnutls_handshake() failed: The TLS connection was non-properly terminated.",
+            "fatal: unable to access 'https://github.com/x/y/': gnutls_handshake() failed: Error decoding the received TLS packet.",
+            "fatal: unable to access 'https://github.com/x/y/': GnuTLS recv error (-110): The TLS connection was non-properly terminated.",
+            "fatal: unable to access 'https://github.com/x/y/': GnuTLS recv error (-54): Error in the pull function.",
+            "fatal: unable to access 'https://github.com/x/y/': Send failure: Broken pipe")
 FINAL = ("gh: Not Found (HTTP 404)",
          "gh: Bad credentials (HTTP 401)",
          "gh: Resource not accessible by integration (HTTP 403)",
          "GraphQL: Could not resolve to a Repository with the name 'APS-Conecta/x'. (repository)",
          "To get started with GitHub CLI, please run:  gh auth login",
          "fatal: couldn't find remote ref stable99",
+         "fatal: unable to access 'https://github.com/x/y/': server certificate verification failed. CAfile: none CRLfile: none",
          "error: RPC failed; HTTP 403 curl 22 The requested URL returned error: 403\nfatal: early EOF")
 
 # `git` or `gh` that refuses each different request once, and then answers it. The app at …/calendar has the branch
@@ -77,10 +83,15 @@ def sh(script, *args):
 class GitHubReadTest(unittest.TestCase):
     """github.gh, the one function the catalogue and the known bugs ask GitHub with."""
 
-    def ask(self, *said, ask=lambda: github.gh("orgs/APS-Conecta/repos", ".[]"), **env):
+    def ask(self, *said, ask=lambda: github.gh("orgs/APS-Conecta/repos", ".[]"), took=0, **env):
         """ask() with a `gh` that fails with each text of `said` in turn, the last one from then on when it is not
-        None, and answers `totem` at a None: (what ask returns or the message of its stop, tries, waits)."""
-        waits, log = [], io.StringIO()
+        None, and answers `totem` at a None: (what ask returns or the message of its stop, tries, waits). On the
+        replaced clock a try takes `took` seconds and a wait its own."""
+        waits, runs, log, run = [], [], io.StringIO(), subprocess.run
+
+        def timed_run(*args, **kwargs):
+            runs.append(took)
+            return run(*args, **kwargs)
         with sandbox(gh="") as tmp:
             for i, text in enumerate(said):
                 (tmp / f"said{i}").write_text(text or "", encoding="utf-8")
@@ -91,7 +102,8 @@ i=$(($(wc -l < "$ASKED") - 1)); [ "$i" -lt {len(said)} ] || i={len(said) - 1}
 echo half; cat "{tmp}/said$i" >&2; exit 1
 """, encoding="utf-8")
             with (mock.patch.dict(os.environ, {k: v.format(tmp=tmp) for k, v in env.items()}),
-                  mock.patch("time.sleep", waits.append), contextlib.redirect_stderr(log)):
+                  mock.patch("time.sleep", waits.append), mock.patch("subprocess.run", timed_run),
+                  mock.patch("time.monotonic", lambda: sum(waits) + sum(runs)), contextlib.redirect_stderr(log)):
                 try:
                     answer = ask()
                 except SystemExit as stop:
@@ -120,10 +132,12 @@ echo half; cat "{tmp}/said$i" >&2; exit 1
     def test_the_waits_of_one_ci_job_stop_at_two_minutes(self):
         def four_requests():
             return [github.gh(path, ".[]").returncode for path in "abcd"]
-        codes, tries, waits = self.ask(REFUSALS[0], ask=four_requests, RUNNER_TEMP="{tmp}")
-        self.assertEqual(codes, [1, 1, 1, 1])
-        self.assertEqual(waits, [5, 10, 20, 30, 5, 10, 20, 5, 10, 5])  # 120 seconds, the limit itself
-        self.assertEqual(tries, len(waits) + 4)
+        for took, expected in ((0, [5, 10, 20, 30, 5, 10, 20, 5, 10, 5]),  # 120 seconds, the limit itself
+                               (20, [5, 10, 20])):  # 115 after the fourth try, and then one try for each request
+            with self.subTest(took=took):
+                codes, tries, waits = self.ask(REFUSALS[0], ask=four_requests, took=took, RUNNER_TEMP="{tmp}")
+                self.assertEqual(codes, [1, 1, 1, 1])
+                self.assertEqual((waits, tries), (expected, len(expected) + 4))
 
     def test_a_blob_that_the_partial_clone_fetches_on_demand_is_asked_again(self):
         with sandbox(git=REFUSE_ONCE.replace('*" checkout "*', '*" show "*')), mock.patch("time.sleep") as sleep:

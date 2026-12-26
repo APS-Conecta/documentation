@@ -1130,8 +1130,7 @@ def usted_imperative() -> re.Pattern:
     stands in for it."""
     sha = yaml.safe_load(VOICE_CHECK_CALLER.read_text(encoding="utf-8"))["jobs"]["voice"]["uses"].rsplit("@", 1)[1]
     url = f"https://raw.githubusercontent.com/APS-Conecta/.github/{sha}/scripts/voice-check.sh"
-    script = run("curl", "-sSfL", "--max-time", "20", url)
-    if script.returncode != 0:
+    if (script := run("curl", "-sSfL", "--max-time", "20", url)).returncode != 0:
         raise SystemExit(f"upstreamlib: cannot read the shared voice check at {url}: {script.stderr.strip()}")
     forms = {k: v.translate(_FOLD).lower().split() for k, v in re.findall(r'^([A-Z_]+)="([^"]*)"', script.stdout, re.M)}
     verbs, nouns = "|".join(forms["IMPERATIVES"] + forms["ENGLISH_FORMS"]), "|".join(forms["NOUN_FORMS"])
