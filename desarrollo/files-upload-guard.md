@@ -136,7 +136,6 @@ Los comandos exactos y lo que firma el flujo están en la sección [«Publicaci�
 6. Súbela: `git push origin v<versión>`.
 7. Aprueba el despliegue al entorno `release` en la ejecución del flujo «Release».
 8. Comprueba los archivos publicados: `gh release view -R APS-Conecta/files-upload-guard`. Son `files_upload_guard.tar.gz`, `info.xml`, `SHA256SUMS` y `SHA256SUMS.minisig`.
-9. Agrega la versión a {doc}`/proyecto/novedades/files-upload-guard`, en este sitio.
 
 Los establecimientos la reciben con la versión de la suite que la fije en `aps/pins.json`.
 

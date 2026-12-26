@@ -212,7 +212,6 @@ Los comandos exactos y lo que firma el flujo están en la sección [«Publicaci�
 9. Súbela: `git push origin v<versión>`.
 10. Aprueba el despliegue al entorno `release` en la ejecución del flujo «Release».
 11. Comprueba los archivos publicados: `gh release view -R APS-Conecta/recursos-humanos`. Son `recursos_humanos.tar.gz`, `info.xml`, `SHA256SUMS` y `SHA256SUMS.minisig`.
-12. Agrega la versión a {doc}`/proyecto/novedades/recursos-humanos`, en este sitio.
 
 ## Corregir una falla
 

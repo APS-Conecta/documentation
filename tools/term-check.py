@@ -10,7 +10,7 @@ Fails on:
   msgstr verbatim: upstreamlib.off_register);
 - a page paragraph that reads as English (upstreamlib.reads_english): the site is Spanish, so a
   paragraph of usuario/, administracion/, desarrollo/, proyecto/, aviso.md or README.md that an
-  English paragraph displaced fails the build — dated history (proyecto/novedades) is excluded.
+  English paragraph displaced fails the build.
 Prose excludes code, roles ({guilabel} is the interface's own wording), URLs and «quoted» text
 (a message or an example someone types): upstreamlib.prose / style_problems.
 
@@ -86,14 +86,13 @@ def main(argv: list[str]) -> int:
         return u.rst_section(source, block["anchor"]), u.catalog(updir, block["doc"], cfg)
 
     paths = [Path(a) for a in argv] or sorted(p for a in AUDIENCES for p in (u.ROOT / a).rglob("*.md"))
-    # La pasada de idioma cubre también proyecto/ (los novedades, historia fechada, quedan fuera)
-    # y los dos archivos raíz que se publican: aviso.md y README.md.
+    # La pasada de idioma cubre también proyecto/ y los dos archivos raíz que se publican: aviso.md y README.md.
     lang_paths = paths if argv else sorted(
         set(paths)
         | set((u.ROOT / "proyecto").rglob("*.md"))
         | {u.ROOT / "aviso.md", u.ROOT / "README.md"}
     )
-    lang_paths = [p for p in lang_paths if "proyecto/novedades" not in p.as_posix() and p.is_file()]
+    lang_paths = [p for p in lang_paths if p.is_file()]
     n = 0
     for path in paths:
         for problem in check_page(path.read_text(encoding="utf-8"), gl, source_of):
