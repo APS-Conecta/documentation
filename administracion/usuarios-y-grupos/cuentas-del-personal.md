@@ -34,7 +34,7 @@ Después de la instalación, el personal se administra en {guilabel}`Cuentas`, d
    |---|---|
    | «Todo el personal» | Las carpetas compartidas. Va siempre. |
    | El de su cargo y el de la categoría del cargo, como «Enfermera/o» y «Clínicos» | Lo que esos grupos abren. {ref}`La planilla del personal <usuarios-y-grupos-planilla>` dice la categoría de cada cargo. |
-   | El de su sector o unidad, como «Sector Norte» | Su jefatura puede darle una contraseña temporal. |
+   | El de su sector o unidad, como «Sector Norte» | Su jefatura puede darle una contraseña temporal. {ref}`El equipo directivo <usuarios-y-grupos-equipo-directivo>` va sin este grupo. |
 
 5. Entrégale en persona su usuario y su contraseña.
 
@@ -79,7 +79,7 @@ Cada cuenta de cargo ve en {guilabel}`Cuentas` solo a las personas del grupo que
 - Si una persona no está en ningún sector ni unidad, solo la dirección, la subdirección y la administración pueden ayudarla.
 - Una cuenta que crea la jefatura de un sector o una unidad no ve las carpetas compartidas hasta que la administración la agrega a «Todo el personal».
 
-En un servidor que viene de una versión sin grupos de equipo, esos grupos parten solo con su jefatura. Agrega a cada persona al suyo.
+En un servidor que viene de una versión sin grupos de equipo, esos grupos parten solo con su jefatura. Agrega a cada persona al suyo, salvo al {ref}`equipo directivo <usuarios-y-grupos-equipo-directivo>`.
 
 ### Desactiva o elimina una cuenta
 
@@ -120,6 +120,6 @@ sudo docker exec --user www-data nextcloud-aio-nextcloud grep 'Password of user'
 
 | Lo que ves | Qué hacer |
 |---|---|
-| Una jefatura no encuentra a una persona en «Cuentas» | La persona no está en el grupo de su sector o unidad. La administración la agrega. |
+| Una jefatura no encuentra a una persona en «Cuentas» | La persona no está en el grupo de su sector o unidad. La administración la agrega, salvo que sea del equipo directivo. |
 | Una persona nueva no ve las carpetas compartidas | Agrégala a «Todo el personal». |
 | Una persona cambió de cargo y sigue viendo lo del anterior | Le quedó el grupo de la categoría anterior. Quítalo, como explica {ref}`usuarios-y-grupos-cambio-de-cargo`. |
