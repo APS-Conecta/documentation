@@ -146,7 +146,7 @@ Desde `apps/eurooffice`:
 
 Para una sola prueba de navegador: `npx playwright test -g "from a public link"`.
 
-Cada pull request repite estas pruebas en los flujos de [`.github/workflows/`](https://github.com/APS-Conecta/eurooffice/tree/main/.github/workflows); las de PHP corren solo si cambian archivos de PHP o de `assets/`, y lo hacen con cada versión de la plataforma que admite `info.xml`.
+Cada pull request repite estas pruebas en los flujos de [`.github/workflows/`](https://github.com/APS-Conecta/eurooffice/tree/main/.github/workflows); las de PHPUnit corren solo si cambia uno de los archivos que lista `phpunit.yml`, y lo hacen con cada versión de la plataforma que admite `info.xml`.
 
 ## Publicar
 

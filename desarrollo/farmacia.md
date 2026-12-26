@@ -12,7 +12,7 @@ resumen: "Desarrollo de Farmacia: su diseño en breve y cómo preparar el entorn
 Farmacia es la lista de medicamentos del centro: qué hay, qué cobertura tiene y con qué precauciones se usa.
 No guarda datos de pacientes, cantidades ni vencimientos.
 
-Esta página describe la versión 0.17.2. Al escribirla, la rama `main` agregaba solo una copia más reciente de aps-common.
+Esta página describe la versión 0.17.2. Al escribirla, la rama `main` agregaba cambios sin publicar: un indicador de carga al abrir la aplicación y al guardar, descrito en `changelog.d/341.md`, y una copia más reciente de aps-common.
 
 ## Propósito y diseño
 

@@ -52,7 +52,7 @@ La base es la versión 6.2.1 del original, commit [`07493d0`](https://gitnet.fr/
 - **`js/`.** No se versiona: el empaquetador rechaza un repositorio que lo contenga.
 - **`package-lock.json`.** Instala siempre con `npm ci`. `npm install` mueve paquetes que el original fija.
 - **Un archivo nuevo de desarrollo en la raíz.** Si no tiene su línea en `.nextcloudignore`, llega a los establecimientos.
-- **Una aplicación sin categoría en la tienda.** El menú toma las aplicaciones de la lista de la plataforma. Las entradas especiales, como los sitios externos, tienen su propia regla en `AppRepository::getVisibleApps()`.
+- **Una entrada cuyo identificador no es el de su aplicación.** El menú muestra una aplicación instalada si su entrada se llama `<id>` o `<id>_index`. Cualquier otra, como la de un sitio externo, no aparece hasta que tiene su regla en `AppRepository::getVisibleApps()`.
 
 Los cambios visibles de cada versión están en {doc}`/proyecto/novedades/side_menu`.
 
@@ -123,7 +123,7 @@ Los pasos nombran `<base>`, la versión del original que trae el fork, y `<nueva
 5. Aplica el código sobre el del fork. Git marca los conflictos en los archivos:
 
    ```console
-   git diff upstream/v<base> upstream/v<nueva> -- lib src templates img package.json package-lock.json webpack.config.js webpack.rules.js | git apply --3way
+   git diff upstream/v<base> upstream/v<nueva> -- lib src templates img package.json package-lock.json webpack.config.js webpack.rules.js .eslintrc.js .prettierrc.json | git apply --3way
    ```
 
 6. Resuelve los conflictos con lo del original, sin perder los cambios de «Qué cambiamos».
@@ -144,7 +144,7 @@ Los pasos nombran `<base>`, la versión del original que trae el fork, y `<nueva
 
 1. Revisa la sintaxis de PHP: `find lib templates -name '*.php' -print0 | xargs -0 -n 1 php -l`. Sin PHP en tu equipo, córrela en la instancia: `docker exec -w /var/www/html/custom_apps/side_menu side-menu sh -c "find lib templates -name '*.php' -print0 | xargs -0 -n 1 php -l"`.
 2. Compila la interfaz: `npm ci --ignore-scripts && npm run build`.
-3. Empaqueta como lo hace cada pull request: `bash ../aps-github/scripts/pack-app.sh pack side_menu . ../dist`.
+3. Empaqueta como lo hace cada pull request: `rm -rf ../dist && bash ../aps-github/scripts/pack-app.sh pack side_menu . ../dist`.
 4. En la instancia, abre el menú con su botón y con `Ctrl+O`, busca una aplicación y entra en ella.
 5. Repite con cada forma del menú, que se elige en {guilabel}`Configuraciones de administración` › {guilabel}`Menú personalizado`, en una ventana ancha y en una angosta.
 6. Guarda un cambio en esa página y otro en la de tu cuenta, y recarga para ver que quedan.
