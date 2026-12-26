@@ -24,7 +24,21 @@ import yaml
 
 TOOLS = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(TOOLS))
+import github  # noqa: E402
 import upstreamlib as u  # noqa: E402
+
+# The lists of forms of the shared voice check, as its script holds them at 5e646ea. The tests read this copy; only
+# the tests of the download itself and the one of this copy's shape call DOWNLOAD.
+VOICE_CHECK = """\
+IMPERATIVES="Escriba Elija Revise Ingrese Seleccione Intente Recargue Avise Vuelva Agregue Cambie Descargue Suba
+Guarde Confirme Pida Haga Pulse Presione Espere Verifique Asegúrese Indique Contacte Introduzca Inténtelo
+Declare Quite Reclasifique Restaure Corrija Ponga Deje Cargue Dirija Acerque Toque Mire Escuche Finalice Marque
+Actualice Compruebe Convierta"
+NOUN_FORMS="Cierre"
+ENGLISH_FORMS="Complete Retire"
+"""
+DOWNLOAD = u.voice_check
+u.voice_check = lambda: VOICE_CHECK
 
 
 def load(name):
@@ -122,6 +136,9 @@ def run_main(main, argv):
             code = stop.code
     return code, out.getvalue()
 
+
+# A curl that reaches no host.
+UNREACHABLE = "#!/bin/bash\necho 'curl: (6) Could not resolve host: raw.githubusercontent.com' >&2\nexit 6\n"
 
 fidelity = load("upstream-fidelity")
 rebrand_check = load("rebrand-check")
@@ -502,12 +519,36 @@ class FidelityTest(unittest.TestCase):
                 found, _ = self.check(GOOD, catalog={k: usted for k in CATALOG})
                 self.assertFalse(any("not used verbatim" in f for f in found), found)
 
-    def test_an_unreachable_voice_check_stops_the_check(self):
-        # off_register reads the shared voice check's forms and nothing else: offline, the check stops
+    def test_a_host_that_refuses_every_try_leaves_the_other_tests_green(self):
+        u.usted_imperative.cache_clear()
+        with sandbox(curl=UNREACHABLE), mock.patch("time.sleep"):
+            # «actualice» is one of the recorded forms, «zarpe» only of off_register_from's host
+            self.assertEqual([u.off_register("Actualice."), u.off_register("Zarpe.")], [True, False])
+
+    def test_the_recorded_voice_check_has_the_shape_of_the_shared_one(self):
+        # the one test that asks the network: a single try, which spends none of the waits a CI job shares
+        with sandbox(), mock.patch.object(github, "WAITS", ()):
+            try:
+                shared = DOWNLOAD()
+            except SystemExit as stop:
+                if not github.REFUSED.search(str(stop)):
+                    raise
+                print(f"\n[test_upstream] the shape of VOICE_CHECK was not checked: {stop}", file=sys.stderr)
+                self.skipTest(str(stop))
+        recorded, pinned = ({name for name, words in u.VOICE_CHECK_LIST.findall(script) if re.fullmatch(r"[\w\s]+", words)}
+                            for script in (VOICE_CHECK, shared))
+        self.assertEqual(recorded, pinned, "record the lists of the shared voice check again in VOICE_CHECK")
+
+    def ask_the_host(self):
+        """off_register reads the forms with the build's own download for the rest of the test."""
+        self.enterContext(mock.patch.object(u, "voice_check", DOWNLOAD))
         u.usted_imperative.cache_clear()
         self.addCleanup(u.usted_imperative.cache_clear)
-        with (sandbox(curl="#!/bin/bash\necho 'curl: (6) Could not resolve host: raw.githubusercontent.com' >&2\nexit 6\n"),
-              mock.patch("time.sleep")):
+
+    def test_an_unreachable_voice_check_stops_the_check(self):
+        # off_register reads the shared voice check's forms and nothing else: offline, the check stops
+        self.ask_the_host()
+        with sandbox(curl=UNREACHABLE), mock.patch("time.sleep"):
             with self.assertRaises(SystemExit) as stop:
                 u.off_register("Escriba su nombre.")
         self.assertIn("cannot read the shared voice check", str(stop.exception))
@@ -535,8 +576,7 @@ class FidelityTest(unittest.TestCase):
             def log_message(self, *args):
                 pass
 
-        u.usted_imperative.cache_clear()
-        self.addCleanup(u.usted_imperative.cache_clear)
+        self.ask_the_host()
         with ThreadingHTTPServer(("127.0.0.1", 0), Host) as server:
             Thread(target=server.serve_forever, daemon=True).start()
             local = f"http://127.0.0.1:{server.server_port}"

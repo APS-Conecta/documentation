@@ -1125,19 +1125,24 @@ REGISTER = re.compile(r"\b(?:usted|ud\.|vosotr[oa]s|vuestr[oa]s?)(?!\w)", re.I)
 _FOLD = str.maketrans("áéíóúÁÉÍÓÚ", "aeiouAEIOU")
 _PRONOUNS = r"(?:me|nos|se|les?|los?|las?)"
 VOICE_CHECK_CALLER = ROOT / ".github" / "workflows" / "aps-voice-check.yml"
+VOICE_CHECK_LIST = re.compile(r'^([A-Z_]+)="([^"]*)"', re.M)  # a list of forms in that script: its name and its words
+
+
+def voice_check() -> str:
+    """APS-Conecta/.github scripts/voice-check.sh at the commit VOICE_CHECK_CALLER pins. A build that cannot fetch
+    that script, after a few tries, stops: no copy stands in for it."""
+    sha = yaml.safe_load(VOICE_CHECK_CALLER.read_text(encoding="utf-8"))["jobs"]["voice"]["uses"].rsplit("@", 1)[1]
+    url = f"https://raw.githubusercontent.com/APS-Conecta/.github/{sha}/scripts/voice-check.sh"
+    if (script := run("curl", "-sSfL", "--max-time", "20", url)).returncode != 0:
+        raise SystemExit(f"upstreamlib: cannot read the shared voice check at {url}: {script.stderr.strip()}")
+    return script.stdout
 
 
 @lru_cache(maxsize=1)
 def usted_imperative() -> re.Pattern:
     """The formal imperatives of the shared voice check, accents folded: an IMPERATIVES or ENGLISH_FORMS word alone or
-    with pronouns joined, a NOUN_FORMS word only with them, read from APS-Conecta/.github scripts/voice-check.sh at
-    the commit VOICE_CHECK_CALLER pins. A build that cannot fetch that script, after a few tries, stops: no copy
-    stands in for it."""
-    sha = yaml.safe_load(VOICE_CHECK_CALLER.read_text(encoding="utf-8"))["jobs"]["voice"]["uses"].rsplit("@", 1)[1]
-    url = f"https://raw.githubusercontent.com/APS-Conecta/.github/{sha}/scripts/voice-check.sh"
-    if (script := run("curl", "-sSfL", "--max-time", "20", url)).returncode != 0:
-        raise SystemExit(f"upstreamlib: cannot read the shared voice check at {url}: {script.stderr.strip()}")
-    forms = {k: v.translate(_FOLD).lower().split() for k, v in re.findall(r'^([A-Z_]+)="([^"]*)"', script.stdout, re.M)}
+    with pronouns joined, a NOUN_FORMS word only with them."""
+    forms = {k: v.translate(_FOLD).lower().split() for k, v in VOICE_CHECK_LIST.findall(voice_check())}
     verbs, nouns = "|".join(forms["IMPERATIVES"] + forms["ENGLISH_FORMS"]), "|".join(forms["NOUN_FORMS"])
     return re.compile(rf"\b(?:(?:{verbs}){_PRONOUNS}*|(?:{nouns}){_PRONOUNS}+)\b", re.I)
 
