@@ -4,7 +4,7 @@ esqueleto: contratos
 audiencia: desarrollo
 apps: [gestion-aio, side_menu]
 perfil: Desarrolladores
-version: Custom Menu 6.2.2
+version: Custom Menu 6.2.3
 resumen: "Desarrollo del menú de la suite: qué cambia el fork, cómo traer lo nuevo del original y cómo preparar, cambiar, probar, publicar y corregir la aplicación."
 ---
 # side_menu
@@ -12,7 +12,7 @@ resumen: "Desarrollo del menú de la suite: qué cambia el fork, cómo traer lo 
 Custom Menu es el menú de aplicaciones que se abre arriba a la izquierda.
 Es un fork: el original es [deblan/side_menu](https://gitnet.fr/deblan/side_menu), de Simon Vieille.
 
-Esta página describe la rama `main`. La última versión publicada, 6.2.2, parte del original 6.2.0 y trae la interfaz ya compilada en el repositorio. `main` parte del original 6.2.1, compila la interfaz desde `src/` y corrige el botón, el foco y el interruptor del menú; esos cambios sin publicar están en [`changelog.d/`](https://github.com/APS-Conecta/side_menu/tree/main/changelog.d).
+Esta página describe la versión 6.2.3. Parte del original 6.2.1 y compila la interfaz desde `src/`.
 
 ## Propósito y diseño
 
