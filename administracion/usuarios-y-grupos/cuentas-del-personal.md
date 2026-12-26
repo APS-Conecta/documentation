@@ -48,7 +48,7 @@ El cargo son dos grupos, el del cargo y el de su categoría. Quita los dos: la c
 1. En {guilabel}`Cuentas`, busca a la persona y presiona {guilabel}`Editar`.
 2. En {guilabel}`Miembro de los siguientes grupos`, quita el grupo del cargo anterior, como «Jefe/a de Apoyo Clínico», y el de su categoría, como «Jefaturas».
 3. Agrega el grupo del cargo nuevo y el de su categoría.
-4. Si cambió de sector o unidad, quita el grupo del equipo anterior y agrega el del nuevo.
+4. Si cambió de sector o unidad, quita el grupo del equipo anterior y agrega el del nuevo. Si pasa al {ref}`equipo directivo <usuarios-y-grupos-equipo-directivo>`, quita el grupo de su equipo y no agregues otro.
 5. Presiona {guilabel}`Guardar` y, cuando la suite lo pida, escribe tu contraseña.
 
 «Todo el personal» no cambia.

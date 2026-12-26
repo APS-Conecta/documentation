@@ -82,7 +82,7 @@ Si el motivo dice que AIO desactivó la búsqueda de texto completo, o si el pas
 **Si cambias uno de estos ajustes** o el nombre de un grupo, la suite conserva tu cambio, también al actualizarse, con estas excepciones:
 
 - Los ajustes de seguridad y la marca {ref}`vuelven en cada actualización <aprovisionamiento-vuelven>`.
-- `maintenance_window_start` vuelve al valor de la tabla cada vez que se inicia el contenedor de Nextcloud.
+- `maintenance_window_start` y `av_infected_action` vuelven al valor de la tabla cada vez que se inicia el contenedor de Nextcloud.
 - `0013-sessions` se ejecuta una sola vez: la duración de sesión que definas después se conserva.
 - Un grupo de `0011-groups` que eliminas vuelve en la próxima actualización, vacío y con el nombre que le da la suite; al ejecutar de nuevo el comando de instalación, el Provisionador vuelve a agregar solo las cuentas de cargo y de servicio que le corresponden.
 
