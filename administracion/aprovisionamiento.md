@@ -127,8 +127,8 @@ Un paso que configura una aplicación la obtiene con `steps.apps.ensure`, que la
 
 ### Lo que declara el asistente
 
-Los pasos leen lo que el operador declaró en el {doc}`asistente </administracion/instalar-gestion-aio>`, tal como estaba al presionar «Instalar» o «Reintentar»: el establecimiento buscado en el registro DEIS en «Centro», con su nombre, su nombre corto, su código, su tipo, su comuna y su zona horaria; los sectores y programas de «Equipos» y el personal de su planilla; el disco de archivos y el destino de las copias de «Almacenamiento», y las aplicaciones opcionales e «IA» de «Revisar».
-Un equipo es un sector o un programa escrito en «Equipos»: «Norte», «Sector Norte» y «sector norte» son un mismo equipo, Sector Norte, con el identificador `sector-norte` y la carpeta `Sectores/Sector Norte`; «Cardiovascular» y «Programa Cardiovascular» son `prog-cardiovascular`, en `Programas/Cardiovascular`.
+Los pasos leen lo que el operador declaró en el {doc}`asistente </administracion/instalar-gestion-aio>`, tal como estaba al presionar «Instalar» o «Reintentar»: el establecimiento buscado en el registro DEIS en «Centro», con su nombre, su nombre corto, su código, su tipo, su comuna y su zona horaria; los sectores, programas y unidades de «Equipos» y el personal de su planilla; el disco de archivos y el destino de las copias de «Almacenamiento», y las aplicaciones opcionales e «IA» de «Revisar».
+Un equipo es un sector, un programa o una unidad de «Equipos»: «Norte», «Sector Norte» y «sector norte» son un mismo equipo, Sector Norte, con el identificador `sector-norte` y la carpeta `Sectores/Sector Norte`; «Cardiovascular» y «Programa Cardiovascular» son `prog-cardiovascular`, en `Programas/Cardiovascular`; «Dental» es `unidad-dental`, en `Unidades/Dental`.
 
 ### Cierre y actualización
 
