@@ -228,5 +228,5 @@ Solo una persona administradora de la organización puede crear la etiqueta.
 | No hay cifras REM en la instancia | Sigue «Ver cifras en la instancia». |
 | Una ruta que existe en el código responde 404 | Los procesos web guardan las rutas anteriores. Corre `make instance-up` otra vez. |
 | «aps-common not found at …» | Falta el repositorio vecino. Clónalo junto a `estadistica`, como dice el inicio rápido. |
-| «Si este mensaje no desaparece, la aplicación no pudo cargar: avisa al administrador.» | Falta la interfaz compilada. Corre `npm run build`. |
+| Tras 20 segundos, una línea dice que «Estadística» no se pudo cargar | Falta la interfaz compilada. Corre `npm run build`. |
 | La instancia quedó en mal estado | Corre `make instance-clean` y `make instance-up`. |
