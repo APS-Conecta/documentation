@@ -5,8 +5,9 @@
 
 A guide is behind when the suite's latest release brings a later version of its app than the one the guide was followed
 on: a centre only has what its suite brings, so a newer release of the app is shown but puts no guide behind. A guide
-whose `version` cannot be read, or whose app does not answer, is listed as not checked. The run stops when the suite
-does not answer.
+whose `version` cannot be read, or whose app does not answer or is not named in the suite's `aps/pins.json`, is listed
+as not checked. A suite release without that file brings each app's newest release. The run stops when the suite does
+not answer.
 
     python3 tools/guide-review.py            prints the list
     python3 tools/guide-review.py --issue    also writes it to the workflow's open issue, or opens one
@@ -94,8 +95,8 @@ def review(root: Path) -> tuple[bool, str]:
     tag = github.releases(SUITE)[-1]["tag_name"]
     latest = {repo: newest(repo) for repo in {repo for *_, apps in pages for repo, *_ in apps} - {SUITE}}
     latest[SUITE] = nextcloud(tag)
-    # a release without the file, or an app it does not name: the suite installs the app's newest release
-    pins = json.loads(suite_file("aps/pins.json", tag) or "{}")
+    # a release without the file installs each app's newest; an app that the file does not name is not checked
+    pins = json.loads(suite_file("aps/pins.json", tag) or "null")
     behind, unchecked = "", ""
     for page, version, apps in pages:
         if not apps:
@@ -105,7 +106,13 @@ def review(root: Path) -> tuple[bool, str]:
             if latest[repo] is None:
                 unchecked += f"- `{page}`: {name} {followed}, no release of {repo} was read\n"
                 continue
-            brings = pins.get(f"{github.ORG}/{repo}", latest[repo]).removeprefix("v")
+            if pins is None or repo == SUITE:  # the file never names the suite itself
+                brings = latest[repo]
+            elif pin := pins.get(f"{github.ORG}/{repo}"):
+                brings = pin.removeprefix("v")
+            else:
+                unchecked += f"- `{page}`: {name} {followed}, the suite's `aps/pins.json` does not name {repo}\n"
+                continue
             if order(followed) < order(brings):
                 newer = f" (newest release: {latest[repo]})" if latest[repo] != brings else ""
                 late.append(f"{name} {followed}, the suite brings {brings}{newer}")
@@ -113,7 +120,7 @@ def review(root: Path) -> tuple[bool, str]:
             behind += f"- `{page}`: {'; '.join(late)}\n"
     text = (f"These guides were followed on an older version than the one the suite {tag} brings. Follow each one on"
             f" that version, correct it and write the version in its `version`.\n\n{behind}" if behind
-            else f"No guide is behind the suite {tag}.\n")
+            else f"No checked guide is behind the suite {tag}.\n")
     return bool(behind), text + (f"\nNot checked:\n\n{unchecked}" if unchecked else "")
 
 

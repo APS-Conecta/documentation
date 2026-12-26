@@ -119,7 +119,7 @@ class GuideReviewTest(unittest.TestCase):
             "no version": {"usuario/ia": "---\ntipo: guia\napps: [ia]\n---\n# IA\n\nversion: 0.1\n"},
         }.items():
             with self.subTest(case):
-                self.assertIn("No guide is behind", self.review(pages, issue=True))
+                self.assertIn("No checked guide is behind", self.review(pages, issue=True))
                 self.assertEqual(self.writes(), [])
 
     def test_versions_compare_as_numbers(self):
@@ -128,7 +128,7 @@ class GuideReviewTest(unittest.TestCase):
 
     def test_an_open_issue_of_an_earlier_month_is_updated(self):
         opened = {OPEN: [{"number": 7, "title": "Another issue"}, {"number": 9, "title": review.TITLE}]}
-        for pages, said in ((BEHIND, BEHIND_LINE), (CURRENT, "No guide is behind")):
+        for pages, said in ((BEHIND, BEHIND_LINE), (CURRENT, "No checked guide is behind")):
             with self.subTest(said):
                 self.review(pages, opened, issue=True)
                 (call,) = self.writes()
@@ -148,6 +148,17 @@ class GuideReviewTest(unittest.TestCase):
                 self.assertIn("usuario/farmacia.md", listed)
                 self.assertNotIn("totem", listed)
                 self.assertIn("- `usuario/totem.md`: Tótem 0.4.0, no release of totem was read\n", unchecked)
+
+    def test_none_behind_does_not_call_an_app_that_was_not_checked_up_to_date(self):
+        printed = self.review({"usuario/totem": guide(["totem"], "Tótem 0.4.0")}, {releases("totem"): "refused"})
+        self.assertEqual(printed, "No checked guide is behind the suite v1.5.0.\n\nNot checked:\n\n"
+                                  "- `usuario/totem.md`: Tótem 0.4.0, no release of totem was read\n")
+
+    def test_an_app_the_suite_does_not_pin_is_not_checked(self):
+        printed = self.review(BEHIND, suite_file("aps/pins.json", json.dumps({"APS-Conecta/totem": "v0.5.2"})))
+        self.assertNotIn("the suite brings", printed)
+        self.assertIn("- `usuario/farmacia.md`: Farmacia 0.16.0, the suite's `aps/pins.json` does not name farmacia\n",
+                      printed.split("Not checked")[1])
 
     def test_each_app_is_asked_once(self):
         self.review(BEHIND | {"administracion/farmacia": BEHIND["usuario/farmacia"]})
@@ -174,7 +185,7 @@ class GuideReviewTest(unittest.TestCase):
         self.assertIn("Nextcloud Server 34.0.5, the suite brings 34.0.7\n", self.review(pages))
         base = suite_file(IMAGE, "FROM aio-nextcloud\n")  # the suite's image keeps the Nextcloud of AIO's
         aio = suite_file("Containers/nextcloud/Dockerfile", "ENV NEXTCLOUD_VERSION=34.0.5\n")
-        self.assertIn("No guide is behind", self.review(pages, base | aio))
+        self.assertIn("No checked guide is behind", self.review(pages, base | aio))
         self.assertIn("Not checked", self.review(pages, base))
 
     def test_a_suite_without_pins_brings_each_app_at_its_newest(self):
