@@ -4,7 +4,7 @@ esqueleto: contratos
 audiencia: desarrollo
 apps: [estadistica]
 perfil: Desarrolladores
-version: Estadística 0.6.0
+version: Estadística 0.6.1
 resumen: "Desarrollo de Estadística: su diseño en breve y cómo preparar el entorno, cambiar, probar, publicar y corregir una falla."
 ---
 # estadistica
@@ -14,7 +14,7 @@ Lee las planillas que llena el centro y, en los meses sin planilla, lo que publi
 
 Guarda solo cifras sumadas y, del REM, solo las del centro configurado. Rechaza entera la planilla de otro establecimiento. Rechaza también un archivo de FONASA con una columna de más, y un Archivo de la unidad con un RUT o con una columna de datos personales, como el nombre o el teléfono.
 
-Esta página describe la versión 0.6.0. Al escribirla, la rama `main` agregaba dos correcciones ([`changelog.d/`](https://github.com/APS-Conecta/estadistica/tree/main/changelog.d)), copias nuevas de aps-common y `NOVEDADES.md`, que hoy se exige para publicar.
+Esta página describe la versión 0.6.1.
 
 ## Propósito y diseño
 
@@ -101,7 +101,6 @@ Los cambios visibles de cada versión están en {doc}`/proyecto/novedades/estadi
 
 - La población de FONASA se carga a mano una vez al año, y da el denominador solo a tramos de edad enteros ([ADR-0007](https://github.com/APS-Conecta/estadistica/blob/main/docs/adr/0007-piv-is-uploaded-and-pro-rated.md)).
 - Las metas 2026 usan los pesos de 2025, y las Metas II y VI se leen con un criterio propio ([ADR-0008](https://github.com/APS-Conecta/estadistica/blob/main/docs/adr/0008-metas-are-a-yearly-seed.md)).
-- La 0.6.0 confía en el tamaño que un Excel declara de sí mismo. `main` ya rechaza el que se expande más de lo declarado.
 
 Sus rutas, ajustes y trabajos declarados:
 
@@ -228,5 +227,5 @@ Solo una persona administradora de la organización puede crear la etiqueta.
 | No hay cifras REM en la instancia | Sigue «Ver cifras en la instancia». |
 | Una ruta que existe en el código responde 404 | Los procesos web guardan las rutas anteriores. Corre `make instance-up` otra vez. |
 | «aps-common not found at …» | Falta el repositorio vecino. Clónalo junto a `estadistica`, como dice el inicio rápido. |
-| «Si este mensaje no desaparece, la aplicación no pudo cargar: avisa al administrador.» | Falta la interfaz compilada. Corre `npm run build`. |
+| Tras 20 segundos, una línea dice que «Estadística» no se pudo cargar | Falta la interfaz compilada. Corre `npm run build`. |
 | La instancia quedó en mal estado | Corre `make instance-clean` y `make instance-up`. |
