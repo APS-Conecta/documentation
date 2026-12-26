@@ -28,6 +28,19 @@ Lo que un atacante busca es una cuenta del personal, un enlace público sin cont
 | Aplicaciones propias y forks verificadas | La imagen de la suite | Una aplicación propia o fork viene en la imagen, en la versión que fija la suite. Su publicación se verifica al construir la imagen, antes de desempaquetarla: la clave de aplicaciones firmó sus sumas SHA256, que incluyen la del tarball. Una aplicación de tienda llega de la tienda abierta de {vendor}`Nextcloud`, como en {vendor}`Nextcloud` sin modificar. |
 | Archivo de contraseñas | Paso «Archivo de contraseñas» | La primera contraseña del administrador de la suite, la frase de paso de AIO, la contraseña de cifrado de su copia de seguridad y la primera contraseña de cada cuenta que crea la instalación quedan en `/var/lib/aps-conecta/provisionador/contrasenas.txt`, que solo `root` lee; el asistente lo entrega en «Listo». |
 
+Cada actualización de la suite vuelve a poner estos ajustes, aunque alguien los haya cambiado:
+
+- el inicio de sesión sin «Recordarme»;
+- el registro de auditoría;
+- el antivirus, que borra los archivos infectados que encuentra;
+- la marca, con `survey_client` y `nextcloud_announcements` deshabilitadas.
+
+«Configuraciones de administración → Registros» nombra los que volvió a poner, salvo el del antivirus. Los demás ajustes que cambies se conservan, con {ref}`pocas excepciones <aprovisionamiento-cambios>`.
+
+:::{note}
+La versión 1.4.0 vuelve a escribir todos los ajustes de la instalación cada vez que ejecutas su comando, y el registro no lo dice. Además, fija `session_lifetime` en `900` y `session_keepalive` en `false`: una sesión sin uso se cierra a los 15 minutos. No tiene el comando `aps_suite:steps`.
+:::
+
 ### La sesión en un computador compartido
 
 La suite no cierra ninguna sesión por tiempo. Mientras una de sus páginas siga abierta, la sesión sigue activa, aunque no haya nadie frente al computador.
@@ -79,4 +92,4 @@ La instalación deja todo así, pero su comprobación final no revisa estos valo
 
 | Lo que se ve | Qué significa | Qué hacer |
 |---|---|---|
-| Un valor de la salida difiere del que indica la verificación | Alguien lo cambió después de «Listo» | Volver a escribir el valor con `occ`, con el mismo comienzo del comando del paso 1, porque una actualización conserva el cambio: `config:system:set remember_login_cookie_lifetime --type=integer --value=0`, `config:system:delete <clave>` para `session_lifetime` y `session_keepalive`, `app:enable admin_audit` y `config:app:set core backgroundjobs_mode --value=cron`. `maintenance_window_start` vuelve solo a `1` cada vez que se inicia el contenedor de Nextcloud. La próxima actualización de la suite deshabilita de nuevo `nextcloud_announcements` y `survey_client`; para no esperarla, `app:disable <aplicación>`. |
+| Un valor de la salida difiere del que indica la verificación | Alguien lo cambió después de «Listo» | Si es `remember_login_cookie_lifetime`, `admin_audit`, `nextcloud_announcements` o `survey_client`, vuelve solo en la próxima actualización de la suite. Para no esperarla, ejecuta `aps_suite:steps` con el mismo comienzo del comando del paso 1. `maintenance_window_start` vuelve solo a `1` cada vez que se inicia el contenedor de Nextcloud. Una actualización conserva el cambio en los demás: corrígelos con el mismo comienzo y `config:system:delete <clave>`, para `session_lifetime` y `session_keepalive`, o `config:app:set core backgroundjobs_mode --value=cron`. |

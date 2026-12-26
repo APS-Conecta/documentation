@@ -141,6 +141,8 @@ Cada equipo tendrá una carpeta compartida y una cuenta de jefatura. Después de
 
 Las filas grises son las cuentas de cargo: dirección, subdirección y jefaturas. No las cambies. Cada puesto tiene un solo titular, su cuenta: quien lo ocupa va además en su propia fila, con el cargo de su profesión.
 
+Deja vacío «Sector o unidad» en las personas del equipo directivo: quienes ocupan la dirección y la subdirección, y Secretario/a de Dirección. La jefatura de un sector o unidad podría cambiar su contraseña.
+
 {ref}`La planilla del personal <usuarios-y-grupos-planilla>` detalla las columnas y los cargos, y cómo corregirla o retirar a alguien.
 
 (instalar-gestion-aio-almacenamiento)=
@@ -259,6 +261,7 @@ Si necesitas ayuda, {doc}`/proyecto/resolver-un-problema` dice cómo pedirla. El
 | «Error: no se pudo iniciar el contenedor maestro. …» | Libera los puertos 80, 8080 y 8443 y repite el comando. |
 | «Este enlace ya se usó o fue reemplazado. …» | Repite el comando y abre el enlace nuevo. |
 | «La dirección … ya está en uso por otra instalación. …» | {ref}`Pide que liberen la dirección <instalar-gestion-aio-liberar>`. |
+| «Línea …: «Secretario/a de Dirección» es un cargo del equipo directivo y no va en un sector o unidad, porque su jefatura podría cambiar la contraseña de esta persona. Deja vacía la columna «Sector o unidad».» | Borra el sector o la unidad de esa línea de la planilla y súbela de nuevo. |
 | Un disco aparece como «No disponible» | Lee el motivo bajo su nombre. Necesita espacio libre y formato ext4, xfs o btrfs; uno USB sirve solo para las copias. |
 | Falta un disco en {guilabel}`Almacenamiento` | Si está cifrado, desbloquéalo; si es LVM o RAID, actívalo. Después vuelve a abrir el paso. |
 | «El modelo … que publica Ollama ya no es el que fija esta versión de APS Conecta Gestión, …» | Desmarca «IA» para terminar la instalación y contacta a APS Conecta. |

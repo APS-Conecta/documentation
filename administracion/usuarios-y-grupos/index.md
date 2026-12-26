@@ -60,7 +60,7 @@ La gestión incluye eliminar: con solo leer y escribir, una carpeta admite agreg
 Las cuentas son locales de la plataforma: los pasos «Cuentas de cargo» y «Cuentas del personal» del Provisionador las crean con `occ user:add`. Las páginas de LDAP y de OpenID Connect de esta sección describen integraciones que la instalación no configura.
 
 - **Cuentas de cargo.** El paso «Cuentas de cargo» crea una cuenta por puesto: `director`, `subdirector`, una jefatura por cada unidad que «Equipos» declara (`jefe.some`, `jefe.farmacia` y `jefe.<unidad>`, como `jefe.dental`, para el resto), una por sector (`jefe.<sector>`, como `jefe.norte`) y una por programa (`jefe.<programa>`). Cada una entra a su cargo, a `cat-jefaturas` y a `all-staff`, y la jefatura de un sector o de una unidad también a su grupo de equipo. `director` y `subdirector` administran `all-staff`; la jefatura de un sector o de una unidad, solo su grupo de equipo; la de un programa, ningún grupo.
-- **Personas.** El paso «Cuentas del personal» crea la cuenta de cada persona de {ref}`la planilla <usuarios-y-grupos-planilla>` y la pone en `all-staff`, en su cargo y la categoría de este, y en su grupo de equipo. La que lleva «sí» en «Primer administrador» entra además al grupo `admin`.
+- **Personas.** El paso «Cuentas del personal» crea la cuenta de cada persona de {ref}`la planilla <usuarios-y-grupos-planilla>` y la pone en `all-staff`, en su cargo y la categoría de este, y en su grupo de equipo. El equipo directivo va {ref}`sin sector ni unidad <usuarios-y-grupos-equipo-directivo>`. La que lleva «sí» en «Primer administrador» entra además al grupo `admin`.
 - **Credenciales.** La instalación genera la primera contraseña de cada cuenta que crea y el archivo de contraseñas la guarda en `/var/lib/aps-conecta/provisionador/contrasenas.txt`, que solo `root` lee; el asistente lo entrega en «Listo». Una cuenta conserva su primera contraseña: una nueva ejecución o un nombre nuevo no la cambian. Una persona cuya cuenta ya existía conserva su contraseña y no aparece en el archivo.
 
 (usuarios-y-grupos-planilla)=
@@ -68,13 +68,17 @@ Las cuentas son locales de la plataforma: los pasos «Cuentas de cargo» y «Cue
 
 En «Equipos», el asistente entrega un libro de Excel hecho para el establecimiento. Su hoja «Instrucciones» explica cada columna con un ejemplo, y «Personal» recibe una persona por fila, debajo de las filas grises.
 
+:::{note}
+La planilla de la versión 1.4.0 no tiene filas grises ni la columna «Sector o unidad».
+:::
+
 | Columna | Qué escribir |
 |---|---|
 | «Usuario» | Hasta 64 caracteres: minúsculas sin tildes, números, puntos y guiones. Comienza con una letra o un número y no se repite. |
 | «Nombre» y «Apellidos» | Juntos, hasta 64 caracteres. |
 | «Correo» | Opcional. |
 | «Cargo» | Uno de la lista, o vacío. |
-| «Sector o unidad» | Uno de la lista: donde trabaja la persona. Vacío si no trabaja en ninguno. Los programas no aparecen. |
+| «Sector o unidad» | Uno de la lista: donde trabaja la persona. Vacío si no trabaja en ninguno o es del equipo directivo. Los programas no aparecen. |
 | «Primer administrador» | «sí» en una sola persona. |
 
 **Las filas grises.** La hoja comienza con una fila gris por cada cuenta de cargo, con su usuario y su cargo. No se cambian. Cada puesto tiene un solo titular, su cuenta, así que ninguna persona puede llevar esos cargos: «Director/a de» más el tipo de establecimiento, como «Director/a de CESFAM», Subdirector/a Médico o Jefe Técnico, Jefe/a de Sector (Gestión MAIS), Jefe/a de SOME, Jefe/a de Farmacia (Director/a Técnico/a), Jefe/a de Unidad y Jefe/a de Programa. Quien ocupa el puesto va en su propia fila, con el cargo de su profesión.
@@ -87,6 +91,13 @@ La lista de «Cargo» ofrece los demás:
 | Clínicos | Médico General / de Familia, Cirujano Dentista, Químico/a Farmacéutico/a, Enfermera/o, Matrona/Matrón, Kinesiólogo/a, Psicólogo/a, Trabajador/a Social, Nutricionista, Terapeuta Ocupacional, Fonoaudiólogo/a, Tecnólogo/a Médico/a, Educador/a de Párvulos, Profesor/a de Educación Física, Gestor/a Comunitario/a, Médico/a Oftalmólogo/a |
 | Técnicos | TENS – Procedimientos / Vacunatorio, TENS – Farmacia / PNAC, TONS (Técnico en Odontología), Podólogo/a, Técnico/a en Rehabilitación, Facilitador/a Intercultural, Técnico/a de Salud |
 | Administrativos | Administrativo SOME, Encargado/a OIRS, Encargado/a de Estadística (REM), Conductor (Ambulancia / Traslado), Auxiliar de Servicio, Informático/a (Soporte TI), Recursos Humanos, Abastecimiento y Finanzas, Secretario/a de Dirección, Guardia de Seguridad |
+
+(usuarios-y-grupos-equipo-directivo)=
+**El equipo directivo va sin sector ni unidad.** Son quienes ocupan la dirección y la subdirección, y Secretario/a de Dirección. La jefatura de un sector o unidad administra las cuentas de su grupo, así que podría cambiar la contraseña de estas personas.
+
+- La planilla rechaza a Secretario/a de Dirección con un sector o unidad. A quienes ocupan la dirección y la subdirección no los reconoce, porque van con el cargo de su profesión: deja tú la columna vacía.
+- Quien ya estaba en un sector o unidad sigue ahí. Al actualizar con el comando de instalación, quienes administran la suite reciben la notificación «Hay personas del equipo directivo en un sector o unidad», con las que tienen un cargo directivo en la suite. Tampoco reconoce a las que van con el cargo de su profesión. No se repite mientras sigan en los mismos grupos. La actualización nocturna no la envía.
+- En «Cuentas», la administración todavía puede agregar a una de estas personas al grupo de un sector o unidad, y nada lo impide. Desde entonces, su jefatura puede cambiarle la contraseña. {ref}`Quítale ese grupo <usuarios-y-grupos-cambio-de-cargo>` para evitarlo.
 
 **Subirla.** Guarda el libro como Excel (.xlsx), o la hoja «Personal» como CSV delimitado por «;». Si tiene errores, el asistente los nombra por línea y no carga a nadie. Los usuarios `admin` y los de las cuentas de cargo están reservados.
 
