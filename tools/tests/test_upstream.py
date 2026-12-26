@@ -123,6 +123,9 @@ def run_main(main, argv):
     return code, out.getvalue()
 
 
+# A curl that reaches no host.
+UNREACHABLE = "#!/bin/bash\necho 'curl: (6) Could not resolve host: raw.githubusercontent.com' >&2\nexit 6\n"
+
 fidelity = load("upstream-fidelity")
 rebrand_check = load("rebrand-check")
 
@@ -502,12 +505,17 @@ class FidelityTest(unittest.TestCase):
                 found, _ = self.check(GOOD, catalog={k: usted for k in CATALOG})
                 self.assertFalse(any("not used verbatim" in f for f in found), found)
 
+    def test_a_host_that_refuses_every_try_leaves_the_other_tests_green(self):
+        u.usted_imperative.cache_clear()
+        with sandbox(curl=UNREACHABLE), mock.patch("time.sleep"):
+            # «actualice» is one of the recorded forms, «zarpe» only of off_register_from's host
+            self.assertEqual([u.off_register("Actualice."), u.off_register("Zarpe.")], [True, False])
+
     def test_an_unreachable_voice_check_stops_the_check(self):
         # off_register reads the shared voice check's forms and nothing else: offline, the check stops
         u.usted_imperative.cache_clear()
         self.addCleanup(u.usted_imperative.cache_clear)
-        with (sandbox(curl="#!/bin/bash\necho 'curl: (6) Could not resolve host: raw.githubusercontent.com' >&2\nexit 6\n"),
-              mock.patch("time.sleep")):
+        with sandbox(curl=UNREACHABLE), mock.patch("time.sleep"):
             with self.assertRaises(SystemExit) as stop:
                 u.off_register("Escriba su nombre.")
         self.assertIn("cannot read the shared voice check", str(stop.exception))
