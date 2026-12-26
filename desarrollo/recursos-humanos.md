@@ -12,7 +12,13 @@ resumen: "Desarrollo de Recursos Humanos: su diseño en breve y cómo preparar e
 Recursos Humanos es el registro oficial del feriado legal, los días administrativos y los demás permisos del personal, según la Ley 19.378.
 Una persona pide sus días, su jefatura directa decide y Recursos Humanos registra: solo entonces cambia el saldo.
 
-Esta página describe la versión 0.4.0. Al escribirla, la rama `main` agregaba dos cambios sin publicar: la vista previa de «Carga inicial» nombra la jefatura que cambia, y cada tarea en segundo plano vuelve a leer los días feriados. Además, `main` exige para publicar la sección de la versión en `NOVEDADES.md`.
+Esta página describe la versión 0.4.0. Al escribirla, la rama `main` agregaba estos cambios sin publicar:
+
+- La vista previa de «Carga inicial» nombra la jefatura que cambia.
+- Cada tarea en segundo plano vuelve a leer los días feriados.
+- La descarga de la planilla de respaldo termina completa aunque la aplicación la vuelva a escribir mientras tanto.
+- La instancia desechable usa el puerto 8086, y `make` escribe en el clon a nombre de quien lo ejecuta.
+- Para publicar, la versión necesita su sección en `NOVEDADES.md`.
 
 ## Propósito y diseño
 
@@ -116,7 +122,7 @@ La instancia empieza con una sola cuenta, `admin`, sin cargos ni carpeta de resp
    docker compose -f compose.dev.yaml -p recursos-humanos-dev exec --user www-data -e OC_PASS=Clave-de-ejemplo-1 nextcloud php occ user:add --password-from-env --display-name "Camila Rojas" camila
    ```
 
-6. Entra en `http://localhost:8094` con `admin` y `admin`, y abre Recursos Humanos.
+6. Entra en `http://localhost:8086` con `admin` y `admin`, y abre Recursos Humanos.
 7. En {guilabel}`Personal`, selecciona a Camila Rojas.
 8. Presiona {guilabel}`Corregir fecha de ingreso`.
 9. Escribe una de hace más de un año, para que tenga feriado legal, y un motivo.
@@ -223,8 +229,8 @@ Si la falla es de una tarea automática, ejecútala de inmediato con su orden, p
 | Lo que ves | Qué hacer |
 |---|---|
 | «aps-common not found at …» | Falta el repositorio vecino. Clónalo junto a `recursos-humanos`. |
-| «Permission denied» en `make aps-sync` o `make aps-drift` | Las pruebas dejaron archivos de `vendor/` a nombre de `root`. Corre `sudo chown -R "$USER" vendor`. |
-| «port is already allocated» al levantar la instancia | Otro programa usa el puerto 8094, como la instancia de Tótem. Corre `export DEV_PORT=8095`, levántala otra vez y entra por ese puerto. |
+| «Permission denied» en `make aps-sync` o `make aps-drift` | El clon guarda archivos de `root` en `vendor/`, de cuando `make` los escribía a ese nombre. `make` escribe como quien lo ejecuta, así que basta con correr una vez `sudo chown -R "$USER" vendor`. |
+| «port is already allocated» al levantar la instancia | Otro programa usa el puerto 8086. Corre `export DEV_PORT=8095`, levántala otra vez y entra por ese puerto. |
 | «Si este mensaje no desaparece, «Recursos Humanos» no pudo cargar: avisa al administrador.» | Falta la interfaz compilada. Corre `npm run build`. |
 | `git status` muestra cambios en `seeds/rule-versions.json` que no hiciste | Se interrumpió `RecountOfferTest`, que escribe en ese archivo. Corre `git checkout seeds/rule-versions.json`. |
 | La planilla de respaldo no se reescribe | Falta la carpeta, o nadie tiene el cargo Recursos Humanos. Si reiniciaste el contenedor, corre `make instance-up`, que vuelve a lanzar el proceso que la escribe. |

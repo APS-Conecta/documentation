@@ -4,7 +4,7 @@ esqueleto: contratos
 audiencia: desarrollo
 apps: [farmacia]
 perfil: Desarrolladores
-version: Farmacia 0.17.1
+version: Farmacia 0.17.2
 resumen: "Desarrollo de Farmacia: su diseño en breve y cómo preparar el entorno, cambiar, probar, publicar y corregir una falla."
 ---
 # farmacia
@@ -12,7 +12,7 @@ resumen: "Desarrollo de Farmacia: su diseño en breve y cómo preparar el entorn
 Farmacia es la lista de medicamentos del centro: qué hay, qué cobertura tiene y con qué precauciones se usa.
 No guarda datos de pacientes, cantidades ni vencimientos.
 
-Esta página describe la versión 0.17.1; al escribirla, la rama `main` estaba en ese mismo commit.
+Esta página describe la versión 0.17.2. Al escribirla, la rama `main` agregaba cambios sin publicar: un indicador de carga al abrir la aplicación y al guardar, descrito en `changelog.d/341.md`, y una copia más reciente de aps-common.
 
 ## Propósito y diseño
 
@@ -114,7 +114,7 @@ Entra una fila. Las otras cuatro quedan con problemas, porque nombran canales de
 2. Escribe primero la prueba que falla (ve «Probar»).
 3. Haz el cambio más pequeño que la pone en verde.
 4. Lleva el cambio a la instancia, según la tabla que sigue.
-5. Corrige el estilo de JavaScript y PHP: `make format`. También completa comentarios en archivos que no tocaste: déjalos fuera de tu commit.
+5. Corrige el estilo de JavaScript y PHP: `make format`.
 6. Anota el cambio en `changelog.d/<incidencia>.md`, en inglés, bajo su título: `### Added`, `### Changed`, `### Fixed` o `### Removed`.
 
 La instancia lee los archivos de tu clon:
@@ -147,7 +147,7 @@ Los datos iniciales van en `lib/Migration/EnsureSeedData.php`, no en el `postSch
 | La base de datos, la importación, los permisos o dos escrituras a la vez | `tests/integration/`, contra la instancia |
 | Una respuesta de la API | `scripts/smoke.sh`, contra la instancia |
 
-1. Corre las pruebas de la interfaz: `npm test -- --exclude 'vendor/**'`. La opción deja fuera las pruebas de aps-common que `make test` y `make deps` copian en `vendor/`. Para un solo archivo: `npx vitest run src/filters.test.js`.
+1. Corre las pruebas de la interfaz: `npm test`. Para un solo archivo: `npx vitest run src/filters.test.js`.
 2. Corre el estilo y las pruebas unitarias de PHP: `make test`.
 3. Compila la interfaz: `npm run build`.
 4. Levanta la instancia: `make instance-up`.
@@ -174,16 +174,17 @@ Cada pull request repite estas suites y las comprobaciones de estilo en [`ci.yml
 Los comandos exactos y lo que firma el flujo están en la sección [«Publicación de versiones»](https://github.com/APS-Conecta/farmacia#publicaci%C3%B3n-de-versiones) del `README`. Solo una persona administradora de la organización puede crear la etiqueta.
 
 1. Pasa las notas de `changelog.d/` a la sección de la versión nueva en `CHANGELOG.md`, y borra esos archivos.
-2. Escribe la versión nueva en `appinfo/info.xml`.
-3. Escribe la misma versión en `package.json` y `package-lock.json`: `npm version <versión> --no-git-tag-version`.
-4. Con la instancia levantada, regenera `openapi.json`: `make openapi`.
-5. Fusiona el pull request con esos cambios.
-6. Actualiza tu copia de `main`: `git switch main && git pull --ff-only`.
-7. Crea la etiqueta: `git tag v<versión>`.
-8. Súbela: `git push origin v<versión>`.
-9. Aprueba el despliegue al entorno `release` en la ejecución del flujo «Release».
-10. Comprueba los archivos publicados: `gh release view -R APS-Conecta/farmacia`. Son `farmacia.tar.gz`, `info.xml`, `SHA256SUMS` y `SHA256SUMS.minisig`.
-11. Agrega la versión a {doc}`/proyecto/novedades/farmacia`, en este sitio.
+2. Escribe en `NOVEDADES.md`, en español, la sección `## <versión> - AAAA-MM-DD` con lo que nota una persona, o «Sin cambios visibles.». Sin ella, `release.yml` falla.
+3. Escribe la versión nueva en `appinfo/info.xml`.
+4. Escribe la misma versión en `package.json` y `package-lock.json`: `npm version <versión> --no-git-tag-version`.
+5. Con la instancia levantada, regenera `openapi.json`: `make openapi`.
+6. Fusiona el pull request con esos cambios.
+7. Actualiza tu copia de `main`: `git switch main && git pull --ff-only`.
+8. Crea la etiqueta: `git tag v<versión>`.
+9. Súbela: `git push origin v<versión>`.
+10. Aprueba el despliegue al entorno `release` en la ejecución del flujo «Release».
+11. Comprueba los archivos publicados: `gh release view -R APS-Conecta/farmacia`. Son `farmacia.tar.gz`, `info.xml`, `SHA256SUMS` y `SHA256SUMS.minisig`.
+12. Agrega la versión a {doc}`/proyecto/novedades/farmacia`, en este sitio.
 
 ## Corregir una falla
 
