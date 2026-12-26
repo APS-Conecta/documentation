@@ -50,8 +50,7 @@ def guides(root: Path) -> list[tuple[str, str, list]]:
     """(page, `version`, named()) of each page that has a `version`."""
     found = []
     for path in sorted(p for folder in structure.SITE_STRUCTURE["dirs"] for p in (root / folder).rglob("*.md")):
-        front = structure.FRONT_MATTER.match(path.read_text(encoding="utf-8"))
-        meta = yaml.safe_load(front[1]) if front else {}
+        meta = yaml.safe_load(structure.FRONT_MATTER.match(path.read_text(encoding="utf-8"))[1])
         if meta.get("version"):
             found.append((path.relative_to(root).as_posix(), meta["version"], named(meta)))
     return found
