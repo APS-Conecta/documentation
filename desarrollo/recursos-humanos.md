@@ -12,7 +12,7 @@ resumen: "Desarrollo de Recursos Humanos: su diseño en breve y cómo preparar e
 Recursos Humanos es el registro oficial del feriado legal, los días administrativos y los demás permisos del personal, según la Ley 19.378.
 Una persona pide sus días, su jefatura directa decide y Recursos Humanos registra: solo entonces cambia el saldo.
 
-Esta página describe la versión 0.4.0. Al escribirla, la rama `main` agregaba dos cambios sin publicar: la vista previa de «Carga inicial» nombra la jefatura que cambia, y cada tarea en segundo plano vuelve a leer los días feriados.
+Esta página describe la versión 0.4.0. Al escribirla, la rama `main` agregaba dos cambios sin publicar: la vista previa de «Carga inicial» nombra la jefatura que cambia, y cada tarea en segundo plano vuelve a leer los días feriados. Además, `main` exige para publicar la sección de la versión en `NOVEDADES.md`.
 
 ## Propósito y diseño
 
@@ -73,7 +73,7 @@ La versión 1 solo crece. Un cambio que rompe se publica como versión 2, y la 1
 - **Una versión de la norma ya publicada.** Cambiar su cifra o su fecha en `seeds/rule-versions.json` no llega a una instalación existente, que solo toma sus textos. Agrega otra versión.
 - **Lo que una clase guarda en memoria.** Un mismo proceso corre muchos trabajos en segundo plano: debe olvidarlo entre uno y otro, como `RuleBook` con `FilesystemTornDownEvent`.
 - **La fecha de hoy.** Es la de Chile, no la del servidor: usa `Day::today()`.
-- **Las clases internas de {vendor}`Nextcloud`.** `TeamFolder` usa una para la carpeta de equipo y `OutOfOffice`, otra para la respuesta de ausencia, porque no hay interfaz pública. Una versión nueva de la plataforma puede cambiarlas: `RecordSheetTest` y `OutOfOfficeTest` lo detectan.
+- **Las clases internas de {vendor}`Nextcloud`.** `TeamFolder` usa una para la carpeta de equipo y `OutOfOffice`, otra para la respuesta de ausencia, porque no hay interfaz pública. El calendario «Ausencias del personal» (`AbsencesCalendar` y `CalendarPlugin`) usa otras, de la aplicación `dav`. Una versión nueva de la plataforma puede cambiarlas: `RecordSheetTest`, `OutOfOfficeTest` y `AbsencesCalendarTest` lo detectan.
 
 Los cambios visibles de cada versión están en {doc}`/proyecto/novedades/recursos-humanos`.
 
@@ -189,23 +189,24 @@ docker compose -f compose.dev.yaml -p recursos-humanos-dev exec --user www-data 
 
 Usa las funciones de `tests/seam/SeamTestCase.php` para crear cuentas, cargos y solicitudes, y arma las fechas desde el año en curso. Un archivo nuevo corre en `part-2` de `phpunit.seam.xml`, sin anotarlo.
 
-Cada pull request repite estas suites y la comprobación de estilo de la organización en [`ci.yml`](https://github.com/APS-Conecta/recursos-humanos/blob/main/.github/workflows/ci.yml), y empaqueta la aplicación en [`release.yml`](https://github.com/APS-Conecta/recursos-humanos/blob/main/.github/workflows/release.yml). Las reglas para agentes y el uso del «tú» se comprueban en [`aps-agent-rules.yml`](https://github.com/APS-Conecta/recursos-humanos/blob/main/.github/workflows/aps-agent-rules.yml) y [`aps-voice-check.yml`](https://github.com/APS-Conecta/recursos-humanos/blob/main/.github/workflows/aps-voice-check.yml).
+Cada pull request repite estas suites y la comprobación de estilo de la organización en [`ci.yml`](https://github.com/APS-Conecta/recursos-humanos/blob/main/.github/workflows/ci.yml). En [`release.yml`](https://github.com/APS-Conecta/recursos-humanos/blob/main/.github/workflows/release.yml) comprueba que `NOVEDADES.md` tenga la sección de la versión y empaqueta la aplicación. Las reglas para agentes y el uso del «tú» se comprueban en [`aps-agent-rules.yml`](https://github.com/APS-Conecta/recursos-humanos/blob/main/.github/workflows/aps-agent-rules.yml) y [`aps-voice-check.yml`](https://github.com/APS-Conecta/recursos-humanos/blob/main/.github/workflows/aps-voice-check.yml).
 
 ## Publicar
 
 Los comandos exactos y lo que firma el flujo están en la sección [«Publicación de versiones»](https://github.com/APS-Conecta/recursos-humanos#publicaci%C3%B3n-de-versiones) del `README`. Solo una persona administradora de la organización puede crear la etiqueta.
 
 1. Pasa las notas de `changelog.d/` a la sección de la versión nueva en `CHANGELOG.md`, y borra esos archivos.
-2. Escribe la versión nueva en `appinfo/info.xml`.
-3. Escribe la misma versión en `package.json` y `package-lock.json`: `npm version <versión> --no-git-tag-version`.
-4. Con la instancia levantada, regenera `openapi.json`: `make openapi`.
-5. Fusiona el pull request con esos cambios.
-6. Actualiza tu copia de `main`: `git switch main && git pull --ff-only`.
-7. Crea la etiqueta: `git tag -a v<versión> -m 'Recursos Humanos <versión>'`.
-8. Súbela: `git push origin v<versión>`.
-9. Aprueba el despliegue al entorno `release` en la ejecución del flujo «Release».
-10. Comprueba los archivos publicados: `gh release view -R APS-Conecta/recursos-humanos`. Son `recursos_humanos.tar.gz`, `info.xml`, `SHA256SUMS` y `SHA256SUMS.minisig`.
-11. Agrega la versión a {doc}`/proyecto/novedades/recursos-humanos`, en este sitio.
+2. Escribe en `NOVEDADES.md`, en español, la sección `## <versión> - AAAA-MM-DD` con lo que nota una persona, o «Sin cambios visibles.». Sin ella, `release.yml` falla.
+3. Escribe la versión nueva en `appinfo/info.xml`.
+4. Escribe la misma versión en `package.json` y `package-lock.json`: `npm version <versión> --no-git-tag-version`.
+5. Con la instancia levantada, regenera `openapi.json`: `make openapi`.
+6. Fusiona el pull request con esos cambios.
+7. Actualiza tu copia de `main`: `git switch main && git pull --ff-only`.
+8. Crea la etiqueta: `git tag -a v<versión> -m 'Recursos Humanos <versión>'`.
+9. Súbela: `git push origin v<versión>`.
+10. Aprueba el despliegue al entorno `release` en la ejecución del flujo «Release».
+11. Comprueba los archivos publicados: `gh release view -R APS-Conecta/recursos-humanos`. Son `recursos_humanos.tar.gz`, `info.xml`, `SHA256SUMS` y `SHA256SUMS.minisig`.
+12. Agrega la versión a {doc}`/proyecto/novedades/recursos-humanos`, en este sitio.
 
 ## Corregir una falla
 
