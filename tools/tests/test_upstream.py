@@ -55,6 +55,24 @@ def fixture_org(files):
 
 
 @contextlib.contextmanager
+def sandbox(**programs):
+    """A temporary folder with `programs` (name → script) first on the PATH and outside any CI job's count of waits.
+    In a script that starts Python, `time.sleep` writes its seconds to the file `waits` instead."""
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+        for name, script in programs.items():
+            (tmp / name).write_text(script, encoding="utf-8")
+            (tmp / name).chmod(0o755)
+        (tmp / "sitecustomize.py").write_text(
+            f"import time\ntime.sleep = lambda s: print(s, file=open({str(tmp / 'waits')!r}, 'a'))\n", encoding="utf-8")
+        env = {k: v for k, v in os.environ.items() if k not in ("RUNNER_TEMP", "SUITE_SRC", "GH_TOKEN")}
+        env |= {"PATH": f"{tmp}:{env['PATH']}", "PYTHONPATH": str(tmp), "ASKED": str(tmp / "asked"),
+                "GIT_TERMINAL_PROMPT": "0", "LC_ALL": "C.UTF-8"}
+        with mock.patch.dict(os.environ, env, clear=True):
+            yield tmp
+
+
+@contextlib.contextmanager
 def fixture_catalogue(rows, files):
     """fixture_org whose catalogo.yml, holding `rows`, stands in for the site's (upstreamlib.CATALOGUE)."""
     with fixture_org(files) as root:

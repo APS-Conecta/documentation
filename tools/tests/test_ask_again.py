@@ -22,7 +22,7 @@ from unittest import mock
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from test_upstream import SUITE_ORG, TOOLS, fixture_org, u  # noqa: E402
+from test_upstream import SUITE_ORG, TOOLS, fixture_org, sandbox, u  # noqa: E402
 import github  # noqa: E402
 
 ROOT = TOOLS.parent
@@ -60,28 +60,10 @@ case " $* " in
     echo "$*" >> "$ASKED" ;;
 esac
 case "$*" in
-  *ls-remote*/calendar.git*) printf 'ref: refs/heads/main\tHEAD\n1\tHEAD\n2\trefs/heads/stable34\n' ;;
-  *ls-remote*) printf 'ref: refs/heads/main\tHEAD\n1\tHEAD\n' ;;
+  *ls-remote*/calendar.git*) printf '2\trefs/heads/stable34\n' ;;
+  *ls-remote*HEAD) printf 'ref: refs/heads/main\tHEAD\n1\tHEAD\n' ;;
 esac
 """
-
-
-@contextlib.contextmanager
-def sandbox(**programs):
-    """A temporary folder with `programs` (name → script) first on the PATH and outside any CI job's count of waits.
-    In a script that starts Python, `time.sleep` writes its seconds to the file `waits` instead."""
-    with tempfile.TemporaryDirectory() as tmp:
-        tmp = Path(tmp)
-        for name, script in programs.items():
-            (tmp / name).write_text(script, encoding="utf-8")
-            (tmp / name).chmod(0o755)
-        (tmp / "sitecustomize.py").write_text(
-            f"import time\ntime.sleep = lambda s: print(s, file=open({str(tmp / 'waits')!r}, 'a'))\n", encoding="utf-8")
-        env = {k: v for k, v in os.environ.items() if k not in ("RUNNER_TEMP", "SUITE_SRC", "GH_TOKEN")}
-        env |= {"PATH": f"{tmp}:{env['PATH']}", "PYTHONPATH": str(tmp), "ASKED": str(tmp / "asked"),
-                "GIT_TERMINAL_PROMPT": "0", "LC_ALL": "C.UTF-8"}
-        with mock.patch.dict(os.environ, env, clear=True):
-            yield tmp
 
 
 def lines(path):
@@ -105,7 +87,7 @@ class GitHubReadTest(unittest.TestCase):
             (tmp / "gh").write_text(f"""#!/bin/bash
 echo "$*" >> "$ASKED"
 i=$(($(wc -l < "$ASKED") - 1)); [ "$i" -lt {len(said)} ] || i={len(said) - 1}
-[ -s "{tmp}/said$i" ] || {{ echo '{{"name": "totem"}}'; exit 0; }}
+[ -s "{tmp}/said$i" ] || {{ echo '{{"name": "totem"}}'; echo "HTTP 503, once" >&2; exit 0; }}
 echo half; cat "{tmp}/said$i" >&2; exit 1
 """, encoding="utf-8")
             with (mock.patch.dict(os.environ, {k: v.format(tmp=tmp) for k, v in env.items()}),
@@ -136,12 +118,12 @@ echo half; cat "{tmp}/said$i" >&2; exit 1
         self.assertEqual((tries, sum(waits)), (5, 65))
 
     def test_the_waits_of_one_ci_job_stop_at_two_minutes(self):
-        def three_requests():
-            return [github.gh(path, ".[]").returncode for path in ("a", "b", "c")]
-        codes, tries, waits = self.ask(REFUSALS[0], ask=three_requests, RUNNER_TEMP="{tmp}")
-        self.assertEqual(codes, [1, 1, 1])
-        self.assertEqual(waits, [5, 10, 20, 30, 5, 10, 20, 5, 10])  # 115 seconds: a longer next wait would pass 120
-        self.assertEqual(tries, len(waits) + 3)
+        def four_requests():
+            return [github.gh(path, ".[]").returncode for path in "abcd"]
+        codes, tries, waits = self.ask(REFUSALS[0], ask=four_requests, RUNNER_TEMP="{tmp}")
+        self.assertEqual(codes, [1, 1, 1, 1])
+        self.assertEqual(waits, [5, 10, 20, 30, 5, 10, 20, 5, 10, 5])  # 120 seconds, the limit itself
+        self.assertEqual(tries, len(waits) + 4)
 
     def test_a_blob_that_the_partial_clone_fetches_on_demand_is_asked_again(self):
         with sandbox(git=REFUSE_ONCE.replace('*" checkout "*', '*" show "*')), mock.patch("time.sleep") as sleep:
@@ -151,10 +133,10 @@ echo half; cat "{tmp}/said$i" >&2; exit 1
 
 
 class ShellTest(unittest.TestCase):
-    """`again` of tools/again.sh, and the scripts that clone and fetch with it."""
+    """tools/again.sh, and the scripts that clone and fetch with it."""
 
     def clone(self, *answers, path="repo.git"):
-        """`again git clone` from a local host that gives `answers` in turn, and then serves the repository: a status, or
+        """`git clone`, with tools/again.sh, from a local host that gives `answers` in turn, and then serves the repository: a status, or
         "cut" (the connection closes with no answer). Returns (the process, whether it cloned, requests, waits)."""
         asked = []
 
@@ -177,7 +159,7 @@ class ShellTest(unittest.TestCase):
             with ThreadingHTTPServer(("127.0.0.1", 0), lambda *a: Host(*a, directory=str(tmp))) as server:
                 Thread(target=server.serve_forever, daemon=True).start()
                 self.url = f"http://127.0.0.1:{server.server_port}/{path}"
-                done = sh('source tools/again.sh; again git clone "$1" "$2"', self.url, str(tmp / "copy"))
+                done = sh('source tools/again.sh; git clone "$1" "$2"', self.url, str(tmp / "copy"))
                 server.shutdown()
             return done, (tmp / "copy" / ".git").is_dir(), asked, lines(tmp / "waits")
 
@@ -197,7 +179,7 @@ class ShellTest(unittest.TestCase):
         with socket.socket() as taken, sandbox() as tmp:  # bound and not listening: nobody answers at this port
             taken.bind(("127.0.0.1", 0))
             url = f"http://127.0.0.1:{taken.getsockname()[1]}/repo.git"
-            done = sh('source tools/again.sh; again git clone "$1" "$2"', url, str(tmp / "copy"))
+            done = sh('source tools/again.sh; git clone "$1" "$2"', url, str(tmp / "copy"))
             self.assertNotEqual(done.returncode, 0)
             self.assertEqual(lines(tmp / "waits"), ["5", "10", "20", "30"])
             self.assertIn(f"[github] ERROR: git clone {url}", done.stderr)
@@ -223,12 +205,22 @@ class ShellTest(unittest.TestCase):
         with fixture_org(SUITE_ORG) as org:
             done, asked = self.refused_once("fetch-upstream.sh", APS_ORG_ROOT=str(org))
         self.assertEqual(done.returncode, 0, done.stderr)
-        # the manuals and the server: clone, fetch, checkout; an app: its branches first
-        self.assertEqual(len(set(asked)), 6 + 4 * len(u.store_apps()))
+        # the manuals and the server: clone, fetch, checkout; an app also has two questions about its branch, and
+        # calendar, which has stable34, only the first
+        self.assertEqual(len(set(asked)), 6 + 5 * len(u.store_apps()) - 1)
 
         def app_branch(app):
             return next(re.search(r"--branch (\S+)", a)[1] for a in asked if a.endswith(f" /apps/{app}"))
         self.assertEqual((app_branch("calendar"), app_branch("spreed")), ("stable34", "main"))
+
+    def test_an_app_whose_branches_nobody_answers_stops_the_build_and_takes_no_other_branch(self):
+        refuse = REFUSE_ONCE.replace('if ! grep -qxF -- "$*" "$ASKED" 2>/dev/null; then', 'if [[ "$*" = *ls-remote* ]]; then')
+        with fixture_org(SUITE_ORG), sandbox(git=refuse) as tmp:
+            done = sh('UPSTREAM_DIR="$1/upstream" SERVER_DIR="$1/server" APPS_DIR="$1/apps" tools/fetch-upstream.sh', str(tmp))
+            asked = lines(tmp / "asked")
+        self.assertNotEqual(done.returncode, 0)
+        self.assertEqual((asked[-1].split()[0], asked.count(asked[-1])), ("ls-remote", 5))
+        self.assertIn(f"[github] ERROR: git {asked[-1]}", done.stderr)
 
     def test_the_brand_clone_is_made_when_it_is_refused_once(self):
         for env in ({}, {"GH_TOKEN": "a"}):

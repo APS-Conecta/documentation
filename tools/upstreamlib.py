@@ -17,7 +17,6 @@ import os
 import posixpath
 import re
 import string
-import subprocess
 import sys
 import textwrap
 import time
@@ -27,6 +26,8 @@ from http.client import HTTPException
 from pathlib import Path
 
 import yaml
+
+from github import run
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = ROOT / "upstream.yml"
@@ -184,9 +185,7 @@ def tip(updir: Path | None = None) -> str:
 
 
 def git(updir: Path, *args: str) -> str:
-    out = subprocess.run(
-        ["git", "-C", str(updir), *args], capture_output=True, text=True
-    )
+    out = run("git", "-C", str(updir), *args)
     if out.returncode != 0:
         raise LookupError(out.stderr.strip() or f"git {' '.join(args)} failed")
     return out.stdout
