@@ -8,11 +8,10 @@ import contextlib
 import importlib.util
 import io
 import os
+import shutil
 import sys
 import tempfile
 import unittest
-import urllib.error
-import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
@@ -500,9 +499,8 @@ class FidelityTest(unittest.TestCase):
         # off_register reads the shared voice check's forms and nothing else: offline, the check stops
         u.usted_imperative.cache_clear()
         self.addCleanup(u.usted_imperative.cache_clear)
-        with (mock.patch("urllib.request.urlopen", side_effect=urllib.error.URLError("offline")),
-              mock.patch("time.sleep"), mock.patch.dict(os.environ)):
-            os.environ.pop("RUNNER_TEMP", None)  # a CI job's count of waits stays out of the test
+        with (sandbox(curl="#!/bin/bash\necho 'curl: (6) Could not resolve host: raw.githubusercontent.com' >&2\nexit 6\n"),
+              mock.patch("time.sleep")):
             with self.assertRaises(SystemExit) as stop:
                 u.off_register("Escriba su nombre.")
         self.assertIn("cannot read the shared voice check", str(stop.exception))
@@ -532,14 +530,11 @@ class FidelityTest(unittest.TestCase):
 
         u.usted_imperative.cache_clear()
         self.addCleanup(u.usted_imperative.cache_clear)
-        urlopen = urllib.request.urlopen
         with ThreadingHTTPServer(("127.0.0.1", 0), Host) as server:
             Thread(target=server.serve_forever, daemon=True).start()
             local = f"http://127.0.0.1:{server.server_port}"
-            with (mock.patch("urllib.request.urlopen", lambda url, **kw: urlopen(
-                    url.replace("https://raw.githubusercontent.com", local), **kw)),
-                  mock.patch("time.sleep", waits.append), mock.patch.dict(os.environ)):
-                os.environ.pop("RUNNER_TEMP", None)  # a CI job's count of waits stays out of the test
+            curl = f'#!/bin/bash\nexec {shutil.which("curl")} "${{@/#https:\\/\\/raw.githubusercontent.com/{local}}}"\n'
+            with sandbox(curl=curl), mock.patch("time.sleep", waits.append):
                 try:
                     result = u.off_register("Zarpe.")
                 except SystemExit as stop:
@@ -568,7 +563,7 @@ class FidelityTest(unittest.TestCase):
                 self.assertEqual((len(paths), waits), (1, []))
 
     def test_a_voice_check_that_keeps_failing_stops_after_a_few_tries(self):
-        for failure, reason in ((503, "503"), ("cut", "IncompleteRead")):
+        for failure, reason in ((503, "503"), ("cut", "transfer closed")):
             with self.subTest(failure):
                 result, paths, waits = self.off_register_from(failure)
                 self.assertRegex(str(result), rf"https://raw\.githubusercontent\.com{re.escape(paths[0])}: .*{reason}")
