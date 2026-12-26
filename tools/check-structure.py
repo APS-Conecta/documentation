@@ -17,13 +17,15 @@ in SITE_STRUCTURE (the profile constant); the craft that reads them lives here.
 
 `--readmes` reads each catalogue row's README instead (readme_problems: the README shape of
 APS-Conecta/.github#22, its capture and its images) and reports per repo through
-upstreamlib.readme_pass, failing on any finding.
+upstreamlib.readme_pass, failing on any finding. `--readme <repo> <file>` reads that one file as
+the README of the repo's row.
 
 `--captures <base>` reads with tesseract the text of each capturas/*.png added or changed since the
 merge base with <base>, and fails on a RUT or on a phrase of tools/capture-phrases.txt.
 
     python3 tools/check-structure.py [page.md …]
     python3 tools/check-structure.py --readmes
+    python3 tools/check-structure.py --readme aps-common ../aps-common/README.md
     python3 tools/check-structure.py --captures origin/main
 """
 from __future__ import annotations
@@ -318,11 +320,11 @@ def tracked_pages() -> list:
 
 
 def main(argv: list[str]) -> int:
-    if argv == ["--readmes"]:
+    if argv == ["--readmes"] or argv[:1] == ["--readme"]:
         # PyYAML: the page pass stays stdlib-only, as the docs job runs it on the bare runner Python
         import upstreamlib as u
         captures = {p.name for p in CAPTURES.iterdir()}
-        return 1 if u.readme_pass("check-structure", lambda row, text: readme_problems(row, text, captures)) else 0
+        return 1 if u.readme_pass("check-structure", lambda row, text: readme_problems(row, text, captures), argv) else 0
     if argv[:1] == ["--captures"]:
         return check_captures(argv[1])
     files = argv or tracked_pages()

@@ -320,6 +320,11 @@ class OneReadmeTest(unittest.TestCase):
                          (1, "ERROR IntraVox/.github/README.md: el README no existe\n"
                              "[check-structure] 1 README(s); 1 hallazgo(s)\n"))
 
+    def test_a_missing_argument_never_reads_the_whole_catalogue(self):
+        for argv in (["--readme"], ["--readme", "aps-common"]):
+            with fixture_catalogue([self.COMMON], {}), self.assertRaises(ValueError):
+                cs.main(argv)
+
     def test_a_repo_that_owes_no_readme_is_refused(self):
         for repo in ("sin-fila", ".github"):
             # sys.exit(text): the process prints it on stderr and exits 1

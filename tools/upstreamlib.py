@@ -110,16 +110,21 @@ def report_readme(row: dict, findings: list[str]) -> int:
     return len(findings)
 
 
-def readme_pass(tool: str, check) -> int:
+def readme_pass(tool: str, check, argv: list[str]) -> int:
     """check(row, text) → findings over the README of every catalogue row that owes one, reported
-    per repo (an absent README is a finding too); returns how many there are."""
-    rows = [row for row in catalogue_rows() if owes_readme(row)]
+    per repo (an absent README is a finding too); returns how many there are. With
+    `--readme <repo> <file>` it reads that file alone, as the README of the repo's row."""
+    readmes = [(row, readme_path(row)) for row in catalogue_rows() if owes_readme(row)]
+    if argv[0] == "--readme":
+        _, repo, file = argv  # a missing argument stops here, never reads the whole catalogue
+        readmes = [(row, Path(file)) for row, _ in readmes if row["repo"] == repo]
+        if not readmes:
+            sys.exit(f"[{tool}] {repo}: ninguna fila de catalogo.yml le pide un README")
     found = 0
-    for row in rows:
-        path = readme_path(row)
+    for row, path in readmes:
         findings = check(row, path.read_text(encoding="utf-8")) if path.is_file() else [README_ABSENT]
         found += report_readme(row, findings)
-    print(f"[{tool}] {len(rows)} README(s); {found} hallazgo(s)")
+    print(f"[{tool}] {len(readmes)} README(s); {found} hallazgo(s)")
     return found
 
 
