@@ -7,6 +7,7 @@
 # Idempotent: an existing clone is fetched and moved to the branch tip.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+source tools/again.sh
 dir="${UPSTREAM_DIR:-_generated/upstream}"
 read -r repo branch < <(python3 -c 'import sys; sys.path.insert(0, "tools"); import upstreamlib as u; print(u.config()["source"]["repo"], u.branch())')
 if [ ! -d "$dir/.git" ]; then
@@ -36,7 +37,8 @@ apps="${APPS_DIR:-_generated/apps}"
 while read -r id url; do
   dst="$apps/$id"
   url="$url.git"
-  if git ls-remote --heads --quiet "$url" "refs/heads/$branch" | grep -q .; then
+  heads="$(git ls-remote --heads --quiet "$url" "refs/heads/$branch")"
+  if [ -n "$heads" ]; then
     app_branch="$branch"
   else
     app_branch="$(git ls-remote --symref --quiet "$url" HEAD | awk 'NR==1 {sub("refs/heads/", "", $2); print $2}')"

@@ -8,11 +8,10 @@ import contextlib
 import importlib.util
 import io
 import os
+import shutil
 import sys
 import tempfile
 import unittest
-import urllib.error
-import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
@@ -52,6 +51,24 @@ def fixture_org(files):
             (Path(tmp) / rel).write_text(text, encoding="utf-8")
         with mock.patch.dict(os.environ, {"APS_ORG_ROOT": tmp}):
             yield Path(tmp)
+
+
+@contextlib.contextmanager
+def sandbox(**programs):
+    """A temporary folder with `programs` (name → script) first on the PATH and outside any CI job's count of waits.
+    In a script that starts Python, `time.sleep` writes its seconds to the file `waits` instead."""
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+        for name, script in programs.items():
+            (tmp / name).write_text(script, encoding="utf-8")
+            (tmp / name).chmod(0o755)
+        (tmp / "sitecustomize.py").write_text(
+            f"import time\ntime.sleep = lambda s: print(s, file=open({str(tmp / 'waits')!r}, 'a'))\n", encoding="utf-8")
+        env = {k: v for k, v in os.environ.items() if k not in ("RUNNER_TEMP", "SUITE_SRC", "GH_TOKEN")}
+        env |= {"PATH": f"{tmp}:{env['PATH']}", "PYTHONPATH": str(tmp), "ASKED": str(tmp / "asked"),
+                "GIT_TERMINAL_PROMPT": "0", "LC_ALL": "C.UTF-8"}
+        with mock.patch.dict(os.environ, env, clear=True):
+            yield tmp
 
 
 @contextlib.contextmanager
@@ -482,7 +499,7 @@ class FidelityTest(unittest.TestCase):
         # off_register reads the shared voice check's forms and nothing else: offline, the check stops
         u.usted_imperative.cache_clear()
         self.addCleanup(u.usted_imperative.cache_clear)
-        with (mock.patch("urllib.request.urlopen", side_effect=urllib.error.URLError("offline")),
+        with (sandbox(curl="#!/bin/bash\necho 'curl: (6) Could not resolve host: raw.githubusercontent.com' >&2\nexit 6\n"),
               mock.patch("time.sleep")):
             with self.assertRaises(SystemExit) as stop:
                 u.off_register("Escriba su nombre.")
@@ -490,13 +507,16 @@ class FidelityTest(unittest.TestCase):
 
     def off_register_from(self, *answers):
         """off_register("Zarpe.") with the shared voice check on a local host that gives `answers` in turn, the last
-        one from then on: a status, "drop" (no answer) or "cut" (half the file). Returns the result, or the message
+        one from then on: a status, "drop" (no answer), "cut" (half the file) or a function of the seconds waited so
+        far that gives one of them. Returns the result, or the message
         of the stop, with the paths requested and the waits between them."""
         script, paths = b'IMPERATIVES="zarpe"\nENGLISH_FORMS="complete"\nNOUN_FORMS="cierre"\n', []
+        waits = []
 
         class Host(BaseHTTPRequestHandler):
             def do_GET(self):
                 answer = answers[min(len(paths), len(answers) - 1)]
+                answer = answer(sum(waits)) if callable(answer) else answer
                 paths.append(self.path)
                 if answer == "drop":
                     return
@@ -510,27 +530,30 @@ class FidelityTest(unittest.TestCase):
 
         u.usted_imperative.cache_clear()
         self.addCleanup(u.usted_imperative.cache_clear)
-        urlopen = urllib.request.urlopen
         with ThreadingHTTPServer(("127.0.0.1", 0), Host) as server:
             Thread(target=server.serve_forever, daemon=True).start()
             local = f"http://127.0.0.1:{server.server_port}"
-            with (mock.patch("urllib.request.urlopen", lambda url, **kw: urlopen(
-                    url.replace("https://raw.githubusercontent.com", local), **kw)),
-                  mock.patch("time.sleep") as sleep):
+            curl = f'#!/bin/bash\nexec {shutil.which("curl")} "${{@/#https:\\/\\/raw.githubusercontent.com/{local}}}"\n'
+            with sandbox(curl=curl), mock.patch("time.sleep", waits.append):
                 try:
                     result = u.off_register("Zarpe.")
                 except SystemExit as stop:
                     result = str(stop)
             server.shutdown()
-        return result, paths, [call.args[0] for call in sleep.call_args_list]
+        return result, paths, waits
 
     def test_a_voice_check_download_that_fails_once_is_tried_again(self):
-        for failure in (500, 503, "drop", "cut"):
+        for failure in (500, 503, 429, "drop", "cut"):
             with self.subTest(failure):
                 result, paths, waits = self.off_register_from(failure, 200)
                 self.assertIs(result, True)
                 self.assertEqual(len(paths), 2)
                 self.assertEqual([wait > 0 for wait in waits], [True])
+
+    def test_a_voice_check_that_is_refused_for_a_minute_is_read(self):
+        result, _, waits = self.off_register_from(lambda waited: 503 if waited < 60 else 200)
+        self.assertIs(result, True)
+        self.assertGreaterEqual(sum(waits), 60)
 
     def test_a_voice_check_that_is_gone_stops_at_the_first_answer(self):
         for status in (404, 403, 499):
@@ -540,11 +563,11 @@ class FidelityTest(unittest.TestCase):
                 self.assertEqual((len(paths), waits), (1, []))
 
     def test_a_voice_check_that_keeps_failing_stops_after_a_few_tries(self):
-        for failure, reason in ((503, "503"), ("cut", "IncompleteRead")):
+        for failure, reason in ((503, "503"), ("cut", "transfer closed")):
             with self.subTest(failure):
                 result, paths, waits = self.off_register_from(failure)
                 self.assertRegex(str(result), rf"https://raw\.githubusercontent\.com{re.escape(paths[0])}: .*{reason}")
-                self.assertEqual((len(paths), len(waits)), (4, 3))
+                self.assertEqual((len(paths), sum(waits)), (5, 65))
 
     def test_an_official_msgstr_in_tu_is_copied_verbatim(self):
         # a msgstr in «tú» is demanded verbatim, the noun «cierre» and words that only begin like a formal imperative

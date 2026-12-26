@@ -22,6 +22,7 @@
 # is re-asserted as exactly 6 non-empty files.
 
 set -euo pipefail
+source "$(dirname "$0")/again.sh"
 
 BRAND_OUT="${BRAND_OUT:-_generated/brand}"
 STAGE="$BRAND_OUT.new"

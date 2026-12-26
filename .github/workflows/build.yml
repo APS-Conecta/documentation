@@ -64,9 +64,9 @@ jobs:
         run: tools/roster.sh
       - name: Install actionlint 1.7.12
         run: |
-          curl -sSfL -o /tmp/actionlint_1.7.12_linux_amd64.tar.gz \
+          curl -sSfL --retry 5 --retry-connrefused --retry-max-time 40 -w '%{http_code} %{url}\n' -o /tmp/actionlint_1.7.12_linux_amd64.tar.gz \
             "https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz"
-          curl -sSfL -o /tmp/checksums.txt \
+          curl -sSfL --retry 5 --retry-connrefused --retry-max-time 40 -w '%{http_code} %{url}\n' -o /tmp/checksums.txt \
             "https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_checksums.txt"
           # the tarball keeps its asset name: sha256sum --check matches checksums.txt's
           # entries by filename, and --ignore-missing would silently skip a renamed file

@@ -16,6 +16,7 @@ case "${1:-}" in
 esac
 
 cd "$(dirname "$0")/.."
+source tools/again.sh
 names="$(python3 -c 'import yaml; print("\n".join(row["repo"] for row in yaml.safe_load(open("catalogo.yml", encoding="utf-8"))["repos"]))')"
 if [[ "${1:-}" == "--list" ]]; then
   printf '%s\n' "$names"
