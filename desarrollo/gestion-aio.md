@@ -92,9 +92,10 @@ Mapa de módulos <../_generated/mapa/gestion-aio>
 Necesitas lo que pide [«Requisitos»](https://github.com/APS-Conecta/gestion-aio#requisitos) para desarrollar.
 
 1. Sigue los pasos de {doc}`/_generated/inicio-rapido/gestion-aio`, que vienen del `README`. Las compuertas usan internet y tardan unos 15 minutos.
-2. Crea un entorno de Python junto al clon, para las pruebas de la aplicación de la suite: `python3 -m venv ../navegador`.
-3. Instala Playwright en él: `../navegador/bin/pip install playwright==1.64.1`. Es la versión que usa [`aps-gates.yml`](https://github.com/APS-Conecta/gestion-aio/blob/main/.github/workflows/aps-gates.yml).
-4. Instala su navegador: `../navegador/bin/playwright install chromium`. Si al sistema le faltan bibliotecas, agrega `--with-deps`.
+2. Dile a `gh` que use este repositorio y no el de AIO: `gh repo set-default APS-Conecta/gestion-aio`. Sin esto, sus comandos fallan.
+3. Crea un entorno de Python junto al clon, para las pruebas de la aplicación de la suite: `python3 -m venv ../navegador`.
+4. Instala Playwright en él: `../navegador/bin/pip install playwright==1.64.1`. Es la versión que usa [`aps-gates.yml`](https://github.com/APS-Conecta/gestion-aio/blob/main/.github/workflows/aps-gates.yml).
+5. Instala su navegador: `../navegador/bin/playwright install chromium`. Si al sistema le faltan bibliotecas, agrega `--with-deps`.
 
 ## Cambiar
 
