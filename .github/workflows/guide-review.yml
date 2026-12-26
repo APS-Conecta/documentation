@@ -1,0 +1,30 @@
+# guide-review — on the first day of each month, one issue lists the guides that are behind the released suite
+# (tools/guide-review.py). A run by hand only prints the list. The repositories it reads are public, so the workflow's
+# own token is enough.
+name: guide-review
+
+on:
+  schedule:
+    - cron: "17 8 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  guide-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - name: Guides behind the released suite
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/guide-review.py ${{ github.event_name == 'schedule' && '--issue' || '' }}
