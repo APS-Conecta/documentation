@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from test_upstream import APP_KIND_REPORT, load, org_defaults_reports, readme_report  # noqa: E402
+from test_upstream import APP_KIND_REPORT, load, one_readme_report, org_defaults_reports, readme_report  # noqa: E402
 
 tc = load("term-check")
 
@@ -94,6 +94,16 @@ class ReadmeTest(unittest.TestCase):
         text = ("# Totem\n\nEjecutar las pruebas con `run the tests for you`.\n\n"
                 "```bash\n# Run the tests before you open a pull request\nmake test\n```\n")
         self.assertEqual(readme_report(tc.main, self.ROW, text)[:2], (0, []))
+
+    def test_one_readme_is_read_alone(self):
+        for text, report in (
+            ("Usted puede subir archivos.",
+             (1, "ERROR totem/README.md: «Usted»: register is «tú» (weave-contract §3)\n"
+                 "[term-check] 1 README(s); 1 hallazgo(s)\n")),
+            ("Puedes subir archivos.", (0, "[term-check] 1 README(s); 0 hallazgo(s)\n")),
+        ):
+            rows = [self.ROW, {"repo": "farmacia"}]
+            self.assertEqual(one_readme_report(tc.main, "totem", f"# Totem\n\n{text}\n", rows), report)
 
     def test_the_org_defaults_row_owes_no_readme(self):
         self.assertEqual(org_defaults_reports(tc.main),
