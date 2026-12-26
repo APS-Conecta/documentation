@@ -50,7 +50,7 @@ Las consultas, las metas y el Resumen leen las cifras por un mismo camino, `Quer
 
 La suite escribe el establecimiento en tres claves, que la aplicación solo lee ({doc}`/administracion/aprovisionamiento`): `deis_code`, el código DEIS de seis dígitos; `establishment_type`, su tipo, y `comuna_cut`, el código de cinco dígitos de su comuna. Sin un `deis_code` válido no se carga ninguna cifra REM.
 
-Las metas, la carpeta de las planillas y los formularios se ajustan en la aplicación, como explica {doc}`su guía de uso </usuario/estadistica>`.
+Las metas, quién llena las planillas y los formularios se ajustan en la aplicación, como explica {doc}`su guía de uso </usuario/estadistica>`. La carpeta de las planillas es la carpeta de equipo «REM». Si la instalación no la tiene, se elige en {guilabel}`Configuración`, con {guilabel}`Elegir la carpeta en Archivos…`.
 
 Quién ve y quién edita está en {ref}`Permisos <permisos-estadistica>`. En el código, el atributo `#[AuthorizedAdminSetting]` de cada método decide quién administra, sin nombrar ningún grupo.
 
@@ -82,15 +82,15 @@ Quién ve y quién edita está en {ref}`Permisos <permisos-estadistica>`. En el 
 
 ### Lo que se rompe desde afuera
 
-Estas fallas llegan sin que nadie cambie el código. Las tres primeras y la de un formulario que no calza se ven en la sección **Estadística** de la administración, bajo «Cifras REM cargadas». Mientras tanto, siguen las cifras anteriores.
+Estas fallas llegan sin que nadie cambie el código. Las tres primeras y las de un formulario que no entra en uso se ven en la sección **Estadística** de la administración, bajo «Cifras REM cargadas»; el cambio de nombre de una sola serie no da aviso. Mientras tanto, siguen las cifras anteriores.
 
 | Qué cambia | Cómo se nota | Dónde está |
 |---|---|---|
 | La dirección de los archivos del DEIS, o el DEIS no responde | «La última revisión del DEIS no pudo revisar todos los años.», con el motivo de cada año | `lib/Rem/DeisRepository.php` |
-| El nombre de las series dentro del ZIP | «Puede que el DEIS haya cambiado el nombre de sus archivos.» | `lib/Rem/ZipDirectory.php` |
+| El nombre de las series dentro del ZIP | Si no se reconoce ninguna serie: «Puede que el DEIS haya cambiado el nombre de sus archivos.» Si cambia el nombre de una sola, no hay aviso: su «Fecha de corte» deja de avanzar en la tabla de «Cifras REM cargadas» | `lib/Rem/ZipDirectory.php` |
 | La página de los formularios | «La página del REM del DEIS no trae enlaces a formularios.» | `lib/Form/FormCheck.php` |
 | Un formulario que no calza con su diccionario | «… no está en uso.», con el motivo. Sus planillas se rechazan con «No hay diccionario de la versión …» | `lib/Form/FormVersions.php` |
-| La hoja NOMBRE de un formulario | Las planillas nuevas se rechazan, aunque estén bien llenadas | `lib/Rem/PlanillaReader.php` |
+| La hoja NOMBRE de un formulario | Si se mueven las celdas de la serie, el año o la versión: «… no está en uso.», con «… dice ser … (hoja NOMBRE).» Si se mueven las del código o el mes: las planillas nuevas se rechazan, aunque estén bien llenadas | `lib/Form/FormVersions.php`, `lib/Rem/PlanillaReader.php` |
 | Las columnas del archivo de FONASA | Se rechaza al cargarlo, y el mensaje nombra las columnas | `lib/Piv/PivReader.php` |
 
 Un formulario nuevo con la forma de siempre no pide cambiar el código: `RemJob` lo descarga.
