@@ -74,7 +74,7 @@ class CatalogueRowsTest(unittest.TestCase):
                       load_catalogue(catalogue(out_of_scope="[aps-conecta-web, totem]")))
 
     def test_the_developer_page_is_the_rows_first_desarrollo_manual(self):
-        row = {"manuals": ["administracion/aio.md", "desarrollo/gestion-aio.md", "desarrollo/aio.md"]}
+        row = {"manuals": ["administracion/aio.md", "desarrollo/gestion-aio.md", "desarrollo/tema.md"]}
         self.assertEqual(gc.developer_page(row), "desarrollo/gestion-aio.md")
 
 
