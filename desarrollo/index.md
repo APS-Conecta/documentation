@@ -20,7 +20,6 @@ Estándares de código <estandares-de-codigo>
 Licencias <licencias>
 Contribuir <../_generated/contribuir>
 gestion-aio <gestion-aio>
-AIO <aio>
 IntraVox <intravox>
 farmacia <farmacia>
 estadistica <estadistica>
