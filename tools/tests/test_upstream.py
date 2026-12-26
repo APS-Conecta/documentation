@@ -483,20 +483,24 @@ class FidelityTest(unittest.TestCase):
         u.usted_imperative.cache_clear()
         self.addCleanup(u.usted_imperative.cache_clear)
         with (mock.patch("urllib.request.urlopen", side_effect=urllib.error.URLError("offline")),
-              mock.patch("time.sleep")):
+              mock.patch("time.sleep"), mock.patch.dict(os.environ)):
+            os.environ.pop("RUNNER_TEMP", None)  # a CI job's count of waits stays out of the test
             with self.assertRaises(SystemExit) as stop:
                 u.off_register("Escriba su nombre.")
         self.assertIn("cannot read the shared voice check", str(stop.exception))
 
     def off_register_from(self, *answers):
         """off_register("Zarpe.") with the shared voice check on a local host that gives `answers` in turn, the last
-        one from then on: a status, "drop" (no answer) or "cut" (half the file). Returns the result, or the message
+        one from then on: a status, "drop" (no answer), "cut" (half the file) or a function of the seconds waited so
+        far that gives one of them. Returns the result, or the message
         of the stop, with the paths requested and the waits between them."""
         script, paths = b'IMPERATIVES="zarpe"\nENGLISH_FORMS="complete"\nNOUN_FORMS="cierre"\n', []
+        waits = []
 
         class Host(BaseHTTPRequestHandler):
             def do_GET(self):
                 answer = answers[min(len(paths), len(answers) - 1)]
+                answer = answer(sum(waits)) if callable(answer) else answer
                 paths.append(self.path)
                 if answer == "drop":
                     return
@@ -516,21 +520,27 @@ class FidelityTest(unittest.TestCase):
             local = f"http://127.0.0.1:{server.server_port}"
             with (mock.patch("urllib.request.urlopen", lambda url, **kw: urlopen(
                     url.replace("https://raw.githubusercontent.com", local), **kw)),
-                  mock.patch("time.sleep") as sleep):
+                  mock.patch("time.sleep", waits.append), mock.patch.dict(os.environ)):
+                os.environ.pop("RUNNER_TEMP", None)  # a CI job's count of waits stays out of the test
                 try:
                     result = u.off_register("Zarpe.")
                 except SystemExit as stop:
                     result = str(stop)
             server.shutdown()
-        return result, paths, [call.args[0] for call in sleep.call_args_list]
+        return result, paths, waits
 
     def test_a_voice_check_download_that_fails_once_is_tried_again(self):
-        for failure in (500, 503, "drop", "cut"):
+        for failure in (500, 503, 429, "drop", "cut"):
             with self.subTest(failure):
                 result, paths, waits = self.off_register_from(failure, 200)
                 self.assertIs(result, True)
                 self.assertEqual(len(paths), 2)
                 self.assertEqual([wait > 0 for wait in waits], [True])
+
+    def test_a_voice_check_that_is_refused_for_a_minute_is_read(self):
+        result, _, waits = self.off_register_from(lambda waited: 503 if waited < 60 else 200)
+        self.assertIs(result, True)
+        self.assertGreaterEqual(sum(waits), 60)
 
     def test_a_voice_check_that_is_gone_stops_at_the_first_answer(self):
         for status in (404, 403, 499):
@@ -544,7 +554,7 @@ class FidelityTest(unittest.TestCase):
             with self.subTest(failure):
                 result, paths, waits = self.off_register_from(failure)
                 self.assertRegex(str(result), rf"https://raw\.githubusercontent\.com{re.escape(paths[0])}: .*{reason}")
-                self.assertEqual((len(paths), len(waits)), (4, 3))
+                self.assertEqual((len(paths), sum(waits)), (5, 65))
 
     def test_an_official_msgstr_in_tu_is_copied_verbatim(self):
         # a msgstr in «tú» is demanded verbatim, the noun «cierre» and words that only begin like a formal imperative
