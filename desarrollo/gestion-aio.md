@@ -47,7 +47,7 @@ Un ajuste que un administrador cambió se conserva. La excepción es la lista de
 
 ### Las imágenes
 
-Cada versión construye y firma siete imágenes propias. Las demás son las oficiales de AIO, fijadas por su digest.
+Cada versión construye y firma siete imágenes propias. Las demás son las oficiales de AIO y, para «IA», la de Ollama, todas fijadas por su digest.
 
 | Imagen | Qué trae |
 |---|---|
@@ -71,7 +71,7 @@ Cada versión construye y firma siete imágenes propias. Las demás son las ofic
 ### Lo que se rompe con facilidad
 
 - **Un paso de la suite ya publicado.** El servidor guarda el nombre de los que ejecutó y no los repite: un valor nuevo va en un paso nuevo. No renombres ni renumeres uno publicado.
-- **`occ` dentro de un paso de la suite.** Durante una actualización, el servidor está en mantenimiento y ese `occ` no conoce los comandos de las aplicaciones. Usa los métodos de `Settings`.
+- **`occ` dentro de un paso de la suite.** Durante una actualización, el servidor está en mantenimiento y ese `occ` no conoce los comandos de las aplicaciones. Un paso que necesita `occ` comprueba antes `$settings->inMaintenance()` y, si es verdadero, devuelve `false` para correr después. Los demás usan los métodos de la tabla de «Agregar un paso de la aplicación de la suite».
 - **El motivo de un paso que falla.** Se escribe en español y nunca lleva una contraseña ni lo que imprimió `occ`.
 - **El código DEIS de un establecimiento.** Solo puede estar en el registro, en `aps/deis/`.
 
@@ -184,7 +184,7 @@ Para probar una sola rama sin pull request: `gh workflow run aps-release.yml --r
 La prueba puede empezar tarde sin que nada falle:
 
 - **Espera su turno.** Los trabajos «The CI queue's turn» comparten un servicio de nombres de prueba. Su registro dice detrás de quién esperan.
-- **Espera la copia nocturna.** Si la prueba cruzaría las 06:00 UTC, cuando AIO detiene la suite para copiarla, empieza a las 06:30.
+- **Espera la copia nocturna.** Si la prueba puede alcanzar las 06:00 UTC, cuando AIO detiene la suite para copiarla, empieza a las 06:30.
 
 ## Publicar
 
@@ -221,7 +221,7 @@ No hagas más de cinco intentos por semana: cada uno pide certificados reales, y
 | Lo que dice el error | Qué significa |
 |---|---|
 | El nombre de una comprobación, como `84-ia` | Falló esa. Su código está en `aps/acceptance/checks/` o, si restaura una copia, en `aps/acceptance/restore/`. |
-| Una frase, como `boot a fresh Debian 12 VM` | Falló una etapa de [`aps/acceptance/run.sh`](https://github.com/APS-Conecta/gestion-aio/blob/main/aps/acceptance/run.sh), no una comprobación. Su evidencia está en la carpeta `run`. |
+| Una frase, como `boot a fresh Debian 12 VM` | Falló una etapa de [`aps/acceptance/run.sh`](https://github.com/APS-Conecta/gestion-aio/blob/main/aps/acceptance/run.sh). Si el mismo trabajo muestra además el nombre de una comprobación, falló esa: empieza por ella. Si no, la evidencia está en la carpeta `run`. |
 
 La carpeta trae el registro de cada contenedor (`nextcloud-aio-*.log`), sin contraseñas; el del asistente, paso por paso (`aps-provisionador.log`); el disco y los contenedores de la máquina (`machine.txt`); y las pantallas que abrió la comprobación, si usa el navegador.
 
@@ -229,7 +229,7 @@ Si sospechas de la memoria, descarga `acceptance-hardware*` del mismo modo: en `
 
 Al corregir una falla puede aparecer otra: la vuelta a la versión anterior solo se prueba si las demás comprobaciones de esa máquina pasan, y una restauración se detiene en la primera que falla.
 
-La corrección va en el pull request que la causó, y se prueba con un grupo nuevo. Repetir la misma ejecución solo sirve si la causa fue externa, como una descarga que se cortó: `gh run rerun <id> --failed`.
+La corrección va en el pull request que la causó, y se prueba con un grupo nuevo. Repetir la misma ejecución solo sirve en una versión de prueba y si la causa fue externa, como una descarga que se cortó: `gh run rerun <id> --failed`. Una publicación que falló no se repite así, porque el flujo ya retiró la candidata: lánzala de nuevo con los pasos de «Publicar».
 
 ### Otras fallas
 
