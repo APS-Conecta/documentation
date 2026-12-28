@@ -34,7 +34,7 @@ La aplicación «Administración de la suite» (`aps_suite`) crea los grupos con
 - **Un grupo de equipo no abre carpetas.** Dice quién trabaja en el sector o la unidad y a quién puede dar su jefatura una contraseña temporal ({ref}`cuentas-del-personal-jefatura`). Un programa no tiene grupo: trabaja en él personal de cualquier sector o unidad.
 - **Sin «Pasos de la suite», lo demás espera.** Cuando ese paso falla, las cuentas, las carpetas de equipo, la página «Inicio», la delegación de Estadística e «IA» esperan hasta que «Reintentar» lo completa.
 - **El nombre de un grupo se puede cambiar.** Una actualización conserva el nombre que puso la administración, y el id sigue siendo el mismo.
-- **Un grupo de la suite que se elimina vuelve.** La próxima actualización lo crea de nuevo, vacío y con el nombre que le da la suite. Al ejecutar de nuevo el comando de instalación, el Provisionador vuelve a agregar las cuentas de cargo y de servicio que le corresponden; a las personas hay que agregarlas otra vez.
+- **Un grupo de la suite que se elimina vuelve.** La próxima actualización lo crea de nuevo, vacío y con el nombre que le da la suite: agrega otra vez sus cuentas.
 
 ### Carpetas de equipo y permisos
 
@@ -96,7 +96,7 @@ La lista de «Cargo» ofrece los demás:
 **El equipo directivo va sin sector ni unidad.** Son quienes ocupan la dirección y la subdirección, y Secretario/a de Dirección. La jefatura de un sector o unidad administra las cuentas de su grupo, así que podría cambiar la contraseña de estas personas.
 
 - La planilla rechaza a Secretario/a de Dirección con un sector o unidad. A quienes ocupan la dirección y la subdirección no los reconoce, porque van con el cargo de su profesión: deja tú la columna vacía.
-- Quien ya estaba en un sector o unidad sigue ahí. Al actualizar con el comando de instalación, quienes administran la suite reciben la notificación «Hay personas del equipo directivo en un sector o unidad», con las que tienen un cargo directivo en la suite. Tampoco reconoce a las que van con el cargo de su profesión. No se repite mientras sigan en los mismos grupos. La actualización nocturna no la envía.
+- Quien ya estaba en un sector o unidad sigue ahí. Al instalar la suite sobre una copia restaurada, quienes administran la suite reciben la notificación «Hay personas del equipo directivo en un sector o unidad», con las que tienen un cargo directivo en la suite. Tampoco reconoce a las que van con el cargo de su profesión. Una actualización no la envía.
 - En «Cuentas», la administración todavía puede agregar a una de estas personas al grupo de un sector o unidad, y nada lo impide. Desde entonces, su jefatura puede cambiarle la contraseña. {ref}`Quítale ese grupo <usuarios-y-grupos-cambio-de-cargo>` para evitarlo.
 
 **Subirla.** Guarda el libro como Excel (.xlsx), o la hoja «Personal» como CSV delimitado por «;». Si tiene errores, el asistente los nombra por línea y no carga a nadie. Los usuarios `admin` y los de las cuentas de cargo están reservados.

@@ -12,7 +12,7 @@
 # kind:
 #   image    imagen base de un contenedor que la suite distribuye (el FROM de su Dockerfile),
 #            o el servidor Nextcloud que el contenedor nextcloud empaqueta (id nextcloud)
-#   app      aplicación Nextcloud de terceros que el manifiesto de la suite (aps/provisionador/apps.json) instala,
+#   app      aplicación Nextcloud de terceros de la lista de la suite (aps/pins.json),
 #            o que llega con el interruptor de AIO del contenedor `container`
 #   own-app  aplicación propia de APS (repositorio de la organización) o fork propio de un upstream
 #   fork     repositorio de la organización que bifurca un proyecto upstream; `id` = repositorio
@@ -51,7 +51,7 @@ components:
   - {name: Señalización de Talk, kind: image, id: strukturag/nextcloud-spreed-signaling, upstream: "https://github.com/strukturag/nextcloud-spreed-signaling", licence: AGPL-3.0}
   - {name: HaRP (proxy de AppAPI), kind: image, id: ghcr.io/nextcloud/nextcloud-appapi-harp, upstream: "https://github.com/nextcloud/HaRP", licence: AGPL-3.0}
 
-  # ---- Aplicaciones Nextcloud de terceros (las instala el manifiesto de la suite)
+  # ---- Aplicaciones Nextcloud de terceros (las instala la suite)
   - {name: Carpetas de grupo, kind: app, id: groupfolders, upstream: "https://github.com/nextcloud/groupfolders", licence: AGPL-3.0-or-later}
   - {name: Conector de Euro-Office, kind: own-app, id: eurooffice, repo: eurooffice, container: eurooffice, upstream: "https://github.com/Euro-Office/eurooffice-nextcloud", fork: "https://github.com/APS-Conecta/eurooffice", licence: AGPL-3.0-only, changes: "Publica la versión 11.0.7 del original y su rama main hasta c36d8fa con el nombre «Euro-Office», la dirección interna del servidor de documentos normalizada y el editor en la misma pestaña bajo la barra superior de la suite; quita la entrada del Asistente del selector inteligente; fork por preferencia del propietario."}
   - {name: Menú lateral, kind: own-app, id: side_menu, repo: side_menu, upstream: "https://gitnet.fr/deblan/side_menu", fork: "https://github.com/APS-Conecta/side_menu", licence: AGPL-3.0-or-later, changes: "Publica upstream 6.2.0 con los cambios propios de lib/ (tipos estrictos y controladores con IUserSession inyectada); fork por preferencia del propietario, no para corregir un defecto de origen."}

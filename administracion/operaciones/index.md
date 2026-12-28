@@ -25,10 +25,10 @@ Estas son las tareas periódicas que la suite programa o configura; las horas so
 |---|---|---|
 | Copia de seguridad de la instancia | Todos los días a las 06:00 (02:00 o 03:00 en Chile continental) | AIO (borg), a la hora que fija el paso «Copias de seguridad» |
 | Trabajos diarios pesados de la plataforma | Todos los días, de 01:00 a 05:00 (desde las 21:00 o 22:00 en Chile continental) | El paso «Pasos de la suite» y la imagen de la suite |
-| Actualización de las aplicaciones de la tienda | Todos los días a las 06:15 | El temporizador `aps-apps.timer` de systemd |
+| Actualización de las aplicaciones de la tienda | Todos los días, después de la copia de seguridad | La aplicación «Administración de la suite» |
 | Publicación de la dirección interna del servidor | Cada 10 minutos | El temporizador `aps-address.timer` de systemd |
 
-El arranque de una línea (`install.sh`) instala los dos temporizadores. El de las aplicaciones es persistente: un servidor apagado a la hora programada ejecuta la tarea pendiente al arrancar. Los trabajos en segundo plano corren por cron, no por ajax, porque con ajax solo corren cuando alguien carga una página; el paso «Pasos de la suite» fija el modo cron, y {doc}`/administracion/servidor/background-jobs-configuration` describe ambos modos. La ventana de los trabajos diarios dura cuatro horas y cierra una hora antes de la copia diaria, que detiene la suite. Su hora tiene dos escritores con el mismo valor: el paso «Pasos de la suite» escribe `maintenance_window_start`, y el entrypoint del contenedor de Nextcloud de AIO la vuelve a escribir en cada arranque desde `NEXTCLOUD_MAINTENANCE_WINDOW`, que la imagen de la suite fija en la misma hora.
+Los trabajos en segundo plano corren por cron, no por ajax, porque con ajax solo corren cuando alguien carga una página; el paso «Pasos de la suite» fija el modo cron, y {doc}`/administracion/servidor/background-jobs-configuration` describe ambos modos. La ventana de los trabajos diarios dura cuatro horas y cierra una hora antes de la copia diaria, que detiene la suite. Su hora tiene dos escritores con el mismo valor: el paso «Pasos de la suite» escribe `maintenance_window_start`, y el entrypoint del contenedor de Nextcloud de AIO la vuelve a escribir en cada arranque desde `NEXTCLOUD_MAINTENANCE_WINDOW`, que la imagen de la suite fija en la misma hora.
 
 ### Copias de seguridad
 
@@ -46,9 +46,9 @@ La suite se actualiza como un conjunto, con cada versión publicada, y nunca un 
 
 - AIO desactiva el actualizador web de la plataforma.
 - La aplicación de avisos de actualización queda restringida al grupo `admin`, porque anuncia actualizaciones que no se pueden aplicar sobre una imagen fijada.
-- La página de AIO no ofrece actualizar el contenedor maestro, que corre con la etiqueta de la versión publicada, y las actualizaciones automáticas de AIO, que el paso «Copias de seguridad» deja activadas, mantienen cada noche, después de la copia, los contenedores en las imágenes que fija la versión publicada y, los sábados, actualizan las aplicaciones de la tienda.
+- Las actualizaciones automáticas de AIO, que el paso «Copias de seguridad» deja activadas, llevan de noche, después de la copia, el contenedor maestro y los demás contenedores a la versión nueva cuando la hay.
 
-Cada versión pasa a «Latest» solo después de que la corrida de aceptación en máquina limpia la instala con el comando de instalación y pasan todos sus controles. Para actualizar un centro se ejecuta de nuevo el comando de instalación: la suite se detiene y cada paso de instalación salvo el de las personas se ejecuta de nuevo.
+Cada versión pasa a «Latest» solo después de que la corrida de aceptación en máquina limpia la instala con el comando de instalación y pasan todos sus controles. Para actualizar un centro sin esperar la noche, ejecuta de nuevo el comando de instalación: inicia de inmediato esa misma actualización, con su copia de seguridad. Si no hay una versión nueva, muestra la dirección de la suite y la versión instalada.
 
 ### Migración
 
@@ -57,7 +57,7 @@ Cada versión pasa a «Latest» solo después de que la corrida de aceptación e
 ### Compromisos y límites
 
 - **Objetivos de recuperación.** No hay tiempos ni puntos de recuperación (RTO/RPO) definidos.
-- **Hora de la copia.** AIO corre en UTC, y el paso «Copias de seguridad» fija las 06:00, que son las 02:00 o las 03:00 en Chile continental según el horario. La sección «Copias de seguridad y restauración» de la página de AIO acepta otra hora en UTC, pero una actualización de la suite vuelve a fijar las 06:00.
+- **Hora de la copia.** AIO corre en UTC, y el paso «Copias de seguridad» fija las 06:00, que son las 02:00 o las 03:00 en Chile continental según el horario. La sección «Copias de seguridad y restauración» de la página de AIO acepta otra hora en UTC, y una actualización de la suite la conserva.
 - **Centros sin conexión.** Al arrancar con una imagen nueva, un centro sin red queda esperando la consulta a la tienda de aplicaciones, que es comportamiento de la plataforma base y termina cuando la consulta vence o vuelve la red.
 - **Otras instalaciones de Nextcloud All-in-One.** El comando de instalación no actualiza un servidor con otra instalación de Nextcloud All-in-One ni con el volumen `nextcloud_aio_mastercontainer` que una dejó: se detiene sin modificar nada.
 

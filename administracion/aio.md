@@ -8,7 +8,7 @@ resumen: "El instalador de la suite: el arranque de una línea, el contenedor ma
 
 ## Contexto
 
-APS Conecta Gestión se instala con APS Conecta Gestión AIO, un fork de [Nextcloud All-in-One](https://github.com/nextcloud/all-in-one) que APS Conecta mantiene para los CESFAM y la red de atención primaria de Chile, junto con el paquete del host, el Provisionador y el manifiesto de la suite, en el repositorio [APS-Conecta/gestion-aio](https://github.com/APS-Conecta/gestion-aio) — el repositorio APS-Conecta/AIO fue su primera casa y se eliminó una vez absorbido. Nextcloud GmbH no lo produce, no lo patrocina ni lo respalda.
+APS Conecta Gestión se instala con APS Conecta Gestión AIO, un fork de [Nextcloud All-in-One](https://github.com/nextcloud/all-in-one) que APS Conecta mantiene para los CESFAM y la red de atención primaria de Chile, junto con el paquete del host, el Provisionador y la lista de aplicaciones de la suite, en el repositorio [APS-Conecta/gestion-aio](https://github.com/APS-Conecta/gestion-aio) — el repositorio APS-Conecta/AIO fue su primera casa y se eliminó una vez absorbido. Nextcloud GmbH no lo produce, no lo patrocina ni lo respalda.
 
 Las páginas de {doc}`instalación </administracion/instalacion/index>`, tejidas del manual de {vendor}`Nextcloud`, llevan el aviso «En APS Conecta Gestión esto difiere» y remiten a esta página. Un establecimiento instala una etiqueta publicada de la suite, nunca una rama: el contenedor maestro de esa etiqueta crea y administra todos los contenedores, y el Provisionador configura después el establecimiento con los pasos de instalación.
 
@@ -70,11 +70,11 @@ El contenedor maestro publica los puertos 80, 8080 y 8443; {doc}`/administracion
 
 ### Las aplicaciones
 
-Las aplicaciones propias y los forks vienen en la imagen de la suite; las de tienda llegan de la tienda de aplicaciones de {vendor}`Nextcloud`. El manifiesto de la suite (`aps/provisionador/apps.json`, en gestion-aio) es la única lista de las aplicaciones que la suite agrega, y cada fila nombra su propio canal.
+Las aplicaciones propias y los forks vienen en la imagen de la suite; las de tienda llegan de la tienda de aplicaciones de {vendor}`Nextcloud`. `aps/pins.json`, en gestion-aio, es la única lista de las aplicaciones que la suite agrega, y cada fila nombra su propio canal.
 
 - **Propias y forks** — Inicio (IntraVox), Epidemiología, Territorio, Protección de cargas de archivos, Búsqueda en archivos, Euro-Office y Menú personalizado (Custom Menu) se instalan sin pregunta. Cada una viene en la versión que fija `aps/pins.json`, en gestion-aio. Su publicación se comprueba al construir la imagen, antes de desempacarla: la clave de aplicaciones de la suite firmó su `SHA256SUMS`, que lleva la suma del paquete, y el paquete contiene solo la carpeta de la aplicación, en la versión que nombra su etiqueta.
-- **De tienda** — Carpetas de equipo, Calendario y Contactos llegan de la tienda de aplicaciones abierta de Nextcloud, como en Nextcloud sin modificar. Las aplicaciones de los componentes (Talk, Euro-Office, el antivirus y la búsqueda de texto completo) las instala AIO con el interruptor de cada componente, salvo el proveedor de archivos de la búsqueda y el conector de Euro-Office, que los forks del manifiesto reemplazan.
-- **Opcionales** — La lista «Aplicaciones opcionales» de la pantalla «Revisar» ofrece, del manifiesto, Farmacia, Estadística, Tótem y Recursos Humanos, todas desmarcadas. También vienen en la imagen, y una aplicación no marcada queda sin activar. «IA» se activa con su propia casilla, «IA», en la misma pantalla.
+- **De tienda** — Carpetas de equipo, Calendario y Contactos llegan de la tienda de aplicaciones abierta de Nextcloud, como en Nextcloud sin modificar. Las aplicaciones de los componentes (Talk, Euro-Office, el antivirus y la búsqueda de texto completo) las instala AIO con el interruptor de cada componente, salvo el proveedor de archivos de la búsqueda y el conector de Euro-Office, que los forks de esa lista reemplazan.
+- **Opcionales** — La lista «Aplicaciones opcionales» de la pantalla «Revisar» ofrece Farmacia, Estadística, Tótem y Recursos Humanos, todas desmarcadas. También vienen en la imagen, y una aplicación no marcada queda sin activar. «IA» se activa con su propia casilla, «IA», en la misma pantalla.
 
 Cada vez que inicia, el contenedor de Nextcloud copia las aplicaciones propias y los forks de la imagen a su carpeta de aplicaciones y actualiza las que ya están instaladas; el paso «Aplicaciones» del Provisionador las activa. Para cambiar de versión una aplicación propia o un fork, actualiza la suite.
 
@@ -102,9 +102,9 @@ Una copia hecha por un Nextcloud AIO sin modificar no se restaura en la suite. T
 
 Cada versión de la suite se publica primero como candidata, una versión previa que pasa a «Latest» después de que la prueba de aceptación la instala en una máquina Debian 12 limpia; una candidata que no pasa se retira junto con su etiqueta.
 
-Para actualizar un servidor, el administrador ejecuta de nuevo el comando de instalación: el paquete y el contenedor maestro pasan a la versión del comando, la suite se detiene, cada paso de instalación salvo el de las personas se ejecuta de nuevo y el Provisionador se reabre con su avance hasta «Listo». {doc}`/administracion/instalar-gestion-aio` describe lo que se conserva.
+La suite se actualiza sola: de noche, después de la copia de seguridad, AIO instala la versión nueva cuando la hay. En un servidor instalado, el comando de instalación de una versión nueva inicia de inmediato esa misma actualización. Con la misma versión, o con una anterior, muestra la dirección de la suite y la versión instalada, y dice que las actualizaciones son automáticas. {doc}`/administracion/instalar-gestion-aio` describe lo que se conserva.
 
-Entre versiones, el trabajo nocturno de AIO, después de la copia de las 06:00 UTC, mantiene los contenedores en las imágenes que fija la versión, y un temporizador del servidor actualiza cada noche las aplicaciones de la tienda. Las aplicaciones propias y los forks se mueven solo con una versión de la suite.
+Las aplicaciones de la tienda también se actualizan de noche, después de la copia. Las aplicaciones propias y los forks se mueven solo con una versión de la suite.
 
 ### La frontera con el aprovisionamiento
 
@@ -139,7 +139,7 @@ La protección de cargas viene en la imagen de la suite y conserva el archivo an
 
 ### Búsqueda en documentos
 
-AIO instala la búsqueda de texto completo con el interruptor de su componente: el contenedor de Elasticsearch y las aplicaciones `fulltextsearch`, `fulltextsearch_elasticsearch` y `files_fulltextsearch`. El proveedor de archivos, `files_fulltextsearch`, es el fork del manifiesto de la suite, que reemplaza la copia de la tienda que instala AIO: viene en la imagen de la suite, con la corrección para identificadores de usuario que contienen puntos. El paso «Pasos de la suite» construye el índice con el comando de Nextcloud, y el trabajo de índice que ejecuta el cron de AIO lo mantiene al día.
+AIO instala la búsqueda de texto completo con el interruptor de su componente: el contenedor de Elasticsearch y las aplicaciones `fulltextsearch`, `fulltextsearch_elasticsearch` y `files_fulltextsearch`. El proveedor de archivos, `files_fulltextsearch`, es un fork de la suite, que reemplaza la copia de la tienda que instala AIO: viene en la imagen de la suite, con la corrección para identificadores de usuario que contienen puntos. El paso «Pasos de la suite» construye el índice con el comando de Nextcloud, y el trabajo de índice que ejecuta el cron de AIO lo mantiene al día.
 
 ### Configuración y revisión de llamadas
 

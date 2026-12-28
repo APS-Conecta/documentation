@@ -38,7 +38,7 @@ El glosario del dominio es [`CONTEXT.md`](https://github.com/APS-Conecta/gestion
 |---|---|---|
 | Dónde | `aps/suite/lib/Steps/<número>-<tema>.php` | `aps/provisionador/steps/<tema>.py` |
 | Para qué | Un ajuste de {vendor}`Nextcloud` o de una aplicación, o un grupo | Lo que necesita AIO, el servidor o las respuestas del asistente: discos, copias, cuentas, carpetas, «IA» |
-| Cuándo corre | Una vez por servidor, en el orden de su número. Si devuelve `false`, corre cada vez. | Al instalar, al presionar «Reintentar» y al actualizar con el comando de instalación, después de los pasos que declara en `NEEDS` |
+| Cuándo corre | Una vez por servidor, en el orden de su número. Si devuelve `false`, corre cada vez. | Al instalar y al presionar «Reintentar», después de los pasos que declara en `NEEDS` |
 | Si falla | Queda pendiente y los demás siguen | Muestra su motivo en español, y solo esperan los pasos que lo necesitan |
 
 El paso «Pasos de la suite» del Provisionador une los dos: entrega las respuestas del asistente a la aplicación y ejecuta sus pasos. {doc}`/administracion/aprovisionamiento` dice qué escribe cada uno.
@@ -149,7 +149,7 @@ Necesitas lo que pide [«Requisitos»](https://github.com/APS-Conecta/gestion-ai
 | Si cambias | Haz además |
 |---|---|
 | Un archivo de AIO, o uno nuevo fuera de `aps/` y `docs/` | Agrega su fila a `aps/keep-list.txt`, con la razón en inglés. |
-| La versión de una aplicación propia o de un fork | Escribe su etiqueta en `aps/pins.json`. Una aplicación nueva lleva además su fila en `aps/provisionador/apps.json`. |
+| La versión de una aplicación propia o de un fork | Escribe su etiqueta en `aps/pins.json`. Una aplicación nueva lleva su propia fila en esa lista. |
 | Una imagen propia | Fija por digest cada imagen base de su `Dockerfile`. |
 | Un color o una fuente | Sigue {doc}`tema`. |
 

@@ -14,7 +14,7 @@ Esta página explica, para quienes administran el servidor, cómo integrar el mo
 
 ## En APS Conecta Gestión
 
-APS Conecta Gestión no instala Windmill, y la app de integración (`integration_windmill`) no está en el manifiesto de la suite (`aps/provisionador/apps.json`, en gestion-aio).
+APS Conecta Gestión no instala Windmill, y la app de integración (`integration_windmill`) no está en la lista de aplicaciones de la suite (`aps/pins.json`, en gestion-aio).
 
 ## Manual de la plataforma base
 

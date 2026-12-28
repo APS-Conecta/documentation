@@ -96,7 +96,8 @@ def review(root: Path) -> tuple[bool, str]:
     latest = {repo: newest(repo) for repo in {repo for *_, apps in pages for repo, *_ in apps} - {SUITE}}
     latest[SUITE] = nextcloud(tag)
     # a release without the file installs each app's newest; an app that the file does not name is not checked
-    pins = json.loads(suite_file("aps/pins.json", tag) or "null")
+    listed = suite_file("aps/pins.json", tag)
+    pins = {app["repo"]: app["tag"] for app in json.loads(listed) if "tag" in app} if listed else None
     behind, unchecked = "", ""
     for page, version, apps in pages:
         if not apps:
