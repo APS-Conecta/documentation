@@ -17,7 +17,7 @@ Esta sección reúne, para quienes administran el servidor, las páginas de la p
 | Receptores de webhooks (`webhook_listeners`) | El Provisionador de gestion-aio no activa ni desactiva la app y no registra ningún webhook. | {doc}`webhooks` |
 | Flujos de trabajo de Windmill | No incluidos: la plataforma base pide una instancia independiente de Windmill y la app de integración de la tienda de aplicaciones; la suite no instala Windmill y la integración no está entre las aplicaciones de la suite. | {doc}`windmill` |
 | Trabajos en segundo plano | Corren por cron, no por ajax, para que no dependan de que alguien cargue una página. | {doc}`/administracion/servidor/background-jobs-configuration` |
-| Tareas periódicas de la suite | Dos temporizadores de systemd en el servidor: `aps-apps.timer` actualiza cada noche, a las 06:15 UTC, las aplicaciones de la tienda, y `aps-address.timer` publica cada 10 minutos la dirección interna del servidor. El calendario de la página enlazada reúne además la copia de seguridad diaria y los trabajos diarios pesados. | {doc}`/administracion/operaciones/index` |
+| Tareas periódicas de la suite | La aplicación «Administración de la suite» actualiza las aplicaciones de la tienda todos los días, después de la copia de seguridad, y el temporizador de systemd `aps-address.timer` publica cada 10 minutos la dirección interna del servidor. El calendario de la página enlazada reúne además la copia de seguridad diaria y los trabajos diarios pesados. | {doc}`/administracion/operaciones/index` |
 
 ## Notas
 

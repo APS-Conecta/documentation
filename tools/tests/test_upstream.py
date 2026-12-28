@@ -1592,13 +1592,13 @@ class StoreUiStringsTest(unittest.TestCase):
     strings come from their own upstream l10n, fetched next to the server's. Only
     upstream-fidelity reads them."""
 
-    def test_the_manifest_store_apps_resolve_to_upstream_repos(self):
+    def test_the_suite_s_store_apps_resolve_to_upstream_repos(self):
         # componentes.yml `kind: app` without a `fork:` field is the app-store set: each row
         # carries the upstream repo its l10n comes from (a fork ships its own Spanish)
         apps = dict(u.store_apps())
         self.assertEqual(apps["groupfolders"], "https://github.com/nextcloud/groupfolders")
         self.assertEqual(apps["spreed"], "https://github.com/nextcloud/spreed")
-        # The custom menu and Euro-Office's connector left the store set for the manifest's forks
+        # The custom menu and Euro-Office's connector left the store set for the suite's forks
         # (APS-Conecta/gestion-aio#199, APS-Conecta/gestion-aio#286): their Spanish ships from the
         # organization's checkout, as every own or fork app's does.
         self.assertNotIn("side_menu", apps)

@@ -87,7 +87,7 @@ Los destinos de las actas (vea {doc}`/usuario/escriba-virtual`) los crea y los a
 
 ### Delegar la página de «IA»
 
-El paso «IA» de la suite delega la página de «IA» al grupo «Jefaturas» al instalar y en cada actualización. La página se puede delegar además a otro grupo que no es de administración. Los miembros de un grupo delegado ven y cambian «Estado», el fuera de horario, los grupos editores y «Escriba Virtual», y ven **Estado** en «IA», sin otros privilegios de administración.
+El paso «IA» de la suite delega la página de «IA» al grupo «Jefaturas» al instalar. La página se puede delegar además a otro grupo que no es de administración. Los miembros de un grupo delegado ven y cambian «Estado», el fuera de horario, los grupos editores y «Escriba Virtual», y ven **Estado** en «IA», sin otros privilegios de administración.
 
 1. En **Configuraciones de administración**, abrir **Privilegios de administración**.
 2. En «Estado, grupos editores, fuera de horario y «Escriba Virtual»», agregar el grupo.

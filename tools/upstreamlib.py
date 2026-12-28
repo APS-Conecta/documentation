@@ -149,7 +149,7 @@ def apps_dir() -> Path:
 def store_apps() -> tuple[tuple[str, str], ...]:
     """(id, repository URL) of every app the suite installs from the app store — the componentes.yml
     `kind: app` rows without a `fork:` field (an APS fork ships from the organization checkout
-    instead; gen-componentes validates the set against the suite manifest)."""
+    instead; gen-componentes validates the set against the suite's list of apps)."""
     out = []
     for row in yaml.safe_load((ROOT / "componentes.yml").read_text(encoding="utf-8"))["components"]:
         if row.get("kind") != "app" or "fork" in row:
@@ -926,7 +926,7 @@ def ui_strings() -> dict[str, set[str]]:
     l10n/es.json of the server and every app it bundles (server_dir()); of every own or fork app
     the suite ships (the nextcloud-app rows of catalogo.yml, read from each repository's checkout
     — they publish from their own releases, so no vendored tarball is read here); and of every
-    store app the manifest installs (their upstream repositories, under apps_dir()). Without
+    store app of the suite's list (their upstream repositories, under apps_dir()). Without
     those checkouts, the glossary alone."""
     global _UI
     if _UI is None:
