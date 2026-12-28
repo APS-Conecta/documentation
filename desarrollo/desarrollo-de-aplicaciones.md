@@ -94,7 +94,7 @@ Las compuertas de la plantilla están en {doc}`calidad`.
 
 ### 6. La entrada a la suite
 
-Para entrar en la suite, la aplicación publica versiones firmadas desde su propio repositorio con el flujo compartido de la organización, y su fila del manifiesto de la suite (`aps/provisionador/apps.json`, en gestion-aio) la declara. `aps/pins.json`, también en gestion-aio, fija la etiqueta de su publicación: al construir su imagen, la suite comprueba esa publicación y la incluye, y el paso «Aplicaciones» del Provisionador la activa. Un establecimiento la recibe así, nunca desde la tienda de aplicaciones.
+Para entrar en la suite, la aplicación publica versiones firmadas desde su propio repositorio con el flujo compartido de la organización, y su fila en `aps/pins.json`, la lista de aplicaciones de la suite en gestion-aio, la declara y fija la etiqueta de su publicación: al construir su imagen, la suite comprueba esa publicación y la incluye, y el paso «Aplicaciones» del Provisionador la activa. Un establecimiento la recibe así, nunca desde la tienda de aplicaciones.
 
 Toda aplicación de la suite se declara en `componentes.yml` de este sitio.
 

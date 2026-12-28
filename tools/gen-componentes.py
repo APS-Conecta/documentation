@@ -8,12 +8,10 @@ script adds what the code knows, at build time, from the suite checkout under AP
   version    app release version (the roster checkout of the app's own repo); "—" for store apps,
              whose version the installer resolves at install time; image tag (the FROM base of the
              suite image); the Nextcloud row names the version the suite ships (upstreamlib)
-  drift      every app of the suite manifest (aps/provisionador/apps.json), of the «IA» step
-             (IA_APP in aps/provisionador/steps/local_ai.py, which installs it off the manifest)
-             or of a shipped AIO container's switch, every base image of the suite's shipped
-             containers (php/containers.json → Containers/<name>/Dockerfile) and every
-             distribution-fork catalog row has a row here, and every row here is still shipped —
-             otherwise the build fails
+  drift      every app of the suite's list (aps/pins.json) or of a shipped AIO container's
+             switch, every base image of the suite's shipped containers (php/containers.json →
+             Containers/<name>/Dockerfile) and every distribution-fork catalog row has a row here,
+             and every row here is still shipped — otherwise the build fails
 
 Writes _generated/componentes.md, which aviso.md includes. Never committed.
 
@@ -22,7 +20,6 @@ Writes _generated/componentes.md, which aviso.md includes. Never committed.
 
 from __future__ import annotations
 
-import ast
 import json
 import os
 import re
@@ -74,44 +71,11 @@ def base_images(containers_dir: Path, shipped: set[str]) -> dict[str, str]:
     return out
 
 
-def manifest_apps(apps_json: str) -> set[str]:
-    """The app ids of the suite manifest (apps.json): the apps the suite adds, but for the one the «IA»
-    step installs off it (ia_step_apps)."""
-    return {r["id"] for r in json.loads(apps_json)}
-
-
-def ia_step_apps(step_source: str) -> set[str]:
-    """The app the «IA» step installs off the manifest: the `id` of `IA_APP` in the step's source
-    (aps/provisionador/steps/local_ai.py), a string literal or a module constant, read with ast, never run.
-    Empty when the step has no IA_APP; an IA_APP whose id can't be read fails the build."""
-    tree = ast.parse(step_source)
-    if not any(isinstance(n, ast.Name) and n.id == "IA_APP" and isinstance(n.ctx, ast.Store) for n in ast.walk(tree)):
-        return set()
-    constants, app = {}, None
-    for node in tree.body:
-        if isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name):
-            if isinstance(node.value, ast.Constant):
-                constants[node.targets[0].id] = node.value.value
-            elif node.targets[0].id == "IA_APP" and isinstance(node.value, ast.Dict):
-                app = node.value
-    for key, value in zip(app.keys, app.values) if app else ():
-        if isinstance(key, ast.Constant) and key.value == "id":
-            found = (value.value if isinstance(value, ast.Constant)
-                     else constants.get(value.id) if isinstance(value, ast.Name) else None)
-            if isinstance(found, str):
-                return {found}
-    fail("IA_APP in gestion-aio's «IA» step (aps/provisionador/steps/local_ai.py) has no readable string id")
-
-
 def suite_apps(suite: Path, rows: list[dict], shipped: set[str]) -> set[str]:
-    """The app ids the suite checkout ships: its manifest's, those of a shipped AIO container's switch and the
-    «IA» step's, when the checkout has that step."""
-    apps = manifest_apps((suite / "aps" / "provisionador" / "apps.json").read_text(encoding="utf-8"))
-    apps |= aio_apps(rows, shipped)
-    step = suite / "aps" / "provisionador" / "steps" / "local_ai.py"
-    if step.is_file():
-        apps |= ia_step_apps(step.read_text(encoding="utf-8"))
-    return apps
+    """The app ids the suite checkout ships: those of its list (aps/pins.json) and those of a shipped AIO
+    container's switch."""
+    listed = json.loads((suite / "aps" / "pins.json").read_text(encoding="utf-8"))
+    return {app["id"] for app in listed} | aio_apps(rows, shipped)
 
 
 def aio_apps(rows: list[dict], shipped: set[str]) -> set[str]:
@@ -123,7 +87,7 @@ def drift(rows: list[dict], imgs: dict, apps: set, forks: set[str]) -> list[str]
     out = []
     by_kind = lambda *k: {r["id"] for r in rows if r["kind"] in k}  # noqa: E731
     for label, shipped, declared in (
-        ("manifest app", set(apps), by_kind("app", "own-app")),
+        ("suite app", set(apps), by_kind("app", "own-app")),
         ("base image", set(imgs), by_kind("image") - {"nextcloud"}),
         ("distribution fork", forks, by_kind("fork")),
     ):
@@ -305,10 +269,10 @@ def selftest() -> int:
         "componentes.yml lists base image php, which no longer ships"
     ]
     assert drift(rows, imgs, apps - {"calendar"}, set()) == [
-        "componentes.yml lists manifest app calendar, which no longer ships"
+        "componentes.yml lists suite app calendar, which no longer ships"
     ]
     assert drift(rows, imgs, apps | {"totem"}, set()) == [
-        "manifest app totem ships but has no componentes.yml row"
+        "suite app totem ships but has no componentes.yml row"
     ]
     assert drift(rows[1:], imgs, apps, set()) == []  # the nextcloud row reads the suite's image, not drift
     gone = rows + [{"name": "G", "kind": "image", "id": "gone", "upstream": "https://x", "licence": "MIT"}]
@@ -332,24 +296,10 @@ def selftest() -> int:
     switched = [{"kind": "app", "id": "spreed", "container": "talk"}, {"kind": "app", "id": "calendar"}]
     assert aio_apps(switched, {"talk", "redis"}) == {"spreed"}
     assert aio_apps(switched, {"redis"}) == set()
-    assert manifest_apps('[{"id": "intravox", "source": "fork"}, {"id": "calendar", "source": "store"}]') == {"intravox", "calendar"}
-    # «IA»'s app ships with its step, off the manifest: its id, a literal or a module constant
-    assert ia_step_apps('IA = "ia"\nIA_APP = {\n    "id": IA,\n    "name": "IA",\n    "source": "own",\n}\n') == {"ia"}
-    assert ia_step_apps('IA_APP = {"id": "ia", "source": "own"}\n') == {"ia"}
-    assert ia_step_apps('APP = "integration_openai"\n') == set()  # a step that installs no app of its own
-    for unreadable in ('IA_APP = dict(id=IA)\n', 'IA_APP: dict = {"id": "ia"}\n', 'IA_APP = {"id": OTHER}\n',
-                       'IA_APP = {"id": 5}\n', 'IA_APP = {"name": "IA"}\n'):
-        try:
-            ia_step_apps(unreadable)
-        except SystemExit:
-            continue
-        raise AssertionError(f"an IA_APP whose id can't be read must fail the build: {unreadable!r}")
     with tempfile.TemporaryDirectory() as directory:
         suite = Path(directory)
-        (suite / "aps" / "provisionador" / "steps").mkdir(parents=True)
-        (suite / "aps" / "provisionador" / "apps.json").write_text('[{"id": "calendar"}]', encoding="utf-8")
-        assert suite_apps(suite, rows, set()) == {"calendar"}  # a release whose step names no app
-        (suite / "aps" / "provisionador" / "steps" / "local_ai.py").write_text('IA_APP = {"id": "eurooffice"}\n', encoding="utf-8")
+        (suite / "aps").mkdir()
+        (suite / "aps" / "pins.json").write_text('[{"id": "calendar"}, {"id": "eurooffice", "ai": true}]', encoding="utf-8")
         assert drift(rows, imgs, suite_apps(suite, rows, set()), set()) == []
     from unittest.mock import patch
     with tempfile.TemporaryDirectory() as directory, patch.dict(os.environ, APS_ORG_ROOT=directory):
@@ -365,7 +315,7 @@ def selftest() -> int:
             "server_guard": "0.1.0", "server-repo": "0.1.0",
         }
     print(
-        "[gen-componentes] selftest OK (drift both ways, manifest apps, base images, render)"
+        "[gen-componentes] selftest OK (drift both ways, suite apps, base images, render)"
     )
     return 0
 

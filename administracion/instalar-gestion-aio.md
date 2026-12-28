@@ -248,8 +248,13 @@ Quien llegue después se agrega en {guilabel}`Cuentas`, como explica {doc}`/admi
 
 ### Actualiza la suite
 
-Cuando salga una versión nueva, ejecuta el mismo comando. Detiene la suite, la actualiza y reabre el asistente hasta {guilabel}`Listo`.
-Conserva los archivos, las cuentas como están en {guilabel}`Cuentas`, los permisos que agregaste, el destino de las copias y el modelo de «IA» en uso, si el servidor puede correrlo.
+La suite se actualiza sola de noche, después de la copia de seguridad. Si no quieres esperar, ejecuta el mismo comando:
+
+- Si hay una versión nueva, la actualización comienza de inmediato. Primero se hace la copia de seguridad. La suite no está disponible mientras tanto y vuelve sola cuando termina.
+- Si esa versión se publicó hace menos de un día, puede llegar en una de las noches siguientes.
+- Si ya tienes la última versión, el comando muestra la dirección de la suite y la versión instalada, y dice que las actualizaciones son automáticas.
+
+Una actualización conserva los archivos, las cuentas como están en {guilabel}`Cuentas`, los permisos que agregaste, el destino de las copias y el modelo de «IA» en uso, si el servidor puede correrlo.
 
 Si necesitas ayuda, {doc}`/proyecto/resolver-un-problema` dice cómo pedirla. El registro del asistente se lee con `sudo journalctl -u aps-provisionador`.
 
@@ -266,4 +271,5 @@ Si necesitas ayuda, {doc}`/proyecto/resolver-un-problema` dice cómo pedirla. El
 | Falta un disco en {guilabel}`Almacenamiento` | Si está cifrado, desbloquéalo; si es LVM o RAID, actívalo. Después vuelve a abrir el paso. |
 | «El modelo … que publica Ollama ya no es el que fija esta versión de APS Conecta Gestión, …» | Desmarca «IA» para terminar la instalación y contacta a APS Conecta. |
 | «Este equipo no logra abrir https://…» | {ref}`Revisa la red <instalar-gestion-aio-router>`. |
+| «Error: las actualizaciones automáticas de este servidor están pausadas, o su copia de seguridad diaria está apagada. …» | Quita la pausa en «Administración de la suite», o activa la copia en la página de AIO, y repite el comando. |
 | «No se pudo confirmar el cierre del asistente. …» | Repite el comando: te da un enlace nuevo o la ruta del archivo de contraseñas. |

@@ -28,7 +28,7 @@ def table(image_dockerfile):
         "componentes.yml": yaml.safe_dump({"components": [NEXTCLOUD_ROW]}),
         "catalogo.yml": yaml.safe_dump({"repos": []}),
         "gestion-aio/php/containers.json": json.dumps({"aio_services_v1": [{"image": "ghcr.io/aps-conecta/gestion-nextcloud"}]}),
-        "gestion-aio/aps/provisionador/apps.json": "[]",
+        "gestion-aio/aps/pins.json": "[]",
         "gestion-aio/Containers/nextcloud/Dockerfile": "ENV NEXTCLOUD_VERSION=34.0.5\n",
         SUITE_DOCKERFILE: image_dockerfile,
     }

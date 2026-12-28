@@ -13,7 +13,7 @@ out_of_scope: [aps-conecta-web, calculadora-ecicep, sitio]
 repos:
   - repo: gestion-aio
     kind: distribution-fork
-    role: "La suite APS Conecta Gestión en un repositorio: el fork de Nextcloud All-in-One con la capa APS (el arranque, el Provisionador y el manifiesto de la suite), el tema, los datos nacionales y la publicación de versiones. Una instalación por establecimiento."
+    role: "La suite APS Conecta Gestión en un repositorio: el fork de Nextcloud All-in-One con la capa APS (el arranque, el Provisionador y la lista de aplicaciones de la suite), el tema, los datos nacionales y la publicación de versiones. Una instalación por establecimiento."
     manuals:
       - administracion/arquitectura.md
       - administracion/usuarios-y-grupos/index.md

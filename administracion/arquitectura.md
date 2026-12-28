@@ -9,7 +9,7 @@ resumen: "La instalación de un centro: contenedores, datos, red, dominios de fa
 ## Contexto
 
 La plataforma corre sobre la imagen que {vendor}`Nextcloud` publica para AIO; la imagen propia de la suite la extiende sin bifurcación del código fuente del núcleo.
-La instalación la arma el repositorio gestion-aio: el fork de Nextcloud All-in-One y, bajo `aps/`, el arranque, el Provisionador con el manifiesto de la suite, el registro de establecimientos y el tema.
+La instalación la arma el repositorio gestion-aio: el fork de Nextcloud All-in-One y, bajo `aps/`, el arranque, el Provisionador, la lista de aplicaciones de la suite, el registro de establecimientos y el tema.
 Las aplicaciones de terceros que la suite modifica viven como forks en repositorios propios de la organización, con los cambios como commits; el núcleo nunca se modifica.
 Las aplicaciones propias y los forks vienen en la imagen de la suite, cada una en la versión que fija la suite; al construir la imagen, su publicación se verifica contra la clave de aplicaciones de la suite. Las de tienda llegan de la tienda de aplicaciones abierta de Nextcloud, como en Nextcloud sin modificar.
 Los pasos de instalación del Provisionador aplican esa receta a la instancia en ejecución, y el trabajo de cada paso es idempotente.
@@ -41,7 +41,7 @@ Los contenedores de la suite se llaman `nextcloud-aio-*`.
 | `nextcloud-aio-notify-push` | Servidor de push de la aplicación `notify_push`. |
 
 La copia de seguridad nocturna la hace el contenedor de Borg de AIO, `nextcloud-aio-borgbackup`, con la imagen propia de la suite.
-Las aplicaciones del manifiesto de la suite las instala el paso «Aplicaciones» del Provisionador; las de los componentes (Talk, Euro-Office, el antivirus y la búsqueda de texto completo), AIO con el interruptor de cada componente, salvo el proveedor de archivos de la búsqueda y el conector de Euro-Office, que los forks del manifiesto reemplazan. El tema viene en la imagen de la suite, y el contenedor de Nextcloud lo copia en su carpeta de temas cada vez que se inicia.
+Las aplicaciones de la lista de la suite (`aps/pins.json`) las instala el paso «Aplicaciones» del Provisionador; las de los componentes (Talk, Euro-Office, el antivirus y la búsqueda de texto completo), AIO con el interruptor de cada componente, salvo el proveedor de archivos de la búsqueda y el conector de Euro-Office, que los forks de esa lista reemplazan. El tema viene en la imagen de la suite, y el contenedor de Nextcloud lo copia en su carpeta de temas cada vez que se inicia.
 
 ### Datos y su único dueño
 
@@ -50,7 +50,7 @@ Las aplicaciones del manifiesto de la suite las instala el paso «Aplicaciones»
 | Documentos del establecimiento | El volumen de datos de AIO o, si «Almacenamiento» llevó los archivos del personal a otro disco, la carpeta `aps-conecta/archivos` de ese disco; nunca en git. |
 | Cuentas, grupos, carpetas de grupo, permisos, índice de archivos | PostgreSQL. |
 | Caché y bloqueos | Redis, efímero. |
-| Receta del estado deseado y ejecutor de la instalación | El repositorio gestion-aio: el Provisionador, el manifiesto de la suite, el registro de establecimientos y el tema, bajo `aps/`. |
+| Receta del estado deseado y ejecutor de la instalación | El repositorio gestion-aio: el Provisionador, la lista de aplicaciones de la suite, el registro de establecimientos y el tema, bajo `aps/`. |
 | Lo que el operador declara en el Provisionador: el establecimiento, los equipos, la planilla del personal, el almacenamiento y las aplicaciones opcionales | `state.json`, en la carpeta del Provisionador (`/var/lib/aps-conecta/provisionador`) del servidor; nunca en git. |
 | Archivo de contraseñas | `contrasenas.txt`, legible solo por root, en la carpeta del Provisionador, que la copia de AIO no incluye. |
 | Mapa base | Ninguno en el servidor: el navegador de cada persona carga las teselas de OpenStreetMap, y la suite no guarda ninguna copia. |

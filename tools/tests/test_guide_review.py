@@ -54,6 +54,12 @@ def published(*tags):
              "prerelease": tag.endswith("-ci")} for n, tag in enumerate(tags)]
 
 
+def pinned(tags):
+    """The suite's list of apps: ours, each with its tag, and a store app, which has none."""
+    return json.dumps([*({"id": repo, "source": "own", "repo": f"APS-Conecta/{repo}", "tag": tag}
+                         for repo, tag in tags.items()), {"id": "calendar", "source": "store"}])
+
+
 def suite_file(path, text, tag="v1.5.0"):
     """A file of the suite's release, in the base64 with line ends that GitHub sends."""
     return {f"{SUITE}/contents/{path}?ref={tag}": base64.encodebytes(text.encode()).decode()}
@@ -61,7 +67,7 @@ def suite_file(path, text, tag="v1.5.0"):
 
 GITHUB = {
     releases("gestion-aio"): published("v1.6.0-ci", "v1.5.0", "v1.4.0"),
-    **suite_file("aps/pins.json", json.dumps({f"APS-Conecta/{repo}": tag for repo, tag in PINS.items()})),
+    **suite_file("aps/pins.json", pinned(PINS)),
     **suite_file(IMAGE, "FROM aio-nextcloud\nENV NEXTCLOUD_VERSION=34.0.7\n"),
     **{releases(repo): published(tag) for repo, tag in PINS.items()},
     releases("farmacia"): published("v0.17.2", "v0.17.1", "v0.9.0"),
@@ -155,7 +161,7 @@ class GuideReviewTest(unittest.TestCase):
                                   "- `usuario/totem.md`: Tótem 0.4.0, no release of totem was read\n")
 
     def test_an_app_the_suite_does_not_pin_is_not_checked(self):
-        printed = self.review(BEHIND, suite_file("aps/pins.json", json.dumps({"APS-Conecta/totem": "v0.5.2"})))
+        printed = self.review(BEHIND, suite_file("aps/pins.json", pinned({"totem": "v0.5.2"})))
         self.assertNotIn("the suite brings", printed)
         self.assertIn("- `usuario/farmacia.md`: Farmacia 0.16.0, the suite's `aps/pins.json` does not name farmacia\n",
                       printed.split("Not checked")[1])

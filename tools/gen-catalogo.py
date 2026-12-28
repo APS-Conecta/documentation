@@ -7,7 +7,7 @@ y `_generated/linkcheck-private.txt` (una URL raíz por fila privada — la semi
 de `linkcheck_ignore` en conf.py).
 
 Valida: esquema de filas, paridad con la lista de aplicaciones de la suite (las
-filas `own` y `fork` de `aps/provisionador/apps.json`, el manifiesto único de la suite (gestion-aio), se pliegan
+filas `own` y `fork` de `aps/pins.json`, la lista única de la suite (gestion-aio), se pliegan
 sobre los nombres canónicos del catálogo y exigen su fila `nextcloud-app`) y que
 cada `manuals` resuelva a un .md comprometido del árbol y lleve su repositorio
 en `apps`. Each row names its developer page (its first `desarrollo/` manual), is absent
@@ -19,7 +19,7 @@ bajo `${APS_ORG_ROOT:-/opt/aps-conecta-org}`. La visibilidad se consulta viva
 con `gh api orgs/APS-Conecta/repos` (gh en el ambiente; GH_TOKEN nunca en
 argv/URL). Determinista: sin marcas de tiempo.
 
-`--selftest` clavija la deriva del registro (el manifiesto de la suite) y es
+`--selftest` clavija la deriva del registro (la lista de aplicaciones de la suite) y es
 explícito — nada lo invoca desde el Makefile.
 """
 from __future__ import annotations
@@ -42,14 +42,12 @@ GENERATED = REPO_ROOT / "_generated"
 ORG_ROOT = Path(os.environ.get("APS_ORG_ROOT", "/opt/aps-conecta-org"))
 
 
-def manifest_path(org_root: Path) -> Path:
-    """La lista de aplicaciones de la suite vive en el manifiesto único del
-    repositorio de la suite (gestion-aio, aps/provisionador/apps.json), no en ninguna fase de
-    provisión: el manifiesto es la única lista de aplicaciones que queda."""
-    return org_root / "gestion-aio" / "aps" / "provisionador" / "apps.json"
+def registry_path(org_root: Path) -> Path:
+    """La lista única de aplicaciones de la suite, en su repositorio (gestion-aio)."""
+    return org_root / "gestion-aio" / "aps" / "pins.json"
 
 
-REGISTRY = manifest_path(ORG_ROOT)
+REGISTRY = registry_path(ORG_ROOT)
 
 KINDS = {
     "suite",
@@ -83,7 +81,7 @@ MANUAL_RE = re.compile(r"^(?:usuario|administracion|desarrollo|proyecto)/(?:[a-z
 # Las filas cuyo cambio ve una persona usuaria o administradora llevan su página de
 # novedades (scribe Q4): el catálogo garantiza que exista.
 NOVEDADES_KINDS = {"suite", "distribution-fork", "nextcloud-app"}
-MANIFEST_OWN = {"own", "fork"}  # las filas del manifiesto que el catálogo documenta como aplicaciones
+SUITE_OWN = {"own", "fork"}  # las filas de la lista de la suite que el catálogo documenta como aplicaciones
 SEMVER_RE = re.compile(r"^#{1,3}\s*\[?\s*v?(\d+(?:\.\d+){2}[0-9A-Za-z.+-]*)", re.M)
 
 
@@ -159,13 +157,13 @@ def own_app_repos(registry: Path) -> list[str]:
         text = registry.read_text(encoding="utf-8")
     except FileNotFoundError:
         fail(f"registro ausente para la paridad: {registry} "
-             "(apps.json vive en gestion-aio: clonar APS-Conecta/gestion-aio "
+             "(aps/pins.json vive en gestion-aio: clonar APS-Conecta/gestion-aio "
              "bajo APS_ORG_ROOT)")
     try:
         rows = json.loads(text)
     except json.JSONDecodeError as exc:
-        fail(f"apps.json ilegal ({registry}): {exc}")
-    return [r["repo"].rsplit("/", 1)[-1] for r in rows if r.get("source") in MANIFEST_OWN]
+        fail(f"aps/pins.json ilegal ({registry}): {exc}")
+    return [r["repo"].rsplit("/", 1)[-1] for r in rows if r.get("source") in SUITE_OWN]
 
 
 def resolve(name: str, canonical: list[str]) -> str:
@@ -184,8 +182,8 @@ def parity(rows: list[dict]) -> set[str]:
     apps = {r["repo"] for r in rows if r["kind"] == "nextcloud-app"}
     if folded - apps:
         fail(
-            "paridad apps.json ≠ filas nextcloud-app: "
-            f"solo-manifiesto={sorted(folded - apps)} (cada aplicación propia o fork "
+            "paridad aps/pins.json ≠ filas nextcloud-app: "
+            f"solo-suite={sorted(folded - apps)} (cada aplicación propia o fork "
             "de la suite lleva su fila en catalogo.yml)"
         )
     return apps
@@ -396,10 +394,10 @@ def main() -> int:
 
 
 def selftest_registro() -> None:
-    """La lista de aplicaciones se lee del manifiesto del repositorio de la
-    suite (gestion-aio): una raíz donde gestion-aio tiene `aps/provisionador/apps.json`
-    resuelve, y sin él el error nombra la ruta de gestion-aio."""
-    rel = Path("aps/provisionador/apps.json")
+    """La lista de aplicaciones se lee del repositorio de la suite (gestion-aio): una raíz
+    donde gestion-aio tiene `aps/pins.json` resuelve, y sin él el error nombra la ruta de
+    gestion-aio."""
+    rel = Path("aps/pins.json")
     with tempfile.TemporaryDirectory() as td:
         raiz = Path(td)
         (raiz / "gestion-aio" / rel).parent.mkdir(parents=True)
@@ -407,16 +405,17 @@ def selftest_registro() -> None:
             '[{"id": "intravox", "source": "fork", "repo": "APS-Conecta/IntraVox"}, '
             '{"id": "farmacia", "source": "own", "repo": "APS-Conecta/farmacia"}, '
             '{"id": "files_upload_guard", "source": "own", "repo": "APS-Conecta/files-upload-guard"}, '
-            '{"id": "calendar", "source": "store"}]\n', encoding="utf-8")
-        assert manifest_path(raiz) == raiz / "gestion-aio" / rel, manifest_path(raiz)
-        assert own_app_repos(manifest_path(raiz)) == ["IntraVox", "farmacia", "files-upload-guard"]
+            '{"id": "calendar", "source": "store"}, '
+            '{"id": "ia", "source": "own", "repo": "APS-Conecta/ia", "ai": true}]\n', encoding="utf-8")
+        assert registry_path(raiz) == raiz / "gestion-aio" / rel, registry_path(raiz)
+        assert own_app_repos(registry_path(raiz)) == ["IntraVox", "farmacia", "files-upload-guard", "ia"]
         (raiz / "gestion-aio" / rel).unlink()
         try:
-            own_app_repos(manifest_path(raiz))
+            own_app_repos(registry_path(raiz))
         except SystemExit:
             pass
         else:
-            raise AssertionError("sin apps.json en gestion-aio la paridad debe fallar")
+            raise AssertionError("sin aps/pins.json en gestion-aio la paridad debe fallar")
 
 if __name__ == "__main__":
     if "--selftest" in sys.argv[1:]:

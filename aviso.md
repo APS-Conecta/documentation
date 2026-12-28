@@ -17,7 +17,7 @@ APS Conecta Gestión existe para **simplificar la instalación de una plataforma
 (base-sin-modificar)=
 ### Plataforma base
 
-APS Conecta Gestión utiliza Nextcloud 34 y conserva su núcleo oficial. La suite construye sus imágenes a partir de los componentes declarados en el inventario, incluido Euro-Office DocumentServer oficial. Las aplicaciones llegan de sus publicaciones firmadas o de la tienda de Nextcloud, según el manifiesto de la suite.
+APS Conecta Gestión utiliza Nextcloud 34 y conserva su núcleo oficial. La suite construye sus imágenes a partir de los componentes declarados en el inventario, incluido Euro-Office DocumentServer oficial. Las aplicaciones llegan de sus publicaciones firmadas o de la tienda de Nextcloud, según la lista de aplicaciones de la suite.
 
 ### Lo que APS Conecta modifica
 
