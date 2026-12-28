@@ -164,13 +164,19 @@ Necesitas lo que pide [«Requisitos»](https://github.com/APS-Conecta/gestion-ai
 | Lo que solo se ve en un servidor real | `aps/acceptance/checks/<número>-<tema>`, un ejecutable `.py` o `.sh` |
 
 1. Antes de subir la rama, corre todas las compuertas: `aps/gates/run.sh`. Se detienen en la primera que falla y terminan con `gates: green`.
-2. Si cambiaste `aps/suite/`, corre también su batería completa: el comando de «Agregar un paso», sin `-k`. En CI tarda unos 18 minutos.
+2. Si cambiaste `aps/suite/`, corre también su batería completa: el comando de «Agregar un paso», sin `-k`. En CI se divide en partes que corren a la vez, y tarda unos 15 minutos.
 
 Cada pull request repite todo eso en `aps-gates.yml`. Si toca una ruta que entra en una versión, [`aps-release.yml`](https://github.com/APS-Conecta/gestion-aio/blob/main/.github/workflows/aps-release.yml) construye además las imágenes y prueba el modelo de voz y el lector.
 
 ### Probar en una máquina limpia
 
-La prueba de aceptación instala la suite con el comando único en una máquina virtual Debian 12 nueva, recorre el asistente en un navegador y comprueba el resultado. También restaura una copia en un servidor nuevo. Puede tardar dos horas, así que reúne varios pull requests ya revisados:
+La prueba de aceptación instala la suite con el comando único en una máquina virtual nueva, recorre el asistente en un navegador y comprueba el resultado. Un grupo usa varias máquinas a la vez, y cada una prueba una parte:
+
+- **Las comprobaciones.** Se reparten entre varias máquinas Debian 12. En una de ellas, la suite vuelve atrás desde una versión que falla.
+- **La restauración.** Un servidor nuevo recibe una copia de la misma compilación, y otro, la de una versión publicada antes.
+- **La desinstalación.** Quita la suite de un Debian 12 que tiene otro programa y de un Ubuntu 26.04 sin nada más, donde después la instala otra vez. En otro Debian 12, restaura la copia que la desinstalación conservó.
+
+Si no tiene que esperar, todo termina en unos 53 minutos, con la construcción de las imágenes incluida. Reúne varios pull requests ya revisados:
 
 1. Crea una rama `group/<número>` desde `main`.
 2. Fusiona en ella cada rama revisada, en orden.
@@ -179,7 +185,7 @@ La prueba de aceptación instala la suite con el comando único en una máquina 
 5. Fusiona en `main` cada pull request, en el mismo orden.
 6. Cierra el pull request del grupo sin fusionarlo.
 
-Para probar una sola rama sin pull request: `gh workflow run aps-release.yml --ref <rama>`. Cada noche, el mismo flujo prueba `main`; GitHub puede iniciarlo horas después.
+Para probar una sola rama sin pull request: `gh workflow run aps-release.yml --ref <rama>`. Cada noche, el mismo flujo prueba `main`; GitHub puede iniciarlo horas después. Si una compilación con el mismo contenido pasó todas las pruebas en los últimos siete días, no prueba nada, y `gh run view <id>` dice cuál fue.
 
 La prueba puede empezar tarde sin que nada falle:
 
@@ -191,7 +197,7 @@ La prueba puede empezar tarde sin que nada falle:
 El comando y lo que hace el flujo están en [«Publicación de versiones»](https://github.com/APS-Conecta/gestion-aio#publicaci%C3%B3n-de-versiones) del `README`. Una versión sale siempre de `main`, y nadie crea la etiqueta a mano.
 
 1. Comprueba que las compuertas de `main` pasaron: `gh run list -w aps-gates.yml -b main -L 1`.
-2. Comprueba que ese mismo código pasó la prueba en una máquina limpia: `gh run list -w aps-release.yml -L 10`. Si falta, lánzala con `gh workflow run aps-release.yml --ref main`. La publicación no prueba la restauración de una copia.
+2. Comprueba que ese mismo código pasó la prueba en una máquina limpia: `gh run list -w aps-release.yml -L 10`. Si falta, lánzala con `gh workflow run aps-release.yml --ref main`. La publicación no prueba la restauración de una copia ni la desinstalación.
 3. Lee las notas que se publicarán: `GITHUB_REPOSITORY=APS-Conecta/gestion-aio aps/release/novedades.sh`.
 4. Mira cuál es la última versión: `gh release view`. La nueva debe ser mayor.
 5. Lanza el flujo con el comando del `README`.
@@ -219,14 +225,14 @@ No hagas más de cinco intentos por semana: cada uno pide certificados reales, y
 
 | Lo que dice el error | Qué significa |
 |---|---|
-| El nombre de una comprobación, como `84-ia` | Falló esa. Su código está en `aps/acceptance/checks/` o, si restaura una copia, en `aps/acceptance/restore/`. |
+| El nombre de una comprobación, como `84-ia` | Falló esa. Su código está en `aps/acceptance/checks/`; si restaura una copia, en `aps/acceptance/restore/`, o si desinstala la suite, en `aps/acceptance/uninstall/`. |
 | Una frase, como `boot a fresh Debian 12 VM` | Falló una etapa de [`aps/acceptance/run.sh`](https://github.com/APS-Conecta/gestion-aio/blob/main/aps/acceptance/run.sh). Si el mismo trabajo muestra además el nombre de una comprobación, falló esa: empieza por ella. Si no, la evidencia está en la carpeta `run`. |
 
 La carpeta trae el registro de cada contenedor (`nextcloud-aio-*.log`), sin contraseñas; el del asistente, paso por paso (`aps-provisionador.log`); el disco y los contenedores de la máquina (`machine.txt`); y las pantallas que abrió la comprobación, si usa el navegador.
 
 Si sospechas de la memoria, descarga `acceptance-hardware*` del mismo modo: en `peaks.txt`, la columna `oom` cuenta los procesos que el sistema cerró por falta de memoria.
 
-Al corregir una falla puede aparecer otra: la vuelta a la versión anterior solo se prueba si las demás comprobaciones de esa máquina pasan, y una restauración se detiene en la primera que falla.
+Al corregir una falla puede aparecer otra: la vuelta a la versión anterior solo se prueba si las demás comprobaciones de esa máquina pasan, y una restauración o una desinstalación se detiene en la primera que falla.
 
 La corrección va en el pull request que la causó, y se prueba con un grupo nuevo. Repetir la misma ejecución solo sirve en una versión de prueba y si la causa fue externa, como una descarga que se cortó: `gh run rerun <id> --failed`. Una publicación que falló no se repite así, porque el flujo ya retiró la candidata: lánzala de nuevo con los pasos de «Publicar».
 
