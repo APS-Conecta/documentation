@@ -107,10 +107,10 @@ La pantalla de la sala de espera: el último llamado, en grande, y los anteriore
 1. En tu computador, selecciona {guilabel}`Pantallas`.
 2. En el recuadro de la pantalla, presiona {guilabel}`Editar`.
 3. En {guilabel}`Sonido desde el encendido`, presiona {guilabel}`Copiar`. Es el comando que abre la pantalla en Chrome.
-4. En el equipo del televisor, cierra todas las ventanas de Chrome y ábrelo con ese comando, sin iniciar sesión. La pantalla ocupa todo y suena sin tocarla.
+4. En el equipo del televisor, cierra todas las ventanas de Chrome y crea un acceso directo con ese comando: sigue {ref}`los pasos del acceso directo <totem-sonido>`. Ábrelo, sin iniciar sesión: la pantalla ocupa todo y suena sin tocarla.
 5. Llama un turno desde una ventanilla y comprueba que se oye.
 
-Para que se abra sola cada vez que se enciende el equipo, la administración del centro sigue {ref}`los pasos del acceso directo <totem-sonido>`.
+Para que se abra sola cada vez que se enciende el equipo, deja ese acceso directo en su inicio automático.
 Abierta de otra forma, la pantalla puede quedar en silencio hasta que alguien la toca una vez, cada vez que se enciende.
 
 Cada llamado suena con un timbre y, si la pantalla tiene voz, se dice dos veces, por ejemplo: «Farmacia, preferente 4. Dirígete a ventanilla 1.».
