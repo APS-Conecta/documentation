@@ -346,10 +346,8 @@ def selftest() -> int:
         raise AssertionError(f"an IA_APP whose id can't be read must fail the build: {unreadable!r}")
     with tempfile.TemporaryDirectory() as directory:
         suite = Path(directory)
-        (suite / "aps" / "provisionador" / "steps").mkdir(parents=True)
-        (suite / "aps" / "provisionador" / "apps.json").write_text('[{"id": "calendar"}]', encoding="utf-8")
-        assert suite_apps(suite, rows, set()) == {"calendar"}  # a release whose step names no app
-        (suite / "aps" / "provisionador" / "steps" / "local_ai.py").write_text('IA_APP = {"id": "eurooffice"}\n', encoding="utf-8")
+        (suite / "aps").mkdir()
+        (suite / "aps" / "pins.json").write_text('[{"id": "calendar"}, {"id": "eurooffice", "ai": true}]', encoding="utf-8")
         assert drift(rows, imgs, suite_apps(suite, rows, set()), set()) == []
     from unittest.mock import patch
     with tempfile.TemporaryDirectory() as directory, patch.dict(os.environ, APS_ORG_ROOT=directory):

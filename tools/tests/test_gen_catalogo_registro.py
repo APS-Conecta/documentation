@@ -1,4 +1,4 @@
-"""gen-catalogo: the suite manifest it reads (gestion-aio) and the row checks of catalogo.yml."""
+"""gen-catalogo: the suite's list of apps it reads (gestion-aio) and the row checks of catalogo.yml."""
 
 import contextlib
 import io
@@ -14,13 +14,13 @@ gc = load("gen-catalogo")
 
 
 class RegistroTest(unittest.TestCase):
-    def test_el_manifiesto_vive_en_gestion_aio(self):
+    def test_la_lista_vive_en_gestion_aio(self):
         raiz = Path("/org")
         self.assertEqual(
-            gc.manifest_path(raiz),
-            raiz / "gestion-aio" / "aps" / "provisionador" / "apps.json")
+            gc.registry_path(raiz),
+            raiz / "gestion-aio" / "aps" / "pins.json")
 
-    def test_gestion_aio_sin_manifiesto_falla(self):
+    def test_gestion_aio_sin_la_lista_falla(self):
         gc.selftest_registro()
 
 

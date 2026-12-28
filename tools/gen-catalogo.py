@@ -42,14 +42,14 @@ GENERATED = REPO_ROOT / "_generated"
 ORG_ROOT = Path(os.environ.get("APS_ORG_ROOT", "/opt/aps-conecta-org"))
 
 
-def manifest_path(org_root: Path) -> Path:
+def registry_path(org_root: Path) -> Path:
     """La lista de aplicaciones de la suite vive en el manifiesto único del
     repositorio de la suite (gestion-aio, aps/provisionador/apps.json), no en ninguna fase de
     provisión: el manifiesto es la única lista de aplicaciones que queda."""
     return org_root / "gestion-aio" / "aps" / "provisionador" / "apps.json"
 
 
-REGISTRY = manifest_path(ORG_ROOT)
+REGISTRY = registry_path(ORG_ROOT)
 
 KINDS = {
     "suite",
@@ -396,10 +396,10 @@ def main() -> int:
 
 
 def selftest_registro() -> None:
-    """La lista de aplicaciones se lee del manifiesto del repositorio de la
-    suite (gestion-aio): una raíz donde gestion-aio tiene `aps/provisionador/apps.json`
-    resuelve, y sin él el error nombra la ruta de gestion-aio."""
-    rel = Path("aps/provisionador/apps.json")
+    """La lista de aplicaciones se lee del repositorio de la suite (gestion-aio): una raíz
+    donde gestion-aio tiene `aps/pins.json` resuelve, y sin él el error nombra la ruta de
+    gestion-aio."""
+    rel = Path("aps/pins.json")
     with tempfile.TemporaryDirectory() as td:
         raiz = Path(td)
         (raiz / "gestion-aio" / rel).parent.mkdir(parents=True)
@@ -407,16 +407,17 @@ def selftest_registro() -> None:
             '[{"id": "intravox", "source": "fork", "repo": "APS-Conecta/IntraVox"}, '
             '{"id": "farmacia", "source": "own", "repo": "APS-Conecta/farmacia"}, '
             '{"id": "files_upload_guard", "source": "own", "repo": "APS-Conecta/files-upload-guard"}, '
-            '{"id": "calendar", "source": "store"}]\n', encoding="utf-8")
-        assert manifest_path(raiz) == raiz / "gestion-aio" / rel, manifest_path(raiz)
-        assert own_app_repos(manifest_path(raiz)) == ["IntraVox", "farmacia", "files-upload-guard"]
+            '{"id": "calendar", "source": "store"}, '
+            '{"id": "ia", "source": "own", "repo": "APS-Conecta/ia", "ai": true}]\n', encoding="utf-8")
+        assert registry_path(raiz) == raiz / "gestion-aio" / rel, registry_path(raiz)
+        assert own_app_repos(registry_path(raiz)) == ["IntraVox", "farmacia", "files-upload-guard", "ia"]
         (raiz / "gestion-aio" / rel).unlink()
         try:
-            own_app_repos(manifest_path(raiz))
+            own_app_repos(registry_path(raiz))
         except SystemExit:
             pass
         else:
-            raise AssertionError("sin apps.json en gestion-aio la paridad debe fallar")
+            raise AssertionError("sin aps/pins.json en gestion-aio la paridad debe fallar")
 
 if __name__ == "__main__":
     if "--selftest" in sys.argv[1:]:
