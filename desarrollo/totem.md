@@ -4,7 +4,7 @@ esqueleto: contratos
 audiencia: desarrollo
 apps: [totem]
 perfil: Desarrolladores
-version: Totem 0.5.2
+version: Totem 0.7.0
 resumen: "Desarrollo de Totem: su diseño en breve y cómo preparar el entorno, cambiar, probar, publicar y corregir una falla."
 ---
 # totem
@@ -19,7 +19,7 @@ Es una aplicación Nextcloud nativa ([ADR-0001](https://github.com/APS-Conecta/t
 |---|---|---|---|
 | Tótem | `/apps/totem/totem` y `/apps/totem/totem/<slug>` | Anónima, táctil | `src/totem/` |
 | Pantalla de sala | `/apps/totem/display/<slug>` | Anónima | `src/display/` |
-| Ventanilla | `/apps/totem/box` | Con sesión | `src/box/` |
+| Atender | `/apps/totem/box` | Con sesión | `src/box/` |
 | Estadísticas | `/apps/totem/estadisticas` | Con sesión | `src/stats/` |
 | Configuración | `/apps/totem/admin` | Con sesión | `src/admin/` |
 
@@ -98,7 +98,7 @@ El comportamiento del servidor se prueba en `tests/integration/`, contra la inst
 6. Corre las pruebas e2e: `make e2e`. Para un solo archivo: `npx playwright test e2e/staff.spec.js`.
 7. Elimina la instancia y sus datos: `make instance-clean`.
 
-Cada pull request repite estas suites y la comprobación de estilo en [`ci.yml`](https://github.com/APS-Conecta/totem/blob/main/.github/workflows/ci.yml). Las reglas para agentes y el uso del «tú» se comprueban en [`aps-agent-rules.yml`](https://github.com/APS-Conecta/totem/blob/main/.github/workflows/aps-agent-rules.yml) y [`aps-voice-check.yml`](https://github.com/APS-Conecta/totem/blob/main/.github/workflows/aps-voice-check.yml).
+Cada pull request repite estas suites y la comprobación de estilo en [`ci.yml`](https://github.com/APS-Conecta/totem/blob/main/.github/workflows/ci.yml). Las reglas para agentes, el uso del «tú» y los indicadores de carga se comprueban en [`aps-agent-rules.yml`](https://github.com/APS-Conecta/totem/blob/main/.github/workflows/aps-agent-rules.yml), [`aps-voice-check.yml`](https://github.com/APS-Conecta/totem/blob/main/.github/workflows/aps-voice-check.yml) y [`aps-loading-check.yml`](https://github.com/APS-Conecta/totem/blob/main/.github/workflows/aps-loading-check.yml).
 
 ## Publicar
 
