@@ -301,7 +301,7 @@ Si ese servidor ya no funciona, {ref}`pide a APS Conecta que lo libere <instalar
 2. El comando pregunta «¿Liberar el nombre …? La dirección dejará de responder y su certificado no se renovará. (s/N)». Escribe «s» y presiona {kbd}`Enter`. Con cualquier otra respuesta, también «S» o «sí», dice «No se liberó el nombre.» y no cambia nada.
 3. Espera la línea «Se liberó el nombre de ….».
 
-En unos minutos la dirección deja de responder y el personal ya no puede entrar a la suite. Este servidor no puede recuperar el nombre: para volver a usarlo, hay que instalar la suite otra vez.
+En unos minutos la dirección deja de responder y el personal ya no puede entrar a la suite. Este servidor no puede recuperar el nombre: para volver a usarlo, hay que desinstalar la suite e instalarla otra vez, o instalarla en otro servidor.
 
 Los archivos, las cuentas y las copias de seguridad siguen en el servidor: este comando no borra ninguno. Tampoco sirve para desinstalar la suite. Eso se hace con `sudo aps-conecta desinstalar`, que también libera el nombre.
 
@@ -315,7 +315,7 @@ Si el comando dice otra cosa, busca el mensaje en esta tabla. A veces sale antes
 | «Esta máquina no tiene un nombre reclamado.» | Nada: este servidor no tiene un nombre que liberar. |
 | «No se pudo conectar con el servicio de nombres de APS Conecta. Revisa la conexión a internet del servidor y presiona «Reintentar».» | Aquí no hay un botón: comprueba que el servidor tenga internet, espera unos minutos y repite el comando. |
 | «El servicio de nombres de APS Conecta rechazó la solicitud (HTTP …). Contacta a APS Conecta.» | Si el número es 401, el nombre ya no es de este servidor: se liberó antes o lo tiene otro. No hagas nada más. Con otro número, espera un minuto y repite el comando. Si vuelve a ocurrir, contacta a APS Conecta con todo lo que mostró el comando. |
-| «No se encuentra la instalación de APS Conecta Gestión. Vuelve a ejecutar el instalador. No se cambió nada.» o «este servidor no tiene los archivos de APS Conecta Gestión, que «liberar» necesita. Si tiene la suite, ejecuta antes el instalador sin «liberar», que los repone: … No se modificó nada.» | Comprueba que estés en el servidor de la suite. Si lo es, ejecuta el {ref}`comando de instalación <instalar-gestion-aio-comando>` y después libera el nombre. |
+| «No se encuentra la instalación de APS Conecta Gestión. Vuelve a ejecutar el instalador. No se cambió nada.» | Comprueba que estés en el servidor de la suite. Si lo es, ejecuta el {ref}`comando de instalación <instalar-gestion-aio-comando>` y después libera el nombre. |
 | «La desinstalación está en curso y sigue sola. No apagues el servidor.», «La desinstalación está en pausa y espera tu respuesta en el navegador. No apagues el servidor.» o «La desinstalación se cortó. Sigue desde donde iba cuando abras el enlace, sin volver a preguntar.» | Alguien está desinstalando la suite, y eso también libera el nombre. Si está en pausa o se cortó, abre el enlace que muestra el comando. |
 | «La desinstalación terminó. El informe quedó en ….» | Lee en el informe si el nombre quedó libre. |
 | «la desinstalación no pudo terminar. Vuelve a ejecutar el comando.», «la página se está abriendo o cerrando. Espera un momento y vuelve a ejecutar el comando.», «no se pudo abrir la página de desinstalación, que quedó a medias. Vuelve a ejecutar el comando.» o «La página no responde. Revisa su registro con: journalctl -u aps-uninstall» | Espera un momento y repite el comando. Si vuelve a ocurrir, contacta a APS Conecta con el mensaje completo. |
