@@ -275,7 +275,7 @@ Quien llegue después se agrega en {guilabel}`Cuentas`, como explica {doc}`/admi
 
 ### Actualiza la suite
 
-La suite se actualiza sola de noche, después de la copia de seguridad. Si no quieres esperar, ejecuta el mismo comando:
+La suite se actualiza sola de noche, después de la copia de seguridad. Si no quieres esperar, ejecuta el mismo comando y, en el menú, presiona {kbd}`Enter`:
 
 - Si hay una versión nueva, la actualización comienza de inmediato. Primero se hace la copia de seguridad. La suite no está disponible mientras tanto y vuelve sola cuando termina.
 - Si esa versión se publicó hace menos de un día, puede llegar en una de las noches siguientes.
@@ -284,6 +284,10 @@ La suite se actualiza sola de noche, después de la copia de seguridad. Si no qu
 Una actualización conserva los archivos, las cuentas como están en {guilabel}`Cuentas`, los permisos que agregaste, el destino de las copias y el modelo de «IA» en uso, si el servidor puede correrlo.
 
 Si necesitas ayuda, {doc}`/proyecto/resolver-un-problema` dice cómo pedirla. El registro del asistente se lee con `sudo journalctl -u aps-provisionador`.
+
+### Quita la suite
+
+El mismo menú permite desinstalarla. {doc}`/administracion/desinstalar` explica qué hacer antes, qué se conserva y cómo volver a instalarla con sus datos.
 
 (instalar-gestion-aio-problemas)=
 ## Problemas frecuentes
