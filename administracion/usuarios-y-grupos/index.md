@@ -40,7 +40,7 @@ La aplicación «Administración de la suite» (`aps_suite`) crea los grupos con
 
 Los documentos del centro viven en carpetas de equipo (Group Folders). Estas carpetas no se anidan, así que los nombres de montaje con barra —`Unidades/…`, `Sectores/…`, `Programas/…`— dan el aspecto de árbol: cada unidad, sector y programa es su propia carpeta.
 
-Las carpetas de los sectores, los programas y las unidades que «Equipos» declara son abiertas: todo el personal trabaja en todas, cualquiera sea su sector o unidad. El paso «Carpetas de equipo y permisos» del Provisionador crea las carpetas con los permisos que `teams.py` declara para cada grupo. Salvo en `REM`, cada grupo con permisos en una carpeta la gestiona: lee, escribe, elimina y comparte (máscara 31).
+Las carpetas de los sectores, los programas y las unidades que «Equipos» declara son abiertas: todo el personal trabaja en todas, cualquiera sea su sector o unidad. El paso «Carpetas de equipo y permisos» del Provisionador crea las carpetas con los permisos que `teams.py` declara para cada grupo. Salvo en `REM` y en parte de `Intranet`, cada grupo con permisos en una carpeta la gestiona: lee, escribe, elimina y comparte (máscara 31).
 
 | Carpeta | Grupos con permisos | Paso que la crea |
 |---|---|---|
@@ -51,7 +51,7 @@ Las carpetas de los sectores, los programas y las unidades que «Equipos» decla
 | `Programas/<nombre>`, una por programa de «Equipos» | `all-staff` | «Carpetas de equipo y permisos» |
 | `Unidades/Recursos Humanos`, solo con la aplicación «Recursos Humanos» marcada en «Revisar» | `role-director-cesfam`, `role-subdirector-jefe-tecnico`, `role-secretario-direccion`, `role-recursos-humanos` | «Carpetas de equipo y permisos» |
 | `REM`, la de las planillas REM, solo con la aplicación «Estadística» marcada en «Revisar» | `all-staff`, que lee; `role-jefe-some`, que lee, escribe y elimina, sin compartir | «Carpetas de equipo y permisos» |
-| `Intranet`, la carpeta de las páginas de IntraVox | `all-staff`, `admin` | «Página de bienvenida» |
+| `Intranet`, la carpeta de las páginas de IntraVox | `all-staff`, `admin`; solo `cat-jefaturas` y `admin` cambian «Inicio», el menú y los avisos del establecimiento ({ref}`qué conserva una actualización <aprovisionamiento-inicio>`) | `0019-welcome`, de la aplicación «Administración de la suite» |
 
 La gestión incluye eliminar: con solo leer y escribir, una carpeta admite agregar pero no quitar, y una subida equivocada queda para siempre; además, mover un archivo exige eliminarlo en el origen. Las carpetas de equipo guardan su propia papelera, así que lo eliminado se recupera. Los pasos retiran los permisos de cualquier otro grupo; una actualización conserva los que la administración agregó después de «Listo». La carpeta `Unidades/Recursos Humanos` recibe sus permisos solo al crearse: desde entonces, la aplicación administra sus grupos y deja leer en ella a los que tienen la vista general. La carpeta `REM` también los recibe solo al crearse.
 
