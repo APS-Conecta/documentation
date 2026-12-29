@@ -87,6 +87,7 @@ Los miembros de la comunidad comparten y comentan a diario sus experiencias con 
 :glob:
 
 Instalar APS Conecta Gestión (un comando) <instalar-gestion-aio>
+Desinstalar la suite <desinstalar>
 Instalación <instalacion/index>
 AIO <aio>
 Arquitectura <arquitectura>
