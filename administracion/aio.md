@@ -24,7 +24,26 @@ curl -fsSL https://github.com/APS-Conecta/gestion-aio/releases/latest/download/i
 
 El ancla de confianza es el arranque que la publicación entrega por TLS: la publicación escribe en él su etiqueta y la suma sha256 de su paquete. El arranque verifica esa suma en la descarga antes de desempacar nada, y desempaca el paquete en una carpeta aparte que, completa, toma el lugar de `/opt/aps-conecta/gestion`. La copia del repositorio no instala: lleva la etiqueta y la suma vacías, y se niega a ejecutar.
 
-Después, el mismo comando instala Docker Engine desde los paquetes oficiales de Docker si falta, inicia el contenedor maestro y el Provisionador, e imprime el enlace de un solo uso. El Provisionador, el asistente web que abre ese enlace, recorre las pantallas «Centro», «Dirección», «Equipos», «Almacenamiento», «Revisar» y «Listo».
+Después, el mismo comando instala Docker Engine desde los paquetes oficiales de Docker si falta, prueba la {ref}`puerta de entrada <aio-puerta-de-entrada>`, inicia el contenedor maestro y el Provisionador, e imprime el enlace de un solo uso. El Provisionador, el asistente web que abre ese enlace, recorre las pantallas «Centro», «Dirección», «Equipos», «Almacenamiento», «Revisar» y «Listo».
+
+Una instalación nueva que falla o se corta antes de imprimir el enlace quita lo que puso en el servidor, también Docker si lo instaló ella.
+
+(aio-puerta-de-entrada)=
+### La puerta de entrada y los puertos
+
+La suite comparte los puertos 443 y 80 del servidor con cualquier otro programa que los use. Lo hace su puerta de entrada, el contenedor `nextcloud-aio-entrance`, que está en todos los servidores. Lee el nombre que pide cada visita, sin descifrarla: el de la suite va al proxy Caddy, o desde el 80 a su dirección segura, y lo demás va al otro programa, que recibe la dirección de la visita. {doc}`/administracion/arquitectura` dice de qué está hecha y cuáles son sus límites.
+
+El comando la prueba antes de descargar la suite. Si no funciona en ese servidor, o si el otro programa deja de responder como antes, la instalación se deshace y el comando dice por qué. El paso «Inicio de la suite» vuelve a comparar las respuestas de ese programa: si cambian, cierra la puerta de entrada y termina con error.
+
+Los demás puertos los elige el comando antes de iniciar el primer contenedor, y los guarda en `/var/lib/aps-conecta/ports`. Si otro programa tiene el habitual, toma el siguiente libre. Una actualización, un reinicio o ejecutar de nuevo el comando los conservan.
+
+| Nombre en el archivo | Puerto habitual | Para qué |
+|---|---|---|
+| `aio` | 8080 | La página de AIO |
+| `page` | 8081 | El asistente y la página de la desinstalación |
+| `calls` | 3478 | Las videollamadas, por TCP y UDP |
+
+{ref}`instalar-gestion-aio-puertos` lista los que la red del establecimiento debe permitir. `sudo aps-conecta` revisa la puerta de entrada con los demás contenedores: si no está en marcha, la nombra `entrance` y ofrece reiniciar la suite.
 
 ### Revisión del servidor
 
@@ -36,9 +55,9 @@ Otra instalación de Nextcloud All-in-One, o el volumen `nextcloud_aio_mastercon
 
 Nextcloud AIO administra Docker hablando directamente con su socket: un solo contenedor, iniciado con un solo comando, crea y administra todos los contenedores de la instalación.
 
-En la suite ese contenedor es `nextcloud-aio-mastercontainer`, el contenedor maestro. Sirve en el puerto 8080 su interfaz web, la página de AIO, y administra los demás contenedores con las imágenes que fija la versión: las oficiales de `php/containers.json`, por su resumen; las propias de la suite para el servidor de aplicaciones, Borg y el proxy Caddy; y las de los contenedores comunitarios «ollama» y «speech» de «IA». Conserva el nombre de upstream, como los contenedores que crea, `nextcloud-aio-*`.
+En la suite ese contenedor es `nextcloud-aio-mastercontainer`, el contenedor maestro. Sirve en el puerto 8080, o en el siguiente libre, su interfaz web, la página de AIO, y administra los demás contenedores con las imágenes que fija la versión: las oficiales de `php/containers.json`, por su resumen; las propias de la suite, entre ellas el servidor de aplicaciones, Borg, el proxy Caddy y la puerta de entrada; y las de los contenedores comunitarios «ollama», «speech» y «reader» de «IA». Conserva el nombre de upstream, como los contenedores que crea, `nextcloud-aio-*`.
 
-La orden `docker run` del contenedor maestro está en `aps/bootstrap/mastercontainer.sh`, el único código que lo inicia, y no se escribe a mano. Usa la imagen `ghcr.io/aps-conecta/gestion-mastercontainer`, fijada por su resumen en el paquete de la versión, en lugar de `ghcr.io/nextcloud-releases/all-in-one:latest`, y publica los puertos 80, 8080 y 8443, como upstream.
+La orden `docker run` del contenedor maestro está en `aps/bootstrap/mastercontainer.sh`, el único código que lo inicia, y no se escribe a mano. Usa la imagen `ghcr.io/aps-conecta/gestion-mastercontainer`, fijada por su resumen en el paquete de la versión, en lugar de `ghcr.io/nextcloud-releases/all-in-one:latest`, y publica un solo puerto, el de la página de AIO.
 
 La configuración del contenedor maestro vive en el volumen `nextcloud_aio_mastercontainer` y sobrevive a la eliminación del contenedor. El contenedor web no guarda estado: el contenedor maestro lo reconstruye desde esa configuración en cada inicio.
 
@@ -53,7 +72,7 @@ Si el Provisionador se reinicia durante el inicio, AIO continúa el inicio que r
 (una-etiqueta-veinte-imagenes)=
 ### Imágenes de una versión
 
-La publicación de una versión construye desde su commit las cinco imágenes propias de la suite —el contenedor maestro, el servidor de aplicaciones, Borg, el proxy Caddy y «speech»— y comprueba que cada imagen oficial de `php/containers.json` esté fijada por su resumen al conjunto de upstream v14.4.3. El paquete de la versión lista esas imágenes en `images.lock`, cada una por su resumen.
+La publicación de una versión construye desde su commit las ocho imágenes propias de la suite —el contenedor maestro, el servidor de aplicaciones, Borg, el proxy Caddy, la puerta de entrada, el contenedor que publica la dirección interna del servidor, y «speech» y «reader», de «IA»— y comprueba que cada imagen oficial de `php/containers.json` esté fijada por su resumen al conjunto de upstream v14.4.3. El paquete de la versión lista esas imágenes en `images.lock`, cada una por su resumen.
 
 El contenedor maestro descarga cada imagen de su `php/containers.json` por el resumen que la versión fija en ese archivo.
 
@@ -65,8 +84,6 @@ La suite enciende, con los interruptores de AIO, los componentes Talk, Euro-Offi
 La administración dimensiona el servidor según las personas activas, las aplicaciones y la actividad. Los [requisitos oficiales de Nextcloud 34](https://github.com/nextcloud/documentation/blob/655c01bf5cd7b71dca088b67f701b74c1aa74b0d/admin_manual/installation/system_requirements.rst#L66) describen la memoria por proceso.
 
 La dirección de la suite es el nombre del establecimiento, `<slug>.gestion.apsconecta.cl`, que el Provisionador obtiene en «Dirección» del servicio de nombres de APS Conecta. La administración aplica las actualizaciones mediante la versión de la suite y conserva el control de la instalación.
-
-El contenedor maestro publica los puertos 80, 8080 y 8443; {doc}`/administracion/instalar-gestion-aio` lista los puertos que la instalación necesita libres.
 
 ### Las aplicaciones
 
@@ -96,13 +113,13 @@ La restauración de la base de datos se detiene ante el primer error SQL y conse
 
 En la carpeta `/var/backups/aps-conecta`, la copia queda en el disco del sistema, junto con la instancia: cópiela fuera del servidor. Durante la instalación, «Almacenamiento» ofrece en su lugar un disco de copias u otro computador. El mapa base no se respalda porque no está en el servidor: el navegador carga las teselas de OpenStreetMap.
 
-Una copia hecha por un Nextcloud AIO sin modificar no se restaura en la suite. Tras una reinstalación, el contenedor maestro nuevo no puede reutilizar el repositorio de copias anterior.
+Una copia hecha por un Nextcloud AIO sin modificar, o por la versión 1.4.0 de la suite o una anterior, no se restaura en la suite. Tras una reinstalación, el contenedor maestro nuevo no puede reutilizar el repositorio de copias anterior.
 
 ### Actualizaciones
 
 Cada versión de la suite se publica primero como candidata, una versión previa que pasa a «Latest» después de que la prueba de aceptación la instala en una máquina Debian 12 limpia; una candidata que no pasa se retira junto con su etiqueta.
 
-La suite se actualiza sola: de noche, después de la copia de seguridad, AIO instala la versión nueva cuando la hay. En un servidor instalado, el comando de instalación de una versión nueva inicia de inmediato esa misma actualización. Con la misma versión, o con una anterior, muestra la dirección de la suite y la versión instalada, y dice que las actualizaciones son automáticas. {doc}`/administracion/instalar-gestion-aio` describe lo que se conserva.
+La suite se actualiza sola: de noche, después de la copia de seguridad, AIO instala la versión nueva cuando la hay. La versión 1.4.0 y las anteriores no se actualizan a la vigente: el comando de instalación lo dice y no cambia nada. En un servidor instalado, el comando de instalación de una versión nueva inicia de inmediato esa misma actualización. Con la misma versión, o con una anterior, muestra la dirección de la suite y la versión instalada, y dice que las actualizaciones son automáticas. {doc}`/administracion/instalar-gestion-aio` describe lo que se conserva.
 
 Las aplicaciones de la tienda también se actualizan de noche, después de la copia. Las aplicaciones propias y los forks se mueven solo con una versión de la suite.
 
@@ -143,7 +160,7 @@ AIO instala la búsqueda de texto completo con el interruptor de su componente: 
 
 ### Configuración y revisión de llamadas
 
-AIO configura Talk con el interruptor de su componente: en cada inicio de Nextcloud registra como servidor TURN y STUN la dirección de la suite en el puerto 443, por donde el proxy Caddy lleva el puerto de Talk, y como servidor de señalización la ruta `/standalone-signaling/` de esa dirección.
+AIO configura Talk con el interruptor de su componente: en cada inicio de Nextcloud registra como servidor TURN y STUN la dirección de la suite en el {ref}`puerto de las videollamadas <aio-puerta-de-entrada>`, que publica el contenedor de Talk, y como servidor de señalización la ruta `/standalone-signaling/` de esa dirección.
 
 La política TURN controla los destinos del relé y conserva las excepciones internas de Talk. La administración valida las llamadas desde cada red del establecimiento.
 
@@ -158,5 +175,5 @@ Con el Grabador de Talk encendido, el inicio de Nextcloud espera, sin plazo, a q
 - **Montajes fijados.** Un directorio del host montado en un contenedor cambia solo al recrear ese contenedor.
 - **Copias.** La copia nocturna detiene la suite mientras corre y, en la carpeta `/var/backups/aps-conecta`, comparte disco con la instancia. Su hora en Chile se desplaza una hora con cada cambio de horario.
 - **Panel de registros.** Tras una actualización, un navegador con la hoja de estilos anterior en caché muestra el panel de registros de la página de AIO con la paleta previa hasta revalidarla, y un refresco forzado lo corrige: la página de AIO pide su hoja de estilos en la misma URL que upstream, `style.css?v14`.
-- **Arquitectura.** Las imágenes construidas son solo x86-64.
+- **Arquitectura.** La suite se instala solo en servidores x86-64.
 - **Documentación.** La de la instalación y la actualización está en {doc}`/administracion/instalar-gestion-aio`; la de Nextcloud AIO upstream vive en su propio repositorio.

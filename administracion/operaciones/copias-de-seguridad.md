@@ -10,10 +10,6 @@ perfil: Equipo de informática municipal
 La suite se copia cada noche a las 06:00 UTC, las 02:00 o las 03:00 en Chile continental. Mientras dura la copia, la suite se detiene.
 Las copias están cifradas. Su clave está en la hoja de recuperación y en el archivo de contraseñas de la {doc}`instalación </administracion/instalar-gestion-aio>`: sin ella, ninguna copia se abre.
 
-:::{note}
-La versión 1.4.0 no tiene el comando `sudo aps-conecta` ni la hoja de recuperación. En ella, si el botón no abre la página de AIO, ejecuta `sudo docker stop nextcloud-aio-apache` y abre `https://<centro>.gestion.apsconecta.cl:8080`. El personal queda sin la suite hasta que presionas {guilabel}`Detener contenedores` y después {guilabel}`Iniciar contenedores`.
-:::
-
 ## Requisitos
 
 - Acceso con `sudo` al servidor.
@@ -99,6 +95,8 @@ Anota el lugar nuevo en tu hoja de recuperación. La clave es la misma.
 
 La restauración devuelve las personas, los archivos y las aplicaciones a la noche de la copia. Los archivos quedan en el disco del sistema del servidor nuevo, que necesita espacio para ellos.
 
+Una copia de la versión 1.4.0 o de una anterior no se puede restaurar en la versión vigente.
+
 Hazla antes de que el asistente llegue a {guilabel}`Dirección`: después, la página de AIO ya no la ofrece.
 
 1. En el servidor nuevo, ejecuta el {doc}`comando de instalación </administracion/instalar-gestion-aio>`. No abras todavía el asistente.
@@ -112,7 +110,7 @@ Hazla antes de que el asistente llegue a {guilabel}`Dirección`: después, la p�
 
    - si estaban en `/var/backups/aps-conecta`, copia esa carpeta completa al servidor nuevo;
    - si están en otro computador, sigue al paso 3.
-3. Abre `https://<dirección del servidor>:8080`. El navegador advierte que la conexión no es privada, porque la página usa un certificado propio.
+3. Abre `https://<dirección del servidor>:8080`. Si otro programa ya usaba el 8080, cambia ese número por el de la línea `aio` de `sudo cat /var/lib/aps-conecta/ports`. El navegador advierte que la conexión no es privada, porque la página usa un certificado propio.
 4. Anota la frase de contraseña que aparece: será la de este servidor. Presiona {guilabel}`Abrir el inicio de sesión de APS Conecta Gestión AIO ↗` y entra con ella.
 5. En «Restaurar una instancia anterior de AIO desde una copia de seguridad», completa uno de los dos destinos:
    - {guilabel}`Ubicación local de la copia de seguridad`: la carpeta que contiene a `borg`, como `/mnt/copias/aps-conecta/copias`;
@@ -134,4 +132,5 @@ Las cuentas conservan la contraseña que tenían la noche de la copia.
 | «No hay un disco libre para las copias. Conecta uno y vuelve a ejecutar: sudo aps-conecta disco» | Conecta un disco que el servidor no esté usando. El comando no ofrece el del sistema ni el de los archivos. |
 | «El asistente de instalación no ha terminado: ábrelo con el enlace del instalador.» | Llega a «Listo» en el {doc}`asistente </administracion/instalar-gestion-aio>`. Hasta entonces, el destino se cambia en «Almacenamiento». |
 | «En este servidor se restauró la instalación de … desde una copia de seguridad. …» | Vuelve a «Centro» y elige el centro de la copia. |
+| «Esa copia es de una versión anterior de APS Conecta Gestión, que este asistente no puede restaurar. Sigue con una instalación nueva, y si necesitas algo de la copia, contacta a APS Conecta.» | La copia es de la versión 1.4.0 o de una anterior. Vuelve a la primera pantalla del asistente y elige {guilabel}`Instalación nueva`. |
 | «los archivos restaurados están en el volumen propio de AIO», en «Almacenamiento» | Es normal en un servidor restaurado: los archivos del personal siguen en el disco del sistema. |

@@ -197,7 +197,7 @@ La prueba puede empezar tarde sin que nada falle:
 El comando y lo que hace el flujo están en [«Publicación de versiones»](https://github.com/APS-Conecta/gestion-aio#publicaci%C3%B3n-de-versiones) del `README`. Una versión sale siempre de `main`, y nadie crea la etiqueta a mano.
 
 1. Comprueba que las compuertas de `main` pasaron: `gh run list -w aps-gates.yml -b main -L 1`.
-2. Comprueba que ese mismo código pasó la prueba en una máquina limpia: `gh run list -w aps-release.yml -L 10`. Si falta, lánzala con `gh workflow run aps-release.yml --ref main`. La publicación no prueba la restauración de una copia ni la desinstalación.
+2. Comprueba que ese mismo código pasó la prueba en una máquina limpia: `gh run list -w aps-release.yml -L 10`. Si falta, lánzala con `gh workflow run aps-release.yml --ref main`. La publicación no prueba la restauración de una copia.
 3. Lee las notas que se publicarán: `GITHUB_REPOSITORY=APS-Conecta/gestion-aio aps/release/novedades.sh`.
 4. Mira cuál es la última versión: `gh release view`. La nueva debe ser mayor.
 5. Lanza el flujo con el comando del `README`.
