@@ -55,7 +55,7 @@ Otra instalación de Nextcloud All-in-One, o el volumen `nextcloud_aio_mastercon
 
 Nextcloud AIO administra Docker hablando directamente con su socket: un solo contenedor, iniciado con un solo comando, crea y administra todos los contenedores de la instalación.
 
-En la suite ese contenedor es `nextcloud-aio-mastercontainer`, el contenedor maestro. Sirve en el puerto 8080, o en el siguiente libre, su interfaz web, la página de AIO, y administra los demás contenedores con las imágenes que fija la versión: las oficiales de `php/containers.json`, por su resumen; las propias de la suite, entre ellas el servidor de aplicaciones, Borg, el proxy Caddy y la puerta de entrada; y las de los contenedores comunitarios «ollama» y «speech» de «IA». Conserva el nombre de upstream, como los contenedores que crea, `nextcloud-aio-*`.
+En la suite ese contenedor es `nextcloud-aio-mastercontainer`, el contenedor maestro. Sirve en el puerto 8080, o en el siguiente libre, su interfaz web, la página de AIO, y administra los demás contenedores con las imágenes que fija la versión: las oficiales de `php/containers.json`, por su resumen; las propias de la suite, entre ellas el servidor de aplicaciones, Borg, el proxy Caddy y la puerta de entrada; y las de los contenedores comunitarios «ollama», «speech» y «reader» de «IA». Conserva el nombre de upstream, como los contenedores que crea, `nextcloud-aio-*`.
 
 La orden `docker run` del contenedor maestro está en `aps/bootstrap/mastercontainer.sh`, el único código que lo inicia, y no se escribe a mano. Usa la imagen `ghcr.io/aps-conecta/gestion-mastercontainer`, fijada por su resumen en el paquete de la versión, en lugar de `ghcr.io/nextcloud-releases/all-in-one:latest`, y publica un solo puerto, el de la página de AIO.
 
@@ -72,7 +72,7 @@ Si el Provisionador se reinicia durante el inicio, AIO continúa el inicio que r
 (una-etiqueta-veinte-imagenes)=
 ### Imágenes de una versión
 
-La publicación de una versión construye desde su commit las cinco imágenes propias de la suite —el contenedor maestro, el servidor de aplicaciones, Borg, el proxy Caddy y «speech»— y comprueba que cada imagen oficial de `php/containers.json` esté fijada por su resumen al conjunto de upstream v14.4.3. El paquete de la versión lista esas imágenes en `images.lock`, cada una por su resumen.
+La publicación de una versión construye desde su commit las ocho imágenes propias de la suite —el contenedor maestro, el servidor de aplicaciones, Borg, el proxy Caddy, la puerta de entrada, el contenedor que publica la dirección interna del servidor, y «speech» y «reader», de «IA»— y comprueba que cada imagen oficial de `php/containers.json` esté fijada por su resumen al conjunto de upstream v14.4.3. El paquete de la versión lista esas imágenes en `images.lock`, cada una por su resumen.
 
 El contenedor maestro descarga cada imagen de su `php/containers.json` por el resumen que la versión fija en ese archivo.
 
@@ -175,5 +175,5 @@ Con el Grabador de Talk encendido, el inicio de Nextcloud espera, sin plazo, a q
 - **Montajes fijados.** Un directorio del host montado en un contenedor cambia solo al recrear ese contenedor.
 - **Copias.** La copia nocturna detiene la suite mientras corre y, en la carpeta `/var/backups/aps-conecta`, comparte disco con la instancia. Su hora en Chile se desplaza una hora con cada cambio de horario.
 - **Panel de registros.** Tras una actualización, un navegador con la hoja de estilos anterior en caché muestra el panel de registros de la página de AIO con la paleta previa hasta revalidarla, y un refresco forzado lo corrige: la página de AIO pide su hoja de estilos en la misma URL que upstream, `style.css?v14`.
-- **Arquitectura.** Las imágenes construidas son solo x86-64.
+- **Arquitectura.** La suite se instala solo en servidores x86-64.
 - **Documentación.** La de la instalación y la actualización está en {doc}`/administracion/instalar-gestion-aio`; la de Nextcloud AIO upstream vive en su propio repositorio.
