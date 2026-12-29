@@ -9,14 +9,14 @@ resumen: "Contratos del fork APS de IntraVox: páginas en una carpeta de grupo, 
 
 ## Propósito y diseño
 
-IntraVox es la intranet de la suite: el fork de APS Conecta de IntraVox, la aplicación de VoxCloud (`nextcloud/IntraVox`), que la suite instala como aplicación propia. Todo el personal lee y edita las páginas de la intranet. El personal la encuentra como «Inicio», la portada del establecimiento ({doc}`/usuario/inicio`).
+IntraVox es la intranet de la suite: el fork de APS Conecta de IntraVox, la aplicación de VoxCloud (`nextcloud/IntraVox`), que la suite instala como aplicación propia. Todo el personal lee las páginas de la intranet y edita casi todas: «Inicio», el menú y los avisos del establecimiento los cambian solo las jefaturas y quienes administran la suite. El personal la encuentra como «Inicio», la portada del establecimiento ({doc}`/usuario/inicio`).
 
 Decisiones de diseño:
 
 - **Una página es una carpeta.** La página `<pageId>/` contiene `<pageId>.json` (widgets y diseño) y `_media/`, dentro de una carpeta de grupo. La página hereda de la carpeta todo lo que Nextcloud da a una carpeta —compartir, ACL, versiones, papelera— e IntraVox no reimplementa nada de eso.
 - **La identidad es el `uniqueId`, nunca la carpeta.** El nombre de la carpeta se deriva del título y solo es único entre hermanas (una colisión recibe el sufijo `-2`, `-3`); renombrar o sufijar una carpeta no rompe enlaces, compartidos ni grupos de traducción.
 - **Doce widgets.** Texto, título, imagen, enlaces, separador, vídeo, noticias, personas, calendario, fuente, historia fotográfica e historia de archivos (`ALLOWED_WIDGET_TYPES` en `lib/Service/Sanitize/PageShapeSanitizer.php`); el saneador descarta cualquier otro tipo y admite como máximo cinco columnas.
-- **Comunicación de la organización, no productividad personal.** IntraVox publica para un público amplio. En la suite es la única portada: el paso «Página de bienvenida» desactiva el Dashboard.
+- **Comunicación de la organización, no productividad personal.** IntraVox publica para un público amplio. En la suite es la única portada: el paso `0019-welcome` de la aplicación de la suite desactiva el Dashboard.
 
 El repositorio se mantiene como fork con funciones locales ([ADR-0001](https://github.com/APS-Conecta/IntraVox/blob/main/docs/adr/0001-fork-with-local-features.md)): el upstream es el motor y se incorpora; las diferencias del fork son pocas y quedan registradas. Una incorporación desde el upstream que toca una de ellas vuelve a leer ese ADR antes de fusionarse.
 
@@ -33,8 +33,8 @@ El repositorio se mantiene como fork con funciones locales ([ADR-0001](https://g
 La suite instala el fork así:
 
 1. La lista de aplicaciones de la suite (`aps/pins.json`) declara el fork (`source: fork`) y fija su versión, que viene en la imagen de la suite. Al construir la imagen, su publicación se verifica contra la clave de aplicaciones.
-2. El paso «Página de bienvenida» del Provisionador fija `defaultapp` en `intravox`, de modo que un inicio de sesión aterriza en la intranet, y `groupfolder_name` en «Intranet» antes de `occ intravox:setup --skip-demo`.
-3. El mismo paso concede la carpeta Intranet a todo el personal y a los administradores de Nextcloud, retira en ella los permisos de los grupos propios de IntraVox y escribe la portada, que nombra el establecimiento. La guía de la portada vive en {doc}`/usuario/inicio`.
+2. El paso `0019-welcome` de la aplicación de la suite (`aps/suite/lib/Steps/0019-welcome.php`), que se ejecuta al final de la instalación y después de cada actualización, fija `defaultapp` en `intravox`, de modo que un inicio de sesión aterriza en la intranet, y `groupfolder_name` en «Intranet» antes de `occ intravox:setup --skip-demo`.
+3. El mismo paso concede la carpeta Intranet a todo el personal y a los administradores de Nextcloud, retira en ella los permisos de los grupos propios de IntraVox y entrega a `occ intravox:site` el establecimiento, sus equipos, las aplicaciones habilitadas y el enlace de «Efemérides Salud»: el comando escribe «Inicio», las demás páginas de la suite, el menú y la cabecera. La guía de la portada vive en {doc}`/usuario/inicio`.
 
 ## Contratos de componentes y API
 
@@ -103,7 +103,7 @@ Sin MetaVox, o sin campos de fecha configurados, solo existen `draft` y `publish
 
 ### Muro
 
-Un muro es estructura fija, no contenido congelado. El motor rechaza eliminar o mover una página con `"protected": true`: el menú de la página y el árbol no la ofrecen, y una petición directa responde `PAGE_PROTECTED`. Un muro sigue siendo editable, título incluido; lo que no se puede es sacarlo del sitio por accidente. La carpeta de un muro tampoco se puede renombrar, y restaurar una versión anterior conserva el muro. La marca es por página, nunca una regla de carpeta. Retirar un muro son dos pasos deliberados de la administración: `occ intravox:protect <uniqueId> --off --user admin` (se guarda una versión primero) y después eliminar o mover la página; `--on` lo restablece y `--status` muestra el estado. La portada que escribe el paso «Página de bienvenida» no lleva la marca; una página existente se alza como muro con `occ intravox:protect <uniqueId> --on --user admin`. La marca vive en el JSON de la página, así que las herramientas de administración que trabajan por debajo de la API de páginas la ignoran: la app Archivos (un administrador de la carpeta de grupo puede eliminar la carpeta), una importación ZIP con sobrescritura y el reinicio limpio.
+Un muro es estructura fija, no contenido congelado. El motor rechaza eliminar o mover una página con `"protected": true`: el menú de la página y el árbol no la ofrecen, y una petición directa responde `PAGE_PROTECTED`. Un muro sigue siendo editable, título incluido; lo que no se puede es sacarlo del sitio por accidente. La carpeta de un muro tampoco se puede renombrar, y restaurar una versión anterior conserva el muro. La marca es por página, nunca una regla de carpeta. Retirar un muro son dos pasos deliberados de la administración: `occ intravox:protect <uniqueId> --off --user admin` (se guarda una versión primero) y después eliminar o mover la página; `--on` lo restablece y `--status` muestra el estado. La portada que escribe `occ intravox:site` no lleva la marca; una página existente se alza como muro con `occ intravox:protect <uniqueId> --on --user admin`. La marca vive en el JSON de la página, así que las herramientas de administración que trabajan por debajo de la API de páginas la ignoran: la app Archivos (un administrador de la carpeta de grupo puede eliminar la carpeta), una importación ZIP con sobrescritura y el reinicio limpio.
 
 ## Taxonomía de errores
 
@@ -116,7 +116,7 @@ Un muro es estructura fija, no contenido congelado. El motor rechaza eliminar o 
 | `PageConflictException` | 409 | Guardado obsoleto: el `baseVersion` enviado es anterior al mtime del archivo | Sí, después de recargar | Recargar la página y rehacer el cambio |
 | `CrossLanguageMoveException` | — | Mover una página a la carpeta de otro idioma | No | Ninguno: el rechazo es deliberado; en una operación masiva se informa por página y el resto continúa |
 | `InvalidImportException` | — | El ZIP de un editor no valida: `INVALID_ZIP`, `MISSING_EXPORT_JSON`, `INVALID_JSON`, `UNSUPPORTED_VERSION`, `INCOMPLETE_EXPORT` | No | Corregir el archivo; el código es estable y el mensaje en inglés es solo el respaldo |
-| `MOUNT_NAME_INVALID` | — | `groupfolder_name` con `/`; un valor vacío vale `IntraVox` | No | Corregir el valor; el paso «Página de bienvenida» escribe «Intranet» |
+| `MOUNT_NAME_INVALID` | — | `groupfolder_name` con `/`; un valor vacío vale `IntraVox` | No | Corregir el valor; el paso `0019-welcome` de la suite escribe «Intranet» en cada actualización |
 
 Un `PageNotFoundException` o un `ForbiddenException` nunca se convierte en 400: ambas excepciones extienden `\RuntimeException` para que los bloques que traducen `\InvalidArgumentException` a 400 no las absorban.
 
@@ -126,8 +126,8 @@ Un `PageNotFoundException` o un `ForbiddenException` nunca se convierte en 400: 
 - **La carrera por el bloqueo la resuelve la base de datos.** Un índice UNIQUE sobre `page_unique_id` impide dos bloqueos; quien pierde la inserción recibe el bloqueo existente.
 - **Los muros viven en el servidor.** Un guardado conserva la marca almacenada, nunca la del cliente, y ninguna refactorización retira la guarda del servidor.
 - **Una sola raíz configurada.** Ningún código nombra la carpeta de almacenamiento con un literal; todo pasa por `MountName`.
-- **La suite nunca sobrescribe una página.** El paso «Página de bienvenida» escribe en la carpeta Intranet `es/home.json`, la portada, y `es/navigation.json`, el menú con la sola entrada «Inicio», solo cuando la carpeta no los tiene: un archivo existente queda como lo dejó el personal.
-- **Los grupos propios de IntraVox no tienen permisos en la suite.** El paso «Página de bienvenida» de gestion-aio concede la carpeta Intranet a todo el personal y a los administradores de Nextcloud, y retira en ella los permisos de `IntraVox Admins`, `IntraVox Editors` e `IntraVox Users`, quienquiera que los haya dado.
+- **La suite nunca sobrescribe lo que editó una persona.** El paso `0019-welcome` ejecuta `occ intravox:site` en la instalación y después de cada actualización. El comando reemplaza «Inicio» (`es/inicio/inicio.json`) solo mientras su contenido es el último que escribió (`inicio_fingerprint`); si alguien lo editó, deja el nuevo en espera, avisa a los administradores y uno de ellos lo adopta. Las demás páginas las escribe solo cuando faltan; en la de un equipo que cambia de nombre, jefatura o carpeta, actualiza solo los valores que él escribió. La guía de administración dice {ref}`qué conserva una actualización <aprovisionamiento-inicio>`.
+- **Los permisos de la carpeta Intranet los pone la suite.** En cada ejecución, el paso `0019-welcome` (`aps/suite/lib/Intranet.php`) concede la carpeta a todo el personal y a los administradores de Nextcloud, y retira en ella los permisos de `IntraVox Admins`, `IntraVox Editors` e `IntraVox Users`, quienquiera que los haya dado. Con los permisos avanzados de la carpeta, solo `cat-jefaturas` y `admin` cambian «Inicio», el menú y los avisos del establecimiento.
 
 ## Dominios de fallo
 
@@ -141,7 +141,7 @@ Un `PageNotFoundException` o un `ForbiddenException` nunca se convierte en 400: 
 - **Presupuesto de páginas.** El motor declara un límite gratuito de 50 páginas por idioma (`LicenseService.php`), que en el código actual solo se informa en las Configuraciones de administración: `checkPageLimit()` tiene un único llamador, `getStats()`.
 - **Telemetría.** La suite no escribe `telemetry_enabled`, que en el motor vale `true` por defecto (`lib/Service/TelemetryService.php`).
 - **Idioma de fuentes y pie.** Las fuentes y el pie de página consultan el idioma propio del lector; las cuentas de la planilla sin `core/lang` reciben `en` en esas dos superficies hasta que el motor consolide su fuente de idioma.
-- **Evolución de la portada.** Una página que ya existe queda como la dejó el personal: un cambio en la portada que escribe gestion-aio llega solo a las instalaciones que aún no la tienen.
+- **Evolución de la portada.** Un «Inicio» editado no recibe los cambios de una versión nueva hasta que un administrador adopta el nuevo, que lo reemplaza entero: lo editado queda en las versiones de la página.
 - **Tamaño.** El tarball pesa 41 MB y trae 990 archivos: la forma de envío del upstream, con traducciones automáticas y datos de demostración.
 - **Traducción y nombre.** Las pestañas del panel «Estructura de páginas» (`Pages`, `On this page`) no tienen traducción en `l10n/es.json` y se muestran en inglés. La entrada de la barra de aplicaciones dice «IntraVox», mientras que el instalador y la portada la llaman «Inicio».
 - **Análisis estático.** La línea base de PHPStan (`phpstan-baseline.neon`) tiene 157 entradas; la regla del fork es que solo se reduce.

@@ -32,7 +32,7 @@ Cada noche, después de la copia de seguridad, la suite actualiza las aplicacion
 
 Cuando una aplicación no se instala, el paso «Aplicaciones» la nombra con su motivo mientras las demás se instalan. «Reintentar» instala las que fallaron.
 
-La instalación deshabilita además `nextcloud_announcements`, `firstrunwizard`, `survey_client` y `support` (paso «Pasos de la suite») y `dashboard` (paso «Página de bienvenida»); {doc}`/administracion/aprovisionamiento` describe cada paso. Cada actualización de la suite vuelve a deshabilitar las cuatro primeras.
+La instalación deshabilita además `nextcloud_announcements`, `firstrunwizard`, `survey_client` y `support` (paso «Pasos de la suite») y `dashboard` (paso `0019-welcome` de la aplicación de la suite, durante «Página de bienvenida»); {doc}`/administracion/aprovisionamiento` describe cada paso. Cada actualización de la suite vuelve a deshabilitar las cuatro primeras.
 
 ## Manual de la plataforma base
 
