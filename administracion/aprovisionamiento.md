@@ -110,7 +110,7 @@ La copia nocturna no está entre estos ajustes. Si alguien la desactiva en la p�
 |---|---|
 | «Inicio», si nadie lo editó | Lo reemplaza por el de la versión nueva, con las aplicaciones habilitadas en ese momento. |
 | «Inicio», si alguien lo editó | Lo deja como está. Si hay uno nuevo, quienes administran la suite reciben la notificación «Hay un nuevo Inicio disponible». Para usarlo, entra a «Configuraciones de administración → Inicio» y presiona «Adoptar el nuevo Inicio»: el anterior queda en las versiones de la página. |
-| Las demás páginas y el menú | Los conserva. Una página que creó la suite y que borraste vuelve con su contenido inicial, y un equipo que quitaste del menú vuelve al menú. |
+| Las demás páginas y el menú | Los conserva. Una página que creó la suite y que borraste vuelve con su contenido inicial. En el menú, un equipo que quitaste vuelve, y uno al que le cambiaste el nombre recupera el suyo. |
 | La aplicación que se abre al entrar (`defaultapp`) y Dashboard | Conserva tu cambio: si habilitas Dashboard, sigue habilitado. |
 | Los permisos de la carpeta `Intranet` | Vuelve a poner los de la fila `0019-welcome`. Conserva los que diste a otros grupos. También sigue cerrada una página que el personal no puede leer, salvo «Inicio» y los avisos del establecimiento. |
 
