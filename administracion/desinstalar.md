@@ -152,7 +152,7 @@ La puerta de entrada de la suite se quita entre lo último. Si alguien está des
 (desinstalar-pausa)=
 #### Si te pregunta qué hacer
 
-La desinstalación se detiene si no puede hacer la última copia o liberar la dirección. Todavía no ha eliminado nada, y la suite está cerrada mientras decides.
+La desinstalación se detiene si no puede hacer la última copia o liberar la dirección. En esos dos casos todavía no ha eliminado nada, y la suite está cerrada mientras decides. Si se cortó y la retomaste, también puede detenerse por otra causa, como un disco que no está conectado, y puede haber eliminado ya una parte: corrige la causa y presiona {guilabel}`Reintentar`.
 
 :::{figure} ../capturas/desinstalar-pausa.png
 :alt: «Desinstalación en pausa», con el motivo de la falla en rojo y los botones «Reintentar», «Seguir sin la última copia» y «Cancelar y volver a abrir la suite».
@@ -163,7 +163,7 @@ Una última copia que no se pudo hacer.
 Lee el motivo en rojo y elige:
 
 - {guilabel}`Reintentar`, cuando hayas corregido la causa.
-- {guilabel}`Seguir sin la última copia`. Lo que el personal hizo después de la copia anterior queda solo en los archivos y en la copia de la base de datos.
+- {guilabel}`Seguir sin la última copia`. Lo que el personal hizo después de la copia anterior queda solo en los archivos y en la copia de la base de datos. Si pediste eliminar los archivos, se pierde.
 - {guilabel}`Seguir sin liberarla`. La dirección queda ocupada y ninguna instalación podrá usarla, tampoco una nueva de tu centro, hasta que {doc}`APS Conecta la libere </proyecto/resolver-un-problema>`.
 - {guilabel}`Cancelar y volver a abrir la suite`. Todo vuelve a quedar como estaba. Este botón no aparece si la dirección ya quedó libre, o si no se sabe si quedó libre.
 
@@ -212,7 +212,7 @@ Las copias que estaban en otro computador siguen ahí, y su clave queda en esta 
 7. Marca la casilla «Entiendo que se pierde todo lo guardado después del …» y presiona {guilabel}`Restaurar esta copia`. Puede tardar horas.
 8. Completa el asistente hasta {guilabel}`Listo`.
 
-Si las copias están en otro computador, elige {guilabel}`Otro computador (SSH)`, completa sus datos y escribe la clave que está en `clave-de-las-copias.txt`.
+Si las copias están en otro computador, elige {guilabel}`Otro computador (SSH)`, completa sus datos y escribe la clave que está en `clave-de-las-copias.txt`. En el paso 7, marca también la casilla «El servidor anterior está apagado y no se volverá a encender: dos servidores no pueden guardar en las mismas copias.», aunque instales en el mismo servidor: la suite anterior ya no está.
 
 Las grabaciones de «IA» no vuelven con la copia: siguen en la carpeta que conservaste. La instalación nueva no cambia esa carpeta. Guárdala mientras quieras poder volver a esas fechas, y todo el tiempo que la ley pida al centro.
 
