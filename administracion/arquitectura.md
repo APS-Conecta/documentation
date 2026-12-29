@@ -27,12 +27,13 @@ Todavía no existe una instancia de producción: ningún centro corre una versi�
 
 Un centro corre en un solo servidor Linux x86_64, con Docker de API 1.44 o superior.
 Si Docker falta, el comando de instalación lo instala, y solo en Ubuntu, Debian o un sistema basado en ellos; con Docker ya instalado, acepta cualquier sistema Linux x86_64.
-El contenedor maestro, `nextcloud-aio-mastercontainer`, sirve la página de AIO en el puerto 8080 y administra los demás contenedores con las imágenes que fija la versión de la suite: las oficiales, por su resumen en `php/containers.json`; la de Ollama, del paso «IA», por su resumen en `community-containers/ollama/ollama.json`, y las propias de la suite, bajo `ghcr.io/aps-conecta/`, en el `images.lock` del paquete; solo una versión de la suite las mueve.
+El contenedor maestro, `nextcloud-aio-mastercontainer`, sirve la página de AIO en el puerto 8080, o en el siguiente libre, y administra los demás contenedores con las imágenes que fija la versión de la suite: las oficiales, por su resumen en `php/containers.json`; la de Ollama, del paso «IA», por su resumen en `community-containers/ollama/ollama.json`, y las propias de la suite, bajo `ghcr.io/aps-conecta/`, en el `images.lock` del paquete; solo una versión de la suite las mueve.
 Los contenedores de la suite se llaman `nextcloud-aio-*`.
 
 | Contenedor | Función que la suite usa |
 |---|---|
-| `nextcloud-aio-caddy` | Proxy inverso, con la imagen propia de la suite `ghcr.io/aps-conecta/gestion-caddy`: publica la suite en el puerto 443, termina TLS con el certificado que obtiene mediante el desafío DNS del servicio de nombres y pasa la petición a `nextcloud-aio-apache`. |
+| `nextcloud-aio-entrance` | Puerta de entrada, con la imagen propia de la suite `ghcr.io/aps-conecta/gestion-entrance`: comparte los puertos 443 y 80 del servidor con los otros programas, según el nombre que pide cada visita. |
+| `nextcloud-aio-caddy` | Proxy inverso, con la imagen propia de la suite `ghcr.io/aps-conecta/gestion-caddy`: recibe las visitas de la puerta de entrada por un socket Unix, sin publicar puertos en el host, termina TLS con el certificado que obtiene mediante el desafío DNS del servicio de nombres y pasa la petición a `nextcloud-aio-apache`. |
 | `nextcloud-aio-apache` | Recibe las peticiones del proxy inverso en el puerto interno 11000, que no publica en el host, y las pasa al servidor de aplicaciones. |
 | `nextcloud-aio-nextcloud` | Servidor de aplicaciones; el aprovisionamiento ejecuta `occ` dentro de él. `cron.php` corre aquí, en un ciclo de cinco minutos, porque la instalación AIO no tiene contenedor `cron`. |
 | `nextcloud-aio-database` | PostgreSQL. |
@@ -58,10 +59,15 @@ Las aplicaciones de la lista de la suite (`aps/pins.json`) las instala el paso �
 ### Red
 
 ```text
-Navegador ──▶ nextcloud-aio-caddy :443 ──▶ nextcloud-aio-apache :11000 ──▶ nextcloud-aio-nextcloud
+Navegador ──▶ nextcloud-aio-entrance :443 ──▶ nextcloud-aio-caddy ──▶ nextcloud-aio-apache :11000 ──▶ nextcloud-aio-nextcloud
+                         └──▶ otro programa del servidor   (cualquier otro nombre)
 Navegador ──▶ tile.openstreetmap.org   (teselas del mapa base, sin pasar por la suite)
 nextcloud-aio-nextcloud ◀──▶ nextcloud-aio-database · nextcloud-aio-redis · nextcloud-aio-eurooffice
 ```
+
+La puerta de entrada usa la red del host. Una regla de nftables redirige las conexiones nuevas a los puertos 443 y 80 hacia HAProxy, que lee el nombre pedido sin descifrar.
+El otro programa recibe cada conexión con la dirección de la visita, y el cortafuegos del servidor la deja pasar o la detiene como si la suite no estuviera. La suite responde aunque ese cortafuegos cierre los dos puertos.
+Las reglas están solo en la memoria del servidor y valen mientras la puerta de entrada responde.
 
 Entre contenedores, el tráfico va por nombre de servicio y nunca por `localhost` ni por un puerto publicado en el host.
 `host.docker.internal` queda reservado para el sentido contenedor a host, y en Linux requiere la asociación `host-gateway`.
@@ -71,6 +77,7 @@ El navegador recorre dos tramos propios: la URL pública del editor (`DocumentSe
 ### Dominios de fallo
 
 - **Un paso de instalación**: un paso del Provisionador que falla muestra su motivo; los pasos que lo necesitan esperan, los demás se ejecutan igual, y «Reintentar» repite los fallidos y los que esperan, nunca uno completado.
+- **Puerta de entrada**: su caída deja a todos sin la suite, y en 3 segundos como máximo el otro programa vuelve a recibir sus visitas directamente. Docker o el contenedor maestro la inician de nuevo.
 - **Servidor de documentos**: su caída deja sin edición de documentos y no toca el resto.
 - **Mapa base**: sin internet, o si OpenStreetMap no responde, Territorio muestra un fondo liso y un aviso, y la suite sigue sana: los registros, el dibujo y las capas no dependen del mapa. Un bloqueo de OpenStreetMap no muestra aviso; {doc}`/administracion/mapas-base` explica cómo se reconoce y se corrige.
 - **Programador de tareas**: sin `cron`, las tareas vuelven a depender de las visitas y la limpieza se detiene cuando nadie navega.
@@ -87,6 +94,9 @@ El navegador recorre dos tramos propios: la URL pública del editor (`DocumentSe
 ## Compromisos y límites
 
 - **El repositorio no tiene respaldo propio.** La copia de un centro es la de AIO, con Borg: el paso «Copias de seguridad» del Provisionador la programa cada noche a las 06:00 UTC, la hora que AIO guarda, así que en Chile continental corre a las 02:00 o a las 03:00, según el horario. Va al destino elegido en «Almacenamiento»: la carpeta `/var/backups/aps-conecta`, en el disco del sistema, que hay que copiar fuera del servidor; la carpeta `aps-conecta/copias` de un disco de copias, o un repositorio en otro computador por SSH. Los directorios adicionales se respaldan, pero no se restauran con la instancia.
+- **La puerta de entrada no protege al otro programa desde dentro del servidor.** Un contenedor o una máquina virtual del mismo servidor, salvo los contenedores de la suite, puede llegar a ese programa aunque el cortafuegos se lo impidiera antes, y el programa ve la dirección del servidor en vez de la suya.
+- **El nombre de la suite puede llegar al otro programa**: mientras la puerta de entrada no responde, y siempre para quien entra por una VPN del servidor a un puerto que ese programa tiene.
+- **Un cortafuegos escrito a mano en nftables que descarta todo lo que no nombra** deja a la suite sin visitas. El comando de instalación no la instala en un servidor así. Si aparece después, la puerta de entrada suelta los puertos y vuelve a probar cada cierto tiempo.
 - **El servidor de documentos usa un secreto JWT compartido** con el conector.
 - **El tema del servidor** se apoya en un mecanismo sin documentación oficial, y la prueba de aceptación lo comprueba en cada versión de la suite antes de que pase a «Latest».
 - **El flujo de actividad** puede mostrar nombres de elementos ocultos por permisos; los nombres sensibles no van en subcarpetas restringidas.

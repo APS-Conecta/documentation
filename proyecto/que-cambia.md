@@ -106,6 +106,5 @@ Lo que puede ver y editar cada cargo está en {doc}`/administracion/permisos`.
 
 ## Notas
 
-- La versión 1.4.0 de la suite todavía trae Deck, Notas y Tareas, y no tiene un grupo por sector y unidad. En ella, cada jefatura da contraseñas temporales a todo el personal, salvo a la dirección, y solo quien administra configura Estadística e «IA».
-- La versión 1.4.0 se actualiza cuando quien la administra ejecuta otra vez el comando de instalación, y no muestra la página de mantenimiento.
+- La versión 1.4.0 y las anteriores no se actualizan a la vigente. Para tenerla, {doc}`instala la suite </administracion/instalar-gestion-aio>` en otro servidor.
 - La búsqueda no encuentra las palabras que contienen los documentos de las carpetas compartidas del centro, solo su nombre. Es una [falla conocida](https://github.com/APS-Conecta/gestion-aio/issues/282).
