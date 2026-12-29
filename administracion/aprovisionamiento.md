@@ -109,6 +109,8 @@ sudo docker exec --user www-data nextcloud-aio-nextcloud php occ config:app:set 
 sudo docker exec --user www-data nextcloud-aio-nextcloud php occ aps_suite:steps
 ```
 
+El primer comando también cambia el nombre que muestran el tótem, su ticket y la pantalla de la sala de espera: recarga esas páginas para verlo.
+
 Un navegador que ya abrió la suite puede mostrar el nombre anterior hasta la próxima versión de la suite.
 
 ## Notas
