@@ -4,20 +4,19 @@ audiencia: usuario
 apps: [estadistica]
 resumen: "Ver el avance de las Metas Sanitarias, crear, llenar y corregir las planillas REM, imprimir el informe del mes y completar la configuración."
 perfil: Personal clínico y administrativo
-version: Estadística 0.6.0
+version: Estadística 0.7.0
 ---
 # Estadística
 
 Estadística lee las planillas REM de tu centro y calcula con ellas las Metas Sanitarias del año.
 Llenas el formulario oficial del DEIS dentro de la suite, y el avance se actualiza solo.
-Para pedir otras cifras del REM, sigue {doc}`/usuario/estadistica-consultar`.
 
 ## Requisitos
 
 - Una cuenta de la suite.
 - Que tu centro haya activado Estadística, que es opcional.
-- Para llenar planillas: el cargo Jefe/a de SOME, o un grupo elegido en {ref}`Planillas y permisos <estadistica-planillas-y-permisos>`.
-- Para {guilabel}`Configuración`: el cargo Jefe/a de SOME, o administrar la suite.
+- Para llenar planillas: una jefatura, el cargo Encargado/a de Estadística (REM), administrar la suite, o un grupo elegido en {ref}`Planillas y permisos <estadistica-planillas-y-permisos>`.
+- Para {guilabel}`Configuración`: una jefatura, el cargo Encargado/a de Estadística (REM), o administrar la suite.
 
 Todo el personal ve el avance y las planillas ({ref}`Quién puede hacer qué <permisos-estadistica>`).
 El REM lleva solo totales: no escribas nombres ni RUT de pacientes en una planilla.
@@ -157,11 +156,11 @@ Se aceptan archivos `.xlsm` y `.xlsx` de hasta 64 MB.
 3. Presiona {guilabel}`Imprimir`.
 4. Elige la impresora, o guárdalo como PDF, en la ventana del navegador.
 
-El informe ocupa una hoja carta y dice de dónde sale cada cifra.
+El informe ocupa una hoja carta, lleva el nombre del centro y dice de dónde sale cada cifra.
 
 ### Completar los datos de las metas
 
-Esta tarea y las dos siguientes son para Jefe/a de SOME y quien administra la suite.
+Esta tarea y las dos siguientes son para las jefaturas, el cargo Encargado/a de Estadística (REM) y quien administra la suite.
 
 :::{figure} ../capturas/estadistica-configuracion.png
 :alt: «Configuración», «Metas Sanitarias»: por cada meta, el numerador, el denominador, la proyección, el mínimo a comprometer y la meta comprometida, con el aviso «Bajo el mínimo» en la Meta II.
@@ -191,7 +190,8 @@ El {guilabel}`Resumen` se vuelve a calcular en unos minutos.
 4. Desmarca en «Series que informa el centro» las que tu centro no informa.
 
 Cada cambio se guarda al marcarlo y dice «Guardado. Rige desde ahora.».
-Jefe/a de SOME siempre puede llenarlas, y todo el personal puede verlas.
+Las jefaturas, Encargado/a de Estadística (REM) y quienes administran la suite siempre pueden llenarlas: aparecen marcados y no se desmarcan.
+Todo el personal puede verlas.
 Una serie desmarcada dice «Este centro no la informa» y no cuenta como pendiente.
 
 ### Cargar un formulario del DEIS a mano
@@ -217,11 +217,11 @@ Al terminar dice, por ejemplo, «SA_27_V1.0 quedó en uso.».
 | «La planilla es del establecimiento …, no del configurado en esta instalación (…).» | Corrige el código en la fila 3 de la hoja NOMBRE. Si está bien, avisa a quien administra la suite. |
 | «La planilla no dice su mes (hoja NOMBRE, celda B6).» | Elige el mes en la celda B6. |
 | «La planilla dice febrero, pero está guardada como enero.» | Corrige el mes en la celda B6. Si el error está en el nombre del archivo, cámbialo en Archivos. |
-| «No hay diccionario de la versión … del formulario de …» | No cambies la planilla: se lee sola cuando llega esa versión. Jefe/a de SOME puede cargarla en «Formularios del DEIS». |
+| «No hay diccionario de la versión … del formulario de …» | No cambies la planilla: se lee sola cuando llega esa versión. Quien usa {guilabel}`Configuración` puede cargarla en «Formularios del DEIS». |
 | «El archivo no es un formulario REM del DEIS…» | Usa el formulario que entrega {guilabel}`Crear` y copia en él tus cifras. |
 | Un mes dice «repetida» | Dos o más archivos dicen esa serie y ese mes, y cuenta el más nuevo. Presiona el mes para ver sus nombres y borra en Archivos el que sobra. |
-| No aparece {guilabel}`Crear` | Tu grupo no llena planillas, el mes todavía no empieza o falta el formulario de ese año. Pregunta a Jefe/a de SOME. |
-| El botón dice {guilabel}`Ver en Euro-Office` | Puedes leer la planilla, no cambiarla. Pide el permiso a Jefe/a de SOME. |
-| «Falta el denominador oficial de 2027.» | Jefe/a de SOME lo escribe en {guilabel}`Configuración`. |
+| No aparece {guilabel}`Crear` | Tu grupo no llena planillas, el mes todavía no empieza o falta el formulario de ese año. Pregunta a tu jefatura. |
+| El botón dice {guilabel}`Ver en Euro-Office` | Puedes leer la planilla, no cambiarla. Pide el permiso a tu jefatura. |
+| «Falta el denominador oficial de 2027.» | Una jefatura, Encargado/a de Estadística (REM) o quien administra la suite lo escribe en {guilabel}`Configuración`. |
 | «… escribe un porcentaje, como 62,5, o deja la casilla en blanco.» | Escribe solo el número, sin «%». |
 | «Esta instalación todavía no tiene su establecimiento configurado…» | Avisa a quien administra la suite: sin ese código no hay cifras REM. |

@@ -16,7 +16,6 @@ Estas son las aplicaciones que la suite instala o ofrece para el trabajo del cen
 
 Epidemiología <epidemiologia>
 Estadística <estadistica>
-Consultar cifras en Estadística <estadistica-consultar>
 Farmacia <farmacia>
 IA <ia>
 Inicio (IntraVox) <inicio>

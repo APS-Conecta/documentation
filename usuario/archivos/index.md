@@ -62,7 +62,7 @@ El acceso se concede siempre a grupos, nunca a personas: cada cuenta ve las carp
 | Unidades/Dirección y Unidades/Subdirección | Director/a de «tipo de establecimiento», Subdirector/a Médico o Jefe Técnico y Secretario/a de Dirección |
 | Unidades/Recursos Humanos | Los tres cargos anteriores y Recursos Humanos. Los grupos con vista general de esa aplicación solo la leen |
 | Sectores/«sector» | Todo el personal |
-| REM | Jefe/a de SOME escribe y elimina en ella, sin compartirla. Todo el personal la lee |
+| REM | Las jefaturas, Encargado/a de Estadística (REM) y quienes administran la suite escriben y eliminan en ella, sin compartirla. Todo el personal la lee |
 
 Las carpetas de los programas, de los sectores y de las unidades que declaró el establecimiento son abiertas: trabajas en todas, cualquiera sea tu sector o unidad.
 

@@ -4,7 +4,7 @@ esqueleto: contratos
 audiencia: desarrollo
 apps: [estadistica]
 perfil: Desarrolladores
-version: Estadística 0.6.1
+version: Estadística 0.7.0
 resumen: "Desarrollo de Estadística: su diseño en breve y cómo preparar el entorno, cambiar, probar, publicar y corregir una falla."
 ---
 # estadistica
@@ -12,13 +12,13 @@ resumen: "Desarrollo de Estadística: su diseño en breve y cómo preparar el en
 Estadística reúne las cifras REM del centro y muestra el avance de sus Metas Sanitarias.
 Lee las planillas que llena el centro y, en los meses sin planilla, lo que publica el DEIS.
 
-Guarda solo cifras sumadas y, del REM, solo las del centro configurado. Rechaza entera la planilla de otro establecimiento. Rechaza también un archivo de FONASA con una columna de más, y un Archivo de la unidad con un RUT o con una columna de datos personales, como el nombre o el teléfono.
+Guarda solo cifras sumadas y, del REM, solo las del centro configurado. Rechaza entera la planilla de otro establecimiento. Rechaza también un archivo de FONASA con una columna de más.
 
-Esta página describe la versión 0.6.1.
+Esta página describe la versión 0.7.0.
 
 ## Propósito y diseño
 
-Es una aplicación de {vendor}`Nextcloud` 34 para PHP 8.2 a 8.5 y PostgreSQL 18 o posterior, bajo AGPL-3.0-or-later. En la suite es opcional y está desactivada por omisión. El glosario del dominio es [`CONTEXT.md`](https://github.com/APS-Conecta/estadistica/blob/main/CONTEXT.md); en el código, una pregunta se llama `Question` y un tablero, `Dashboard`.
+Es una aplicación de {vendor}`Nextcloud` 34 para PHP 8.2 a 8.5 y PostgreSQL 18 o posterior, bajo AGPL-3.0-or-later. En la suite es opcional y está desactivada por omisión. El glosario del dominio es [`CONTEXT.md`](https://github.com/APS-Conecta/estadistica/blob/main/CONTEXT.md).
 
 ### Las partes
 
@@ -31,20 +31,19 @@ Es una aplicación de {vendor}`Nextcloud` 34 para PHP 8.2 a 8.5 y PostgreSQL 18 
 | Cifras del DEIS | `lib/Rem/` | `DeisRepository` busca lo que cambió y `RemImporter` lo carga. |
 | Planillas | `lib/Service/Planillas.php`, `lib/Rem/PlanillaReader.php` | Leen las carpetas y cada planilla. |
 | Formularios y diccionarios | `lib/Form/`, `lib/Catalog/` | Dicen qué significa cada código del REM. |
-| Consultas | `lib/Query/` | `QuerySpec` revisa cada consulta, `QueryCompiler` la convierte en SQL y `QueryExecutor` la corre en solo lectura. |
+| Consultas | `lib/Query/` | `QuerySpec` revisa cada término de la ruta de una meta, `QueryCompiler` lo convierte en SQL y `QueryExecutor` lo corre en solo lectura. |
 | Metas | `lib/Goals/`, `seeds/` | Calculan cada meta desde el archivo de su año. |
 | Población de FONASA | `lib/Piv/` | Da los denominadores de las metas. |
-| Archivos de la unidad | `lib/Archivo/`, `lib/Service/Archivos.php` | Leen un CSV o un Excel del centro. `IdentifierGuard` rechaza los datos de personas. |
 
 ### Cómo llega una cifra
 
-`RemJob` lee las planillas y los Archivos de la unidad que cambiaron. Después hace a lo más una de estas tareas, la primera que corresponda:
+`RemJob` lee las planillas que cambiaron. Después hace a lo más una de estas tareas, la primera que corresponda:
 
 1. Olvida un año que quedó fuera de los años de historia.
 2. Carga una serie de un año, si hay alguna en cola.
 3. Revisa el DEIS, una vez al día, y pone en cola lo que cambió.
 
-Las consultas, las metas y el Resumen leen las cifras por un mismo camino, `QueryCompiler::local()`: por cada serie y mes, la planilla más reciente y, si no hay, el DEIS.
+Las metas y el Resumen leen las cifras por un mismo camino, `QueryCompiler::local()`: por cada serie y mes, la planilla más reciente y, si no hay, el DEIS.
 
 ### Configuración
 
@@ -62,18 +61,17 @@ Quién ve y quién edita está en {ref}`Permisos <permisos-estadistica>`. En el 
 | Una ruta de administración | [ADR-0003](https://github.com/APS-Conecta/estadistica/blob/main/docs/adr/0003-every-admin-write-declares-its-delegation.md) |
 | La tabla del REM o los años que se guardan | [ADR-0004](https://github.com/APS-Conecta/estadistica/blob/main/docs/adr/0004-rem-is-a-lean-typed-table-over-a-window.md) y [ADR-0014](https://github.com/APS-Conecta/estadistica/blob/main/docs/adr/0014-only-our-centres-figures-are-kept.md) |
 | La descarga desde el DEIS | [ADR-0005](https://github.com/APS-Conecta/estadistica/blob/main/docs/adr/0005-the-app-calls-deis-at-run-time.md) |
-| Las consultas o la API | [ADR-0006](https://github.com/APS-Conecta/estadistica/blob/main/docs/adr/0006-one-consulta-spec-compiled-to-bound-sql.md) |
+| Cómo se piden las cifras de una meta | [ADR-0006](https://github.com/APS-Conecta/estadistica/blob/main/docs/adr/0006-one-consulta-spec-compiled-to-bound-sql.md) |
 | La población de FONASA | [ADR-0007](https://github.com/APS-Conecta/estadistica/blob/main/docs/adr/0007-piv-is-uploaded-and-pro-rated.md) |
 | Las metas de un año | [ADR-0008](https://github.com/APS-Conecta/estadistica/blob/main/docs/adr/0008-metas-are-a-yearly-seed.md) |
 | El Resumen | [ADR-0009](https://github.com/APS-Conecta/estadistica/blob/main/docs/adr/0009-the-resumen-asks-the-newest-metas-over-every-comparable-year.md) |
 | Las planillas o su carpeta | [ADR-0010](https://github.com/APS-Conecta/estadistica/blob/main/docs/adr/0010-the-planilla-is-the-local-series.md) y [ADR-0013](https://github.com/APS-Conecta/estadistica/blob/main/docs/adr/0013-the-rem-folder-is-a-team-folder-read-as-no-person.md) |
-| Los Archivos de la unidad | [ADR-0011](https://github.com/APS-Conecta/estadistica/blob/main/docs/adr/0011-an-archivo-de-la-unidad-is-a-long-table-behind-a-whole-file-guard.md) |
 | Los formularios del DEIS | [ADR-0012](https://github.com/APS-Conecta/estadistica/blob/main/docs/adr/0012-a-form-version-is-a-checked-pair-kept-as-published.md) |
 | La lectura de cualquier archivo o una ruta | [Modelo de amenazas](https://github.com/APS-Conecta/estadistica/blob/main/docs/threat-model.md) |
 
 ### Lo que se rompe con facilidad
 
-- **Una consulta guardada.** `QuerySpec::from()` revisa otra vez cada pregunta y cada meta al usarla. El contrato solo crece: quitar o renombrar una clave rompe las guardadas.
+- **Las metas ya cargadas.** `GoalSeed` revisa otra vez el archivo de cada año al usarlo. Su contrato solo crece: quitar o renombrar una clave rompe los que un centro ya cargó.
 - **Una celda vacía.** Es «sin informar» (`NULL`), nunca 0.
 - **La carga de una serie.** Sus filas y su estado van en una sola transacción. Si algo falla, sigue la carga anterior.
 - **La corrección de unas metas ya publicadas.** Si no subes `version` en su archivo de `seeds/`, las instalaciones existentes conservan las anteriores.
@@ -82,12 +80,12 @@ Quién ve y quién edita está en {ref}`Permisos <permisos-estadistica>`. En el 
 
 ### Lo que se rompe desde afuera
 
-Estas fallas llegan sin que nadie cambie el código. Las tres primeras y las de un formulario que no entra en uso se ven en la sección **Estadística** de la administración, bajo «Cifras REM cargadas»; el cambio de nombre de una sola serie no da aviso. Mientras tanto, siguen las cifras anteriores.
+Estas fallas llegan sin que nadie cambie el código. Las tres primeras y las de un formulario que no entra en uso se ven en la sección **Estadística** de la administración, bajo «Cifras REM cargadas». Mientras tanto, siguen las cifras anteriores.
 
 | Qué cambia | Cómo se nota | Dónde está |
 |---|---|---|
-| La dirección de los archivos del DEIS, o el DEIS no responde | «La última revisión del DEIS no pudo revisar todos los años.», con el motivo de cada año | `lib/Rem/DeisRepository.php` |
-| El nombre de las series dentro del ZIP | Si no se reconoce ninguna serie: «Puede que el DEIS haya cambiado el nombre de sus archivos.» Si cambia el nombre de una sola, no hay aviso: su «Fecha de corte» deja de avanzar en la tabla de «Cifras REM cargadas» | `lib/Rem/ZipDirectory.php` |
+| La dirección de los archivos del DEIS, o el DEIS no responde | «La última revisión del DEIS encontró problemas.», con el motivo de cada año | `lib/Rem/DeisRepository.php` |
+| El nombre de las series dentro del ZIP | Si no se reconoce ninguna serie: «Puede que el DEIS haya cambiado el nombre de sus archivos.» Si cambia el nombre de una sola que ese año ya tenía: «El archivo del DEIS ya no trae la Serie BM.», cada día hasta que vuelve | `lib/Rem/ZipDirectory.php`, `lib/Rem/DeisRepository.php` |
 | La página de los formularios | «La página del REM del DEIS no trae enlaces a formularios.» | `lib/Form/FormCheck.php` |
 | Un formulario que no calza con su diccionario | «… no está en uso.», con el motivo. Sus planillas se rechazan con «No hay diccionario de la versión …» | `lib/Form/FormVersions.php` |
 | La hoja NOMBRE de un formulario | Si se mueven las celdas de la serie, el año o la versión: «… no está en uso.», con «… dice ser … (hoja NOMBRE).» Si se mueven las del código o el mes: las planillas nuevas se rechazan, aunque estén bien llenadas | `lib/Form/FormVersions.php`, `lib/Rem/PlanillaReader.php` |
@@ -182,7 +180,7 @@ Un centro puede cargar ese archivo sin esperar una versión: en la sección **Es
 | Una pantalla | `tools/browser-check.py`, en Chromium y Firefox |
 | Una regla sin base de datos ni pantalla | `tests/unit/` en PHP, `src/*.test.js` y `src/components/*.test.js` en JavaScript |
 
-1. Corre las pruebas de la interfaz: `npm test`. Para un solo archivo: `npx vitest run src/query.test.js`.
+1. Corre las pruebas de la interfaz: `npm test`. Para un solo archivo: `npx vitest run src/status.test.js`.
 2. Corre el estilo y las pruebas unitarias de PHP: `make test`.
 3. Compila la interfaz y revisa sus paquetes: `make bundles`.
 4. Levanta la instancia: `make instance-up`.
