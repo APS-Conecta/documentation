@@ -146,7 +146,7 @@ Se aceptan archivos `.xlsm` y `.xlsx` de hasta 64 MB.
 ### Imprimir el informe del mes
 
 :::{figure} ../capturas/estadistica-informe.png
-:alt: «Informe del mes» de julio de 2027 con el botón «Imprimir», las ocho metas, las planillas del mes y las fuentes.
+:alt: «Informe del mes» de julio de 2027 con el botón «Imprimir», el nombre del centro, las ocho metas, las planillas del mes y las fuentes.
 
 {guilabel}`Informe del mes`, con datos de ejemplo.
 :::

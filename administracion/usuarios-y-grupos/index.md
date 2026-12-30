@@ -32,7 +32,7 @@ La aplicación «Administración de la suite» (`aps_suite`) crea los grupos con
 - **Los grupos no se anidan.** Un cargo no concede nada por «pertenecer» a una categoría: la cuenta que ocupa el cargo entra también a su categoría, y `groups.json` declara cuál.
 - **Las categorías son fijas.** `groups.json` declara las cuatro, y un centro no las define.
 - **Un grupo de equipo no abre carpetas.** Dice quién trabaja en el sector o la unidad y a quién puede dar su jefatura una contraseña temporal ({ref}`cuentas-del-personal-jefatura`). Un programa no tiene grupo: trabaja en él personal de cualquier sector o unidad.
-- **Sin «Pasos de la suite», lo demás espera.** Cuando ese paso falla, las cuentas, las carpetas de equipo, la página «Inicio», la delegación de Estadística e «IA» esperan hasta que «Reintentar» lo completa.
+- **Sin «Pasos de la suite», lo demás espera.** Cuando ese paso falla, las cuentas, las carpetas de equipo, la página «Inicio» e «IA» esperan hasta que «Reintentar» lo completa.
 - **El nombre de un grupo se puede cambiar.** Una actualización conserva el nombre que puso la administración, y el id sigue siendo el mismo.
 - **Un grupo de la suite que se elimina vuelve.** La próxima actualización lo crea de nuevo, vacío y con el nombre que le da la suite: agrega otra vez sus cuentas.
 

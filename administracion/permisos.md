@@ -141,6 +141,6 @@ Los TENS de Farmacia están en la primera fila.
 
 - Corresponde a Farmacia 0.17.1, Territorio 0.84.2, Epidemiología 0.13.1, Tótem 0.5.2, Estadística 0.7.0, Recursos Humanos 0.4.0, «IA» 0.3.0 e IntraVox 3.4.3.
 - La versión 1.4.0 de la suite no trae la carpeta REM ni el permiso de las jefaturas para administrar «IA». En ella, solo los administradores de la suite configuran Estadística e «IA».
-- En la versión 1.5.0 de la suite, de las jefaturas solo Jefe/a de SOME configura Estadística y llena las planillas REM.
+- En la versión 1.5.0 de la suite, solo Jefe/a de SOME y los grupos elegidos en Estadística llenan las planillas REM, y solo Jefe/a de SOME y quien administra la suite configuran Estadística.
 - Farmacia, Tótem, Estadística, Recursos Humanos e «IA» son opcionales: están solo si tu centro las activó.
 - Un administrador de la suite no ve las fichas de Recursos Humanos ni las carpetas de la dirección por serlo, pero puede dar y quitar esos permisos.
