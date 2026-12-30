@@ -94,7 +94,6 @@ repos:
     role: "Planillas REM del establecimiento en el formulario oficial del DEIS y el avance de las Metas Sanitarias"
     manuals:
       - usuario/estadistica.md
-      - usuario/estadistica-consultar.md
       - desarrollo/estadistica.md
       - proyecto/novedades/estadistica.md
     depends_on: [aps-common]

@@ -21,12 +21,12 @@ Tu cargo decide qué ves, qué editas y qué apruebas en cada aplicación y en l
 
 | Cargo | Dónde puede más que el resto del personal |
 |---|---|
-| Director/a | {ref}`Carpetas <permisos-carpetas>`, {ref}`Recursos Humanos <permisos-recursos-humanos>` e {ref}`«IA» <permisos-ia>` |
-| Subdirector/a Médico o Jefe Técnico | {ref}`Carpetas <permisos-carpetas>`, {ref}`Recursos Humanos <permisos-recursos-humanos>` e {ref}`«IA» <permisos-ia>` |
+| Director/a | {ref}`Estadística <permisos-estadistica>`, {ref}`Carpetas <permisos-carpetas>`, {ref}`Recursos Humanos <permisos-recursos-humanos>` e {ref}`«IA» <permisos-ia>` |
+| Subdirector/a Médico o Jefe Técnico | {ref}`Estadística <permisos-estadistica>`, {ref}`Carpetas <permisos-carpetas>`, {ref}`Recursos Humanos <permisos-recursos-humanos>` e {ref}`«IA» <permisos-ia>` |
 | Secretario/a de Dirección | {ref}`Carpetas <permisos-carpetas>` |
-| Jefe/a de SOME | {ref}`Estadística <permisos-estadistica>`, {ref}`Carpetas <permisos-carpetas>`, {ref}`Recursos Humanos <permisos-recursos-humanos>` e {ref}`«IA» <permisos-ia>` |
-| Jefe/a de Farmacia | {ref}`Farmacia <permisos-farmacia>`, {ref}`Recursos Humanos <permisos-recursos-humanos>` e {ref}`«IA» <permisos-ia>` |
-| Las demás jefaturas: Jefe/a de Sector, de Unidad, de Programa, de Apoyo Clínico y de Servicios Generales, y Médico/a Gestor/a | {ref}`Recursos Humanos <permisos-recursos-humanos>` e {ref}`«IA» <permisos-ia>` |
+| Jefe/a de Farmacia | {ref}`Farmacia <permisos-farmacia>`, {ref}`Estadística <permisos-estadistica>`, {ref}`Carpetas <permisos-carpetas>`, {ref}`Recursos Humanos <permisos-recursos-humanos>` e {ref}`«IA» <permisos-ia>` |
+| Las demás jefaturas: Jefe/a de SOME, de Sector, de Unidad, de Programa, de Apoyo Clínico y de Servicios Generales, y Médico/a Gestor/a | {ref}`Estadística <permisos-estadistica>`, {ref}`Carpetas <permisos-carpetas>`, {ref}`Recursos Humanos <permisos-recursos-humanos>` e {ref}`«IA» <permisos-ia>` |
+| Encargado/a de Estadística (REM) | {ref}`Estadística <permisos-estadistica>` y {ref}`Carpetas <permisos-carpetas>` |
 | Químico/a Farmacéutico/a | {ref}`Farmacia <permisos-farmacia>` |
 | Recursos Humanos | {ref}`Recursos Humanos <permisos-recursos-humanos>` y {ref}`Carpetas <permisos-carpetas>` |
 | Los demás cargos clínicos, técnicos y administrativos, y quien no tiene cargo | Lo mismo que todo el personal |
@@ -41,7 +41,7 @@ En las tablas que siguen, «Jefaturas» son Director/a, Subdirector/a, Médico/a
 | Sectores, Programas, Unidades, Protocolos y normativa, e Intranet | Todo el personal | Todo el personal |
 | Dirección y Subdirección, dentro de Unidades | Director/a, Subdirector/a y Secretario/a de Dirección | Los mismos |
 | Recursos Humanos, dentro de Unidades | Director/a, Subdirector/a, Secretario/a de Dirección, Recursos Humanos y los grupos con vista general | Los mismos, salvo los grupos con vista general |
-| REM | Todo el personal | Jefe/a de SOME y los grupos elegidos en Estadística |
+| REM | Todo el personal | Jefaturas, Encargado/a de Estadística (REM), quien administra la suite y los grupos elegidos en Estadística |
 
 Editar una carpeta es crear, cambiar, eliminar y compartir lo que contiene; en REM, todo menos compartir.
 La carpeta Recursos Humanos guarda una copia de los saldos y las solicitudes de todo el personal.
@@ -86,8 +86,9 @@ Los TENS de Farmacia están en la primera fila.
 
 | Quién | Ve | Edita |
 |---|---|---|
-| Todo el personal | Las cifras y las preguntas y los tableros de todos | Crea preguntas y tableros, y cambia o elimina los suyos |
-| Jefe/a de SOME y quien administra la suite | También los ajustes de la aplicación | También los ajustes, las cifras que se cargan a mano, quién llena las planillas REM y las preguntas y los tableros de cualquiera |
+| Todo el personal | Las metas y las planillas REM | Nada |
+| Jefaturas, Encargado/a de Estadística (REM) y quien administra la suite | También los ajustes de la aplicación | Las planillas REM, los ajustes, las cifras que se cargan a mano y quién más llena las planillas |
+| Los grupos elegidos en {ref}`Planillas y permisos <estadistica-planillas-y-permisos>` | Lo mismo que todo el personal | Las planillas REM |
 
 (permisos-recursos-humanos)=
 ### Recursos Humanos
@@ -138,7 +139,8 @@ Los TENS de Farmacia están en la primera fila.
 
 ## Notas
 
-- Corresponde a Farmacia 0.17.1, Territorio 0.84.2, Epidemiología 0.13.1, Tótem 0.5.2, Estadística 0.6.0, Recursos Humanos 0.4.0, «IA» 0.3.0 e IntraVox 3.4.3.
-- La versión 1.4.0 de la suite no trae la carpeta REM, el permiso de Jefe/a de SOME para configurar Estadística ni el de las jefaturas para administrar «IA». En ella, solo los administradores de la suite configuran las dos aplicaciones.
+- Corresponde a Farmacia 0.17.1, Territorio 0.84.2, Epidemiología 0.13.1, Tótem 0.5.2, Estadística 0.7.0, Recursos Humanos 0.4.0, «IA» 0.3.0 e IntraVox 3.4.3.
+- La versión 1.4.0 de la suite no trae la carpeta REM ni el permiso de las jefaturas para administrar «IA». En ella, solo los administradores de la suite configuran Estadística e «IA».
+- En la versión 1.5.0 de la suite, solo Jefe/a de SOME y los grupos elegidos en Estadística llenan las planillas REM, y solo Jefe/a de SOME y quien administra la suite configuran Estadística.
 - Farmacia, Tótem, Estadística, Recursos Humanos e «IA» son opcionales: están solo si tu centro las activó.
 - Un administrador de la suite no ve las fichas de Recursos Humanos ni las carpetas de la dirección por serlo, pero puede dar y quitar esos permisos.

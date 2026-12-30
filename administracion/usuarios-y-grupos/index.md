@@ -32,7 +32,7 @@ La aplicación «Administración de la suite» (`aps_suite`) crea los grupos con
 - **Los grupos no se anidan.** Un cargo no concede nada por «pertenecer» a una categoría: la cuenta que ocupa el cargo entra también a su categoría, y `groups.json` declara cuál.
 - **Las categorías son fijas.** `groups.json` declara las cuatro, y un centro no las define.
 - **Un grupo de equipo no abre carpetas.** Dice quién trabaja en el sector o la unidad y a quién puede dar su jefatura una contraseña temporal ({ref}`cuentas-del-personal-jefatura`). Un programa no tiene grupo: trabaja en él personal de cualquier sector o unidad.
-- **Sin «Pasos de la suite», lo demás espera.** Cuando ese paso falla, las cuentas, las carpetas de equipo, la página «Inicio», la delegación de Estadística e «IA» esperan hasta que «Reintentar» lo completa.
+- **Sin «Pasos de la suite», lo demás espera.** Cuando ese paso falla, las cuentas, las carpetas de equipo, la página «Inicio» e «IA» esperan hasta que «Reintentar» lo completa.
 - **El nombre de un grupo se puede cambiar.** Una actualización conserva el nombre que puso la administración, y el id sigue siendo el mismo.
 - **Un grupo de la suite que se elimina vuelve.** La próxima actualización lo crea de nuevo, vacío y con el nombre que le da la suite: agrega otra vez sus cuentas.
 
@@ -50,10 +50,10 @@ Las carpetas de los sectores, los programas y las unidades que «Equipos» decla
 | `Sectores/Sector <nombre>`, una por sector de «Equipos» | `all-staff` | «Carpetas de equipo y permisos» |
 | `Programas/<nombre>`, una por programa de «Equipos» | `all-staff` | «Carpetas de equipo y permisos» |
 | `Unidades/Recursos Humanos`, solo con la aplicación «Recursos Humanos» marcada en «Revisar» | `role-director-cesfam`, `role-subdirector-jefe-tecnico`, `role-secretario-direccion`, `role-recursos-humanos` | «Carpetas de equipo y permisos» |
-| `REM`, la de las planillas REM, solo con la aplicación «Estadística» marcada en «Revisar» | `all-staff`, que lee; `role-jefe-some`, que lee, escribe y elimina, sin compartir | «Carpetas de equipo y permisos» |
+| `REM`, la de las planillas REM, solo con la aplicación «Estadística» marcada en «Revisar» | `all-staff`, que lee; `cat-jefaturas`, `role-estadistica-rem` y `admin`, que leen, escriben y eliminan, sin compartir | «Carpetas de equipo y permisos» |
 | `Intranet`, la carpeta de las páginas de IntraVox | `all-staff`, `admin`; solo `cat-jefaturas` y `admin` cambian «Inicio», el menú y los avisos del establecimiento ({ref}`qué conserva una actualización <aprovisionamiento-inicio>`) | `0019-welcome`, de la aplicación «Administración de la suite» |
 
-La gestión incluye eliminar: con solo leer y escribir, una carpeta admite agregar pero no quitar, y una subida equivocada queda para siempre; además, mover un archivo exige eliminarlo en el origen. Las carpetas de equipo guardan su propia papelera, así que lo eliminado se recupera. Los pasos retiran los permisos de cualquier otro grupo; una actualización conserva los que la administración agregó después de «Listo». La carpeta `Unidades/Recursos Humanos` recibe sus permisos solo al crearse: desde entonces, la aplicación administra sus grupos y deja leer en ella a los que tienen la vista general. La carpeta `REM` también los recibe solo al crearse.
+La gestión incluye eliminar: con solo leer y escribir, una carpeta admite agregar pero no quitar, y una subida equivocada queda para siempre; además, mover un archivo exige eliminarlo en el origen. Las carpetas de equipo guardan su propia papelera, así que lo eliminado se recupera. Los pasos retiran los permisos de cualquier otro grupo; una actualización conserva los que la administración agregó después de «Listo». La carpeta `Unidades/Recursos Humanos` recibe sus permisos solo al crearse: desde entonces, la aplicación administra sus grupos y deja leer en ella a los que tienen la vista general. La carpeta `REM` también los recibe al crearse; en una suite instalada antes, el paso `0022-estadistica` los agrega una vez.
 
 ### Cuentas
 
