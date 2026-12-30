@@ -4,7 +4,7 @@ audiencia: administracion
 apps: [gestion-aio, side_menu, files-fulltextsearch, files-upload-guard]
 resumen: "El menú de aplicaciones, la búsqueda en archivos y la protección de cargas: qué hace cada uno, cómo comprobar que funciona y qué hacer si falla."
 perfil: Administradores de la suite en el establecimiento
-version: Custom Menu 6.2.2, Búsqueda en archivos 34.0.5 y Protección de cargas 0.1.4
+version: Custom Menu 6.3.0, Búsqueda en archivos 34.0.5 y Protección de cargas 0.1.4
 ---
 # Menú, búsqueda en archivos y protección de cargas
 
@@ -47,22 +47,24 @@ La suite los instala, configura y actualiza. La búsqueda usa además un contene
 ### Comprobar el menú
 
 :::{figure} ../capturas/primeros-pasos-menu.png
-:alt: El menú de aplicaciones abierto a la izquierda, con Archivos, Territorio, Epidemiología, Calendario, Contactos, Recursos Humanos y Talk, entre otras.
+:alt: El menú de aplicaciones abierto a la izquierda: arriba, el botón de cuadrados y el logotipo; debajo, el buscador y el botón para ordenar; después, las aplicaciones por nombre, con Inicio primero.
 
 El menú de aplicaciones de un centro de ejemplo.
 :::
 
-1. Presiona el botón de cuadrados, arriba a la izquierda. Se abre el menú, de color violeta oscuro, con tus aplicaciones.
+1. Presiona el botón de cuadrados, arriba a la izquierda. Se abre el menú, de color violeta oscuro, con tus aplicaciones y con «Inicio» primero.
 2. Si nadie lo ve, {ref}`comprueba que está activo <componentes-activos>`.
 
 Cada persona puede apagar su menú. Si solo una no lo ve, estos pasos los hace ella, con su cuenta:
 
 1. En el menú de la cuenta, selecciona {guilabel}`Ajustes`.
 2. Selecciona {guilabel}`Menú personalizado`.
-3. Enciende {guilabel}`Activar el menú personalizado`. Aparece apagado también en una cuenta que nunca lo cambió y que sí tiene menú.
+3. Enciende {guilabel}`Activar el menú personalizado`.
 4. Presiona {guilabel}`Guardar`.
 
 Las opciones para todo el personal están en {guilabel}`Configuraciones de administración`, en {guilabel}`Menú personalizado`. La suite solo fija el color, `#5315a8`; si lo cambias, queda tu cambio.
+
+Las aplicaciones no se ordenan a mano, ni en esa página ni en la de cada persona. Cada persona elige en su propio menú {guilabel}`Por nombre` o {guilabel}`Más usadas`, también si activas {guilabel}`Forzar esta configuración a todos los usuarios`. Los órdenes hechos a mano en versiones anteriores siguen en la base de datos, pero nada los lee.
 
 (componentes-busqueda)=
 ### Comprobar la búsqueda en archivos
@@ -146,18 +148,24 @@ Tú haces la prueba:
 
 Si la orden no responde nada y el archivo dice `cambiado`, la protección no actuó: revisa que {guilabel}`Crear` esté desmarcado y {ref}`que la aplicación esté activa <componentes-activos>`.
 
+(componentes-datos)=
 ## Qué datos guarda
 
 | Componente | Qué guarda | Dónde | Hasta cuándo |
 |---|---|---|---|
 | Menú | El color y las opciones para todo el personal. | En la base de datos, con los ajustes de las aplicaciones. | Hasta que alguien los cambia. |
 | Menú | Lo que cada persona cambia en {guilabel}`Menú personalizado`. | En la base de datos, con las preferencias de su cuenta. | Hasta que se borra la cuenta. |
+| Menú | El orden que elige cada persona. | En la base de datos, con las preferencias de su cuenta. | Hasta que se borra la cuenta. |
+| Menú | Un puntaje por cada aplicación que abre la persona, y el número de la semana en que se actualizó. | En la base de datos, con las preferencias de su cuenta. | Hasta que se borra la cuenta. |
 | Búsqueda | Una copia del texto de los documentos, con su nombre, su dueño, sus comentarios y las cuentas que los ven. | En el volumen `nextcloud_aio_elasticsearch`, del motor. | Unos 15 minutos después de borrar el documento. |
 | Búsqueda | La lista de los archivos y su estado en el índice. | En la tabla `oc_fulltextsearch_index`. | Unos 15 minutos después de borrar el documento. |
 | Búsqueda | La hora de cada ejecución de la tarea. | En la tabla `oc_fulltextsearch_ticks`. | La suite no la borra. |
 | Protección de cargas | Nada. | — | — |
 
 La copia de seguridad de cada noche incluye todos estos datos, también el índice de la búsqueda.
+
+Los puntajes del menú solo sirven para {guilabel}`Más usadas`, y se cuentan aunque la persona use {guilabel}`Por nombre`. Con el menú apagado no se cuenta nada.
+Ninguna pantalla los muestra, tampoco a la jefatura ni a quien administra, y no se guarda el día ni la hora de ninguna apertura. Quien tiene acceso al servidor o a su base de datos sí podría leerlos.
 
 ## Problemas frecuentes
 

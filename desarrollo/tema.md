@@ -17,6 +17,8 @@ Cambiar la apariencia de la suite sin editar el núcleo de Nextcloud ni una apli
 
 La hoja principal del tema, [`aps/theme/apsconecta/core/css/server.css`](https://github.com/APS-Conecta/gestion-aio/blob/main/aps/theme/apsconecta/core/css/server.css), importa la ficha, el mapa y `site.css`, y agrega las reglas propias del tema. El menú personalizado toma el violeta oscuro de la ficha, que el Provisionador entrega a la aplicación de la suite, en el paso [`aps/suite/lib/Steps/0003-menu.php`](https://github.com/APS-Conecta/gestion-aio/blob/main/aps/suite/lib/Steps/0003-menu.php). Así, un cambio de token llega al tema, al Provisionador, a la página de AIO y a cada aplicación, sin publicar una aplicación nueva.
 
+El logotipo de ese menú es una imagen del tema, [`aps/theme/apsconecta/apps/side_menu/img/logo-horizontal.svg`](https://github.com/APS-Conecta/gestion-aio/blob/main/aps/theme/apsconecta/apps/side_menu/img/logo-horizontal.svg): la marca al lado del nombre, de 172 × 38 px, con los colores de la ficha. Sin ese archivo, el menú muestra el logotipo de la app Theming. El control de aceptación del tema abre el menú y comprueba que lo muestra.
+
 La página {doc}`/administracion/servidor/theming` describe la app Theming de la plataforma. En la suite nadie la configura a mano: el paso `0012-theme` vuelve a escribir sus claves en cada actualización.
 
 ### La regla de las aplicaciones

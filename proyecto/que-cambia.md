@@ -31,7 +31,8 @@ Lo que puede ver y editar cada cargo está en {doc}`/administracion/permisos`.
 | En {vendor}`Nextcloud` | En la suite |
 |---|---|
 | Al entrar se abre el Dashboard. | Se abre «Inicio», la intranet del centro. El Dashboard no está. |
-| Las aplicaciones están en la barra superior. | Están en un menú morado, a la izquierda, que se abre con el primer botón de la barra. |
+| Las aplicaciones están en la barra superior. | Están en un menú morado, a la izquierda, que se abre con el primer botón de la barra y tiene su propio buscador. |
+| Cada persona puede ordenar las aplicaciones a mano. | Van por nombre o, si la persona lo elige, por las que más usa. «Inicio» es siempre la primera. |
 | El menú de tu cuenta tiene «Ayuda y privacidad». | No lo tiene. La ayuda es este sitio. |
 | Aparecen una presentación al entrar por primera vez, anuncios, encuestas e invitaciones a crear una cuenta gratis. | No aparecen. |
 
