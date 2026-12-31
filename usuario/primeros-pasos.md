@@ -55,13 +55,28 @@ En un teléfono, la columna de la izquierda puede estar cerrada, aquí y en las 
 ### Abrir una aplicación
 
 :::{figure} ../capturas/primeros-pasos-menu.png
-:alt: El menú de aplicaciones abierto a la izquierda, con Archivos, Territorio, Epidemiología, Calendario, Contactos, Recursos Humanos y Talk, entre otras.
+:alt: El menú de aplicaciones abierto a la izquierda: arriba, el botón de cuadrados y el logotipo; debajo, el buscador y el botón para ordenar; después, las aplicaciones por nombre, con Inicio primero.
 
 El menú de aplicaciones de un centro de ejemplo.
 :::
 
-1. Abre el menú de aplicaciones, arriba a la izquierda.
+1. Presiona el botón de cuadrados, arriba a la izquierda. Se abre el menú de aplicaciones, con «Inicio» primero.
 2. Selecciona la aplicación.
+
+Para encontrar una sin recorrer la lista:
+
+1. Escribe parte de su nombre en {guilabel}`Busca una aplicación`. Las tildes no importan: «epidemiologia» encuentra Epidemiología.
+2. Selecciónala. Si aparece «Ninguna aplicación con ese nombre.», presiona la equis, {guilabel}`Borrar la búsqueda`, y prueba con otra palabra.
+
+Para cambiar el orden de la lista:
+
+1. Presiona {guilabel}`Ordenar las aplicaciones`, el botón al lado del buscador.
+2. Elige {guilabel}`Por nombre` o {guilabel}`Más usadas`.
+
+«Más usadas» sale solo de lo que abres tú, y las últimas semanas pesan más. «Inicio» sigue primero en los dos órdenes.
+Tu elección se guarda en tu cuenta y vale en cualquier computador. Ninguna pantalla muestra cuánto usas cada aplicación; {ref}`qué se guarda y quién podría leerlo <componentes-datos>` está en la guía de administración.
+
+Para cerrar el menú sin abrir nada, presiona otra vez el botón de cuadrados, la tecla {kbd}`Esc` o cualquier lugar fuera del menú.
 
 Cada centro elige parte de sus aplicaciones, así que tu menú puede ser distinto del de la imagen.
 Para volver a «Inicio», presiona el logotipo de la barra superior.

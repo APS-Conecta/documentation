@@ -4,7 +4,7 @@ esqueleto: contratos
 audiencia: desarrollo
 apps: [gestion-aio, side_menu]
 perfil: Desarrolladores
-version: Custom Menu 6.2.3
+version: Custom Menu 6.3.0
 resumen: "Desarrollo del menú de la suite: qué cambia el fork, cómo traer lo nuevo del original y cómo preparar, cambiar, probar, publicar y corregir la aplicación."
 ---
 # side_menu
@@ -12,7 +12,7 @@ resumen: "Desarrollo del menú de la suite: qué cambia el fork, cómo traer lo 
 Custom Menu es el menú de aplicaciones que se abre arriba a la izquierda.
 Es un fork: el original es [deblan/side_menu](https://gitnet.fr/deblan/side_menu), de Simon Vieille.
 
-Esta página describe la versión 6.2.3. Parte del original 6.2.1 y compila la interfaz desde `src/`.
+Esta página describe la versión 6.3.0. Parte del original 6.2.1 y compila la interfaz desde `src/`.
 
 ## Propósito y diseño
 
@@ -28,9 +28,25 @@ El violeta de la marca es configuración, no código: la suite escribe `backgrou
 | Páginas de ajustes | `src/pages/`, `lib/Settings/` | La de la administración y la de cada persona. |
 | Lista de aplicaciones | `lib/Service/AppRepository.php`, `lib/Controller/NavController.php` | Reúnen las aplicaciones que puede abrir la persona, por categoría. |
 | Colores | `lib/Controller/CssController.php`, `templates/css/stylesheet.php` | Escriben la hoja de estilos con los colores guardados. |
-| Ajustes | `lib/Service/ConfigProxy.php` | Lee los de la administración y los de la persona. Con `force`, solo valen los primeros. |
+| Ajustes | `lib/Service/ConfigProxy.php` | Lee los de la administración y los de la persona. Con `force`, solo valen los primeros, salvo el orden de las aplicaciones, que siempre es de la persona. |
+| Orden y usos | `src/lib/order.js`, `src/lib/use.js`, `lib/Controller/UseController.php`, `lib/Service/UseScores.php` | Ordenan la lista y cuentan qué aplicaciones usa la persona. |
 
 Las rutas están en el atributo `#[FrontpageRoute]` de cada controlador; no hay `appinfo/routes.php`.
+
+### Dónde viven el orden y los usos
+
+Son dos preferencias de cada persona, de la aplicación `side_menu`. Se borran con su cuenta.
+
+| Preferencia | Qué guarda | Quién la escribe |
+|---|---|---|
+| `order` | `name` o `use`. Sin ella, vale `name`. | `PersonalSettingController::valueSet()`, cuando la persona elige en el menú. |
+| `use-scores` | Un JSON con `scores`, un puntaje por aplicación, y `week`, las semanas desde 1970 hasta la última vez que se actualizó. No guarda el día ni la hora. | `UseScores::add()`, cuando la persona entra en una aplicación. |
+
+- `src/lib/use.js` avisa cada entrada con `POST /use`, desde el menú, un enlace o un aviso. Moverse dentro de la aplicación o recargarla es el mismo uso.
+- Cada semana que pasa deja el puntaje en 0,84 de su valor: la mitad en cuatro semanas.
+- `GET /use` responde solo los puntajes de quien la llama: ninguna ruta recibe el nombre de otra persona.
+- `orderApps()` pone primero la aplicación predeterminada de la persona, que en la suite es «Inicio», y desempata por nombre.
+- `apps-order`, el orden hecho a mano hasta la versión 6.2.3, sigue en la base de datos. Nada lo lee.
 
 ### Qué cambiamos
 
@@ -38,7 +54,15 @@ La base es la versión 6.2.1 del original, commit [`07493d0`](https://gitnet.fr/
 
 | Cambio | Dónde |
 |---|---|
-| Tipos estrictos y comparaciones estrictas | Los 17 archivos de `lib/` |
+| Tipos estrictos y comparaciones estrictas | Los 19 archivos de `lib/` |
+| Las aplicaciones van por nombre, en el orden del español, y ninguna página de ajustes las ordena a mano | `src/lib/order.js`, `src/pages/` |
+| Un botón del menú lateral sin categorías las ordena {guilabel}`Por nombre` o {guilabel}`Más usadas` | `src/components/OrderButton.vue`, `src/menus/SimpleSideMenu.vue` |
+| El menú cuenta qué aplicaciones usa cada persona | `src/lib/use.js`, `UseController.php`, `UseScores.php` |
+| El buscador no distingue tildes, se borra con un botón y avisa si nada coincide | `src/components/AppSearch.vue`, `src/lib/search.js` |
+| El menú lateral sin categorías muestra el logotipo horizontal del tema, si lo hay, al lado de su botón | `JsController.php`, `src/components/MenuLogo.vue` |
+| Escape y un clic fuera cierran el menú | `src/menus/MenuContainer.vue` |
+| Si los ajustes del menú o la lista de aplicaciones no llegan, la página los pide hasta tres veces más | `src/lib/tries.js` |
+| El lector de pantalla dice el nombre de cada botón del menú y de la página de ajustes de cada persona | `src/components/` |
 | Sin sesión iniciada, las rutas responden una lista vacía o llevan a Archivos | `AppController.php`, `PersonalSettingController.php` |
 | El botón del menú está aunque la lista de aplicaciones no llegue | `src/menus/MenuContainer.vue`, `src/store/nav.js` |
 | Al abrir el menú, el foco pasa a la primera aplicación, y al cerrarlo vuelve | `src/menus/` |
@@ -58,8 +82,8 @@ Los cambios visibles de cada versión están en {doc}`/proyecto/novedades/side_m
 
 ## Deuda técnica y límites
 
-- No hay pruebas automáticas: CI solo compila y empaqueta. Cada cambio se revisa a mano en un navegador.
-- `npm run lint` termina con 21 errores que vienen del original y no corre en CI.
+- La prueba en un navegador usa solo Nextcloud 34. Con Nextcloud 35 hay que revisar el cambio a mano.
+- `npm run lint` termina con 24 errores y no corre en CI.
 - El fork existe porque el responsable lo prefiere a la copia de la tienda. Se retira si vuelve a preferir esa copia; [`aps/keep-list.txt`](https://github.com/APS-Conecta/gestion-aio/blob/main/aps/keep-list.txt), en gestion-aio, lo registra.
 
 Sus rutas:
@@ -144,14 +168,16 @@ Los pasos nombran `<base>`, la versión del original que trae el fork, y `<nueva
 
 1. Revisa la sintaxis de PHP: `find lib templates -name '*.php' -print0 | xargs -0 -n 1 php -l`. Sin PHP en tu equipo, córrela en la instancia: `docker exec -w /var/www/html/custom_apps/side_menu side-menu sh -c "find lib templates -name '*.php' -print0 | xargs -0 -n 1 php -l"`.
 2. Compila la interfaz: `npm ci --ignore-scripts && npm run build`.
-3. Empaqueta como lo hace cada pull request: `rm -rf ../dist && bash ../aps-github/scripts/pack-app.sh pack side_menu . ../dist`.
-4. En la instancia, abre el menú con su botón y con `Ctrl+O`, busca una aplicación y entra en ella.
-5. Repite con cada forma del menú, que se elige en {guilabel}`Configuraciones de administración` › {guilabel}`Menú personalizado`, en una ventana ancha y en una angosta.
-6. Guarda un cambio en esa página y otro en la de tu cuenta, y recarga para ver que quedan.
-7. Mira los registros: `docker exec --user www-data side-menu php occ log:tail 20`. No debe haber errores de `side_menu`.
-8. Escribe en el pull request qué revisaste a mano.
+3. Prepara la prueba en un navegador, una vez por clon: `(cd tests/browser && npm ci --ignore-scripts && npx playwright install --only-shell chromium)`.
+4. Córrela: `npm test --prefix tests/browser`. Levanta un Nextcloud 34 desechable con tu clon, corre las pruebas de `tests/browser` y borra la instancia. Necesita Docker y el puerto 8100; `SIDE_MENU_BROWSER_PORT` lo cambia.
+5. Empaqueta como lo hace cada pull request: `rm -rf ../dist && bash ../aps-github/scripts/pack-app.sh pack side_menu . ../dist`.
+6. En la instancia, abre el menú con su botón y con `Ctrl+O`, busca una aplicación y entra en ella.
+7. Repite con cada forma del menú, que se elige en {guilabel}`Configuraciones de administración` › {guilabel}`Menú personalizado`, en una ventana ancha y en una angosta.
+8. Guarda un cambio en esa página y otro en la de tu cuenta, y recarga para ver que quedan.
+9. Mira los registros: `docker exec --user www-data side-menu php occ log:tail 20`. No debe haber errores de `side_menu`.
+10. Escribe en el pull request qué revisaste a mano.
 
-Cada pull request compila, comprueba `NOVEDADES.md` y empaqueta en [`release.yml`](https://github.com/APS-Conecta/side_menu/blob/main/.github/workflows/release.yml). Las reglas para agentes se comprueban en [`aps-agent-rules.yml`](https://github.com/APS-Conecta/side_menu/blob/main/.github/workflows/aps-agent-rules.yml).
+Cada pull request compila, comprueba `NOVEDADES.md` y empaqueta en [`release.yml`](https://github.com/APS-Conecta/side_menu/blob/main/.github/workflows/release.yml). La prueba en un navegador corre en [`browser.yml`](https://github.com/APS-Conecta/side_menu/blob/main/.github/workflows/browser.yml). Las reglas para agentes se comprueban en [`aps-agent-rules.yml`](https://github.com/APS-Conecta/side_menu/blob/main/.github/workflows/aps-agent-rules.yml).
 
 ## Publicar
 
