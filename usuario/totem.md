@@ -4,7 +4,7 @@ audiencia: usuario
 apps: [totem]
 resumen: "Sacar un turno en el tótem, llamarlo y atenderlo desde la ventanilla y mostrar los llamados en la pantalla de la sala de espera."
 perfil: Personal clínico y administrativo
-version: Tótem 0.7.0
+version: Tótem 0.8.0
 ---
 # Tótem
 
@@ -64,14 +64,14 @@ Si el paciente se equivocó, saca otro turno: un turno entregado no se edita.
 
 Cada unidad muestra también cuántos turnos esperan, la espera más larga y los próximos turnos.
 
-La aplicación la recuerda en ese navegador. Para usar otra, presiona {guilabel}`Cambiar ventanilla`.
+La aplicación la recuerda en ese navegador. Para usar otra, presiona {guilabel}`Cambiar ventanilla`, el botón de color que está arriba.
 
 ### Llamar y atender
 
 :::{figure} ../capturas/totem.png
-:alt: «Atender» en la «Ventanilla 1» de Farmacia, con el turno FAR-P-003 llamado, los botones «Iniciar atención», «Llamar de nuevo» y «No se presentó», la lista «En espera» con tres turnos y «Tus últimos turnos» con otros tres.
+:alt: «Atender» en la «Ventanilla 1» de Farmacia, con el turno FAR-P-004 llamado, los botones «Iniciar atención», «Llamar de nuevo», «Saltar» y «No se presentó», la lista «En espera» con tres turnos, «Saltados» con el turno FAR-P-003 y su botón «Llamar», y «Tus últimos turnos» con otros tres. Arriba, el botón «Cambiar ventanilla».
 
-La ventanilla con un turno llamado y tres en espera.
+La ventanilla con un turno llamado, tres en espera y uno saltado.
 :::
 
 1. Presiona {guilabel}`Llamar siguiente`. El turno aparece en la pantalla de la sala de espera.
@@ -87,21 +87,42 @@ En la misma página ves:
 
 - arriba, cuántos turnos esperan, la espera más larga, cuántos atendió hoy la ventanilla y cuántos no se presentaron;
 - en «En espera», todos los turnos de tus unidades, con los minutos que lleva cada uno;
+- en «Saltados», los turnos de tus unidades que alguien saltó hoy;
 - en «Tus últimos turnos», los tres últimos de la ventanilla.
+
+### Saltar un turno y llamarlo después
+
+Si llamas y nadie llega, salta el turno: queda guardado y mientras tanto atiendes a otro paciente.
+
+1. Con el turno llamado, presiona {guilabel}`Saltar`. El turno pasa a «Saltados» y tu ventanilla queda libre.
+2. Presiona {guilabel}`Llamar siguiente`.
+3. Cuando el paciente vuelva y tu ventanilla esté libre, presiona {guilabel}`Llamar` junto a su turno, en «Saltados». La pantalla lo anuncia como cualquier llamado.
+
+También puedes saltar el turno que sigue sin llamarlo: con la ventanilla libre, presiona {guilabel}`Saltar`.
+«Saltados» dice hace cuántos minutos se saltó cada turno, y lo ven todas las ventanillas que atienden esa unidad.
+Los turnos quedan ahí hasta el fin del día.
+
+En {guilabel}`Estadísticas`, un turno saltado cuenta según cómo termina el día:
+
+- si alguien lo volvió a llamar y lo atendió, como atendido;
+- si sigue en «Saltados» y se había llamado, como «No se presentó»;
+- si sigue en «Saltados» y nunca se llamó, como «Sin atender».
 
 ### Marcar a quien no llegó
 
-1. Con el turno llamado, presiona {guilabel}`No se presentó`. El turno se cierra.
+Usa {guilabel}`No se presentó` en vez de {guilabel}`Saltar` solo si el paciente ya no vendrá: el turno se cierra y no se puede volver a llamar.
+
+1. Con el turno llamado, presiona {guilabel}`No se presentó`.
 2. Presiona {guilabel}`Llamar siguiente`.
 
-Después de {guilabel}`Iniciar atención`, este botón y {guilabel}`Llamar de nuevo` quedan desactivados.
+Después de {guilabel}`Iniciar atención`, este botón, {guilabel}`Saltar` y {guilabel}`Llamar de nuevo` quedan desactivados.
 
 ### Preparar la pantalla de la sala de espera
 
 :::{figure} ../capturas/totem-sala.png
-:alt: La pantalla de sala con el nombre del centro, la fecha y la hora arriba; el turno FAR-P-003 de Farmacia, la etiqueta «Preferente» y la flecha hacia «Ventanilla 1»; y la lista «Últimos llamados» con seis turnos, cada uno con su ventanilla y la unidad de esa ventanilla.
+:alt: La pantalla de sala con el nombre del centro, la fecha y la hora arriba; el turno FAR-P-004 de Farmacia en grande, la etiqueta «Preferente» y la flecha hacia «Ventanilla 1»; a la derecha, «Enseguida» con el turno SOM-G-002, que espera, y debajo «Últimos llamados» con cinco turnos, cada uno con su ventanilla y la unidad de esa ventanilla.
 
-La pantalla de la sala de espera: el último llamado, en grande, y los anteriores.
+La pantalla de la sala de espera: en grande, el turno que se anuncia; al lado, el llamado que espera y los anteriores.
 :::
 
 1. En tu computador, selecciona {guilabel}`Pantallas`.
@@ -113,7 +134,9 @@ La pantalla de la sala de espera: el último llamado, en grande, y los anteriore
 Para que se abra sola cada vez que se enciende el equipo, deja ese acceso directo en su inicio automático.
 Abierta de otra forma, la pantalla puede quedar en silencio hasta que alguien la toca una vez, cada vez que se enciende.
 
-Cada llamado suena con un timbre y, si la pantalla tiene voz, se dice dos veces, por ejemplo: «Farmacia, preferente 4. Dirígete a ventanilla 1.».
+Los llamados aparecen de a uno: el turno que ves en grande es el que se anuncia, y se queda ahí al menos seis segundos.
+Si otras ventanillas llaman mientras tanto, sus turnos esperan en «Enseguida», que muestra hasta tres con su ventanilla.
+Cada llamado suena con un timbre y, si la pantalla tiene voz, se dice dos veces, por ejemplo: «Farmacia, preferente 4. Dirígete a ventanilla 1.». Si otro llamado espera, se dice una sola vez.
 Si la ventanilla es de otra unidad, la pantalla y la voz también dicen de cuál: «Dirígete a ventanilla 2 de Farmacia.».
 A la vez, un marco parpadea alrededor del turno, para quien no oye.
 
@@ -125,6 +148,7 @@ A la vez, un marco parpadea alrededor del turno, para quien no oye.
 | «No hay turnos en espera» | Nada que corregir: el botón se activa cuando alguien saca un turno para tus unidades. |
 | «No hay un turno llamado para iniciar.» | Alguien ya cambió ese turno en la misma ventanilla. Espera unos segundos: la pantalla se pone al día sola. |
 | «Otra ventanilla tomó ese turno. Inténtalo de nuevo.» | Presiona otra vez {guilabel}`Llamar siguiente`. |
+| «Otra ventanilla ya llamó ese turno.» | Alguien lo llamó antes desde «Saltados». Sigue con el turno siguiente. |
 | «Sin conexión con el servidor. Reintentando…» en {guilabel}`Atender`, o «Sin conexión» arriba en la sala | Revisa la red del equipo. La pantalla se recupera sola y la sala conserva los últimos llamados; mientras tanto, llama a los pacientes de viva voz. |
 | «Sin conexión» y «Acércate a SOME.» en el tótem | Revisa la red del tótem. Mientras tanto, atiende a los pacientes en SOME. |
 | «Este tótem no existe» y «Acércate a SOME.» en el tótem | La dirección está mal escrita o el tótem se eliminó. Copia la dirección otra vez en {guilabel}`Tótems`. |

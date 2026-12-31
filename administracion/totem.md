@@ -4,7 +4,7 @@ audiencia: administracion
 apps: [totem, gestion-aio]
 resumen: "Activar Tótem, crear las unidades, las ventanillas, los tótems y las pantallas, imprimir con o sin impresora de red y saber qué guarda la aplicación."
 perfil: Administradores de la suite en el establecimiento
-version: Tótem 0.7.0
+version: Tótem 0.8.0
 ---
 # Administrar Tótem
 
@@ -50,33 +50,32 @@ Una unidad es un lugar al que va el paciente, como Farmacia o Vacunatorio.
 6. En {guilabel}`Color`, elige uno de los ocho. Si prefieres {guilabel}`Otro color`, comprueba que su contraste aparezca en verde.
 7. En {guilabel}`Abre` y {guilabel}`Cierra`, elige el horario en que entrega turnos. Fuera de él, el tótem la muestra en gris y no se puede elegir.
 8. Si es un sector del centro, marca {guilabel}`Es un sector`. Las estadísticas lo cuentan aparte.
-9. Presiona {guilabel}`Agregar ventanilla`. Aparece «Ventanilla 1».
-10. Presiona {guilabel}`Guardar unidad`. Aparece «Guardado.».
+9. Presiona {guilabel}`Guardar unidad`. Aparece «Guardado.».
 
 Arriba del formulario ves la tarjeta que mostrará el tótem, que cambia mientras escribes.
 Una unidad no se elimina: apaga {guilabel}`Activa` para que el tótem deje de ofrecerla.
+Una unidad nueva no tiene ventanillas: agrégalas como explica la parte siguiente.
 
 ### Agregar ventanillas
 
 Cada unidad tiene sus propias ventanillas, y puede haber una «Ventanilla 1» en cada una.
 
 1. En {guilabel}`Unidades y ventanillas`, presiona {guilabel}`Ventanilla`, el botón con un signo más, en la unidad. La ventanilla queda guardada al instante, con el primer número libre.
-2. Para cambiarla, presiona {guilabel}`Editar` en la unidad.
+2. Para cambiarla, presiona su nombre en la unidad. Se abre solo esa ventanilla.
 3. Escribe el {guilabel}`Nombre de la ventanilla`, de hasta 14 caracteres.
 4. En {guilabel}`También atiende`, marca las otras unidades a las que ayuda.
-5. Presiona {guilabel}`Guardar unidad`.
+5. Presiona {guilabel}`Guardar ventanilla`.
+
+Para eliminarla, presiona {guilabel}`Eliminar ventanilla` y después {guilabel}`Sí, eliminar`.
 
 ### Cambiar una ventanilla de unidad
 
 Puedes cambiarla aunque tenga un turno en curso.
 
-1. En {guilabel}`Unidades y ventanillas`, presiona {guilabel}`Editar` en la unidad que tiene la ventanilla.
-2. En {guilabel}`También atiende` de esa ventanilla, marca la unidad nueva. Aparece {guilabel}`Pertenece a`.
-3. En {guilabel}`Pertenece a`, elige la unidad nueva.
-4. Presiona {guilabel}`Guardar unidad`. La ventanilla pasa a la lista de la unidad nueva.
-
-La ventanilla sigue atendiendo a la unidad anterior.
-Para que deje de hacerlo, edita la unidad nueva, desmarca la anterior en {guilabel}`También atiende` y guarda.
+1. En {guilabel}`Unidades y ventanillas`, presiona la ventanilla en la unidad que la tiene.
+2. En {guilabel}`Pertenece a`, elige la unidad nueva.
+3. Si también debe atender a la unidad anterior, márcala en {guilabel}`También atiende`. Si no la marcas, deja de atenderla.
+4. Presiona {guilabel}`Guardar ventanilla`. La ventanilla pasa a la lista de la unidad nueva.
 
 ### Crear un tótem
 
