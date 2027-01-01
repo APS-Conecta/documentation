@@ -65,20 +65,50 @@ Aun así, es mejor un servidor solo para la suite, porque AIO, la parte que mane
 (instalar-gestion-aio-tarjeta-grafica)=
 ### La tarjeta gráfica (opcional)
 
-Sin tarjeta, «IA» usa el procesador y responde más lento. APS Conecta no la ha probado con ninguna tarjeta.
+Sin tarjeta, «IA» usa el procesador y responde más lento.
+APS Conecta la ha probado con una sola tarjeta: una NVIDIA Tesla T4 de 16 GB, también limitada a 8 GB. No ha probado ninguna de AMD ni de Intel.
 
-Con tarjeta o sin ella, {guilabel}`Revisar`, la quinta pantalla del asistente, marca Gemma 4 E2B, el modelo más pequeño. También ofrece los mayores que caben en la memoria de la tarjeta o del servidor, y puedes marcar uno. Si hay una tarjeta, esos dicen «APS Conecta no lo ha probado en una tarjeta gráfica.».
+{guilabel}`Revisar`, la quinta pantalla del asistente, dice qué encontró:
 
-{guilabel}`Revisar` dice además qué tarjeta encontró:
-
-| Lo que dice | Qué instalar antes |
+| Lo que dice | Qué hacer |
 |---|---|
-| «El servidor tiene una GPU NVIDIA con su NVIDIA Container Toolkit: …» | Nada, si su controlador es la versión 550 o posterior. El asistente no la comprueba. |
-| «El servidor tiene una GPU NVIDIA, pero le falta su controlador o el NVIDIA Container Toolkit: …» | Lo que falte: [el controlador](https://github.com/ollama/ollama/blob/v0.40.16/docs/gpu.mdx) o [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html), configurado para Docker. |
+| «El servidor tiene una GPU NVIDIA con su NVIDIA Container Toolkit: …» | Nada, si su controlador es la versión 550 o posterior (570 en las tarjetas antiguas, de capacidad de cómputo 5.0 a 6.2). El asistente no la comprueba. |
+| «El servidor tiene una GPU NVIDIA, pero le falta su controlador o el NVIDIA Container Toolkit: …» | Presiona {guilabel}`Instalar lo que falta`, antes de {guilabel}`Instalar`. |
 | «El servidor tiene una GPU AMD (sin probar): …», o Intel | Nada: su controlador viene con Linux. |
 | «El servidor no tiene ninguna GPU que «IA» pueda usar: …» | Nada. Los gráficos integrados no cuentan. |
 
-Las tarjetas NVIDIA antiguas, de capacidad de cómputo 5.0 a 6.2, necesitan la versión 570 o posterior. Debian 12 trae [la 535](https://wiki.debian.org/NvidiaGraphicsDrivers), que no alcanza.
+#### Instalar lo que falta a una NVIDIA
+
+El controlador es el programa con que el servidor usa la tarjeta. El NVIDIA Container Toolkit se la presta a los contenedores de la suite. El asistente instala los dos solo si lo aceptas, y solo en Debian y Ubuntu.
+
+1. Presiona {guilabel}`Instalar lo que falta` y espera. Puede tardar varios minutos.
+2. Si la pantalla te pide reiniciar, hazlo con `sudo reboot` y vuelve a abrirla.
+3. Comprueba que {guilabel}`Revisar` encuentra la tarjeta y sigue con la instalación.
+
+Mientras instala, Docker puede reiniciarse y detener un momento los contenedores de otros programas. La pantalla los nombra antes.
+Si algo falla, el asistente quita lo que alcanzó a instalar y «IA» usa el procesador.
+
+| Si la pantalla dice | Qué hacer |
+|---|---|
+| Que el arranque seguro (Secure Boot) está activado | Reinicia el servidor, entra a la configuración de su BIOS o UEFI, desactiva «Secure Boot», guarda y vuelve a la pantalla. Si prefieres dejarlo activado, «IA» usa el procesador. |
+| «El controlador NVIDIA de este sistema es anterior al que «IA» necesita …» | Para usar la tarjeta, el servidor necesita Debian 13 o una versión LTS de Ubuntu desde la 22.04. |
+| «El controlador NVIDIA de este servidor es la versión …» | Actualiza tú el controlador, a la versión 550 o posterior, y vuelve a la pantalla. Las tarjetas antiguas, de capacidad de cómputo 5.0 a 6.2, necesitan la 570. |
+
+#### Qué modelo usa la tarjeta
+
+En una NVIDIA de 8 GB o más, {guilabel}`Revisar` marca Gemma 4 E4B. En las demás, y sin tarjeta, marca Gemma 4 E2B. Puedes elegir otro: {ref}`la lista <ia-modelo>` dice cuánta memoria pide cada uno. Los que dicen «APS Conecta no lo ha probado en una tarjeta gráfica.» no se han probado en una como la tuya.
+
+La tarjeta recibe primero el modelo que escribe, después el que busca por significado y al final el de voz. El que no cabe completo usa el procesador. Por ejemplo, con 8 GB, Gemma 4 E4B va en la tarjeta y la búsqueda por significado, en el procesador.
+
+#### Agregar una tarjeta después
+
+El asistente ofrece instalar lo que falta solo antes de instalar la suite. Si agregas una NVIDIA después, instala tú [el controlador](https://github.com/ollama/ollama/blob/v0.40.16/docs/gpu.mdx) y el [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html), configurado para Docker. El controlador debe ser la versión 550 o posterior (570 en las tarjetas antiguas, de capacidad de cómputo 5.0 a 6.2). El que trae Debian 12 no alcanza.
+
+1. Instala la tarjeta y enciende el servidor. La suite empieza a usarla sola, con el mismo modelo.
+2. Si la tarjeta puede con Gemma 4 E4B, quienes administran la suite reciben el aviso ««IA» puede usar un modelo mejor». {ref}`Cambia el modelo <ia-modelo>` si quieres: la suite no lo cambia ni descarga nada por su cuenta.
+
+Si no puede usar la tarjeta, «IA» sigue en el procesador y lo intenta de nuevo cuando el servidor se reinicie.
+Si quitas la tarjeta, «IA» vuelve al procesador. Si el modelo en uso solo cabía en ella, pasa a Gemma 4 E2B y avisa.
 
 ## Pasos
 

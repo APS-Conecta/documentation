@@ -2,249 +2,203 @@
 tipo: guia
 audiencia: usuario
 apps: [ia]
-resumen: "Pedir a «IA» la revisión de un documento, leer «Para ti» y los boletines y, en un grupo editor, preparar boletines, acciones automáticas y «Documentos»."
+resumen: "Quién usa «IA» y cómo abrirla; revisar un documento, ver los documentos del centro y leer o preparar boletines y acciones automáticas."
+perfil: Jefaturas y dirección del establecimiento
+version: «IA» 0.5.0
 ---
 # «IA»
 
-## Objetivo
+«IA» ayuda a quienes dirigen el centro a trabajar con sus documentos. Funciona en el servidor del centro: ningún documento sale de él.
 
-«IA» revisa documentos y escribe boletines con el modelo de lenguaje que funciona en el servidor del establecimiento.
+| Para | Usa |
+|---|---|
+| Preguntar algo que está en los documentos del centro | {doc}`Buscar en documentos <buscar-en-documentos>` |
+| Encontrar los errores de un documento antes de compartirlo | {guilabel}`Revisar un documento` |
+| Ver qué documentos hay y llevarlos a una planilla | {guilabel}`Documentos` |
+| Saber qué cambió en los documentos que sigue tu equipo | {guilabel}`Para ti` y {guilabel}`Boletines` |
+| Grabar una reunión y recibir su acta | {doc}`Escriba Virtual <escriba-virtual>` |
 
-- **Revisiones:** antes de compartir un protocolo o una circular, pedir a «IA» que lo revise. El informe lista los errores, las faltas y las partes poco claras, cada una con una sugerencia. El documento no se modifica.
-- **«Para ti» y boletines:** leer lo que cambió en los documentos que elige un grupo editor y los protocolos por vencer.
-- **Grupos editores:** quien pertenece a uno además prepara boletines, pone acciones automáticas en carpetas y revisa los documentos vigilados en «Documentos».
-- **«Escriba Virtual»:** grabar una reunión en la sala y recibir su acta, corregida en el archivo con Euro-Office (vea {doc}`escriba-virtual`).
+Lo que escribe el modelo lleva la marca «Escrito por IA» y puede estar equivocado. Compruébalo en el documento antes de actuar.
 
-«IA» no es un chat: no conversa ni responde preguntas. Conversar con un modelo es tarea del {doc}`asistente-ia` de la plataforma base, que APS Conecta Gestión no instala.
-
-Todo texto que escribe el modelo lleva la marca «Escrito por IA»: el informe de una revisión, el resumen de una edición y la lectura de cada documento. Conviene revisar ese texto antes de actuar sobre él. Las reuniones de cada persona salen de su calendario, no del modelo.
-
-### Privacidad
-
-- El modelo funciona en el servidor del establecimiento, y «IA» le pide todo a través de la inteligencia artificial de la plataforma.
-- «IA» lee solo lo que puede abrir la persona para la que trabaja, y lo comprueba cada vez.
-- «IA» nunca lee la carpeta Recursos Humanos (Unidades/Recursos Humanos) ni nada de lo que contiene.
-- Una revisión pedida la ve solo quien la pidió, mientras pueda abrir el archivo. Una revisión automática la ve cualquier persona que pueda abrir el archivo.
-- Un lector ve una edición solo mientras puede abrir cada documento que esa edición leyó.
-- Los informes de revisión se borran a los 90 días, y las ediciones a los 12 meses.
-
+(ia-quien-la-usa)=
 ## Requisitos
 
-- Una cuenta en la plataforma, con «IA» instalada. «IA» es una aplicación opcional de la suite, desactivada por omisión; la administración del establecimiento decide instalarla (vea {doc}`/administracion/ia/ia`).
-- Para revisar un documento y abrir «Para ti», ningún grupo ni rol.
-- Para leer un boletín, pertenecer a uno de sus grupos lectores.
-- Para preparar boletines y acciones automáticas y abrir «Documentos», pertenecer a un grupo editor. La administración elige los grupos editores.
-- Documentos en PDF con texto, DOCX, ODT, TXT o MD. «IA» todavía no lee escaneos: un PDF sin texto, como una fotografía de una página, no se puede revisar.
+- Tener acceso a «IA». Al instalar la suite lo tienen las jefaturas, Secretario/a de Dirección y quienes administran la suite. «Jefaturas» son Director/a, Subdirector/a, Médico/a Gestor/a y cada cargo que empieza con «Jefe/a».
+- Para preparar boletines y acciones automáticas, pertenecer a un grupo editor. Los elige quien administra «IA».
+
+El resto del personal no ve «IA» en su menú. Si abre su dirección, lee ««IA» no está abierta para ti por ahora. Pueden abrirla Dirección, Subdirección o un administrador.».
+Si la necesitas, pídela a la dirección, a la subdirección o a quien administra la suite. Ellos pueden {ref}`abrirla a tu grupo <ia-quienes-usan>`.
 
 ## Pasos
 
 ### Abrir «IA»
 
-1. Abrir **IA** en la barra superior. Se abre en «Para ti».
-2. Elegir otra vista en la navegación de la izquierda: **Boletines**, con cada boletín debajo, o **Revisiones**. Quien pertenece a un grupo editor ve además, bajo «Para editores», **Documentos** y **Acciones automáticas**. Quien ve «Escriba Virtual» la encuentra después de **Revisiones**, con **Configuración** debajo (vea {doc}`escriba-virtual`).
+1. Abre el menú de aplicaciones, arriba a la izquierda.
+2. Selecciona {guilabel}`IA`. Se abre en {guilabel}`Para ti`.
 
-Arriba de la navegación está el botón **Revisar un documento**. Quien administra «IA» ve además **Estado** al pie de la navegación.
+El menú de «IA» está a la izquierda. Arriba tiene el botón {guilabel}`Revisar un documento`. Siguen {guilabel}`Para ti`, {guilabel}`Buscar en documentos`, {guilabel}`Documentos`, {guilabel}`Boletines`, {guilabel}`Revisiones` y {guilabel}`Escriba Virtual`.
+Si eres de un grupo editor, también ves {guilabel}`Acciones automáticas`, en «Para editores». Al pie está {guilabel}`Configuración`.
 
-### «Para ti»
+### Revisar un documento
 
-«Para ti» reúne lo que concierne a cada persona en la última edición de cada boletín que lee: sus próximas reuniones, los protocolos por vencer y las últimas ediciones.
-Esta versión de «IA» no muestra los cargos que nombra la lectura de un documento, porque el modelo actual de la suite no los nombra con la confiabilidad necesaria.
+Sirve para PDF con texto, DOCX, ODT, TXT y MD.
+
+1. Presiona {guilabel}`Revisar un documento`.
+2. Elige el archivo y presiona {guilabel}`Revisar`.
+3. Si quieres, escribe en {guilabel}`Qué más revisar (opcional)` lo que te importa, como «Comprueba que los días de entrega no se contradigan.».
+4. Presiona {guilabel}`Revisar`.
+5. Espera el aviso «Revisión lista:» con el nombre del documento.
+
+También puedes pedirla desde Archivos: abre el menú {guilabel}`⋯` del documento y elige {guilabel}`Revisar con IA`.
+
+Un documento de hasta 10 páginas se revisa de inmediato, en unos minutos. Uno más largo espera la noche, y «IA» te lo dice.
+
+### Leer una revisión
+
+:::{figure} ../capturas/ia-revision.png
+:alt: Una revisión de «Circular de entrega de medicamentos.docx», con los botones «Abrir el documento» y «Revisar de nuevo», la marca «Escrito por IA», cuántos hallazgos hay de cada tipo y cada hallazgo con su cita y su sugerencia.
+
+El resultado de una revisión. El documento es inventado.
+:::
+
+1. Selecciona {guilabel}`Revisiones` y presiona la revisión.
+2. Lee cada hallazgo: dice si es un «Error», algo que «Falta» o algo «Poco claro», qué parte del documento es y cómo corregirlo.
+3. Presiona {guilabel}`Abrir el documento` y corrige lo que corresponda. «IA» no cambia el documento.
+4. Para comprobar tus cambios, presiona {guilabel}`Revisar de nuevo`.
+
+La revisión que pides la ves solo tú. Una automática la ve quien use «IA» y pueda abrir el archivo.
+
+### Ver los documentos del centro
+
+:::{figure} ../capturas/ia-documentos.png
+:alt: «Documentos», con el botón «Descargar Excel», una cifra por cada tipo de documento, los filtros «Nombre», «Equipo» y «Año», y la tabla con el documento, su tipo, su equipo y su fecha.
+
+«Documentos», con los documentos de un centro inventado.
+:::
+
+{guilabel}`Documentos` reúne los archivos de las carpetas de equipo que puedes abrir. No incluye tus archivos personales ni las carpetas protegidas.
+
+1. Selecciona {guilabel}`Documentos`.
+2. Presiona un tipo, arriba, para ver solo esos: actas, protocolos, instructivos y guías, informes, resoluciones y oficios, u otros.
+3. Si quieres, busca por {guilabel}`Nombre` o elige el {guilabel}`Equipo` y el {guilabel}`Año`.
+4. Presiona un documento para abrirlo. Se abre en otra pestaña.
+5. Para llevarte la lista, presiona {guilabel}`Descargar Excel`. El archivo trae los documentos que dejaste a la vista con los filtros.
+
+La lista se actualiza cada noche. Lo que «IA» todavía no lee falta en las cifras, en la lista y en el Excel, y la página no lo dice junto al número. Pasa sobre todo las primeras noches después de una actualización.
+La fecha es la que dice el documento. Si no dice ninguna, es la del archivo.
+
+{guilabel}`Documentos` está en el menú también cuando {guilabel}`Buscar en documentos` está apagada.
+
+(ia-corregir-tipo)=
+### Corregir el tipo de un documento
+
+El tipo sale del nombre del archivo o de sus primeras líneas, y a veces está mal. Lo corrige quien administra «IA»: las jefaturas y quienes administran la suite.
+
+1. En {guilabel}`Documentos`, busca el documento.
+2. En la columna {guilabel}`Tipo`, elige el correcto.
+
+«IA» responde «Tipo corregido. «IA» lo respeta desde ahora.» y el documento queda marcado «Corregido» para todos. Si te equivocaste, presiona {guilabel}`Deshacer`.
+
+### Leer «Para ti»
 
 :::{figure} ../capturas/ia-para-ti.png
-:alt: «Para ti» con el aviso «Estas listas vienen de tu calendario, no del modelo.», una reunión próxima, un protocolo por vencer y la última edición de un boletín.
+:alt: «Para ti», con una reunión próxima, un protocolo por vencer y la última edición de un boletín.
 
 «Para ti» de una persona que lee un boletín.
 :::
 
-| Sección | Contenido |
-|---|---|
-| «Tus próximas reuniones» | Las reuniones con hora de los calendarios propios que todavía no terminan |
-| «Protocolos por vencer» | Los documentos de esas ediciones que vencen en los próximos 30 días |
-| «Últimas ediciones» | La última edición de cada boletín; cada una se abre en su boletín |
+{guilabel}`Para ti` muestra la última edición de cada boletín que lees, los protocolos de esas ediciones que vencen en 30 días y tus reuniones de los días que cubren.
+Las reuniones salen de tu calendario, no del modelo.
 
-Las reuniones vienen de los datos, no del modelo, como dice el aviso «Estas listas vienen de tu calendario, no del modelo.».
-Presionar un documento abre su lectura: el resumen, marcado «Escrito por IA», la fecha de vencimiento y el botón **Abrir el documento**.
+1. Presiona un documento para leer su resumen.
+2. Presiona {guilabel}`Abrir el documento` para verlo completo.
 
-Quien no lee ningún boletín ve «Todavía no recibes ningún boletín».
+### Leer un boletín
 
-### Revisar un documento desde «IA»
-
-1. Presionar **Revisar un documento**.
-2. En el selector de archivos, elegir un documento y presionar **Revisar**. El selector muestra solo las carpetas y los formatos que «IA» lee.
-3. En el cuadro «Revisar con IA», escribir en «Qué más revisar (opcional)» lo que la revisión debe comprobar además, como «comprueba que tenga fecha de vigencia y responsables», en hasta 1000 caracteres, y presionar **Revisar**. Con **Cancelar** no se pide nada. Dejarlo vacío pide la revisión de siempre.
-4. Se abre la revisión, y un aviso dice cuándo estará lista:
-   - «Revisión pedida. Te avisaremos cuando esté lista.»: un documento de hasta 10 páginas se revisa de inmediato, en unos minutos.
-   - «Es un documento largo: se revisará fuera de horario, de 22:00 a 06:00. Te avisaremos cuando esté lista.»: un documento de más de 10 páginas espera al horario nocturno que fija la administración.
-   - «Tu revisión está lista.»: el documento no cambió desde su última revisión pedida.
-5. Cuando la revisión termina, llega la notificación «Revisión lista:», seguida del nombre del documento.
-
-:::{figure} ../capturas/ia-revisar-un-documento.png
-:alt: El cuadro «Revisar con IA» sobre «Revisiones», con el campo «Qué más revisar (opcional)» escrito y los botones «Cancelar» y «Revisar».
-
-El cuadro «Revisar con IA», después de elegir el archivo en **Revisar un documento**.
-:::
-
-### Revisar un documento desde Archivos
-
-1. En **Archivos**, abrir el menú ⋯ de un documento.
-2. Elegir **Revisar con IA**. La acción aparece en un solo archivo a la vez, de un formato que «IA» lee, y no en **Archivos eliminados**.
-3. Se abre el mismo cuadro «Revisar con IA», con «Qué más revisar (opcional)»; **Revisar** pide la revisión y **Cancelar** no pide nada.
-4. El aviso dice cuándo estará lista, como en «IA», con el enlace **Ver en «IA»**, que abre la revisión.
-
-:::{figure} ../capturas/ia-archivos-revisar-con-ia.png
-:alt: El cuadro «Revisar con IA» sobre la carpeta Borradores de Archivos, con el campo «Qué más revisar (opcional)» vacío y los botones «Cancelar» y «Revisar».
-
-El cuadro «Revisar con IA», después de elegir la acción en un archivo.
-:::
-
-### Leer una revisión
-
-**Revisiones** lista las revisiones pedidas por la propia persona y las automáticas de los archivos que puede abrir, cada una con su estado: «En espera», «En curso», «Lista» o «Falló». Una revisión en curso dice en qué paso va, como «Leyendo el documento y escribiendo la revisión: paso 2 de 3…».
-
-:::{figure} ../capturas/ia-revision.png
-:alt: Una revisión lista: «Revisión pedida por ti», los botones «Abrir el documento» y «Revisar de nuevo», las marcas «Escrito por IA» y el número de hallazgos por tipo, y los hallazgos con su cita y su sugerencia.
-
-El informe de una revisión pedida.
-:::
-
-El informe dice arriba si la revisión se pidió a mano o es automática, y su fecha. En una revisión pedida a mano con instrucciones, las muestra, como «Tus instrucciones: …». Una revisión automática con instrucciones las muestra, como «El grupo editor pidió revisar además: …».
-Bajo la marca «Escrito por IA», cada hallazgo dice:
-
-| Parte | Contenido |
-|---|---|
-| Tipo | «Error», «Falta» (algo que un documento así debería tener y no tiene) o «Poco claro» |
-| Dónde | La parte del documento, o «Todo el documento» |
-| Cita | El texto del documento al que se refiere, entre comillas, cuando lo hay |
-| Qué pasa | Lo que está mal |
-| «Sugerencia» | Cómo corregirlo |
-
-«IA» descarta un hallazgo que cita un texto que no está en el documento.
-Si no encontró nada, el informe dice «La revisión no encontró qué corregir».
-El documento no se modifica: los cambios se aplican en el editor, con **Abrir el documento**.
-
-Para comprobar las correcciones, presionar **Revisar de nuevo** en una revisión pedida a mano. Una revisión automática se repite sola, fuera de horario, cada vez que el archivo cambia.
-
-### Leer un boletín y sus ediciones
-
-Un boletín resume, para sus lectores, lo que cambió en las fuentes que elige su grupo editor: carpetas, documentos y calendarios. Cada edición se escribe fuera de horario y se publica sin aprobación previa, marcada como escrita por IA. Al publicarse, cada lector recibe la notificación «Nueva edición:», seguida del nombre del boletín.
-
-1. Abrir **Boletines**. La lista muestra cada boletín con «Lo lees» o «Lo editas».
-2. Presionar un boletín. Se abre su última edición.
-3. Para ver una edición anterior, elegirla en **Edición**. Una edición publicada después de su fecha dice «(atrasada)», y una retirada, «(retirada)».
+Un boletín resume lo que cambió en las carpetas, documentos y calendarios que eligió un grupo editor. Cada edición se escribe de noche y se publica sin que nadie la apruebe antes.
 
 :::{figure} ../capturas/ia-edicion.png
-:alt: La edición de un boletín: el resumen con la marca «Escrito por IA», la sección «Para ti en esta edición» con el aviso «Estas listas vienen de tu calendario, no del modelo.» y una reunión, y la sección «Documentos nuevos y cambiados».
+:alt: La edición de un boletín, con las marcas «Escrito por IA» y «Corregida por», su resumen, «Para ti en esta edición» y «Documentos nuevos y cambiados».
 
-Una edición del boletín semanal.
+Una edición de un boletín.
 :::
 
-| Sección | Contenido |
-|---|---|
-| Resumen | El texto que escribe el modelo, el mismo para cada lector, con la marca «Escrito por IA»; si un editor lo corrigió, dice «Corregida por», seguido de su nombre |
-| «Para ti en esta edición» | Solo las reuniones del periodo en los calendarios propios |
-| «Documentos nuevos y cambiados» | Los documentos nuevos o cambiados desde la edición anterior |
-| «Protocolos por vencer» | Los documentos que vencen en los próximos 30 días |
-| Sin fecha de vencimiento | Los documentos en que «IA» no encontró fecha de vencimiento, bajo el aviso «En estos documentos no encontramos una fecha de vencimiento: revisa si la tienen.» |
-| «Fuentes que no se pudieron leer» | Los documentos escaneados, dañados o protegidos con contraseña, que la edición no cubre |
+1. Cuando recibas el aviso «Nueva edición:», selecciona {guilabel}`Boletines` y elige el boletín.
+2. Lee el resumen y presiona un documento para ver de dónde sale.
+3. Para leer una anterior, elígela en {guilabel}`Edición`.
 
-Presionar un documento abre su lectura y, desde ella, el archivo con **Abrir el documento**.
-Una edición atrasada lleva la marca «Atrasada»: se publicó después de su fecha. Si el servidor estuvo apagado varias fechas seguidas, el boletín publica una sola edición.
+Ves una edición mientras puedas abrir todos los documentos que leyó. Si uno se elimina, aunque siga en la papelera, la edición se sigue viendo.
 
-### Preparar un boletín (grupos editores)
+### Preparar un boletín
 
-Cualquier miembro de un grupo editor prepara, cambia y elimina los boletines de su grupo.
-
-1. En **Boletines**, presionar **Nuevo boletín**. Se abre el panel lateral.
-2. Escribir el nombre en «Nombre del boletín».
-3. En la pestaña **Fuentes**, elegir el **Grupo editor** y agregar las fuentes con **Agregar carpeta o documento** y **Agregar un calendario**. Todo el grupo editor debe poder abrir cada fuente.
-4. En la pestaña **Horario**, elegir **Cada día**, **Cada semana** con su **Día de la semana**, **Cada mes** con su **Día del mes** (del 1 al 28) o **Cuando cambien sus fuentes**.
-5. En la pestaña **Lectores**, agregar los **Grupos lectores**. Debajo, una línea dice a cuántas personas llega el boletín y quiénes no lo recibirán porque no pueden abrir una fuente.
-6. Presionar **Guardar**.
+Este paso y los que siguen son para los grupos editores.
 
 :::{figure} ../capturas/ia-boletin-fuentes.png
-:alt: El panel lateral de un boletín, con su nombre, los botones «Guardar» y «Eliminar», las pestañas «Fuentes», «Horario» y «Lectores», y la carpeta Protocolos como fuente.
+:alt: El panel de un boletín, con su nombre, los botones «Guardar» y «Eliminar» y las pestañas «Fuentes», «Horario», «Lectores» y «Redacción».
 
-La pestaña **Fuentes** de un boletín.
+Las fuentes de un boletín.
 :::
 
-El boletín aparece en la navegación, debajo de **Boletines**. Hasta su primera edición, su página dice cuándo sale, como «La primera edición sale el lunes, 30 de noviembre, escrita fuera de horario la noche anterior.». Mientras una edición se escribe, la página dice en qué paso va.
+1. En {guilabel}`Boletines`, presiona {guilabel}`Nuevo boletín` y escribe su nombre.
+2. En {guilabel}`Fuentes`, agrega carpetas, documentos o calendarios. Todo el grupo editor debe poder abrirlos.
+3. En {guilabel}`Horario`, elige cada cuánto sale.
+4. En {guilabel}`Lectores`, agrega los grupos que lo reciben. Debajo dice a cuántas personas llega. Solo lo leen quienes usan «IA».
+5. En {guilabel}`Redacción`, elige el {guilabel}`Largo`, «Breve», «Normal» o «Detallado», y, si quieres, escribe qué destacar.
+6. Presiona {guilabel}`Guardar`.
 
-Cada edición cubre todas sus fuentes. Un documento que no cambió reutiliza su lectura, y un boletín grande sigue en las noches siguientes hasta terminar.
-Los editores reciben la notificación «Edición atrasada:» cuando una edición pasa de su fecha, y un aviso cuando una fuente no se pudo leer o ya no está.
+Para cambiarlo, ábrelo y presiona {guilabel}`Editar`. Una carpeta protegida no se puede agregar, y una que se protege después deja de aparecer en el boletín.
 
-Para cambiar un boletín, presionar **Editar** en su página. **Eliminar** lo borra, después de confirmar, y sus lectores dejan de recibirlo.
+### Corregir o retirar una edición
 
-### Corregir o retirar una edición (grupos editores)
+1. Abre la edición y, junto a su título, el menú {guilabel}`⋯`.
+2. Elige {guilabel}`Corregir el resumen`, cambia el texto y presiona {guilabel}`Guardar corrección`.
+3. Para que nadie más la lea, elige {guilabel}`Retirar esta edición`. {guilabel}`Deshacer` la publica de nuevo.
 
-1. En la edición, abrir el menú de acciones junto a su título.
-2. Elegir **Corregir el resumen**, cambiar el texto y presionar **Guardar corrección**. Los lectores ven el texto corregido, con la marca «Corregida por» y el nombre de quien lo corrigió.
-3. Para que deje de circular, elegir **Retirar esta edición**. Los lectores ya no la ven, ni en «Para ti» ni en el boletín, donde solo leen que fue retirada. **Deshacer** la publica de nuevo.
+### Revisar todo lo que llega a una carpeta
 
-### Poner una acción automática en una carpeta (grupos editores)
-
-Una acción automática revisa, fuera de horario, cada archivo que se agrega a una carpeta o a sus subcarpetas, que cambia en ella o que llega movido o copiado. Cada archivo se revisa una vez por noche, en su última versión, aunque haya cambiado varias veces.
-Quien agregó o cambió el archivo recibe la notificación «Revisión lista:» mientras pueda abrirlo, y la revisión la ve cualquier persona que pueda abrir el archivo.
-
-1. Abrir **Acciones automáticas** y presionar **Nueva acción automática**.
-2. Escribir el nombre en «Nombre de la acción» y elegir el **Grupo editor**.
-3. Presionar **Elegir carpeta** y elegir una carpeta que todo el grupo editor pueda abrir. Una carpeta admite una sola acción automática.
-4. Si hace falta, escribir en «Instrucciones (opcional)» lo que la revisión debe comprobar además, como «comprueba que tenga fecha de vigencia y responsables», en hasta 1000 caracteres.
-5. Presionar **Guardar**.
+Una acción automática revisa de noche cada archivo que llega a una carpeta o cambia en ella, y avisa a quien lo puso o lo cambió.
 
 :::{figure} ../capturas/ia-acciones-automaticas.png
-:alt: «Acciones automáticas» con una acción en la carpeta «Protocolos de enfermería» y su panel lateral abierto: nombre, carpeta e instrucciones.
+:alt: «Acciones automáticas», con una acción sobre la carpeta «Borradores» y su panel abierto: nombre, grupo editor, carpeta e instrucciones.
 
-Una acción automática y su panel lateral.
+Una acción automática.
 :::
 
-Debajo, «Reglas de Flujo» lista, solo para ver, las reglas «Revisar con IA» que crea la administración en Flujo, que revisan igual, fuera de horario.
-Eliminar una acción automática deja de revisar los archivos nuevos de la carpeta; las revisiones hechas se conservan.
+1. Selecciona {guilabel}`Acciones automáticas` y presiona {guilabel}`Nueva acción automática`.
+2. Escribe su nombre.
+3. Presiona {guilabel}`Elegir carpeta` y elige una que todo el grupo editor pueda abrir.
+4. Si quieres, escribe en {guilabel}`Instrucciones (opcional)` qué más revisar.
+5. Presiona {guilabel}`Guardar`.
 
-### Ver «Documentos» (grupos editores)
+### Seguir los documentos de tus boletines
 
-**Documentos** muestra los documentos que vigilan los grupos editores propios, en las fuentes de sus boletines y en las carpetas de sus acciones automáticas, solo los que la persona puede abrir.
+1. En {guilabel}`Documentos`, presiona {guilabel}`De tus boletines y acciones`.
+2. Elige {guilabel}`Nuevos y cambiados`, {guilabel}`Por vencer` o {guilabel}`Con hallazgos`.
+3. Presiona un documento para ver su resumen, su última revisión y los boletines en que aparece.
 
-:::{figure} ../capturas/ia-documentos.png
-:alt: La tabla «Documentos» con sus filtros y las columnas Nombre, Lectura, Vigencia y Revisión, y el panel lateral de un documento en la pestaña «Lectura».
+## Qué datos guarda
 
-«Documentos» con el panel lateral de un documento.
-:::
+- Las revisiones se borran a los 90 días, y las ediciones de los boletines, a los 12 meses.
+- «IA» lee solo lo que tú puedes abrir, y lo comprueba cada vez.
+- «IA» nunca lee la carpeta Recursos Humanos.
 
-| Filtro | Muestra |
-|---|---|
-| **Todos** | Todos los documentos vigilados |
-| **Nuevos y cambiados** | Los que cambiaron en los últimos 7 días |
-| **Por vencer** | Los que vencen en los próximos 30 días o no tienen fecha de vencimiento |
-| **Con hallazgos** | Aquellos cuya última revisión encontró algo |
-
-La columna **Lectura** dice «Leído», «Sin leer», «Escaneado, sin texto» o «No se pudo leer»; **Vigencia**, la fecha de vencimiento o «Sin fecha»; y **Revisión**, cuántos hallazgos tiene la última revisión.
-«IA» hace la lectura de cada documento (resumen y vencimiento) una vez por versión, fuera de horario, y la usan todos los boletines.
-
-Presionar una fila abre su panel lateral, con **Abrir en Archivos** y tres pestañas: **Lectura**, **Revisión**, con los hallazgos de la última revisión y **Ver la revisión completa** (o **Revisar ahora** si no la tiene), y **Aparece en**, con las ediciones en que aparece.
-
-## Verificación
-
-- Tras pedir una revisión, **Revisiones** la muestra «En espera» o «En curso» y, al terminar, «Lista», con la notificación «Revisión lista:».
-- Un lector ve la última edición de cada boletín que lee en «Últimas ediciones» de «Para ti».
-- Tras guardar un boletín, aparece en la navegación debajo de **Boletines**, y su página dice cuándo sale su primera edición.
-- Tras guardar una acción automática, aparece en **Acciones automáticas** con su carpeta.
+{ref}`Todo lo que «IA» guarda <ia-que-guarda>` está en la guía de administración.
 
 ## Problemas frecuentes
 
-| Lo que se ve | Qué significa | Qué hacer |
-|---|---|---|
-| «Por ahora «IA» revisa archivos PDF, DOCX, ODT, TXT y MD.» | El archivo tiene otro formato | Guardar el documento en uno de esos formatos y pedir la revisión de nuevo |
-| «Es un documento escaneado: «IA» todavía no lee escaneos.» | El PDF no tiene texto, solo imágenes | Usar una versión del documento con texto |
-| «No se pudo leer: puede estar dañado o protegido con contraseña.» | El archivo no se abre sin contraseña, o está dañado | Guardar una copia sin contraseña |
-| ««IA» no lee la carpeta Recursos Humanos ni nada de lo que contiene.» | El archivo o la carpeta está en Unidades/Recursos Humanos | Nada: «IA» nunca lee esa carpeta |
-| «La revisión falló» | El modelo no pudo terminarla | Presionar **Revisar de nuevo** más tarde; si vuelve a fallar, avisar a quien administra «IA» |
-| «Esta revisión ya no está: puede que ya no puedas abrir el archivo.» | La persona ya no puede abrir el archivo, o el informe se borró | Pedir acceso al archivo a quien lo comparte |
-| «Esta edición ya no está, o ya no puedes leerla: …» | La persona ya no puede abrir uno de los documentos de la edición | Pedir acceso al documento a quien lo comparte |
-| «Todo el grupo editor debe poder abrir cada fuente, y «…» no la puede abrir: …» | Una persona del grupo editor no puede abrir esa fuente | Compartir la fuente con todo el grupo editor |
-| «Esa carpeta ya tiene una acción automática.» | Una carpeta admite una sola acción automática | Cambiar la acción que ya tiene |
+| Lo que ves | Qué hacer |
+|---|---|
+| «IA» no está en tu menú | Pídela a la dirección, a la subdirección o a quien administra la suite. |
+| «Por ahora «IA» revisa archivos PDF, DOCX, ODT, TXT y MD.» | Guarda el documento en uno de esos formatos. |
+| «Es un documento escaneado: «IA» todavía no lee escaneos. …» | Para una revisión, usa una versión con texto. {guilabel}`Buscar en documentos` sí lee escaneos. |
+| «No se pudo leer el archivo: puede estar dañado o protegido con contraseña.» | Guarda una copia sin contraseña. |
+| «La revisión falló» | Presiona {guilabel}`Revisar de nuevo` más tarde. Si se repite, avisa a quien administra «IA». |
+| ««IA» no lee esto por su cuenta.» | La carpeta está protegida. {ref}`Quién la cambia <ia-carpetas>` está en la guía de administración. |
+| «Esa carpeta ya tiene una acción automática.» | Cambia la acción que ya tiene. |
 
 ```{toctree}
 :hidden:
 
+Buscar en documentos <buscar-en-documentos>
 Escriba Virtual <escriba-virtual>
 ```

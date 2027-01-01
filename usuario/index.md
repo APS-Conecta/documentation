@@ -23,6 +23,8 @@ Se pueden compartir uno o más archivos y carpetas del equipo y sincronizarlos c
 
 Si es tu primer día, empieza por {doc}`primeros-pasos`. Las demás páginas se agrupan por lo que haces con ellas: usar las aplicaciones del centro, trabajar con archivos y documentos, comunicarte y organizar tu agenda, y cuidar tu cuenta.
 
+Si diriges un equipo y buscas algo en los documentos del centro, mira {doc}`Buscar en documentos <buscar-en-documentos>`.
+
 ```{toctree}
 :maxdepth: 1
 

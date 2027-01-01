@@ -75,7 +75,7 @@ TYPE_SCALE = (
     ("article h3", 22, 20),
 )
 SIZED_PAGE = "usuario/farmacia.html"  # has a page index and titles of three levels
-PRINT_PAGE = "administracion/ia/ia.html"  # has a list, an image and a code block in its article
+PRINT_PAGE = "administracion/instalar-gestion-aio.html"  # has a list, an image, a code block and a table in its article
 PRINT_HIDDEN = (".sidebar-drawer", ".aps-buscar", ".toc-drawer")
 PRINT_UNBROKEN = ("article li", "article img", "article pre", "article table")
 HOME_TITLE = "¿Qué necesitas hacer?"

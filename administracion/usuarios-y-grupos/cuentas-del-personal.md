@@ -43,7 +43,7 @@ Los cargos de la dirección, la subdirección y las jefaturas de equipo ya tiene
 (usuarios-y-grupos-cambio-de-cargo)=
 ### Cambia el cargo o el equipo
 
-El cargo son dos grupos, el del cargo y el de su categoría. Quita los dos: la categoría da permisos propios. «Jefaturas», por ejemplo, abre el calendario «Ausencias del personal» y la página de administración de «IA», si el establecimiento usa esas aplicaciones.
+El cargo son dos grupos, el del cargo y el de su categoría. Quita los dos: la categoría da permisos propios. «Jefaturas», por ejemplo, abre el calendario «Ausencias del personal» y «IA», con su configuración, si el establecimiento usa esas aplicaciones.
 
 1. En {guilabel}`Cuentas`, busca a la persona y presiona {guilabel}`Editar`.
 2. En {guilabel}`Miembro de los siguientes grupos`, quita el grupo del cargo anterior, como «Jefe/a de Apoyo Clínico», y el de su categoría, como «Jefaturas».
