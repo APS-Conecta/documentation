@@ -187,7 +187,7 @@ Todo queda en el servidor del centro, salvo que alguien cambie la dirección del
 | Cada pregunta, su respuesta y las carpetas elegidas | La base de datos | 90 días desde la última pregunta del tema, o hasta que la persona la borre o se elimine su cuenta |
 | Las revisiones | La base de datos | 90 días desde que se pidieron por última vez |
 | Las ediciones de los boletines | La base de datos | 12 meses |
-| El resumen de un documento para los boletines | La base de datos | Hasta que cambie o se elimine |
+| De cada documento de un boletín o de una carpeta con acción automática: un resumen breve, su fecha de vencimiento y los cargos a los que se aplica | La base de datos | Hasta que cambie o se elimine |
 | El tipo corregido de un documento, sin quién lo corrigió | La base de datos | Hasta que el archivo se elimine para siempre |
 | Las grabaciones de «Escriba Virtual» | {doc}`Su guía <escriba-virtual>` lo explica | |
 

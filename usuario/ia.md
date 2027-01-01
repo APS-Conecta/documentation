@@ -127,7 +127,7 @@ Una edición de un boletín.
 2. Lee el resumen y presiona un documento para ver de dónde sale.
 3. Para leer una anterior, elígela en {guilabel}`Edición`.
 
-Ves una edición mientras puedas abrir todos los documentos que leyó. Si uno se elimina para siempre, la edición sigue.
+Ves una edición mientras puedas abrir todos los documentos que leyó. Si uno se elimina, aunque siga en la papelera, la edición se sigue viendo.
 
 ### Preparar un boletín
 

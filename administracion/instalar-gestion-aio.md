@@ -72,7 +72,7 @@ APS Conecta la ha probado con una sola tarjeta: una NVIDIA Tesla T4 de 16 GB, ta
 
 | Lo que dice | Qué hacer |
 |---|---|
-| «El servidor tiene una GPU NVIDIA con su NVIDIA Container Toolkit: …» | Nada. |
+| «El servidor tiene una GPU NVIDIA con su NVIDIA Container Toolkit: …» | Nada, si su controlador es la versión 550 o posterior (570 en las tarjetas antiguas, de capacidad de cómputo 5.0 a 6.2). El asistente no la comprueba. |
 | «El servidor tiene una GPU NVIDIA, pero le falta su controlador o el NVIDIA Container Toolkit: …» | Presiona {guilabel}`Instalar lo que falta`, antes de {guilabel}`Instalar`. |
 | «El servidor tiene una GPU AMD (sin probar): …», o Intel | Nada: su controlador viene con Linux. |
 | «El servidor no tiene ninguna GPU que «IA» pueda usar: …» | Nada. Los gráficos integrados no cuentan. |
@@ -102,7 +102,7 @@ La tarjeta recibe primero el modelo que escribe, después el que busca por signi
 
 #### Agregar una tarjeta después
 
-El asistente ofrece instalar lo que falta solo antes de instalar la suite. Si agregas una NVIDIA después, instala tú [el controlador](https://github.com/ollama/ollama/blob/v0.40.16/docs/gpu.mdx) y el [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html), configurado para Docker.
+El asistente ofrece instalar lo que falta solo antes de instalar la suite. Si agregas una NVIDIA después, instala tú [el controlador](https://github.com/ollama/ollama/blob/v0.40.16/docs/gpu.mdx) y el [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html), configurado para Docker. El controlador debe ser la versión 550 o posterior (570 en las tarjetas antiguas, de capacidad de cómputo 5.0 a 6.2). El que trae Debian 12 no alcanza.
 
 1. Instala la tarjeta y enciende el servidor. La suite empieza a usarla sola, con el mismo modelo.
 2. Si la tarjeta puede con Gemma 4 E4B, quienes administran la suite reciben el aviso ««IA» puede usar un modelo mejor». {ref}`Cambia el modelo <ia-modelo>` si quieres: la suite no lo cambia ni descarga nada por su cuenta.
