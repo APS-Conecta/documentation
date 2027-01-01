@@ -77,7 +77,7 @@ Lo que puede ver y editar cada cargo está en {doc}`/administracion/permisos`.
 | En {vendor}`Nextcloud` | En la suite |
 |---|---|
 | Quien administra elige e instala cada aplicación. | Varias ya vienen, como Calendario, Contactos, Epidemiología y Territorio. Farmacia, Estadística, Tótem, Recursos Humanos e «IA» se eligen al instalar. |
-| Son comunes Correo, Deck, Notas, Tareas, Cuadernos y el Asistente. | No se instalan. {doc}`«IA» </usuario/ia>` revisa documentos en el servidor del centro, pero no es un chat. |
+| Son comunes Correo, Deck, Notas, Tareas, Cuadernos y el Asistente. | No se instalan. {doc}`«IA» </usuario/ia>` revisa los documentos y responde preguntas sobre ellos en el servidor del centro, pero no es un chat. |
 | Las aplicaciones externas (ExApps) se pueden sumar. | No están disponibles. |
 | Talk se instala aparte, y grabar llamadas exige otro servidor. | Talk ya viene con lo que necesitan las llamadas. Se pueden grabar si el servidor tiene al menos 4 núcleos y 8 GB de memoria. |
 | Solo quien administra configura las aplicaciones. | Algunos cargos también configuran {ref}`Estadística <permisos-estadistica>` e {ref}`«IA» <permisos-ia>`. |

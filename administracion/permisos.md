@@ -23,7 +23,7 @@ Tu cargo decide qué ves, qué editas y qué apruebas en cada aplicación y en l
 |---|---|
 | Director/a | {ref}`Estadística <permisos-estadistica>`, {ref}`Carpetas <permisos-carpetas>`, {ref}`Recursos Humanos <permisos-recursos-humanos>` e {ref}`«IA» <permisos-ia>` |
 | Subdirector/a Médico o Jefe Técnico | {ref}`Estadística <permisos-estadistica>`, {ref}`Carpetas <permisos-carpetas>`, {ref}`Recursos Humanos <permisos-recursos-humanos>` e {ref}`«IA» <permisos-ia>` |
-| Secretario/a de Dirección | {ref}`Carpetas <permisos-carpetas>` |
+| Secretario/a de Dirección | {ref}`Carpetas <permisos-carpetas>` e {ref}`«IA» <permisos-ia>` |
 | Jefe/a de Farmacia | {ref}`Farmacia <permisos-farmacia>`, {ref}`Estadística <permisos-estadistica>`, {ref}`Carpetas <permisos-carpetas>`, {ref}`Recursos Humanos <permisos-recursos-humanos>` e {ref}`«IA» <permisos-ia>` |
 | Las demás jefaturas: Jefe/a de SOME, de Sector, de Unidad, de Programa, de Apoyo Clínico y de Servicios Generales, y Médico/a Gestor/a | {ref}`Estadística <permisos-estadistica>`, {ref}`Carpetas <permisos-carpetas>`, {ref}`Recursos Humanos <permisos-recursos-humanos>` e {ref}`«IA» <permisos-ia>` |
 | Encargado/a de Estadística (REM) | {ref}`Estadística <permisos-estadistica>` y {ref}`Carpetas <permisos-carpetas>` |
@@ -122,12 +122,17 @@ Los TENS de Farmacia están en la primera fila.
 
 | Quién | Ve | Edita |
 |---|---|---|
-| Todo el personal | Sus revisiones y reuniones, las revisiones automáticas de los archivos que puede abrir y los boletines dirigidos a sus grupos | Pide revisiones y graba reuniones |
-| Grupos editores | También los documentos que vigilan | Los boletines y las acciones automáticas de su grupo |
-| Jefaturas y quien administra la suite | También {guilabel}`Estado` | Los grupos editores, el horario, «Escriba Virtual» y los destinos de las actas; termina o borra una grabación interrumpida |
+| Jefaturas, Secretario/a de Dirección y quien administra la suite | {guilabel}`Buscar en documentos` y {guilabel}`Documentos`, con los archivos que puede abrir; sus revisiones y reuniones; las revisiones automáticas de esos archivos y los boletines dirigidos a sus grupos | Pregunta, pide revisiones y graba reuniones |
+| Grupos editores | También los documentos que siguen sus boletines y acciones automáticas | Los boletines y las acciones automáticas de su grupo |
+| Jefaturas y quien administra la suite | También {guilabel}`Configuración` completa, con {guilabel}`Estado` | Los grupos editores, el horario, quién usa «Buscar en documentos» y «Escriba Virtual», los destinos de las actas y el tipo de un documento; termina o borra una grabación interrumpida |
+| La jefatura de un equipo | | Si «IA» lee la carpeta de su equipo |
+| Director/a y Subdirector/a | | Si «IA» lee cualquier carpeta de equipo, menos Recursos Humanos; quiénes usan «IA» |
+| Quien administra la suite | | Quiénes usan «IA» y el modelo |
+| Los demás | Nada: «IA» no está en su menú | |
 
-- Los grupos editores los eligen las jefaturas o la administración. Al instalar la suite no hay ninguno.
-- «Escriba Virtual», con que se graban las reuniones, puede estar apagado o limitado a algunos grupos.
+- Director/a, Subdirector/a y quien administra la suite pueden {ref}`abrir «IA» a otros grupos <ia-quienes-usan>`.
+- Los grupos editores los eligen las jefaturas o la administración. Al instalar la suite no hay ninguno. Sus miembros también necesitan tener «IA».
+- «Buscar en documentos» y «Escriba Virtual», con que se graban las reuniones, pueden estar apagadas o limitadas a algunos grupos.
 
 (permisos-inicio)=
 ### Inicio
@@ -139,7 +144,7 @@ Los TENS de Farmacia están en la primera fila.
 
 ## Notas
 
-- Corresponde a Farmacia 0.17.1, Territorio 0.84.2, Epidemiología 0.13.1, Tótem 0.5.2, Estadística 0.7.0, Recursos Humanos 0.4.0, «IA» 0.3.0 e IntraVox 3.4.3.
+- Corresponde a Farmacia 0.17.1, Territorio 0.84.2, Epidemiología 0.13.1, Tótem 0.5.2, Estadística 0.7.0, Recursos Humanos 0.4.0, «IA» 0.5.0 e IntraVox 3.4.3.
 - La versión 1.4.0 de la suite no trae la carpeta REM ni el permiso de las jefaturas para administrar «IA». En ella, solo los administradores de la suite configuran Estadística e «IA».
 - En la versión 1.5.0 de la suite, solo Jefe/a de SOME y los grupos elegidos en Estadística llenan las planillas REM, y solo Jefe/a de SOME y quien administra la suite configuran Estadística.
 - Farmacia, Tótem, Estadística, Recursos Humanos e «IA» son opcionales: están solo si tu centro las activó.
