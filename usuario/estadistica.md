@@ -2,9 +2,9 @@
 tipo: guia
 audiencia: usuario
 apps: [estadistica]
-resumen: "Ver el avance de las Metas Sanitarias, crear, llenar y corregir las planillas REM, imprimir el informe del mes y completar la configuración."
+resumen: "Ver las Metas Sanitarias, consultar el REM, crear y corregir las planillas REM, imprimir el informe del mes y completar la configuración."
 perfil: Personal clínico y administrativo
-version: Estadística 0.7.0
+version: Estadística 0.8.0
 ---
 # Estadística
 
@@ -18,7 +18,7 @@ Llenas el formulario oficial del DEIS dentro de la suite, y el avance se actuali
 - Para llenar planillas: una jefatura, el cargo Encargado/a de Estadística (REM), administrar la suite, o un grupo elegido en {ref}`Planillas y permisos <estadistica-planillas-y-permisos>`.
 - Para {guilabel}`Configuración`: una jefatura, el cargo Encargado/a de Estadística (REM), o administrar la suite.
 
-Todo el personal ve el avance y las planillas ({ref}`Quién puede hacer qué <permisos-estadistica>`).
+Todo el personal ve el avance, las cifras del REM y las planillas ({ref}`Quién puede hacer qué <permisos-estadistica>`).
 El REM lleva solo totales: no escribas nombres ni RUT de pacientes en una planilla.
 
 ## Pasos
@@ -58,6 +58,130 @@ Más abajo, «Evolución» muestra cada meta mes a mes.
 
 «Cumple» quiere decir que el resultado llegó a la meta comprometida por el centro o, si no hay una escrita, a la meta nacional.
 «Sin informar» no es 0: nadie ha escrito esa cifra.
+
+### Preguntar al REM con tus palabras
+
+:::{figure} ../capturas/estadistica-rem-fila.png
+:alt: «Consultar el REM» con una pregunta en la casilla de arriba y la fila que la responde: el total, hombres y mujeres, las edades por sexo en barras, un gráfico con cada corte desde 2017 y las demás columnas de la fila.
+
+La fila que abre una pregunta en {guilabel}`Consultar el REM`, con datos de ejemplo.
+:::
+
+1. Presiona {guilabel}`Consultar el REM`.
+2. Escribe tu pregunta arriba, por ejemplo «Población bajo control en salud mental por edad».
+3. Presiona {guilabel}`Buscar`.
+4. Si una fila calza mejor que las demás, se abre sola. Las otras están más abajo, en «Otras filas que calzan».
+5. Si aparece una lista, haz clic en la fila que buscas.
+
+Aquí está cualquier fila del REM con las cifras de tu centro, aunque ninguna meta la cuente.
+Puedes agregar una edad, el sexo, un mes o un año, o escribir una hoja, una sección o un código, como «P6», «A05 sección N» o «P6221000».
+Tu pregunta no se guarda.
+
+El REM no cruza las edades con los otros grupos de una fila, salvo que el formulario lo pida.
+Si preguntas por migrantes de 15 a 19 años, ves las dos cifras por separado y el aviso «El REM no cruza esos dos datos».
+Con ellas no se puede saber cuántas mujeres de esa edad son migrantes.
+
+### Elegir una hoja y una sección del REM
+
+:::{figure} ../capturas/estadistica-rem.png
+:alt: «Consultar el REM» con las series, las hojas de la Serie P y la tabla de la hoja P6, sección A.1, al 30 de junio de 2027; arriba están el deslizador de fechas y los botones «Excel», «Imprimir» y «Planilla».
+
+Una sección en {guilabel}`Consultar el REM`, con datos de ejemplo.
+:::
+
+1. Presiona {guilabel}`Consultar el REM`.
+2. Presiona la serie: {guilabel}`A`, {guilabel}`BM`, {guilabel}`BS`, {guilabel}`D` o {guilabel}`P`.
+3. Presiona la hoja, por su número y su título.
+4. Presiona la sección.
+5. Si la tabla es ancha, elige en {guilabel}`Columnas` el grupo que quieres ver.
+
+{guilabel}`Solo filas con datos` oculta las filas sin cifra en esa fecha.
+En un computador portátil, el menú de Estadística parte plegado en esta página: ábrelo con el botón junto al título.
+En el teléfono, elige en las listas {guilabel}`Hoja` y {guilabel}`Sección`.
+
+| Lo que ves | Qué significa |
+|---|---|
+| – | Sin informar: nadie escribió esa cifra. No es 0. |
+| Una casilla en blanco | El formulario no tiene esa casilla. |
+| Una sección en gris en la lista | El centro no la informó ese año. |
+| Una fila en gris | El formulario la tiene cerrada y no lleva cifra. |
+| Un año o una fecha en gris | No se compara: la fila o la columna no existía o decía otra cosa, o la aplicación no tiene el formulario de un año. |
+| «Nueva» junto a una fila | Es de un formulario más nuevo que la lista de meses que se suman. Sus cifras van mes a mes. |
+| † junto a una fila | El archivo del DEIS no dice en qué columna va una cifra, y esa cifra queda en blanco. |
+| ‡ | El archivo del DEIS no permite saber esa cifra. |
+
+Las filas no se suman entre sí: solo hay un total donde el formulario lo trae.
+Bajo la tabla dice de dónde sale la cifra: de la planilla del centro, si hay una leída, o de los datos públicos del DEIS.
+
+### Mover la fecha del REM
+
+1. Abre una sección o una fila en {guilabel}`Consultar el REM`.
+2. Arrastra el deslizador de {guilabel}`Una fecha`, o usa las flechas de sus lados.
+3. Lee la fecha a la derecha del deslizador.
+
+La Serie P tiene dos fechas por año, el 30 de junio y el 31 de diciembre. Las demás series van mes a mes.
+Cada fecha se ve en el formulario de su año, que puede tener otras filas.
+
+### Comparar años en el REM
+
+:::{figure} ../capturas/estadistica-rem-anios.png
+:alt: «Comparar años» con 2017, 2019, 2021, 2023, 2025 y 2027 marcados, el corte del 30 de junio, una columna por año, «Cambio 2017 a 2027» y en gris los años que no se comparan.
+
+{guilabel}`Comparar años`, con datos de ejemplo.
+:::
+
+1. Abre una sección o una fila en {guilabel}`Consultar el REM`.
+2. Presiona {guilabel}`Comparar años`. Parte con todos los años marcados.
+3. Presiona un año para sacarlo o volver a ponerlo.
+4. Elige la fecha en {guilabel}`Corte`, si es la Serie P, o en {guilabel}`Mes`.
+5. En una sección, elige en {guilabel}`Columna` la cifra que comparas.
+
+«Cambio» dice cuánto va del primer año al último.
+Deja el cursor sobre una casilla gris para leer por qué ese año no se compara.
+
+### Ver las edades de una fila del REM
+
+1. Abre la sección en {guilabel}`Consultar el REM`.
+2. Haz clic en el nombre de la fila.
+3. Mira las edades. La barra clara es la misma fecha un año antes.
+4. Presiona {guilabel}`% del total` para ver cada edad como porcentaje.
+5. Presiona una columna del gráfico «En cada corte» o «Mes a mes» para ir a esa fecha.
+6. Vuelve a la tabla con el nombre de la sección, arriba a la izquierda.
+
+Las demás columnas de la fila están en «En esta misma fila».
+Si el formulario no separa la fila por edad, no hay edades.
+
+### Sumar los meses desde enero
+
+1. Abre una sección o una fila de las series A, BM, BS o D.
+2. Mueve la fecha hasta el último mes que quieres sumar.
+3. Presiona {guilabel}`Desde enero`.
+4. Para volver, presiona {guilabel}`Solo el mes`.
+
+Solo se suma lo que se hizo en el mes, donde el manual del DEIS lo permite.
+Las personas no se suman, porque una misma persona puede estar en varios meses: ahí va un guion, y al dejar el cursor encima dice por qué.
+La Serie P nunca se suma, porque cuenta a las personas en una fecha.
+Un mes sin cifra no suma nada, y la página dice cuál es.
+
+### Leer qué dice el manual del REM
+
+1. Abre una sección o una fila en {guilabel}`Consultar el REM`.
+2. Presiona {guilabel}`Qué dice el manual`.
+3. Lee el texto del DEIS. Al final están el nombre del manual y la página.
+4. Presiona {guilabel}`Ocultar el manual` para cerrarlo.
+
+El botón no aparece si el manual no describe esa sección.
+
+### Descargar, imprimir o abrir la planilla
+
+1. Deja en pantalla la fecha o los años, las columnas y las filas que necesitas.
+2. Presiona {guilabel}`Excel` para descargar esa tabla.
+3. Presiona {guilabel}`Imprimir` para llevarla en papel o guardarla como PDF.
+4. Presiona {guilabel}`Planilla` para abrir la planilla del centro con esas cifras.
+
+El Excel es simple: las cifras como números, los textos como los escribe el formulario, sin colores y en blanco lo que nadie informó.
+Antes de imprimir una tabla ancha, elige un grupo en {guilabel}`Columnas`: con todas las columnas, la letra sale muy chica.
+{guilabel}`Planilla` aparece solo con una fecha cuyas cifras vienen de un solo archivo que puedes abrir.
 
 ### Crear la planilla de un mes
 
@@ -160,7 +284,7 @@ El informe ocupa una hoja carta, lleva el nombre del centro y dice de dónde sal
 
 ### Completar los datos de las metas
 
-Esta tarea y las dos siguientes son para las jefaturas, el cargo Encargado/a de Estadística (REM) y quien administra la suite.
+Esta tarea y las tres siguientes son para las jefaturas, el cargo Encargado/a de Estadística (REM) y quien administra la suite.
 
 :::{figure} ../capturas/estadistica-configuracion.png
 :alt: «Configuración», «Metas Sanitarias»: por cada meta, el numerador, el denominador, la proyección, el mínimo a comprometer y la meta comprometida, con el aviso «Bajo el mínimo» en la Meta II.
@@ -208,6 +332,22 @@ Hazlo a mano solo si el servidor no tiene internet o si una versión no llegó.
 
 Al terminar dice, por ejemplo, «SA_27_V1.0 quedó en uso.».
 
+### Elegir desde qué año se guarda el REM
+
+1. Presiona tu foto, arriba a la derecha, y luego {guilabel}`Ajustes`.
+2. Presiona {guilabel}`Estadística` en el menú de la izquierda.
+3. Escribe el año en {guilabel}`Primer año`.
+4. Presiona {guilabel}`Guardar`.
+
+Quien administra la suite también entra con {guilabel}`Ajustes de Estadística`, abajo en el menú de la aplicación.
+
+Si nunca guardaste un año, no hace falta hacerlo: el REM se carga solo desde 2017, en dos o tres días.
+Así, el {guilabel}`Resumen` y las metas muestran el año actual y los tres anteriores.
+Si presionas {guilabel}`Guardar` sin cambiar la casilla, 2017 queda como el año elegido, y el {guilabel}`Resumen` y las metas también parten ahí.
+
+Después de actualizar, {guilabel}`Consultar el REM` está vacío hasta la primera carga, que corre cada hora, y se completa durante el primer día.
+En «Cifras REM cargadas», un año antiguo puede decir «Incompleto»: ese año informaron menos establecimientos que en uno más nuevo, o faltan algunos en el archivo del DEIS. El aviso no cambia ninguna cifra.
+
 (estadistica-problemas)=
 ## Problemas frecuentes
 
@@ -220,6 +360,10 @@ Al terminar dice, por ejemplo, «SA_27_V1.0 quedó en uso.».
 | «No hay diccionario de la versión … del formulario de …» | No cambies la planilla: se lee sola cuando llega esa versión. Quien usa {guilabel}`Configuración` puede cargarla en «Formularios del DEIS». |
 | «El archivo no es un formulario REM del DEIS…» | Usa el formulario que entrega {guilabel}`Crear` y copia en él tus cifras. |
 | Un mes dice «repetida» | Dos o más archivos dicen esa serie y ese mes, y cuenta el más nuevo. Presiona el mes para ver sus nombres y borra en Archivos el que sobra. |
+| {guilabel}`Consultar el REM` no tiene cifras, o le faltan años, después de una actualización | Espera: se completa durante el primer día, y los años más antiguos llegan en dos o tres días. |
+| «No encontré esas palabras en el REM» | Prueba con otra palabra, o elige la hoja en la lista. |
+| No aparece {guilabel}`Desde enero` | Los meses de esa sección o de esa fila no se suman. Mira cada mes con {guilabel}`Una fecha`. |
+| No aparece {guilabel}`Planilla` | Las cifras vienen del DEIS o de varias planillas, estás comparando años, o no puedes ver la carpeta REM en Archivos. |
 | No aparece {guilabel}`Crear` | Tu grupo no llena planillas, el mes todavía no empieza o falta el formulario de ese año. Pregunta a tu jefatura. |
 | El botón dice {guilabel}`Ver en Euro-Office` | Puedes leer la planilla, no cambiarla. Pide el permiso a tu jefatura. |
 | «Falta el denominador oficial de 2027.» | Una jefatura, Encargado/a de Estadística (REM) o quien administra la suite lo escribe en {guilabel}`Configuración`. |
